@@ -1,4 +1,0 @@
-Contact: mailto:team@happyhacking.space
-Expires: 2026-12-31T11:59:00.000Z
-Preferred-Languages: en-US, tr
-Canonical: https://happyhacking.space/.well-known/security.txt
