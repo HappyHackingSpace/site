@@ -1,26 +1,120 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+  Palette is drawn from Diyarbakır's old city: black basalt walls, the pale
+  lime mortar between the stones, and the HHS flag yellow.
+*/
+@theme {
+  --color-basalt: #0d0f12;
+  --color-wall: #15181d;
+  --color-seam: #262b33;
+  --color-mortar: #ebe7df;
+  --color-dust: #8b919a;
+  --color-flag: #ffd82b;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-pixel: "Departure Mono", var(--font-geist-mono), monospace;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@font-face {
+  font-family: "Departure Mono";
+  src: url("/fonts/departure-mono.woff2") format("woff2");
+  font-display: swap;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: dark;
+  background: var(--color-basalt);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-basalt);
+  color: var(--color-mortar);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-flag);
+  color: var(--color-basalt);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-flag);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Coursed basalt masonry: a faint offset-block grid that fades out. */
+.masonry {
+  background-image:
+    linear-gradient(to bottom, var(--color-seam) 1px, transparent 1px),
+    linear-gradient(to right, var(--color-seam) 1px, transparent 1px);
+  background-size: 96px 48px;
+  mask-image: radial-gradient(ellipse at 50% 0%, black 10%, transparent 70%);
+}
+
+.prose-hhs {
+  max-width: 68ch;
+  line-height: 1.7;
+  color: color-mix(in oklab, var(--color-mortar) 82%, transparent);
+}
+.prose-hhs h2 {
+  margin: 2.5rem 0 0.75rem;
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--color-mortar);
+}
+.prose-hhs h3 {
+  margin: 2rem 0 0.5rem;
+  font-weight: 600;
+  color: var(--color-mortar);
+}
+.prose-hhs p,
+.prose-hhs ul,
+.prose-hhs ol {
+  margin: 0 0 1rem;
+}
+.prose-hhs ul {
+  list-style: square;
+  padding-left: 1.25rem;
+}
+.prose-hhs ol {
+  list-style: decimal;
+  padding-left: 1.25rem;
+}
+.prose-hhs li::marker {
+  color: var(--color-flag);
+}
+.prose-hhs a {
+  color: var(--color-mortar);
+  text-decoration: underline;
+  text-decoration-color: var(--color-flag);
+  text-underline-offset: 3px;
+}
+.prose-hhs code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  background: var(--color-wall);
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+}
+.prose-hhs img {
+  border-radius: 6px;
+  margin: 1.5rem 0;
+}
+.prose-hhs strong {
+  color: var(--color-mortar);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
