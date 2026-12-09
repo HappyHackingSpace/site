@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import Link from 'next/link'
 import { LabNav } from '@/components/lab/lab-nav'
 import { Key } from '@/components/lab/shortcuts'
 import { Circuit, type Chip } from '@/components/lab/circuit'
@@ -99,14 +100,14 @@ export default async function CircuitConcept() {
               Join the community
               <Key>J</Key>
             </a>
-            <a href="/events" className="text-graphite hover:text-ink">
+            <Link href="/events" className="text-graphite hover:text-ink">
               See every event
               <Key>E</Key>
-            </a>
-            <a href="/projects" className="text-graphite hover:text-ink">
+            </Link>
+            <Link href="/projects" className="text-graphite hover:text-ink">
               Browse the tools
               <Key>P</Key>
-            </a>
+            </Link>
           </div>
         </section>
 
