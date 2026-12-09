@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
+import { useLive } from '@/components/live/live'
 
 export type TerminalData = {
   events: { title: string; when: string; place: string; href: string }[]
@@ -38,6 +39,17 @@ const PAGES: Record<string, string> = {
   culture: '/culture',
   visit: '/visit',
   brand: '/brand',
+  hackathons: '/hackathons',
+  workshops: '/workshops',
+  amas: '/amas',
+  live: '/live',
+  blog: '/blog',
+  philosophy: '/philosophy',
+  conduct: '/conduct',
+  support: '/support',
+  contact: '/contact',
+  stickers: '/stickers',
+  security: '/security',
   home: '/'
 }
 
@@ -52,6 +64,7 @@ export function Terminal({ data }: { data: TerminalData }) {
   const input = useRef<HTMLInputElement>(null)
   const scroller = useRef<HTMLDivElement>(null)
   const router = useRouter()
+  const door = useLive().data?.door
 
   const print = (...out: Line[]) => setLines(l => [...l, ...out])
   const out = (text: string, href?: string): Line => ({ kind: 'out', text, href })
@@ -143,7 +156,18 @@ export function Terminal({ data }: { data: TerminalData }) {
             out('/culture#jazari', '/culture#jazari')
           )
         case 'door':
-          return print(out('The door sensor is not on the web yet. Machines can read /spaceapi.json.', '/spaceapi.json'))
+          return print(
+            out(
+              !door || door.state === 'unknown'
+                ? 'No signal from the door lock right now.'
+                : door.stale
+                  ? `The lock last reported ${door.state}${door.since ? ` on ${new Date(door.since).toLocaleDateString('en-GB')}` : ''}. Nothing newer since.`
+                  : door.state === 'open'
+                    ? 'The door is unlocked: someone is in the space. Come by.'
+                    : 'The door is locked. Nobody is in right now.',
+              '/spaceapi.json'
+            )
+          )
         case 'sudo':
           return print({ kind: 'err', text: 'Rule #2 says just do it. Not like that, though.' })
         case 'clear':
@@ -154,7 +178,7 @@ export function Terminal({ data }: { data: TerminalData }) {
           return print({ kind: 'err', text: `${cmd}: command not found. Type \`help\`.` })
       }
     },
-    [data, router]
+    [data, router, door]
   )
 
   useEffect(() => {

@@ -189,3 +189,13 @@ export async function getRepoMerges(repo: string, limit = 8): Promise<Merge[]> {
 }
 
 export const repoUrl = (repo: string) => `https://github.com/${ORG}/${repo}`
+
+// A Markdown file from a repository, read through the API so it stays current.
+export async function getRepoFile(repo: string, path: string): Promise<string | null> {
+  'use cache'
+  cacheLife('hours')
+  const headers: HeadersInit = { accept: 'application/vnd.github.raw+json' }
+  if (process.env.GITHUB_TOKEN) headers.authorization = `Bearer ${process.env.GITHUB_TOKEN}`
+  const res = await fetch(`${API}/repos/${ORG}/${repo}/contents/${path}`, { headers }).catch(() => null)
+  return res?.ok ? res.text() : null
+}

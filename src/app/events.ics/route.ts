@@ -5,8 +5,10 @@ const stamp = (d: Date) => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}
 const esc = (s: string) => s.replace(/\\/g, '\\\\').replace(/;/g, '\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n')
 const fold = (line: string) => line.match(/.{1,74}/g)!.join('\r\n ')
 
-export async function GET() {
-  const events = await getUpcoming()
+// `?event=<slug>` narrows the feed to one event, for an "add to calendar" link.
+export async function GET(req: Request) {
+  const only = new URL(req.url).searchParams.get('event')
+  const events = (await getUpcoming()).filter(e => !only || e.slug === only)
   const lines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',

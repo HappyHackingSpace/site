@@ -44,9 +44,9 @@ export default function RulesPage() {
                   {r.title}
                 </h2>
                 <p className={`mt-6 max-w-xl text-xl leading-relaxed ${i === 1 ? 'text-black/75' : 'text-[#a9a59d]'}`}>{r.body}</p>
-                <a href={r.href} className={`mt-8 inline-block font-pixel text-[12px] underline underline-offset-4 ${i === 1 ? 'decoration-black/30 hover:decoration-black' : 'text-[#7d7a74] decoration-white/20 hover:text-white'}`}>
-                  the poster, printable, on GitHub
-                </a>
+                <Link href={r.href} className={`mt-8 inline-block font-pixel text-[12px] underline underline-offset-4 ${i === 1 ? 'decoration-black/30 hover:decoration-black' : 'text-[#7d7a74] decoration-white/20 hover:text-white'}`}>
+                  open the poster and print it
+                </Link>
               </div>
             </div>
           </li>

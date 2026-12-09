@@ -3,8 +3,10 @@ import { Suspense } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { Countdown } from '@/components/live/live'
 import { Markdown } from '@/components/markdown'
 import { currentTime, formatDate, getEvent, getEvents, plainText } from '@/lib/events'
+import { links } from '@/lib/links'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -13,7 +15,8 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const event = await getEvent((await params).slug)
+  const { slug } = await params
+  const event = await getEvent(slug)
   if (!event) return {}
   return {
     title: event.title,
@@ -22,91 +25,103 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
+const youtubeId = (url: string) => url.match(/(?:youtu\.be\/|v=|embed\/)([\w-]{11})/)?.[1]
+
 // Params are URL data: reading them inside Suspense keeps one shared app shell.
 export default function EventPage({ params }: Props) {
   return (
-    <Suspense fallback={<div className="mx-auto min-h-dvh max-w-6xl px-5 pt-14" />}>
+    <Suspense fallback={<div className="min-h-dvh" />}>
       <EventDetail params={params} />
     </Suspense>
   )
 }
 
 async function EventDetail({ params }: Props) {
-  const event = await getEvent((await params).slug)
+  const { slug } = await params
+  const event = await getEvent(slug)
   if (!event) notFound()
-  const isPast = event.end.getTime() < (await currentTime())
+  const now = await currentTime()
+  const isPast = event.end.getTime() < now
+  const video = event.youtube ? youtubeId(event.youtube) : undefined
 
   return (
-    <article className="mx-auto max-w-6xl px-5 pt-14">
-      <Link href="/events" className="text-sm text-dust hover:text-mortar">
-        All events
+    <article className="mx-auto max-w-7xl px-5 pt-12">
+      <Link href="/events" className="font-pixel text-[12px] text-[#7d7a74] hover:text-white">
+        guest@hhs:<span className="text-flag">~/events/{event.slug.slice(0, 32)}</span>$ cd ..
       </Link>
-      <div className="mt-10 grid gap-12 lg:grid-cols-[1fr_20rem]">
+
+      <header className="mt-10 grid gap-10 border-b border-white/[0.08] pb-12 lg:grid-cols-[1fr_auto] lg:items-end">
         <div>
-          <h1 className="text-[clamp(2.25rem,5vw,3.75rem)] font-semibold leading-[1.02] tracking-[-0.04em]">
-            {event.title}
-          </h1>
-          {event.photo && (
-            <Image
-              src={event.photo}
-              alt=""
-              width={1200}
-              height={630}
-              className="mt-10 w-full rounded-xl border border-seam"
-              priority
+          <p className="font-pixel text-[12px] text-flag">
+            {isPast ? 'departed' : event.isCanceled ? 'canceled' : 'departing'} {formatDate(event.start, { weekday: 'long' }).toLowerCase()}
+          </p>
+          <h1 className="mt-3 max-w-4xl text-[clamp(2.25rem,5.5vw,4.5rem)] font-semibold leading-[0.98] tracking-[-0.045em]">{event.title}</h1>
+        </div>
+        <div className="lg:text-right">
+          <p className="font-dot text-[clamp(3rem,8vw,6rem)] font-black leading-[0.85] text-flag">
+            {formatDate(event.start, { day: '2-digit', month: '2-digit' }).replace('/', '.')}
+          </p>
+          <p className="mt-2 font-pixel text-[13px] text-[#a9a59d]">
+            {formatDate(event.start, { year: 'numeric' })}, {formatDate(event.start, { hour: '2-digit', minute: '2-digit' })} to{' '}
+            {formatDate(event.end, { hour: '2-digit', minute: '2-digit' })} Diyarbakır time
+          </p>
+        </div>
+      </header>
+
+      <div className="mt-12 grid gap-12 lg:grid-cols-[1fr_20rem]">
+        <div className="min-w-0">
+          {video ? (
+            <iframe
+              src={`https://www.youtube-nocookie.com/embed/${video}`}
+              title={event.title}
+              allowFullScreen
+              className="aspect-video w-full rounded-xl border border-white/10"
             />
+          ) : (
+            event.photo && <Image src={event.photo} alt="" width={1200} height={630} className="w-full rounded-xl border border-white/10" priority />
           )}
-          <div className="mt-10">
+          <div className="mt-10 text-lg">
             <Markdown>{event.body}</Markdown>
           </div>
         </div>
-        <aside className="h-fit space-y-6 rounded-xl border border-seam bg-wall p-6 text-sm lg:sticky lg:top-24">
+
+        <aside className="h-fit space-y-6 lg:sticky lg:top-24">
+          {!isPast && !event.isCanceled && <Countdown start={event.start.getTime()} end={event.end.getTime()} />}
           {event.isCanceled && <p className="font-medium text-flag">This event was canceled.</p>}
-          <dl className="space-y-5">
-            <div>
-              <dt className="text-dust">When</dt>
-              <dd className="mt-1 font-pixel">
-                {formatDate(event.start, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
-                <br />
-                {formatDate(event.start, { hour: '2-digit', minute: '2-digit' })} to{' '}
-                {formatDate(event.end, { hour: '2-digit', minute: '2-digit' })} (UTC+3)
-              </dd>
-            </div>
-            <div>
-              <dt className="text-dust">Where</dt>
-              <dd className="mt-1">{event.location}</dd>
-            </div>
-            {event.cadence && (
-              <div>
-                <dt className="text-dust">Repeats</dt>
-                <dd className="mt-1">{event.cadence}</dd>
-              </div>
-            )}
-            {event.leader && (
-              <div>
-                <dt className="text-dust">Hosted by</dt>
-                <dd className="mt-1">
-                  {event.leaderUrl ? (
-                    <a href={event.leaderUrl} className="underline decoration-flag underline-offset-4">
-                      {event.leader}
-                    </a>
-                  ) : (
-                    event.leader
-                  )}
-                </dd>
-              </div>
-            )}
+          <dl className="divide-y divide-white/[0.08] border-y border-white/[0.08] text-[15px]">
+            <Row label="where">{event.location}</Row>
+            {event.cadence && <Row label="repeats">{event.cadence}</Row>}
+            {event.leader && <Row label="hosted by">{event.leader}</Row>}
           </dl>
           {!isPast && !event.isCanceled && (
-            <a
-              href="https://join.happyhacking.space"
-              className="block rounded-full bg-flag px-4 py-2.5 text-center font-medium text-basalt hover:bg-mortar"
-            >
-              Join the community to attend
-            </a>
+            <div className="space-y-3">
+              <a href={links.join} className="block rounded-full bg-flag px-4 py-3 text-center font-medium text-[#0a0a0b] hover:bg-white">
+                Join the community to attend
+              </a>
+              <a
+                href={`/events.ics?event=${encodeURIComponent(event.slug)}`}
+                className="block rounded-full border border-white/20 px-4 py-3 text-center font-medium hover:border-flag hover:text-flag"
+              >
+                Add to calendar
+              </a>
+            </div>
+          )}
+          {isPast && (
+            <Link href="/events" className="block rounded-full border border-white/20 px-4 py-3 text-center font-medium hover:border-flag hover:text-flag">
+              See what leaves next
+            </Link>
           )}
         </aside>
       </div>
     </article>
+  )
+}
+
+function Row({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <div className="grid grid-cols-[6rem_1fr] gap-3 py-3">
+      <dt className="font-pixel text-[12px] text-[#7d7a74]">{label}</dt>
+      <dd>{children}</dd>
+    </div>
   )
 }

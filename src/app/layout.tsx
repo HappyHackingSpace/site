@@ -33,10 +33,12 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable} ${serif.variable} ${doto.variable}`}>
       <body className="min-h-dvh">
-        <LiveProvider>{children}</LiveProvider>
-        <Suspense fallback={null}>
-          <TerminalMount />
-        </Suspense>
+        <LiveProvider>
+          {children}
+          <Suspense fallback={null}>
+            <TerminalMount />
+          </Suspense>
+        </LiveProvider>
         <EasterEggs />
       </body>
     </html>

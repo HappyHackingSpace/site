@@ -29,7 +29,7 @@ export function LiveProvider({ children }: { children: React.ReactNode }) {
   return <Ctx.Provider value={{ data, now }}>{children}</Ctx.Provider>
 }
 
-const useLive = () => useContext(Ctx)
+export const useLive = () => useContext(Ctx)
 
 export function ago(iso: string | number, now: number) {
   const s = Math.max(1, Math.round((now - new Date(iso).getTime()) / 1000))
@@ -134,4 +134,22 @@ export function LiveFeed({ limit = 8 }: { limit?: number }) {
 export function StarCount() {
   const { data } = useLive()
   return <span className="tabular-nums">{data?.stars.toLocaleString('en') ?? '0'}</span>
+}
+
+const span = (ms: number) => {
+  const s = Math.max(0, Math.floor(ms / 1000))
+  const d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60)
+  return d ? `${d}d ${h}h ${m}m` : `${h}h ${m}m ${s % 60}s`
+}
+
+/** Counts down to an event, says when it is happening, and goes quiet once it is over. */
+export function Countdown({ start, end }: { start: number; end: number }) {
+  const { now } = useLive()
+  if (!now || now > end) return null
+  const on = now >= start
+  return (
+    <p className={`font-dot text-[clamp(1.8rem,4vw,2.6rem)] font-black leading-none ${on ? 'text-flag' : 'text-[#efe9dc]'}`}>
+      {on ? 'happening now' : `T-${span(start - now)}`}
+    </p>
+  )
 }

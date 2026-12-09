@@ -4,15 +4,12 @@ import { Glider } from '@/components/glider'
 import { links, socials } from '@/lib/links'
 import { org, registry } from '@/lib/organization'
 
-const pages = [
-  ['Events', '/events'],
-  ['Projects', '/projects'],
-  ['People', '/team'],
-  ['Rules', '/rules'],
-  ['Visit', '/visit'],
-  ['Culture', '/culture'],
-  ['About and legal', '/about'],
-  ['Brand', '/brand']
+// The footer is the site map: every page is one click from anywhere.
+const groups: [string, [string, string][]][] = [
+  ['happen', [['Events', '/events'], ['Hackathons', '/hackathons'], ['Workshops', '/workshops'], ['AMAs', '/amas'], ['Live', '/live'], ['Visit', '/visit']]],
+  ['make', [['Projects', '/projects'], ['Blog', '/blog'], ['Philosophy', '/philosophy'], ['Culture', '/culture'], ['Stickers', '/stickers']]],
+  ['belong', [['People', '/team'], ['Rules', '/rules'], ['Code of conduct', '/conduct'], ['Support', '/support'], ['Contact', '/contact']]],
+  ['org', [['About and legal', '/about'], ['Brand', '/brand'], ['Security', '/security']]]
 ]
 const machines = [
   ['llms.txt', '/llms.txt'],
@@ -23,7 +20,7 @@ const machines = [
 export function SiteFooter() {
   return (
     <footer className="mx-auto mt-32 max-w-7xl border-t border-white/[0.08] px-5 pb-12 pt-12 text-sm text-[#7d7a74]">
-      <div className="grid gap-10 md:grid-cols-[1.5fr_1fr_0.8fr_0.8fr_auto]">
+      <div className="grid gap-10 lg:grid-cols-[1.2fr_0.9fr_2.6fr_0.8fr_auto]">
         <div>
           <Image src="/flag.svg" alt="Happy Hacking Space" width={48} height={40} />
           <p className="mt-4 max-w-sm">
@@ -36,13 +33,20 @@ export function SiteFooter() {
           ))}
           <a href={`mailto:${org.email}`} className="mt-2 block hover:text-white">{org.email}</a>
         </address>
-        <ul className="space-y-1.5">
-          {pages.map(([label, href]) => (
-            <li key={href}>
-              <Link href={href} className="hover:text-white">{label}</Link>
-            </li>
+        <nav aria-label="Site map" className="grid grid-cols-2 gap-x-8 gap-y-6 sm:grid-cols-4">
+          {groups.map(([name, list]) => (
+            <div key={name}>
+              <p className="font-pixel text-[11px] text-flag/70">{name}</p>
+              <ul className="mt-2 space-y-1.5">
+                {list.map(([label, href]) => (
+                  <li key={href}>
+                    <Link href={href} className="hover:text-white">{label}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))}
-        </ul>
+        </nav>
         <ul className="space-y-1.5">
           {socials.map(s => (
             <li key={s.href}>

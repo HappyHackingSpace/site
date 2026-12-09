@@ -30,11 +30,15 @@ Agent skills for these tools: \`${skillsInstall}\`
 
 ## Pages
 
-- [Events](${site}/events): all upcoming and past events
-- [Projects](${site}/projects)
-- [Rules](${site}/rules)
-- [Team](${site}/team)
-- [About and legal](${site}/about)
+- [Events](${site}/events): all upcoming and past events, also as iCal at ${site}/events.ics
+- [Hackathons](${site}/hackathons), [Workshops](${site}/workshops), [AMAs](${site}/amas), [Live stream](${site}/live)
+- [Visit](${site}/visit): how to come to a first meetup
+- [Projects](${site}/projects): every public repository, each with its README
+- [Blog](${site}/blog), [Philosophy](${site}/philosophy), [Hacker culture](${site}/culture)
+- [Rules](${site}/rules), [Code of conduct](${site}/conduct), [Security policy](${site}/security)
+- [People](${site}/team), [Support](${site}/support), [Contact](${site}/contact)
+- [About and legal](${site}/about), [Brand](${site}/brand)
+- Live state of the space (door, activity): ${site}/spaceapi.json
 - [Join the community](${links.join})
 `
   return new Response(body, { headers: { 'content-type': 'text/plain; charset=utf-8' } })

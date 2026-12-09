@@ -171,11 +171,11 @@ async function Page() {
         <ol className="mt-12 grid gap-10 md:grid-cols-3">
           {rules.map(r => (
             <li key={r.number}>
-              <a href={r.href} className="group block">
+              <Link href={r.href} className="group block">
                 <span className="font-dot text-6xl font-black text-flag">{r.number}</span>
                 <h3 className="mt-3 text-2xl font-semibold tracking-tight group-hover:text-flag">{r.title}</h3>
                 <p className={`mt-2 text-[15px] leading-relaxed ${muted}`}>{r.body}</p>
-              </a>
+              </Link>
             </li>
           ))}
         </ol>
