@@ -1,7 +1,7 @@
 # Event content is user-authored (Turkish text, venue and people names), not
 # something to spell-check.
 [files]
-extend-exclude = ["content/"]
+extend-exclude = ["content/", "*.bin"]
 
 [default.extend-words]
 # Turkish: official registered address ("Blok")
