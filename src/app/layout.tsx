@@ -2,6 +2,10 @@ import type { Metadata } from 'next'
 import { GeistSans } from 'geist/font/sans'
 import { GeistMono } from 'geist/font/mono'
 import { Doto, Instrument_Serif } from 'next/font/google'
+import { Suspense } from 'react'
+import { EasterEggs } from '@/components/easter-eggs'
+import { LiveProvider } from '@/components/live/live'
+import { TerminalMount } from '@/components/terminal/terminal-mount'
 import './globals.css'
 
 const serif = Instrument_Serif({
@@ -28,7 +32,13 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable} ${serif.variable} ${doto.variable}`}>
-      <body className="min-h-dvh">{children}</body>
+      <body className="min-h-dvh">
+        <LiveProvider>{children}</LiveProvider>
+        <Suspense fallback={null}>
+          <TerminalMount />
+        </Suspense>
+        <EasterEggs />
+      </body>
     </html>
   )
 }

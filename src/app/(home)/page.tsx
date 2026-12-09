@@ -1,22 +1,20 @@
-import Image from 'next/image'
 import Link from 'next/link'
 import { Suspense } from 'react'
 import { ActivityGrid } from '@/components/home/activity-grid'
 import { DepartureBoard, type Departure } from '@/components/home/departure-board'
 import { DitherPhoto } from '@/components/home/dither-photo'
-import { HomeNav } from '@/components/home/home-nav'
 import { PegDrum } from '@/components/home/peg-drum'
 import { ToolCard } from '@/components/home/tool-card'
 import { CopyCommand } from '@/components/copy-command'
-import { EasterEggs } from '@/components/easter-eggs'
-import { Glider } from '@/components/glider'
 import { LifeField } from '@/components/life/life-field'
-import { Terminal, TerminalButton } from '@/components/terminal/terminal'
+import { LiveFeed, LiveLine, StarCount } from '@/components/live/live'
+import { TerminalButton } from '@/components/terminal/terminal'
+import { SiteFooter } from '@/components/site/site-footer'
+import { SiteNav } from '@/components/site/site-nav'
 import { formatDate, TIME_ZONE } from '@/lib/events'
 import { getMergeDays, relativeTime } from '@/lib/github'
 import { getLabData } from '@/lib/lab-data'
 import { links } from '@/lib/links'
-import { org, registry } from '@/lib/organization'
 import { projects, skillsInstall, skillsRepo } from '@/lib/projects'
 import { rules } from '@/lib/rules'
 
@@ -40,8 +38,6 @@ export default function Home() {
 async function Page() {
   const { upcoming, now, eventCount, firstYear, merges, stars } = await getLabData()
   const mergeDays = await getMergeDays(new Date(now - WEEKS * 7 * DAY).toISOString().slice(0, 10))
-  const next = upcoming[0]
-  const latest = merges.items[0]
 
   const status = (d: Date) => {
     const diff = Math.round((localDay(d.getTime()) - localDay(now)) / DAY)
@@ -56,37 +52,17 @@ async function Page() {
     href: `/events/${e.slug}`
   }))
 
-  const terminalData = {
-    events: upcoming.slice(0, 6).map(e => ({
-      title: e.title,
-      when: formatDate(e.start, { weekday: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }),
-      place: e.location,
-      href: `/events/${e.slug}`
-    })),
-    tools: projects.map(p => ({ name: p.name, meaning: p.meaning, summary: p.summary, repo: p.repo, install: p.install })),
-    rules: rules.map(r => ({ number: r.number, title: r.title, body: r.body })),
-    join: links.join,
-    github: links.github,
-    eventCount,
-    mergeCount: merges.total
-  }
-
   return (
     <>
-      <Terminal data={terminalData} />
-      <EasterEggs />
 
       <section className="relative h-[100svh] min-h-[680px] overflow-hidden">
         <LifeField />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0a0a0b] via-[#0a0a0b]/60 to-transparent md:via-[#0a0a0b]/20" />
-        <HomeNav />
+        <SiteNav variant="overlay" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 mx-auto max-w-7xl px-5 pb-12 md:pb-16">
-          {next && (
-            <Link href={`/events/${next.slug}`} className="pointer-events-auto inline-flex items-center gap-2 font-pixel text-[12px] text-[#a9a59d] hover:text-white">
-              <span className="size-2 animate-pulse bg-flag motion-reduce:animate-none" />
-              next: {next.title}, {formatDate(next.start, { weekday: 'short', hour: '2-digit', minute: '2-digit' }).toLowerCase()}, {next.location}
-            </Link>
-          )}
+          <div className="pointer-events-auto min-h-5">
+            <LiveLine />
+          </div>
           <h1 className="mt-5 font-dot text-[clamp(4rem,13vw,11.5rem)] font-black leading-[0.82] tracking-[-0.02em] text-flag">
             happy
             <br />
@@ -147,17 +123,14 @@ async function Page() {
 
       <section className="mx-auto max-w-7xl px-5 pt-32 md:pt-48">
         <h2 className={`max-w-3xl ${h2}`}>We build the tools we wanted to learn with, in the open.</h2>
-        <div className="mt-10 grid gap-8">
+        <p className="mt-4 font-pixel text-[12px] text-[#7d7a74]">
+          <StarCount /> stars across our repositories, counted live.
+        </p>
+        <div className="mt-10">
           <ActivityGrid days={mergeDays} end={now} weeks={WEEKS} />
-          {latest && (
-            <a href={latest.url} className="group block">
-              <p className="font-pixel text-[11px] text-[#7d7a74]">latest merge, {relativeTime(latest.at, now)}</p>
-              <p className="mt-1 text-lg leading-snug group-hover:text-flag">{latest.title}</p>
-              <p className="font-pixel text-[11px] text-[#7d7a74]">
-                {latest.repo} by @{latest.author}
-              </p>
-            </a>
-          )}
+        </div>
+        <div className="mt-12">
+          <LiveFeed limit={8} />
         </div>
 
         <ul className="mt-16 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -217,7 +190,7 @@ async function Page() {
         <p className="mt-3 font-pixel text-[11px] text-[#7d7a74]">Hover a photo to see it as it was.</p>
       </section>
 
-      <section className="mx-auto max-w-7xl px-5 pb-12 pt-32 md:pt-48">
+      <section className="mx-auto max-w-7xl px-5 pt-32 md:pt-48">
         <div className="rounded-2xl bg-flag p-8 text-[#0a0a0b] md:p-14">
           <h2 className="font-dot text-[clamp(2.5rem,6vw,5.5rem)] font-black leading-[0.9]">Show up once.</h2>
           <p className="mt-5 max-w-xl text-lg">
@@ -234,38 +207,8 @@ async function Page() {
           </div>
         </div>
 
-        <footer className="mt-16 grid gap-10 text-sm text-[#7d7a74] md:grid-cols-[1.4fr_1fr_1fr_auto]">
-          <div>
-            <Image src="/flag.svg" alt="Happy Hacking Space" width={48} height={40} />
-            <p className="mt-4 max-w-sm">
-              {org.publicName} is the public name of {org.legalName}, a nonprofit association registered in Türkiye ({registry}).
-            </p>
-          </div>
-          <address className="not-italic">
-            {org.address.lines.map(l => (
-              <span key={l} className="block">{l}</span>
-            ))}
-            <a href={`mailto:${org.email}`} className="mt-2 block hover:text-white">{org.email}</a>
-          </address>
-          <ul className="space-y-1.5">
-            {[
-              ['Events', '/events'],
-              ['Projects', '/projects'],
-              ['People', '/team'],
-              ['Brand', '/brand'],
-              ['About and legal', '/about']
-            ].map(([label, href]) => (
-              <li key={href}>
-                <Link href={href} className="hover:text-white">{label}</Link>
-              </li>
-            ))}
-          </ul>
-          <a href="http://www.catb.org/hacker-emblem/" className="group flex flex-col items-start gap-3 hover:text-white md:items-end" title="The hacker emblem">
-            <Glider />
-            <span className="font-pixel text-[11px]">Happy hacking.</span>
-          </a>
-        </footer>
       </section>
+      <SiteFooter />
     </>
   )
 }

@@ -5,11 +5,11 @@
   lime mortar between the stones, and the HHS flag yellow.
 */
 @theme {
-  --color-basalt: #0d0f12;
-  --color-wall: #15181d;
-  --color-seam: #262b33;
-  --color-mortar: #ebe7df;
-  --color-dust: #8b919a;
+  --color-basalt: #0a0a0b;
+  --color-wall: #121214;
+  --color-seam: #232326;
+  --color-mortar: #efe9dc;
+  --color-dust: #a9a59d;
   --color-flag: #ffd82b;
 
   /* Light lab concepts */
@@ -127,4 +127,10 @@ body {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* A row that just arrived in a live feed. */
+@keyframes flash {
+  from { background: color-mix(in oklab, var(--color-flag) 22%, transparent); }
+  to { background: transparent; }
 }

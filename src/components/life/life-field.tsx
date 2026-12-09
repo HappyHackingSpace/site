@@ -22,7 +22,7 @@ type Dir = [1 | -1, 1 | -1]
  * changes; gliders launch from its edge, and the visitor can draw live cells
  * that join the simulation.
  */
-export function LifeField({ flagSrc = '/flag.svg', align = 0.72 }: { flagSrc?: string; align?: number }) {
+export function LifeField({ flagSrc = '/flag.svg', align = 0.72 }: { flagSrc?: string | null; align?: number }) {
   const ref = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
@@ -52,6 +52,11 @@ export function LifeField({ flagSrc = '/flag.svg', align = 0.72 }: { flagSrc?: s
     }
 
     const launch = () => {
+      if (!flagSrc) {
+        // No flag: gliders enter from anywhere on the right half.
+        place(Math.floor(cols * (0.45 + Math.random() * 0.5)), Math.floor(Math.random() * rows), [Math.random() < 0.5 ? 1 : -1, Math.random() < 0.5 ? 1 : -1])
+        return
+      }
       const dirs: Dir[] = [[1, 1], [-1, 1], [1, -1], [-1, -1]]
       const d = dirs[Math.floor(Math.random() * 4)]
       const { x, y, w, h } = flagBox
@@ -103,6 +108,10 @@ export function LifeField({ flagSrc = '/flag.svg', align = 0.72 }: { flagSrc?: s
       next = new Uint8Array(cols * rows)
       trail = new Uint8Array(cols * rows)
       rasterFlag()
+      if (!flagSrc)
+        // A sparse random soup on the right, so the band is alive from the first frame.
+        for (let y = 0; y < rows; y++)
+          for (let x = Math.floor(cols * 0.5); x < cols; x++) if (Math.random() < 0.12) cells[idx(x, y)] = 1
       for (let i = 0; i < 6; i++) launch()
       draw()
     }
@@ -194,7 +203,7 @@ export function LifeField({ flagSrc = '/flag.svg', align = 0.72 }: { flagSrc?: s
       rasterFlag()
       draw()
     }
-    flag.src = flagSrc
+    if (flagSrc) flag.src = flagSrc
     if (!still) raf = requestAnimationFrame(loop)
 
     return () => {

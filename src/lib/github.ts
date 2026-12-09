@@ -107,3 +107,85 @@ export async function getMergeDays(since: string): Promise<Record<string, number
   }
   return days
 }
+
+export type Activity = { id: string; who: string; avatar: string; what: string; repo: string; detail: string | null; at: string }
+
+type OrgEvent = {
+  id: string
+  type: string
+  actor: { login: string; avatar_url: string }
+  repo: { name: string }
+  created_at: string
+  payload: {
+    action?: string
+    ref_type?: string
+    pull_request?: { title?: string; merged?: boolean; number?: number }
+    issue?: { title?: string }
+    release?: { tag_name?: string; name?: string }
+  }
+}
+
+function describe(e: OrgEvent): Pick<Activity, 'what' | 'detail'> | null {
+  const p = e.payload
+  switch (e.type) {
+    case 'PushEvent':
+      return { what: 'pushed to', detail: null }
+    case 'PullRequestEvent':
+      if (p.action === 'closed' && p.pull_request?.merged) return { what: 'merged a pull request in', detail: p.pull_request.title ?? null }
+      if (p.action === 'opened') return { what: 'opened a pull request in', detail: p.pull_request?.title ?? null }
+      return null
+    case 'PullRequestReviewEvent':
+      return { what: 'reviewed a pull request in', detail: p.pull_request?.title ?? null }
+    case 'IssuesEvent':
+      return p.action === 'opened' || p.action === 'closed' ? { what: `${p.action} an issue in`, detail: p.issue?.title ?? null } : null
+    case 'IssueCommentEvent':
+      return { what: 'commented in', detail: p.issue?.title ?? null }
+    case 'WatchEvent':
+      return { what: 'starred', detail: null }
+    case 'ForkEvent':
+      return { what: 'forked', detail: null }
+    case 'ReleaseEvent':
+      return { what: 'released', detail: p.release?.name || p.release?.tag_name || null }
+    case 'CreateEvent':
+      return p.ref_type === 'repository' ? { what: 'created', detail: null } : null
+    default:
+      return null
+  }
+}
+
+// Everything happening across the org, people only, newest first.
+export async function getActivity(limit = 20): Promise<Activity[]> {
+  'use cache'
+  cacheLife({ stale: 30, revalidate: 60, expire: 600 })
+  const events = (await gh<OrgEvent[]>(`/orgs/${ORG}/events?per_page=100`)) ?? []
+  return events
+    .filter(e => !e.actor.login.endsWith('[bot]'))
+    .flatMap(e => {
+      const d = describe(e)
+      return d
+        ? [{ id: e.id, who: e.actor.login, avatar: e.actor.avatar_url, repo: e.repo.name.split('/')[1], at: e.created_at, ...d }]
+        : []
+    })
+    .sort((a, b) => b.at.localeCompare(a.at))
+    .slice(0, limit)
+}
+
+export async function getReadme(repo: string): Promise<string | null> {
+  'use cache'
+  cacheLife('hours')
+  const headers: HeadersInit = { accept: 'application/vnd.github.raw+json' }
+  if (process.env.GITHUB_TOKEN) headers.authorization = `Bearer ${process.env.GITHUB_TOKEN}`
+  const res = await fetch(`${API}/repos/${ORG}/${repo}/readme`, { headers }).catch(() => null)
+  return res?.ok ? res.text() : null
+}
+
+// Activity for one repository, newest first: merged pull requests by people.
+export async function getRepoMerges(repo: string, limit = 8): Promise<Merge[]> {
+  'use cache'
+  cacheLife('hours')
+  const q = `repo:${ORG}/${repo} is:pr is:merged -author:app/dependabot -author:app/github-actions`
+  const data = await gh<SearchResult>(`/search/issues?q=${encodeURIComponent(q)}&sort=updated&order=desc&per_page=${limit}`)
+  return (data?.items ?? []).map(i => ({ repo, title: i.title, author: i.user.login, at: i.closed_at, url: i.html_url }))
+}
+
+export const repoUrl = (repo: string) => `https://github.com/${ORG}/${repo}`

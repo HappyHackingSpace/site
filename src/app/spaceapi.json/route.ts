@@ -1,12 +1,19 @@
+import { getDoor } from '@/lib/door'
 import { links } from '@/lib/links'
 import { org } from '@/lib/organization'
 
-// SpaceAPI v15 (https://spaceapi.io). `state` is left out until the door sensor
-// publishes to the web; an absent state is valid, a guessed one would not be.
-export function GET() {
+// SpaceAPI v15 (https://spaceapi.io). `state` is only sent when the door report
+// is fresh; an absent state is valid, a stale one would mislead.
+export async function GET() {
+  const door = await getDoor()
+  const state =
+    door.state !== 'unknown' && !door.stale
+      ? { open: door.state === 'open', ...(door.since ? { lastchange: Math.floor(door.since / 1000) } : {}) }
+      : undefined
   return Response.json(
     {
       api_compatibility: ['15'],
+      ...(state ? { state } : {}),
       space: org.publicName,
       logo: 'https://happyhacking.space/flag.svg',
       url: org.url,

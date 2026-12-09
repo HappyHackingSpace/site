@@ -35,6 +35,8 @@ const PAGES: Record<string, string> = {
   team: '/team',
   rules: '/rules',
   about: '/about',
+  culture: '/culture',
+  visit: '/visit',
   brand: '/brand',
   home: '/'
 }
@@ -129,7 +131,7 @@ export function Terminal({ data }: { data: TerminalData }) {
             out(''),
             out('The glider from Conway’s Game of Life, proposed as the hacker emblem in 2003.'),
             out('It moves one cell diagonally every four generations. Draw on the home page grid to make your own.'),
-            out('http://www.catb.org/hacker-emblem/', 'http://www.catb.org/hacker-emblem/')
+            out('/culture#emblem: the story, and a board to play with', '/culture#emblem')
           )
         case 'jazari':
           return print(
@@ -137,7 +139,8 @@ export function Terminal({ data }: { data: TerminalData }) {
             out('Ingenious Mechanical Devices was completed in Amid, today’s Diyarbakır, in 1206.'),
             out('It explains how to build 50 machines. One, a musical automaton, played whatever'),
             out('rhythm you set with pegs on a drum: arguably one of the first programmable machines.'),
-            out('Open source, 820 years ago, in this city.')
+            out('Open source, 820 years ago, in this city.'),
+            out('/culture#jazari', '/culture#jazari')
           )
         case 'door':
           return print(out('The door sensor is not on the web yet. Machines can read /spaceapi.json.', '/spaceapi.json'))
@@ -151,7 +154,6 @@ export function Terminal({ data }: { data: TerminalData }) {
           return print({ kind: 'err', text: `${cmd}: command not found. Type \`help\`.` })
       }
     },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     [data, router]
   )
 

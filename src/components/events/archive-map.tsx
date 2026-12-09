@@ -1,0 +1,84 @@
+'use client'
+
+import Link from 'next/link'
+import { useState } from 'react'
+
+export type ArchiveEvent = { slug: string; title: string; date: string; place: string; year: number; week: number }
+
+/**
+ * Every past event as a lit cell: one row per year, one column per week.
+ * Hovering or focusing a week shows what happened in it.
+ */
+export function ArchiveMap({ events }: { events: ArchiveEvent[] }) {
+  const years = [...new Set(events.map(e => e.year))].sort((a, b) => b - a)
+  const byCell = new Map<string, ArchiveEvent[]>()
+  for (const e of events) byCell.set(`${e.year}-${e.week}`, [...(byCell.get(`${e.year}-${e.week}`) ?? []), e])
+  const [active, setActive] = useState<string | null>(() => {
+    const latest = events[0]
+    return latest ? `${latest.year}-${latest.week}` : null
+  })
+  const shown = active ? byCell.get(active) ?? [] : []
+
+  return (
+    <div className="grid gap-8 lg:grid-cols-[1fr_20rem]">
+      <div className="overflow-x-auto pb-2">
+        <div className="min-w-[760px]">
+          {years.map(y => {
+            const count = events.filter(e => e.year === y).length
+            return (
+              <div key={y} className="flex items-center gap-3 py-[3px]">
+                <span className="w-24 shrink-0 font-pixel text-[11px] text-[#7d7a74]">
+                  <span className="text-[#efe9dc]">{y}</span> {count}
+                </span>
+                <div className="grid flex-1 grid-cols-[repeat(53,minmax(0,1fr))] gap-[3px]">
+                  {Array.from({ length: 53 }, (_, w) => {
+                    const key = `${y}-${w}`
+                    const list = byCell.get(key)
+                    if (!list) return <span key={w} className="aspect-square rounded-[2px] bg-white/[0.04]" />
+                    return (
+                      <Link
+                        key={w}
+                        href={`/events/${list[0].slug}`}
+                        aria-label={`${list.map(e => e.title).join(', ')}, week ${w + 1} of ${y}`}
+                        onPointerEnter={() => setActive(key)}
+                        onFocus={() => setActive(key)}
+                        className={`aspect-square rounded-[2px] transition-transform hover:scale-150 focus-visible:scale-150 ${
+                          active === key ? 'bg-white' : list.length > 1 ? 'bg-flag' : 'bg-flag/60'
+                        }`}
+                      />
+                    )
+                  })}
+                </div>
+              </div>
+            )
+          })}
+          <div className="mt-2 flex gap-3">
+            <span className="w-24 shrink-0" />
+            <div className="flex flex-1 justify-between font-pixel text-[10px] text-[#5d5a55]">
+              {['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'].map(m => (
+                <span key={m}>{m}</span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="min-h-40 rounded-xl border border-white/10 bg-[#050506] p-5" aria-live="polite">
+        {shown.length ? (
+          <ul className="space-y-4">
+            {shown.map(e => (
+              <li key={e.slug}>
+                <p className="font-pixel text-[11px] text-flag">{e.date}</p>
+                <Link href={`/events/${e.slug}`} className="text-lg font-medium leading-snug hover:text-flag">
+                  {e.title}
+                </Link>
+                <p className="text-sm text-[#7d7a74]">{e.place}</p>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="font-pixel text-[11px] text-[#7d7a74]">Point at a lit cell.</p>
+        )}
+      </div>
+    </div>
+  )
+}

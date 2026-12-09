@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { TerminalButton } from '@/components/terminal/terminal'
 
@@ -78,10 +79,10 @@ export function ToolCard({
         </div>
         <span className="font-pixel text-[11px] text-[#7d7a74]">{stars}★</span>
       </div>
-      <a href={repo} className="mt-5 after:absolute after:inset-0">
+      <Link href={`/projects/${repo.split('/').pop()}`} className="mt-5 after:absolute after:inset-0">
         <span className="text-lg font-semibold tracking-tight group-hover:text-flag">{name}</span>
         {meaning && <span className="ml-2 font-pixel text-[11px] text-[#7d7a74]">Kurdish for &ldquo;{meaning}&rdquo;</span>}
-      </a>
+      </Link>
       <p className="mt-2 flex-1 text-[15px] leading-snug text-[#a9a59d]">{summary}</p>
       <TerminalButton command={`man ${name}`} className="relative z-10 mt-4 self-start font-pixel text-[11px] text-[#7d7a74] hover:text-flag">
         $ man {name}
