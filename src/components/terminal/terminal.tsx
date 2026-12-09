@@ -1,0 +1,269 @@
+'use client'
+
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { useRouter } from 'next/navigation'
+
+export type TerminalData = {
+  events: { title: string; when: string; place: string; href: string }[]
+  tools: { name: string; meaning?: string; summary: string; repo: string; install?: string }[]
+  rules: { number: number; title: string; body: string }[]
+  join: string
+  github: string
+  eventCount: number
+  mergeCount: number
+}
+
+type Line = { kind: 'in' | 'out' | 'err'; text: string; href?: string }
+
+const FORTUNES = [
+  ['Talk is cheap. Show me the code.', 'Linus Torvalds, 2000'],
+  ['Release early. Release often.', 'Eric S. Raymond, The Cathedral and the Bazaar'],
+  ['Given enough eyeballs, all bugs are shallow.', "Linus's Law, as named by Eric S. Raymond"],
+  ['The best way to predict the future is to invent it.', 'Alan Kay'],
+  ['Simplicity is prerequisite for reliability.', 'Edsger W. Dijkstra'],
+  ['Premature optimization is the root of all evil.', 'Donald Knuth'],
+  ['This is the procedure.', 'how Babylonian clay tablets end their algorithms, ~1800 BC'],
+  ['My crime is that of curiosity.', 'The Mentor, Phrack #7, 1986'],
+  ['Zo relaxen und watschen der blinkenlichten.', 'computer room sign, early 1960s'],
+  ['May you have happy hacking.', 'Richard Stallman, on the farewell he coined']
+]
+
+const PAGES: Record<string, string> = {
+  events: '/events',
+  projects: '/projects',
+  people: '/team',
+  team: '/team',
+  rules: '/rules',
+  about: '/about',
+  brand: '/brand',
+  home: '/'
+}
+
+const COMMANDS = ['help', 'next', 'tools', 'man', 'rules', 'join', 'open', 'whoami', 'fortune', 'glider', 'jazari', 'door', 'stats', 'clear', 'exit']
+
+export function Terminal({ data }: { data: TerminalData }) {
+  const [open, setOpen] = useState(false)
+  const [lines, setLines] = useState<Line[]>([])
+  const [value, setValue] = useState('')
+  const [history, setHistory] = useState<string[]>([])
+  const [cursor, setCursor] = useState(-1)
+  const input = useRef<HTMLInputElement>(null)
+  const scroller = useRef<HTMLDivElement>(null)
+  const router = useRouter()
+
+  const print = (...out: Line[]) => setLines(l => [...l, ...out])
+  const out = (text: string, href?: string): Line => ({ kind: 'out', text, href })
+
+  const run = useCallback(
+    (raw: string) => {
+      const [cmd = '', ...args] = raw.trim().split(/\s+/)
+      const arg = args.join(' ').toLowerCase()
+      print({ kind: 'in', text: raw })
+      switch (cmd.toLowerCase()) {
+        case '':
+          return
+        case 'help':
+          return print(
+            out('next              what is on this week'),
+            out('tools             the tools we build, with `man <tool>` for one'),
+            out('rules             the three rules'),
+            out('open <page>       events, projects, people, rules, about, brand'),
+            out('join              get in'),
+            out('stats             numbers, live'),
+            out('fortune           a line from the people who came before'),
+            out('glider            the hacker emblem'),
+            out('jazari            who programmed machines here first'),
+            out('door, whoami, clear, exit')
+          )
+        case 'next':
+        case 'events':
+          return print(...data.events.slice(0, 6).map(e => out(`${e.when.padEnd(18)}${e.title}, ${e.place}`, e.href)))
+        case 'ls':
+        case 'tools':
+          return print(
+            ...data.tools.map(t => out(`${t.name.padEnd(18)}${t.meaning ? `(${t.meaning}) ` : ''}${t.summary}`, t.repo))
+          )
+        case 'man': {
+          const t = data.tools.find(t => t.name.toLowerCase() === arg || t.repo.toLowerCase().endsWith(`/${arg}`))
+          if (!t) return print({ kind: 'err', text: arg ? `No manual entry for ${arg}. Try \`tools\`.` : 'What manual page do you want? Try `man vt`.' })
+          return print(
+            out(`${t.name.toUpperCase()}(1)`),
+            out(''),
+            out(`NAME      ${t.name}${t.meaning ? `, Kurdish for "${t.meaning}"` : ''}`),
+            out(`ABOUT     ${t.summary}`),
+            ...(t.install ? [out(`INSTALL   ${t.install}`)] : []),
+            out(`SOURCE    ${t.repo}`, t.repo)
+          )
+        }
+        case 'rules':
+          return print(...data.rules.flatMap(r => [out(`#${r.number} ${r.title}`), out(`   ${r.body}`)]))
+        case 'join':
+          print(out(`Opening ${data.join}`, data.join))
+          window.open(data.join, '_blank', 'noopener')
+          return
+        case 'cd':
+        case 'open': {
+          const href = PAGES[arg.replace(/^\/|\/$/g, '')]
+          if (!href) return print({ kind: 'err', text: `No such page: ${arg || '(none)'}. Try ${Object.keys(PAGES).join(', ')}.` })
+          setOpen(false)
+          router.push(href)
+          return
+        }
+        case 'whoami':
+          return print(out('guest. Run `join` to change that.'))
+        case 'stats':
+          return print(
+            out(`${data.eventCount} events since 2022`),
+            out(`${data.mergeCount} pull requests merged by people`),
+            out(`${data.tools.length} open-source tools`, data.github)
+          )
+        case 'fortune': {
+          const [q, who] = FORTUNES[Math.floor(Math.random() * FORTUNES.length)]
+          return print(out(`"${q}"`), out(`    ${who}`))
+        }
+        case 'glider':
+          return print(
+            out(' . o .'),
+            out(' . . o'),
+            out(' o o o'),
+            out(''),
+            out('The glider from Conway’s Game of Life, proposed as the hacker emblem in 2003.'),
+            out('It moves one cell diagonally every four generations. Draw on the home page grid to make your own.'),
+            out('http://www.catb.org/hacker-emblem/', 'http://www.catb.org/hacker-emblem/')
+          )
+        case 'jazari':
+          return print(
+            out('Ismail al-Jazari served the Artuqid court of Diyar Bakr. His Book of Knowledge of'),
+            out('Ingenious Mechanical Devices was completed in Amid, today’s Diyarbakır, in 1206.'),
+            out('It explains how to build 50 machines. One, a musical automaton, played whatever'),
+            out('rhythm you set with pegs on a drum: arguably one of the first programmable machines.'),
+            out('Open source, 820 years ago, in this city.')
+          )
+        case 'door':
+          return print(out('The door sensor is not on the web yet. Machines can read /spaceapi.json.', '/spaceapi.json'))
+        case 'sudo':
+          return print({ kind: 'err', text: 'Rule #2 says just do it. Not like that, though.' })
+        case 'clear':
+          return setLines([])
+        case 'exit':
+          return setOpen(false)
+        default:
+          return print({ kind: 'err', text: `${cmd}: command not found. Type \`help\`.` })
+      }
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [data, router]
+  )
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const typing = e.target instanceof HTMLElement && e.target.closest('input, textarea, [contenteditable]')
+      if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !typing)) {
+        e.preventDefault()
+        setOpen(true)
+      }
+    }
+    const onOpen = (e: Event) => {
+      setOpen(true)
+      const cmd = (e as CustomEvent<string>).detail
+      if (cmd) setTimeout(() => run(cmd), 0)
+    }
+    addEventListener('keydown', onKey)
+    addEventListener('hhs:terminal', onOpen)
+    return () => {
+      removeEventListener('keydown', onKey)
+      removeEventListener('hhs:terminal', onOpen)
+    }
+  }, [run])
+
+  useEffect(() => {
+    if (open) input.current?.focus()
+  }, [open])
+
+  useEffect(() => {
+    scroller.current?.scrollTo({ top: scroller.current.scrollHeight })
+  }, [lines])
+
+  if (!open) return null
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-start justify-center bg-black/60 px-4 pt-[12vh] backdrop-blur-sm" onClick={() => setOpen(false)}>
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Terminal"
+        onClick={e => e.stopPropagation()}
+        className="w-full max-w-2xl overflow-hidden rounded-lg border border-white/15 bg-[#0c0c0d] font-pixel text-[13px] leading-[1.65] text-[#e8e4da] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.8)]"
+      >
+        <div className="flex items-center justify-between border-b border-white/10 px-4 py-2 text-[11px] text-[#7d7a74]">
+          <span>guest@hhs: ~</span>
+          <span>esc to close</span>
+        </div>
+        <div ref={scroller} className="max-h-[50vh] overflow-y-auto px-4 py-3" aria-live="polite">
+          <p className="text-flag">Happy Hacking Space, Amid. Type `help`.</p>
+          {lines.map((l, i) => (
+            <p key={i} className={`whitespace-pre-wrap ${l.kind === 'in' ? 'mt-2 text-white' : l.kind === 'err' ? 'text-[#ff8a7a]' : 'text-[#bdb8ad]'}`}>
+              {l.kind === 'in' && <span className="text-flag">$ </span>}
+              {l.href ? (
+                <a href={l.href} className="hover:text-flag hover:underline">{l.text}</a>
+              ) : (
+                l.text
+              )}
+            </p>
+          ))}
+        </div>
+        <form
+          className="flex items-center gap-2 border-t border-white/10 px-4 py-3"
+          onSubmit={e => {
+            e.preventDefault()
+            if (value.trim()) setHistory(h => [value, ...h])
+            setCursor(-1)
+            run(value)
+            setValue('')
+          }}
+        >
+          <label htmlFor="hhs-term" className="text-flag">$</label>
+          <input
+            id="hhs-term"
+            ref={input}
+            value={value}
+            autoComplete="off"
+            spellCheck={false}
+            onChange={e => setValue(e.target.value)}
+            onKeyDown={e => {
+              if (e.key === 'Escape') setOpen(false)
+              if (e.key === 'ArrowUp' && history.length) {
+                e.preventDefault()
+                const c = Math.min(cursor + 1, history.length - 1)
+                setCursor(c)
+                setValue(history[c])
+              }
+              if (e.key === 'ArrowDown') {
+                e.preventDefault()
+                const c = cursor - 1
+                setCursor(c)
+                setValue(c >= 0 ? history[c] : '')
+              }
+              if (e.key === 'Tab') {
+                e.preventDefault()
+                const match = COMMANDS.find(c => c.startsWith(value.trim().toLowerCase()))
+                if (match) setValue(`${match} `)
+              }
+            }}
+            className="flex-1 bg-transparent text-white caret-flag outline-none"
+            placeholder="help"
+          />
+        </form>
+      </div>
+    </div>
+  )
+}
+
+/** A button anywhere on the page that opens the terminal, optionally running a command. */
+export function TerminalButton({ command, children, className }: { command?: string; children: React.ReactNode; className?: string }) {
+  return (
+    <button type="button" className={className} onClick={() => dispatchEvent(new CustomEvent('hhs:terminal', { detail: command }))}>
+      {children}
+    </button>
+  )
+}

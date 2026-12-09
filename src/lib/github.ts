@@ -87,3 +87,23 @@ export function relativeTime(iso: string, now: number) {
   if (hours < 24) return `${hours}h ago`
   return `${Math.round(hours / 24)}d ago`
 }
+
+// Merged pull requests per day (Diyarbakır date) for the activity grid.
+export async function getMergeDays(since: string): Promise<Record<string, number>> {
+  'use cache'
+  cacheLife('hours')
+  const q = `org:${ORG} is:pr is:merged merged:>=${since} -author:app/dependabot -author:app/github-actions`
+  const days: Record<string, number> = {}
+  // The search API caps at 1000 results, which is ten pages of 100.
+  for (let page = 1; page <= 10; page++) {
+    const data = await gh<SearchResult>(
+      `/search/issues?q=${encodeURIComponent(q)}&sort=created&order=desc&per_page=100&page=${page}`
+    )
+    for (const i of data?.items ?? []) {
+      const day = new Date(new Date(i.closed_at).getTime() + 3 * 3600_000).toISOString().slice(0, 10)
+      days[day] = (days[day] ?? 0) + 1
+    }
+    if (!data || data.items.length < 100) break
+  }
+  return days
+}

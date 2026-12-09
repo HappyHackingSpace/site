@@ -1,0 +1,72 @@
+'use client'
+
+import Link from 'next/link'
+import { useEffect, useRef, useState } from 'react'
+
+export type Departure = { day: string; time: string; title: string; place: string; status: string; href: string }
+
+const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:./'
+
+/** Text that flips through characters like a split-flap board before settling. */
+function Flap({ text, delay, run }: { text: string; delay: number; run: boolean }) {
+  const [shown, setShown] = useState(text)
+  useEffect(() => {
+    if (!run) return
+    let frame = 0
+    // Each character settles a little after the one before it, like a real board.
+    const settle = (i: number) => 6 + i * 0.5 + delay / 45
+    const id = setInterval(() => {
+      frame++
+      setShown([...text].map((c, i) => (c === ' ' || frame >= settle(i) ? c : GLYPHS[Math.floor(Math.random() * GLYPHS.length)])).join(''))
+      if (frame >= settle(text.length)) clearInterval(id)
+    }, 45)
+    return () => clearInterval(id)
+  }, [text, delay, run])
+  return (
+    <span aria-hidden="true" className="tabular-nums">
+      {shown}
+    </span>
+  )
+}
+
+export function DepartureBoard({ rows }: { rows: Departure[] }) {
+  const ref = useRef<HTMLDivElement>(null)
+  const [run, setRun] = useState(false)
+  useEffect(() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const io = new IntersectionObserver(([e]) => e.isIntersecting && setRun(true), { threshold: 0.4 })
+    if (ref.current) io.observe(ref.current)
+    return () => io.disconnect()
+  }, [])
+
+  return (
+    <div ref={ref} className="overflow-hidden rounded-xl border border-white/10 bg-[#050506]">
+      <div className="grid grid-cols-[4.5rem_4rem_1fr] gap-4 border-b border-white/10 px-5 py-3 font-pixel text-[11px] text-[#7d7a74] md:grid-cols-[5rem_4.5rem_1fr_16rem_8rem]">
+        <span>day</span>
+        <span>time</span>
+        <span>event</span>
+        <span className="hidden md:block">where</span>
+        <span className="hidden md:block">status</span>
+      </div>
+      <ul>
+        {rows.map((r, i) => (
+          <li key={r.href + i}>
+            <Link
+              href={r.href}
+              aria-label={`${r.day} ${r.time}, ${r.title}, ${r.place}, ${r.status}`}
+              className="group grid grid-cols-[4.5rem_4rem_1fr] items-baseline gap-4 border-b border-white/[0.06] px-5 py-3.5 font-pixel text-[14px] uppercase text-[#efe9dc] last:border-0 hover:bg-white/[0.03] md:grid-cols-[5rem_4.5rem_1fr_16rem_8rem]"
+            >
+              <span className="text-[#a9a59d]"><Flap text={r.day} delay={i * 120} run={run} /></span>
+              <span className="text-flag"><Flap text={r.time} delay={i * 120 + 60} run={run} /></span>
+              <span className="truncate group-hover:text-flag"><Flap text={r.title} delay={i * 120 + 120} run={run} /></span>
+              <span className="hidden truncate text-[#a9a59d] md:block"><Flap text={r.place} delay={i * 120 + 180} run={run} /></span>
+              <span className={`hidden md:block ${r.status === 'today' || r.status === 'tomorrow' ? 'text-flag' : 'text-[#7d7a74]'}`}>
+                <Flap text={r.status} delay={i * 120 + 240} run={run} />
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}

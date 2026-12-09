@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { GeistSans } from 'geist/font/sans'
 import { GeistMono } from 'geist/font/mono'
-import { Instrument_Serif } from 'next/font/google'
+import { Doto, Instrument_Serif } from 'next/font/google'
 import './globals.css'
 
 const serif = Instrument_Serif({
@@ -9,6 +9,9 @@ const serif = Instrument_Serif({
   weight: '400',
   variable: '--font-instrument-serif'
 })
+
+// A dot-matrix face: display type made of the same cells as the Life grid.
+const doto = Doto({ subsets: ['latin', 'latin-ext'], weight: ['700', '900'], variable: '--font-doto' })
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://happyhacking.space'),
@@ -24,7 +27,7 @@ export default function RootLayout({
   children
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable} ${serif.variable}`}>
+    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable} ${serif.variable} ${doto.variable}`}>
       <body className="min-h-dvh">{children}</body>
     </html>
   )

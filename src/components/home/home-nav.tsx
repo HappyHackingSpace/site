@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { links } from '@/lib/links'
-import { Key, Shortcuts } from '@/components/lab/shortcuts'
+import { Key, Shortcuts } from '@/components/shortcuts'
 
 const items = [
   { href: '/events', label: 'Events', key: 'E' },
