@@ -20,7 +20,7 @@ export default function ContactPage() {
       <section className="mx-auto grid max-w-7xl gap-6 px-5 pt-16 md:grid-cols-2">
         <a href={`mailto:${org.email}`} className="group rounded-xl border border-flag/50 bg-flag/[0.06] p-6">
           <p className="font-pixel text-[12px] text-flag">email</p>
-          <p className="mt-4 font-dot text-[clamp(1.6rem,3.4vw,2.8rem)] font-black leading-none text-flag">{org.email}</p>
+          <p className="mt-4 break-all font-dot text-[clamp(1.25rem,3.4vw,2.8rem)] font-black leading-none text-flag">{org.email}</p>
           <p className="mt-4 text-[#a9a59d]">Talks, partnerships, school visits, press. A person reads every one.</p>
         </a>
         <div className="rounded-xl border border-white/10 p-6">

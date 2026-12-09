@@ -3,14 +3,8 @@ import Link from 'next/link'
 import { Glider } from '@/components/glider'
 import { links, socials } from '@/lib/links'
 import { org, registry } from '@/lib/organization'
+import { sitemap } from '@/lib/sitemap'
 
-// The footer is the site map: every page is one click from anywhere.
-const groups: [string, [string, string][]][] = [
-  ['happen', [['Events', '/events'], ['Hackathons', '/hackathons'], ['Workshops', '/workshops'], ['AMAs', '/amas'], ['Live', '/live'], ['Visit', '/visit']]],
-  ['make', [['Projects', '/projects'], ['Blog', '/blog'], ['Philosophy', '/philosophy'], ['Culture', '/culture'], ['Stickers', '/stickers']]],
-  ['belong', [['People', '/team'], ['Rules', '/rules'], ['Code of conduct', '/conduct'], ['Support', '/support'], ['Contact', '/contact']]],
-  ['org', [['About and legal', '/about'], ['Brand', '/brand'], ['Security', '/security']]]
-]
 const machines = [
   ['llms.txt', '/llms.txt'],
   ['events.ics', '/events.ics'],
@@ -34,7 +28,7 @@ export function SiteFooter() {
           <a href={`mailto:${org.email}`} className="mt-2 block hover:text-white">{org.email}</a>
         </address>
         <nav aria-label="Site map" className="grid grid-cols-2 gap-x-8 gap-y-6 sm:grid-cols-4">
-          {groups.map(([name, list]) => (
+          {sitemap.map(([name, list]) => (
             <div key={name}>
               <p className="font-pixel text-[11px] text-flag/70">{name}</p>
               <ul className="mt-2 space-y-1.5">

@@ -4,6 +4,7 @@ import { links } from '@/lib/links'
 import { Key, Shortcuts } from '@/components/shortcuts'
 import { TerminalButton } from '@/components/terminal/terminal'
 import { DoorDot } from '@/components/live/live'
+import { MobileMenu } from '@/components/site/mobile-menu'
 
 const items = [
   { href: '/events', label: 'Events', key: 'E' },
@@ -49,6 +50,7 @@ export function SiteNav({ variant = 'bar' }: { variant?: 'overlay' | 'bar' }) {
           Join
           <Key>J</Key>
         </a>
+        <MobileMenu />
       </nav>
     </header>
   )

@@ -11,8 +11,10 @@ import { projects } from '@/lib/projects'
 
 type Props = { params: Promise<{ repo: string }> }
 
+// The curated list keeps the build working when GitHub is rate limited.
 export async function generateStaticParams() {
-  return (await getRepos()).map(r => ({ repo: r.name }))
+  const names = (await getRepos()).map(r => r.name)
+  return (names.length ? names : projects.map(p => p.repo.split('/').pop()!)).map(repo => ({ repo }))
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
