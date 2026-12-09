@@ -12,6 +12,13 @@
   --color-dust: #8b919a;
   --color-flag: #ffd82b;
 
+  /* Light lab concepts */
+  --color-paper: #f7f7f5;
+  --color-ink: #101114;
+  --color-graphite: #5b606a;
+  --color-rule: #e4e4e0;
+  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
+
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
   --font-pixel: "Departure Mono", var(--font-geist-mono), monospace;
@@ -41,10 +48,12 @@ body {
   color: var(--color-basalt);
 }
 
-:focus-visible {
-  outline: 2px solid var(--color-flag);
-  outline-offset: 3px;
-  border-radius: 2px;
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-flag);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
 }
 
 /* Coursed basalt masonry: a faint offset-block grid that fades out. */

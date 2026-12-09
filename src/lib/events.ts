@@ -1,6 +1,5 @@
 import { readdir, readFile } from 'node:fs/promises'
 import { join, basename } from 'node:path'
-import { cache } from 'react'
 import { cacheLife } from 'next/cache'
 import { parseFrontmatter } from './event-schema.mjs'
 
@@ -69,7 +68,10 @@ function toEvent({ file, data, body }: Raw, cadence: string | null = null): HHSE
   }
 }
 
-export const getEvents = cache(async (): Promise<HHSEvent[]> => {
+// Event files only change on deploy, so one read serves every request.
+export async function getEvents(): Promise<HHSEvent[]> {
+  'use cache'
+  cacheLife('max')
   const [upcoming, past, recurring] = await Promise.all(
     ['upcoming', 'past', 'recurring'].map(d => readDir(join(EVENTS_DIR, d)))
   )
@@ -78,7 +80,7 @@ export const getEvents = cache(async (): Promise<HHSEvent[]> => {
   const bySlug = new Map<string, HHSEvent>()
   for (const e of [...oneOffs, ...series]) if (e) bySlug.set(e.slug, e)
   return [...bySlug.values()].sort((a, b) => a.start.getTime() - b.start.getTime())
-})
+}
 
 // "Now" is read through the cache so pages can be prerendered; event lists
 // only need to roll over hourly.

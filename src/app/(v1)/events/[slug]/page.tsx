@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { Suspense } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -21,7 +22,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-export default async function EventPage({ params }: Props) {
+// Params are URL data: reading them inside Suspense keeps one shared app shell.
+export default function EventPage({ params }: Props) {
+  return (
+    <Suspense fallback={<div className="mx-auto min-h-dvh max-w-6xl px-5 pt-14" />}>
+      <EventDetail params={params} />
+    </Suspense>
+  )
+}
+
+async function EventDetail({ params }: Props) {
   const event = await getEvent((await params).slug)
   if (!event) notFound()
   const isPast = event.end.getTime() < (await currentTime())
