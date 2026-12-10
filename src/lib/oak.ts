@@ -39,7 +39,9 @@ const scatter = (h: number) => {
   return [r * Math.cos(a), u, r * Math.sin(a)]
 }
 
-const branchLength = (merges: number) => (merges ? Math.min(22, 3 + 3.2 * Math.log2(1 + merges)) : 0)
+// A branch reaches the crown's surface once its project has about this many merges.
+const FULL = 60
+const reachOf = (merges: number) => (merges ? 0.3 + 0.7 * Math.min(1, Math.log2(1 + merges) / Math.log2(1 + FULL)) : 0)
 const rootLength = (n: number) => (n ? 6 + 2.6 * Math.sqrt(n) : 0)
 
 export function growOak(weeks: Week[]): Oak {
@@ -71,7 +73,7 @@ export function growOak(weeks: Week[]): Oak {
   // Limbs: one scaffold limb per year, and a branch off it for every repository
   // that got its first merge that year. Leaves are glider-shaped clumps.
   type Merge = { week: number; who: string }
-  type Limb = { repo: string; ref: number; a: number[]; d: number[]; L: number; lift: number; merges: Merge[] }
+  type Limb = { repo: string; ref: number; a: number[]; d: number[]; L: number; lift: number; merges: Merge[]; len: (k: number) => number }
   const byRepo = new Map<string, Merge[]>()
   weeks.forEach((wk, w) =>
     wk.seeds.filter(isMerge).forEach(s => {
@@ -96,35 +98,56 @@ export function growOak(weeks: Week[]): Oak {
           for (let z = -Math.ceil(r); z <= r; z++) if (x * x + y * y + z * z <= r * r) put(p[0] + x, p[1] + y, p[2] + z, part, w, l.ref)
     }
   }
-  const scaffolds = new Map<number, { limb: Limb; count: number; used: number; phi: number }>()
-  const scaffold = (year: number, yi: number, of: number) => {
+  // Every branch grows toward its own spot on a dome, so the crown fills out like
+  // an oak's. Each year owns a wedge of the dome sized by how many projects it started.
+  const crownR = 9 + 2.2 * Math.sqrt(repos.length)
+  const crownH = 0.6 * crownR
+  const crownC = [0, SPLIT + 5, 0]
+  const share = (y: number) => Math.max(repos.filter(([, m]) => yearOf(m[0].week) === y).length, repos.length * 0.15, 1)
+  const total = years.reduce((t, y) => t + share(y), 0)
+  const wedge = new Map<number, [number, number]>()
+  years.reduce((a0, y) => {
+    const a1 = a0 + (share(y) / total) * Math.PI * 2
+    wedge.set(y, [a0, a1])
+    return a1
+  }, 0.6)
+  const scaffolds = new Map<number, { limb: Limb; count: number; used: number; a0: number; a1: number }>()
+  const scaffold = (year: number) => {
     const mine = repos.filter(([, m]) => yearOf(m[0].week) === year)
-    const phi = yi * ((Math.PI * 2) / of) + 0.6
+    const [a0, a1] = wedge.get(year) ?? [0, Math.PI * 2]
+    const phi = (a0 + a1) / 2
     const ref = refs.push({ kind: 'year', year, projects: mine.length }) - 1
-    const limb: Limb = { repo: '', ref, a: [0, SPLIT, 0], d: dir(phi, 0.62), L: Math.min(16, 8 + 2 * Math.sqrt(mine.length)), lift: 0.004, merges: [] }
+    const L = Math.min(15, 0.5 * crownR)
+    const limb: Limb = { repo: '', ref, a: [0, SPLIT, 0], d: dir(phi, 0.5), L, lift: 0.006, merges: [], len: () => L }
     // The limb reaches each project's branch the week that project started.
     const starts = mine.length ? mine.map(([, m]) => m[0].week) : [n - 1]
     wood(limb, 0, 2.1, 1.1, s => starts[Math.min(starts.length - 1, Math.floor((s / limb.L) * starts.length))], 'limb')
-    const sc = { limb, count: Math.max(1, mine.length), used: 0, phi }
+    const sc = { limb, count: Math.max(1, mine.length), used: 0, a0, a1 }
     scaffolds.set(year, sc)
     return sc
   }
-  years.forEach((year, yi) => scaffold(year, yi, years.length))
+  years.forEach(scaffold)
   const makeLimb = (repo: string, merges: Merge[], year: number) => {
-    const sc = scaffolds.get(year) ?? scaffold(year, scaffolds.size, scaffolds.size + 1)
+    const sc = scaffolds.get(year) ?? scaffold(year)
     const k = sc.used++
     const h = hash(repo)
     const s0 = sc.limb.L * (0.35 + (0.65 * k) / Math.max(1, sc.count))
-    const side = k % 2 ? 1 : -1
+    const a = at(sc.limb, s0)
+    const az = sc.a0 + ((k + 0.2 + 0.6 * unit(h)) / sc.count) * (sc.a1 - sc.a0)
+    const tilt = 0.2 + 1.1 * unit(h >>> 5)
+    const target = [crownC[0] + crownR * Math.sin(tilt) * Math.cos(az), crownC[1] + crownH * Math.cos(tilt), crownC[2] + crownR * Math.sin(tilt) * Math.sin(az)]
+    const span = target.map((t, i) => t - a[i])
+    const far = Math.hypot(...span)
     const ref = refs.push({ kind: 'repo', repo, merges: merges.length, people: new Set(merges.map(m => m.who.toLowerCase())).size, since: merges[0]?.week ?? 0 }) - 1
     const limb: Limb = {
       repo,
       ref,
-      a: at(sc.limb, s0),
-      d: dir(sc.phi + side * (0.4 + 0.8 * unit(h)), 0.2 + 0.6 * unit(h >>> 5)),
-      L: branchLength(merges.length),
-      lift: 0.018,
-      merges
+      a,
+      d: span.map(v => v / far),
+      L: far * reachOf(merges.length),
+      lift: 0.004,
+      merges,
+      len: m => far * reachOf(m)
     }
     limbs.set(repo.toLowerCase(), limb)
     return limb
@@ -136,7 +159,7 @@ export function growOak(weeks: Week[]): Oak {
     let k = 0
     for (let w = 0; w < n; w++) {
       while (k < merges.length && merges[k].week <= w) k++
-      lengthAt[w] = branchLength(k)
+      lengthAt[w] = limb.len(k)
     }
     const thick = 0.55 + 0.45 * Math.min(1, merges.length / 25)
     wood(limb, 0, 1.15 * thick, 0.5, s => {
@@ -144,7 +167,7 @@ export function growOak(weeks: Week[]): Oak {
       while (w < n - 1 && lengthAt[w] < s) w++
       return w
     }, 'limb')
-    merges.forEach((m, j) => leaf(limb, branchLength(j + 1) * (0.45 + 0.55 * unit(hash(`${repo}#${j}`))), j, m.who, m.week))
+    merges.forEach((m, j) => leaf(limb, limb.len(j + 1) * (0.45 + 0.55 * unit(hash(`${repo}#${j}`))), j, m.who, m.week))
   })
 
   function leaf(limb: Limb, s: number, j: number, who: string, week: number) {
