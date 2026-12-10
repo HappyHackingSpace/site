@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 import { createSky, type Rect } from './space-canvas'
-import { PALETTE, SPACE_FOX, SPACE_FOX_KICK } from './sprites'
+import { idleFace, PALETTE, SPACE_FOX, SPACE_FOX_KICK } from './sprites'
 
 const PX = 2.7
 const FPS = 7
@@ -11,7 +11,7 @@ const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)'
 
 // One canvas per frame of the fox, drawn once: paddling legs, a flickering jet and blinking eyes.
 function foxFrames() {
-  const make = (rows: string[], jet: boolean, closed: boolean) => {
+  const make = (rows: string[], jet: boolean, closed: boolean, look = 0) => {
     const c = document.createElement('canvas')
     c.width = rows[0].length + 3
     c.height = rows.length
@@ -19,7 +19,15 @@ function foxFrames() {
     rows.forEach((row, y) =>
       [...row].forEach((ch, x) => {
         if (ch === '.') return
-        ctx.fillStyle = ch === 'H' ? 'rgba(239,233,220,0.8)' : ch === 'E' && closed ? PALETTE.Y : PALETTE[ch]
+        if (ch === 'E') {
+          ctx.fillStyle = PALETTE.Y
+          ctx.fillRect(x + 3, y, 1, 1)
+          if (closed) return
+          ctx.fillStyle = PALETTE.E
+          ctx.fillRect(x + 3 + look, y, 1, 1)
+          return
+        }
+        ctx.fillStyle = ch === 'H' ? 'rgba(239,233,220,0.8)' : PALETTE[ch]
         ctx.fillRect(x + 3, y, 1, 1)
       })
     )
@@ -34,8 +42,10 @@ function foxFrames() {
     }
     return c
   }
+  // The paddle loop, once for each way it can be looking.
+  const loop = (look: number) => [make(SPACE_FOX, true, false, look), make(SPACE_FOX_KICK, false, false, look), make(SPACE_FOX, false, false, look), make(SPACE_FOX_KICK, true, false, look)]
   return {
-    loop: [make(SPACE_FOX, true, false), make(SPACE_FOX_KICK, false, false), make(SPACE_FOX, false, false), make(SPACE_FOX_KICK, true, false)],
+    loop: { '-1': loop(-1), '0': loop(0), '1': loop(1) } as Record<string, HTMLCanvasElement[]>,
     blink: make(SPACE_FOX, false, true),
     sleep: make(SPACE_FOX, false, true)
   }
@@ -117,8 +127,8 @@ export function SpaceSky({ asleep, onPoke, label, children }: { asleep: boolean;
     let visible = false
 
     const rectOf = (): Rect => {
-      const fw = frames.loop[0].width * PX
-      const fh = frames.loop[0].height * PX
+      const fw = frames.sleep.width * PX
+      const fh = frames.sleep.height * PX
       return { left: x * w - fw / 2, top: y * h - fh / 2, w: fw, h: fh }
     }
 
@@ -148,11 +158,11 @@ export function SpaceSky({ asleep, onPoke, label, children }: { asleep: boolean;
 
       fctx.clearRect(0, 0, w, h)
       if (shown > 0) {
-        const f = sleeping.current
-          ? frames.sleep
-          : Math.floor(t * 23) % 97 === 0
-            ? frames.blink
-            : frames.loop[Math.floor(t * FPS) % frames.loop.length]
+        const face = idleFace(now, 5)
+        // Looking toward the pointer when there is one, glancing about when not.
+        const look = pointer ? Math.sign(Math.round((pointer.x - x) * 8)) : (face.look ?? 0)
+        const run = frames.loop[String(look)]
+        const f = sleeping.current ? frames.sleep : face.blink ? frames.blink : run[Math.floor(t * FPS) % run.length]
         const fw = f.width * PX
         const fh = f.height * PX
         const bob = still ? 0 : 4 * Math.sin(1.1 * t)
