@@ -14,4 +14,7 @@ export function directionsUrl(location: string | null | undefined): string | nul
 }
 
 /** An event's place as a reader in this language names the city: Amed in English and Kurdish. */
-export const placeName = (location: string, city: string) => location.replace(/Diyarbak[ıi]r/gi, city)
+// Only the city as a word on its own: not inside a link, hashtag or handle, not a
+// longer word like "Diyarbakırlı", and not the start of an institution's legal name
+// ("Diyarbakır Ticaret ve Sanayi Odası", "TRT Diyarbakır Bölge Müdürlüğü").
+export const placeName = (text: string, city: string) => text.replace(/(?<![\p{L}\p{N}/.#@=+%_-])Diyarbak[ıi]r(?![\p{L}\p{N}_])(?!\s+\p{Lu})/giu, city)

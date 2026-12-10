@@ -22,4 +22,15 @@ describe('placeName', () => {
     expect(placeName('Sümer Park, Diyarbakır', 'Amed')).toBe('Sümer Park, Amed')
     expect(placeName('Sümer Park, Diyarbakır', 'Diyarbakır')).toBe('Sümer Park, Diyarbakır')
   })
+
+  it('leaves links, hashtags and longer words alone', () => {
+    expect(placeName('Chat: https://t.me/diyarbakirdevelopers #diyarbakır', 'Amed')).toBe('Chat: https://t.me/diyarbakirdevelopers #diyarbakır')
+    expect(placeName('q=diyarbak%C4%B1r and Diyarbakırlı hackers', 'Amed')).toBe('q=diyarbak%C4%B1r and Diyarbakırlı hackers')
+    expect(placeName('around Diyarbakır, consider', 'Amed')).toBe('around Amed, consider')
+  })
+
+  it('keeps institutions under their legal names', () => {
+    expect(placeName('Diyarbakır Ticaret ve Sanayi Odası', 'Amed')).toBe('Diyarbakır Ticaret ve Sanayi Odası')
+    expect(placeName('TRT Diyarbakır Bölge Müdürlüğü', 'Amed')).toBe('TRT Diyarbakır Bölge Müdürlüğü')
+  })
 })
