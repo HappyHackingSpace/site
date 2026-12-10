@@ -29,7 +29,14 @@ const dict: PartialDict = {
       closeMenu: 'Menuye pade',
       openTerminal: '$ termînalî ake',
       language: 'Ziwan',
-      groups: { happen: 'çi beno', make: 'virazê', belong: 'ma', org: 'rêxistin' }
+      groups: { happen: 'çi beno', make: 'virazê', belong: 'ma', org: 'rêxistin' },
+      shop: 'Dikan',
+      clubs: 'Klubî',
+      parents: 'Seba maye û pîyan',
+      safety: 'Emnîyet',
+      philanthropy: 'Xêrxwazîye',
+      privacy: 'Nimitîye',
+      terms: 'Şertî'
     },
     terminal: {
       label: 'Termînal',
@@ -345,6 +352,48 @@ const dict: PartialDict = {
       video: {
         play: '{title} bixebitne'
       }
+    },
+    shop: {
+      products: {
+        pixelated: 'Pixelated',
+        believeIt: 'Believe it',
+        frenz: 'Frenz',
+        fanta: 'Fanta, versiyonê HHSî',
+        minecraft: 'Minecraft, versiyonê HHSî',
+        pack: 'Paketê etîketan'
+      },
+      priceSoon: 'fîyat nêzde',
+      add: 'Sepete rê îlawe ke',
+      addNamed: '{name} sepete rê îlawe ke',
+      inCart: 'sepete de: {n}',
+      cart: {
+        title: 'sepete',
+        empty: 'Hema tîya çîyêk çin o. Yew etîket weçîne.',
+        count: 'çîyî: {n}',
+        more: 'Yew {name} hîna',
+        less: 'Yew {name} kêmêr',
+        remove: '{name} wedarne',
+        max: 'Her yewî ra tewr zaf {n}.',
+        total: 'pêro',
+        totalLater: 'Wexto ke dayîşê pereyî abo, pêro beli beno.',
+        clear: 'Sepete veng ke',
+        added: '{name} îlawe bi. Sepete de çîyî: {n}.',
+        changed: '{name}: sepete de {n}.',
+        removed: '{name} wedarîya.',
+        cleared: 'Sepete veng a.'
+      },
+      checkout: {
+        button: 'Herînayîşî temam ke',
+        sending: 'Herînayîş temam beno...',
+        paymentsClosed: 'Dayîşê pereyî hema nêabîyo. Heta ke abo, <meetup>etîketanê xo yew kombîyayîşî de bigîre</meetup> yan zî <mail>{email}</mail> rê binuse ke sepeteya to de çi esto.',
+        notPriced: 'Fîyatê tayê înan hema çin o, coka onlîne nêbenê herînayîş. {email} rê binuse, ma do çareser bikerê.',
+        badCart: 'Sepete nêwanîya. Veng ke û reyna bicerebne.',
+        unknownItem: 'Yew çîyo ke sepete de yo, êdî dikan de çin o. Wedarne û reyna bicerebne.',
+        badQuantity: 'Her çî eşkeno 1 ra heta {max} rey sîparîş bibo.',
+        tooManyItems: 'Seba yew sîparîşî no zaf rêze yo.',
+        soldOut: 'Yew çîyo ke sepete de yo qedîya. Wedarne û reyna bicerebne.',
+        failed: 'Herînayîş dest pê nêkerd. Reyna bicerebne, yan {email} rê binuse.'
+      }
     }
   },
   common: {
@@ -562,7 +611,11 @@ const dict: PartialDict = {
       hostedBy: 'mazuban',
       attend: 'Seba beşdarbîyayîşî komelî rê beşdar be',
       addToCalendar: 'Teqwîmî rê îlawe ke',
-      next: 'Bivîne ke dima çi şono'
+      next: 'Bivîne ke dima çi şono',
+      recording: {
+        label: 'Qeydî bixebitne',
+        note: 'playerê YouTubeyî bar keno'
+      }
     },
     collection: {
       comingUp: 'Yenê',
@@ -624,7 +677,9 @@ const dict: PartialDict = {
       lead: 'Endamî nuşenê ke çi viraşt û çi musay. Zanayîş deyn o.',
       newsletterTitle: 'Bulten',
       newsletterLead: 'Nuşteyê newey, aktîvîteyê ameyoxî û çîyo ke vejîya, aşme de kêmî-zêde yew rey.',
-      rss: 'Yan zî bi <a>RSS</a> taqîb bike.'
+      rss: 'Yan zî bi <a>RSS</a> taqîb bike.',
+      all: 'Pêro',
+      topics: 'Mewzûyî'
     },
     philosophy: {
       metaTitle: 'Felsefe',
@@ -818,8 +873,8 @@ const dict: PartialDict = {
         title: 'Merdimî',
         description: 'Dilxwazê ke Happy Hacking Space îdare kenê, û her kesê ke înan reyde çîyan vejeno.'
       },
-      title: 'Merdimî',
-      lead: '{count} dilxwazî ver bi klubanê ra şonê, cayî îdare kenê û Sêşemeyan dewam kenê. Seba ke înan rind nas bikerê, yew rîyî ser o vinde.',
+      title: 'Hackeran ra, seba hackeran.',
+      lead: 'Ma bawer kenê yew dinya ke tede her merdim hêz gêno ke bibo ê vurîyayîşî ke wazeno dorûverê xo de bivîno. {count} dilxwazî ver bi klubanê ra şonê, cayî îdare kenê û Sêşemeyan dewam kenê.',
       shippers: {
         title: 'Her kesê ke tîya kod vet',
         lead: 'Her kesê ke projeyêkê ma yê çimeyê akerdeyî de commitê ey esto. Unwanî îxtîyarî yê; commitî nê. Seba roşnkerdişê velganê ey dara berûye de, yew rî weçîne.',
@@ -830,7 +885,73 @@ const dict: PartialDict = {
         title: 'Weşbî',
         lead: 'Înan parêkê çîyê ke tîya esto viraşt, dima da destê bînan.'
       },
-      outro: 'Tîya kes tayîn nêbîyo. Her yewî çîyêko ke lazim bî dî û kerd. Qaîdeya #2 na ya, û lîste akerde ya.'
+      outro: 'Tîya kes tayîn nêbîyo. Her yewî çîyêko ke lazim bî dî û kerd. Qaîdeya #2 na ya, û lîste akerde ya.',
+      photo: 'Ekîbê Happy Hacking Space pîya',
+      board: {
+        title: 'Heyetê îdareyî û şêwirmendî',
+        roles: {
+          founder: 'Ronayox û Serekê Hackîngî',
+          cofounder: 'Hevronayox û Ninja'
+        },
+        seat: 'Nameyê to tîya',
+        seatRole: 'Şêwirmendê heyetî',
+        seatAsk: 'Wazena şêwirmendîye bikerê? <a>Ma rê binuse.</a>'
+      },
+      units: {
+        hq: {
+          title: 'Merkez',
+          lead: 'Cayê {city} îdare keno: hacetî, klubî, garaj û kombîyayîşê hefteyî.'
+        },
+        campus: {
+          title: 'Beşê Kampusî',
+          lead: 'Klubê ke wendekarî unîversîteyanê xo de îdare kenê.'
+        },
+        school: {
+          title: 'Beşê Lîseyî',
+          lead: 'Seba wendekaranê lîseyî yê ke wazenê erken dest pêkerê.'
+        }
+      },
+      teams: {
+        openSource: {
+          title: 'Çimeyo akerde',
+          lead: 'Hacetan paweno û çîyê ke merdimî şirawenê kontrol keno.'
+        },
+        academy: {
+          title: 'Akademî û klubî',
+          lead: 'Klubê kitaban, nuştişî, ziwanan û kayan, û merdimê ke înan dewam kenê.'
+        },
+        garage: {
+          title: 'Garaj',
+          lead: 'Hardware, lehîmkerdiş û çîyê ke maseya karî wazenê.'
+        },
+        career: {
+          title: 'Karîyer',
+          lead: 'CV, mulaqatî û karê verênî.'
+        },
+        interns: {
+          title: 'Stajyerî',
+          lead: 'Bi îdarekerdişê parçeyanê raştikanê HHSî musenê.'
+        },
+        dicle: {
+          title: 'HHS Dicle',
+          lead: 'Unîversîteya Dîcle.'
+        },
+        sirnak: {
+          title: 'HHS Şırnak',
+          lead: 'Unîversîteya Şirnexî.'
+        },
+        highschool: {
+          title: 'Berpirsîyarî',
+          lead: ''
+        }
+      },
+      leadsSoon: 'Berpirsîyarî nêzde îlan benê. <a>Heqê kluban de</a>',
+      community: {
+        title: 'Komel',
+        lead: 'Unwanî şert nîyê. Her kesê ke cêr de yo, yew çî vet.'
+      },
+      more: 'Hîna biwane',
+      less: 'Kêmêr bimusne'
     },
     support: {
       meta: {
@@ -950,6 +1071,520 @@ const dict: PartialDict = {
         title: 'Etîketî',
         body: '<a>Etîketanê hemeyan bivîne</a>, dima ê raştan kombîyayîşêk de bigîre.'
       }
+    }
+  },
+  clubs: {
+    meta: {
+      title: 'Klubî',
+      description: 'Unîversîteya Dîcle û Unîversîteya Şirnexî de klubê Happy Hacking Space, û unîversîte yan lîseya xo de senî yew klub awan bena.'
+    },
+    title: 'Klubî',
+    lead: 'Happy Hacking Space di unîversîteyan de klubê xo estê. Wendekarî kampusê xo de pîya yenê, aktîvîteyanê xo îdare kenê û hîrê qaîdeyê cayê {city} pawenê.',
+    startCta: 'Yew klub awan ke',
+    labels: {
+      university: 'unîversîte',
+      city: 'şar',
+      people: 'merdimî',
+      events: 'aktîvîteyî'
+    },
+    list: {
+      dicle: {
+        university: 'Unîversîteya Dîcle',
+        city: '{city}'
+      },
+      sirnak: {
+        university: 'Unîversîteya Şirnexî',
+        city: 'Şirnex'
+      }
+    },
+    soon: {
+      title: 'Berpirsîyarî nêzde îlan benê',
+      body: 'Tîya wanena û wazena îdarekerdişî de hetkarî bikerê? <a>Ma rê binuse</a>.'
+    },
+    noEvents: 'Hema aktîvîte çin a. A verêne do tîya bimusnîyo.',
+    highSchool: {
+      title: 'Lîseyî zî',
+      body: 'Beşê Lîseyî yê HHSî eynî fikrî beno lîseyan. Yew lîse eşkena sey yew unîversîte klub awan bikero.',
+      ledBy: '{name} îdare keno.'
+    },
+    start: {
+      title: 'Mektebê xo de yew klub awan ke',
+      lead: 'Ne pere esto, ne zî formê mûracaetî. Çend merdimê ke wazenê çîyan bivirazê, yew oda û yew wextê rêzkerdeyî bes o.',
+      steps: {
+        friends: {
+          title: 'Di-hîrê embazan bivîne',
+          body: 'Embazê sinifî, embazê laboratuwarî, yewna beş ra yew kes. Klub bi çend merdimanê ke wazenê pîya bimusê dest pêkeno.'
+        },
+        write: {
+          title: 'Ma rê binuse',
+          body: 'Mektebê xo, ti kam a û çi wazena bikerê ma rê vaje: <a>{email}</a>. Ma do to reyde qisey bikerê.'
+        },
+        first: {
+          title: 'Kombîyayîşo verên bike',
+          body: 'Yew oda veqetne, laptopan bîyare, seba musayîş yan viraştişî yew çî weçîne. Qij bo zî hol o.'
+        },
+        weekly: {
+          title: 'Her hefte dewam bike',
+          body: 'Eynî roje, eynî saete, her hefte. Kombîyayîşo rêzkerde kombîyayîşo gird ra muhîm o: HHS Weekly zî her Sêşeme winî xebitîyeno.'
+        }
+      }
+    },
+    rules: {
+      title: 'Eynî hîrê qaîdeyî',
+      lead: 'Klub parçeyê Happy Hacking Space yo, coka bi qaîdeyanê cayî xebitîyeno.'
+    },
+    offer: {
+      title: 'Ma çi anê',
+      items: {
+        firstEvent: 'Planker û îdarekerdişê aktîvîteya to ya verêne de hetkarî.',
+        speakers: 'Komel ra qiseykerî seba qiseykerdişan.',
+        playbook: 'Çîyo ke ma rê xebitîya, û çîyo ke nêxebitîya.',
+        stickers: '<a>Etîketî</a>.'
+      },
+      not: 'Ma kluban rê pere nêdanê û hardware nêbeşnenê. Klub bi endamanê xo xebitîyeno.'
+    },
+    close: {
+      title: 'Nika dora mektebê to ya?',
+      body: '<a>{email}</a> rê binuse: mektebê to, şarê to û kam tede yo.'
+    }
+  },
+  care: {
+    parents: {
+      meta: {
+        title: 'Seba maye û pîyan',
+        description: 'Happy Hacking Space çi yo, ciwanî uca çi kenê, fîyatê ey çend o (çin o) û merdimanê ke ey îdare kenê rê senî resenê.'
+      },
+      title: 'Seba maye û pîyan',
+      lead: 'Domanê to behsê yew hackerspace kerd. Tîya de vajîyeno ke no HHS de çi yo, kam îdare keno, û ti senî eşkena persanê xo ma rê biresnê.',
+      what: {
+        label: 'çi yo',
+        title: 'Yew ca ke tede bi viraştişê çîyan musîyeno',
+        body: 'Happy Hacking Space, {city} de komelê merdimanê o ke hes kenê çîyan ra pare bikerê, çîyê newe bivirazê û yewbînan bimusnê. {identity}',
+        hacking: 'Tîya de hackîng meraq o: musayîşo ke yew çî senî xebitîyeno û viraştişê çîyêkê xo. Ey ra kewtişê sîstemanê merdimanê bînan rê qet eleqe çin o.'
+      },
+      do: {
+        label: 'çi kenê',
+        title: 'Ciwanî tîya çi kenê',
+        items: {
+          weekly: 'Yenê kombîyayîşo hefteyî, merdiman nas kenê û çîyo ke meraq kenê ser o xebitîyenê.',
+          workshops: 'Atolyeyanê pratîkan de musenê: Git, elektronîk, çapkerdişo 3D, programkerdiş û çîyê bînî.',
+          projects: 'Bînan reyde projeyan virazenê û înan sey çimeyo akerde vila kenê.',
+          teach: 'Çîyo ke musayê musnenê. Rehberkerdişê yew çîyî, fehmkerdişê ey rê rayîro tewr hol o.',
+          clubs: 'Klubêkê kitaban, kayan, sporî, îngilîzkî yan programkerdişo reqabetin rê beşdar benê.'
+        }
+      },
+      facts: {
+        cost: {
+          label: 'fîyat',
+          value: 'Bêpere',
+          body: 'Aktîvîteyî, kombîyayîşî û atolyeyî bêpere yê. Kes seba beşdarbîyayîşî pere nêdano, û ma bexşîşê pereyî qebul nêkenê.'
+        },
+        where: {
+          label: 'koti',
+          value: 'Cayanê umûmîyan de',
+          body: 'Kombîyayîşî kafeyanê umûmîyan de û cayê ma yê {city} de benê. Tayê aktîvîteyî onlîne yê. Her <events>pela aktîvîte</events> ca û wext raşt vana.'
+        },
+        who: {
+          label: 'kam',
+          value: 'Her kesê meraqdar',
+          body: 'Tecrube lazim nîyo. Seba ciwanan Beşê Lîseyî esto, seba wendekaran zî <clubs>klubê unîversîteyan</clubs>.'
+        }
+      },
+      people: {
+        label: 'kam îdare keno',
+        title: 'Dilxwazî, ne karmendî',
+        body: 'HHS dilxwazanê komelî ra îdare beno. Ti eşkena <team>pela ekîbî</team> de bivînê ke ê kam ê, û yew aktîvîte de her yewî reyde qisey bikerê.'
+      },
+      safety: {
+        label: 'emnîyet',
+        title: 'Esasî',
+        rules: 'Her kes eynî hîrê qaîdeyan taqîb keno:',
+        conduct: 'Yew <conduct>kodê exlaqî</conduct> her aktîvîte de û cayanê ma yê onlîneyan de derbasdar o.',
+        more: 'Ma aktîvîteyan de û onlîne emnîyetî senî idare kenê, û yew problem senî rapor beno: <safety>Emnîyet</safety>.'
+      },
+      contact: {
+        title: 'Ma reyde qisey bike',
+        body: 'Seba her perse <a>{email}</a> rê binuse, yan domanê xo reyde bê yew aktîvîte û merdimanê uca nas bike.'
+      },
+      faq: {
+        title: 'Persî',
+        items: {
+          cost: {
+            q: 'Pere wazeno?',
+            a: 'Nê. Her aktîvîte bêpere ya û kesî ra pere nêwazîyeno. Ma bexşîşê pereyî qebul nêkenê.'
+          },
+          experience: {
+            q: 'Ganî domanê mi kodkerdiş bizano?',
+            a: 'Nê. Destpêkerdoxî xêr ameyî, û zafê merdiman bê ke çîyêk bizanê dest pêkerd. Meraq bes o.'
+          },
+          come: {
+            q: 'Ez zî eşkena bêrî?',
+            a: 'Ya. Aktîvîteyî akerde yê, û ameyîş seba ke ti cayî bi çimanê xo bivînê rayîrêko hol o.'
+          },
+          where: {
+            q: 'Aktîvîteyî koti û key benê?',
+            a: 'Kombîyayîşo hefteyî destpêkerdişo tewr asan o. Pela her aktîvîte ca û wext raşt vana; tayê aktîvîteyî onlîne yê.'
+          },
+          photos: {
+            q: 'Aktîvîteyan de foto antînê?',
+            a: 'Ya, û tayê înan na keyepel de asenê. Her kes eşkeno biwazo ke fotoyan de nêbo, yan yew foto wedarîyo; seba ney {email} rê binuso.'
+          },
+          other: {
+            q: 'Persa mi tîya de çin a.',
+            a: '{email} rê binuse. Ekîb ra yew kes do biwano û cewab bido.'
+          }
+        }
+      }
+    },
+    safety: {
+      meta: {
+        title: 'Emnîyet',
+        description: 'Happy Hacking Space aktîvîteyan û cayanê xo yê onlîneyan senî emnîyetin weno, û yew problem senî rapor beno.'
+      },
+      title: 'Emnîyet',
+      lead: 'Ganî her kes HHS de xo emnîyet de hîs bikero, rûyerû û onlîne. Tîya de vajîyeno ke ma çi pawenê, û wexto ke yew çî xelet o ti çi bikerê.',
+      report: {
+        label: 'yew problem rapor bike',
+        body: '<a>{email}</a> rê binuse yan aktîvîte de yew organîzator reyde qisey bike. Delîl lazim nîyo, û lazim nîyo ke ti eminê zî bê.'
+      },
+      principles: {
+        label: 'prensîbî',
+        title: 'Ma çi pawenê',
+        rules: 'Hîrê qaîdeyî her ca de derbasdar ê:',
+        conduct: '<conduct>Kodê exlaqî</conduct> yê ma vano ke çi qebul nêbeno. Her aktîvîte de û her cayê onlîneyî de derbasdar o.'
+      },
+      events: {
+        label: 'aktîvîteyan de',
+        title: 'Rûyerû',
+        items: {
+          public: 'Kombîyayîşî cayanê umûmîyan de benê: kafeyan de û cayê ma yê {city} de. Pela her aktîvîte ca û wext raşt vana.',
+          open: 'Aktîvîteyî akerde yê. Maye û pîyî, embazî û ê ke reya verêne yenê, xêr ameyî ke bêrê û bivînê.',
+          organizers: 'Eke yew çî xelet aseno, hema yew organîzatorî rê vaje.',
+          leave: 'Ti her tim eşkena dûrî bikewê yan şêrê. Kes mecbur nîyo ke yew halo ke hes nêkeno de bimano.'
+        }
+      },
+      online: {
+        label: 'onlîne',
+        title: 'Cayanê ma yê onlîneyan de',
+        body: 'Komel <whatsapp>WhatsApp</whatsapp> û <discord>Discord</discord> ser o qisey keno. Kodê exlaqî uca zî sey oda derbasdar o.',
+        items: {
+          personal: 'Malumatê şexsîyan de diqet bike: adresa to, nûmreya telefonî yan mektebê to. Tena çîyo ke wazena pare bikerê, pare bike.',
+          dm: 'Eke yew kes to rê xususî mesaj bişirawo û ti xo rehet hîs mekerê, ti eşkena cewab medê û ma rê vajê.',
+          report: 'Raporkerdişê yew çîyê onlîneyî zî eynî yo: ma rê binuse, û eke eşkena yew ekrangoreyî zî bişirawe.'
+        }
+      },
+      photos: {
+        label: 'fotoyî û nimitîye',
+        title: 'Fotoyî',
+        body: 'Ma aktîvîteyan de foto antenê û tayê înan na keyepel de asenê. Eke ti nêwazena tede bê, kesê ke foto anceno rê vaje. Seba wedarîyayîşê yew fotoyî <a>{email}</a> rê binuse. Hîna zaf <privacy>polîtîkaya nimitîye</privacy> de.'
+      },
+      after: {
+        label: 'dima raporî',
+        title: 'Dima çi beno',
+        items: {
+          read: 'Ma her raporî wanenê.',
+          decide: 'Merdimê ke cayî îdare kenê goreyê kodê exlaqî qerar danê ke çi bikerê, yew qiseykerdiş ra heta ke yewî ra biwazê ke şêro.',
+          ask: 'Eke wazena bizanê ke raporê to çi bi, ma ra bipers.'
+        }
+      },
+      software: 'Projeyanê ma ra yewî de yew zeîfîye dîye? No çîyêko bîn o: <security>polîtîkaya ewlehîye</security> bivîne.',
+      contacts: {
+        label: 'têkilî',
+        email: 'E-poste',
+        event: 'Aktîvîte de',
+        eventBody: 'Her organîzator',
+        online: 'Onlîne',
+        onlineBody: 'Yew organîzatorî rê mesaj bişirawe, yan ma rê e-poste bişirawe'
+      }
+    }
+  },
+  legal: {
+    shared: {
+      updated: 'Rojanekerdişo peyên {date}',
+      contents: 'na pele de',
+      note: {
+        title: 'ziwano sade',
+        body: 'No versiyonêko bi ziwano sade yo. Versiyonêko ke goreyê qanûnê Tirkîya girêdaye yo, do dima bêro. Persî? <mail>{email}</mail> rê binuse.'
+      }
+    },
+    privacy: {
+      meta: {
+        title: 'Nimitîye',
+        description: 'Keyepelê Happy Hacking Space daneyanê to reyde çi keno, û goreyê qanûnê pawitişê daneyan ê Tirkîya (KVKK) heqê to.'
+      },
+      title: 'Nimitîye',
+      lead: 'Ti eşkena na keyepel pêrine bê hesab biwanê, û ma kesî taqîb nêkenê. Tîya de raşt vajîyeno ke a çi xebitnena.',
+      sections: {
+        controller: {
+          title: 'Ma kam ê',
+          p1: '{publicName} nameyo umûmî yê {legalName} o, yew komeleyo ke qazanc nêwazeno û Tirkîya de qeyd bîyo ({registry}). Goreyê Qanûnê Pawitişê Daneyanê Şexsîyan yê Tirkîya (KVKK, Qanûna Hûmara 6698), komele seba na keyepel berpirsîyarê daneyan o.',
+          p2: 'Adres: {address}. E-poste: <mail>{email}</mail>.'
+        },
+        collect: {
+          title: 'Ma çi arêdanê û çira',
+          p1: 'Wendişê keyepelî to ra çîyêk nêwazeno. Çîyo ke a xebitnena pêro no yo:',
+          list: {
+            newsletter: '<b>Bulten.</b> Eke ti qeyd bê, ma name û adresa e-posteyî ya ke ti nusena şirawenê Loops, servîsê ke bultenê ma şiraweno, bi nîşana qeydê keyepelî. Ma înan tena seba şirawitişê bultenî to rê xebitnenê. Seba adresanê Gmailî ma verê cû noqteyan û etîketanê "+" wedarnenê, ke yew qutîya posta nêeşko zaf rey qeyd bo. Esasê ney razîbîyayîşê to yo, ke ti eşkena her wext peyser bigîrê.',
+            spam: '<b>Pawitişo spamî ra.</b> Wexto ke formê qeydî şirawîyeno, serverê ma adresa IPya to kêmî-zêde des deqeyan hafiza de weno, ke ê wextî de yew adres ra hîrê qeydan ra zafêr nêverdo. A qet dîskî ser o nênusîyena û pare nêbena. Form de yew warê nimitî zî esto û not keno ke form çiqas akerde mend, ke botan bigîro; înan ra yew zî qeyd nêbeno.',
+            logs: '<b>Qeydê waştişan.</b> Her pela ke ti akena, hostingdarê ma ser ra ravêrena; serverê ey detayê teknîkî qeyd kenê, sey adresa IPya to, adresa ke waşîyaya, wext û browserê to. Ê seba xebitnayîş û pawitişê keyepelî xebitîyenê. Cigêrayîşê ke ti keyepel de nusena sey her waştişêkê bînî şonê serverê ma; ma înan qeyd nêkenê.',
+            language: '<b>Ziwan.</b> Browserê to her keyepelî rê vano ke ti kamcîn ziwanan tercîh kena. Ziyaretê to yê verênî de ma ey xebitnenê ke keyepelî bi ziwanê to bimusnê, û ma ey qeyd nêkenê.',
+            email: '<b>Mesajî.</b> Eke ti ma rê binusê, çîyo ke ti şirawena resen ma û ma ey seba cewabdayîşê to xebitnenê.',
+            people: '<b>Merdimî keyepel de.</b> Pela ekîbî nameyan û fotoyanê endamanê ekîbî musnena, pelê aktîvîteyan eşkenê aktîvîteyanê ma ra fotoyan bimusnê, û herikîyayîşê aktîvîteyan nameyê karberanê GitHubî yê umûmîyê merdimanê ke projeyanê ma de beşdar benê musneno. Eke ti yew ca de asena û wazena bivurîyo yan wedarîyo, ma rê binuse.'
+          }
+        },
+        storage: {
+          title: 'Cookie û depoya browserî',
+          p1: 'Keyepel yew cookie û yew çîyê depoya browserî ronano. Her di zî tena seba ke keyepel bixebitîyo estê, û înan ra yew zî to taqîb nêkeno.',
+          list: {
+            lang: '<code>hhs-lang</code> (cookie): tena wexto ke ti weçînoxê ziwanî de yew ziwan weçînena ronîyeno, ke keyepel weçînayîşê to xo vîr de bigîro. Kodê yew ziwanî tede yo û yew serre dima wextê ey qedîyeno.',
+            ctf: '<code>hhs-ctf</code> (depoya lokale): eke ti kaya nimitîye ya capture-the-flag kay bikerê, xo vîr de gêna ke to kamcîn ala dîyê. A qet browserê to ra nêvejîyena.'
+          }
+        },
+        never: {
+          title: 'Ma çi nêkenê',
+          list: {
+            tracking: 'Ne analîtîk, ne pîkselê taqîbî, ne zî skrîptê reklamî.',
+            ads: 'Ne reklam, ne zî rotiş yan kirî dayîşê daneyanê to kesî rê.',
+            profiling: 'Ne profîlkerdiş, ne zî qerarê otomatîkî heqê to de.',
+            fonts: 'Ne servîsê teberî yê fontan yan skrîptan: fontî na keyepel ra yenê.'
+          }
+        },
+        thirdParties: {
+          title: 'Hetê hîreyinî',
+          p1: 'Tayê xisusîyetî servîsanê bînan zî kenê mîyanê xo. Her wext ke browserê to yewna servîs ra çîyêk bar keno, o servîs adresa IPya to û detayanê browserî vîneno û goreyê polîtîkaya xo ya nimitîye xebitneno.',
+          list: {
+            loops: '<b>Loops</b> aboneyanê bultenî qeyd keno û bultenî şiraweno. O Tirkîya ra teber de yo, coka qeydbîyayîş name û adresa e-posteyî ya to beno teber.',
+            hosting: '<b>Hostingdarê ma</b> keyepelî pêşkêş keno û qeydanê waştişan ê ke cor de vajîyayê weno.',
+            youtube: '<b>YouTube.</b> Qeydê ke pela zindî û pelanê aktîvîteyan de yê playerî, modê nimitîye yo raverberdeyî yê YouTubeyî de (youtube-nocookie.com), tena dima ke ti play bitepişnê bar kenê. Heta ê wextî, resmê qijkekî serverê ma ser ra yenê û browserê to YouTube rê têkilî nêronano.',
+            kick: '<b>Kick.</b> Playerê weşana zindî tena dima ke ti play bitepişnê bar beno.',
+            github: '<b>GitHub.</b> Her çîyo ke ma GitHub ra musnenê, resmê profîlî zî tede, serverê ma ra anîyeno, coka wexto ke ti keyepelî wanena browserê to GitHub rê têkilî nêronano.',
+            links: '<b>Girêyê</b> keyepelanê bînan rê, sey GitHub, WhatsApp yan şebekeyê sosyalî, to tena wexto ke ti înan taqîb bikerê înan rê girê danê.'
+          }
+        },
+        retention: {
+          title: 'Ma çiqas wenê',
+          list: {
+            newsletter: '<b>Bulten:</b> heta ke ti aboneyîye betal bikerê, bi girêyê her bultenî de yan bi nuştişê ma rê. Dima ma to lîste ra wedarnenê.',
+            spam: '<b>Adresa IPyî seba pawitişo spamî ra:</b> kêmî-zêde des deqeyî, tena hafiza de.',
+            logs: '<b>Qeydê waştişan:</b> heta ke hostingdarê ma înan weno.',
+            storage: '<b>Cookie û depoya lokale:</b> browserê to bi xo de, heta ke wextê înan biqedîyo yan ti înan pak bikerê.'
+          }
+        },
+        rights: {
+          title: 'Heqê to',
+          p1: 'Maddeya 11. ya KVKKyî nê heqan dana to:',
+          list: {
+            learn: 'musayîşo ke ma daneyê şexsîyê to proses kenê yan nê;',
+            info: 'eke ma kenê, waştişê malumatî heqê înan de;',
+            purpose: 'musayîşo ke ma çira înan proses kenê û ê goreyê ê armancî xebitîyenê yan nê;',
+            recipients: 'zanayîşê hetanê hîreyinan, Tirkîya de yan teber de, ke ê înan rê şirawîyenê;',
+            correct: 'eke kêm yan xelet bê, raştkerdişê înan;',
+            erase: 'goreyê şertanê Maddeya 7., esternayîş yan wedarîyayîşê înan;',
+            notify: 'nê raştkerdiş û esternayîşan hetanê hîreyinan ê ke înan girewtî rê resnayîş;',
+            object: 'îtîrazkerdişê yew neticeyo ke to ver o û tena analîzo otomatîk ra vejîyeno;',
+            compensation: 'eke prosesê bêqanûnî ra zerar bivînê, waştişê tazmînatî.'
+          },
+          p2: 'Seba xebitnayîşê nê heqan ra yewî, <mail>{email}</mail> rê binuse yan adresa cor rê yew mektub bişirawe. Vaje ke ti kam a û çi wazena. KVKK ma ra wazena ke ma mîyanê 30 rojan de, û sey qaîde bêpere, cewab bidê.',
+          p3: 'Eke ti cewabê ma ra razî nêbê, ti eşkena Heyetê Pawitişê Daneyanê Şexsîyan (Kişisel Verileri Koruma Kurulu) rê şikayet bikerê.'
+        },
+        children: {
+          title: 'Domanî',
+          p1: 'Aktîvîteyê ma ciwanan û pîlan rê akerde yê. Keyepel bi xo kesî ra çîyêk arê nêdano, ciwan bo yan nê, eke bultenî rê qeyd nêbo. Eke ti maye, pî yan wesî ya û bawer kena ke domanê to bê razîbîyayîşê to qeyd bîyo, ma rê binuse û ma do adresî wedarnê.'
+        },
+        changes: {
+          title: 'Vurîyayîşî',
+          p1: 'Wexto ke keyepel xebitnayîşê daneyan bivurno, ma na pele û tarîxa cor rojane kenê.'
+        }
+      }
+    },
+    terms: {
+      meta: {
+        title: 'Şertî',
+        description: 'Şertê xebitnayîşê keyepelê Happy Hacking Space: muhtewa, lîsansî, aktîvîteyî, dikan û berpirsîyarîye.'
+      },
+      title: 'Şertî',
+      lead: 'Qaîdeyê xebitnayîşê na keyepel, kilm û bi çekuyanê sadeyan.',
+      sections: {
+        operator: {
+          title: 'Keyepelî kam îdare keno',
+          p1: 'Na keyepel {legalName} ra îdare bena, yew komeleyo ke qazanc nêwazeno û Tirkîya de qeyd bîyo ({registry}), ke bi nameyê {publicName} nas beno.',
+          p2: 'Adres: {address}. E-poste: <mail>{email}</mail>.'
+        },
+        use: {
+          title: 'Xebitnayîşê keyepelî',
+          p1: 'Xebitnayîşê keyepelî bêpere yo û hesab lazim nîyo. Wendişê ey, pareyerdişê girêyanê ey û xebitnayîşê feed, teqwîm û endpointanê ey ê ke makîneyî eşkenê biwanê, pêro xêr ameyî.',
+          p2: 'Kerem ke keyepelî ra êrîş meke, barê ey giran meke, û ey seba şikitişê qanûnî mexebitne. Eke yew problemê ewlehîye bivînê, <security>polîtîkaya ewlehîye</security> ya ma ser ra rapor bike.'
+        },
+        content: {
+          title: 'Muhtewa û lîsansî',
+          list: {
+            projects: '<b>Projeyî</b> çimeyo akerde yê, her yew bin lîsansê depoya xo de.',
+            site: '<b>Nuşte û fotoyê keyepelî</b> yê {publicName} yê, eke çîyêko bîn nêvajîyo.',
+            brand: '<b>Name û logoyê ma:</b> <brand>pela marka</brand> înan û senî xebitîyenê musnena.'
+          }
+        },
+        events: {
+          title: 'Aktîvîteyî û kodê exlaqî',
+          p1: 'Beşdarbîyayîşê aktîvîteyanê ma, onlîne yan rûyerû, manaya ey taqîbkerdişê <conduct>kodê exlaqî</conduct> yê ma yo. Ey de zî vajîyeno ke yew problem senî rapor beno.'
+        },
+        shop: {
+          title: 'Dikan',
+          p1: 'Yew dikan hadre beno. Wexto ke dayîşê pereyî abo, şertê rotişî do verê ke çîyêk bêro herînayîş uca vila bibê.'
+        },
+        warranty: {
+          title: 'Garantî çin a',
+          p1: 'Ma hetê xo ra her çî kenê ke keyepel raşt û xebitîyaye bimano, labelê ma ey sey xo pêşkêş kenê. Wextê aktîvîteyan, halê berî, daneyê zindî û malumatê bînî eşkenê xelet yan kehan bê. Softwareyê ma bi şertanê garantî yê lîsansê xo yeno.'
+        },
+        liability: {
+          title: 'Berpirsîyarîye',
+          p1: 'Heta ke qanûn destûr dano, {publicName} zeraranê ke xebitnayîşê keyepelî yan bawerîya pê ra vejîyenê ra berpirsîyar nîyo. No yew berpirsîyarîya ke qanûn destûr nêdano sînordar bibo, sînordar nêkeno.'
+        },
+        law: {
+          title: 'Qanûno derbasdar',
+          p1: 'Nê şertî bi qanûnanê Komara Tirkîya girêdaye yê.'
+        },
+        changes: {
+          title: 'Vurîyayîşî',
+          p1: 'Beno ke ma nê şertan rojane bikerê. Wexto ke ma kenê, ma na pele û tarîxa cor vurnenê.'
+        },
+        contact: {
+          title: 'Têkilî',
+          p1: 'Heqê nê şertan de persê to estê? <mail>{email}</mail> rê binuse.'
+        }
+      }
+    }
+  },
+  give: {
+    meta: {
+      title: 'Xêrxwazîye',
+      description: 'Seba şîrketan, weqfan û kurûman: bi oda, hardware, aktîvîte û merdiman destekê Happy Hacking Space senî dîyeno.'
+    },
+    title: 'Xêrxwazîye',
+    lead: 'Seba şîrketan, weqfan û kurûmanê ke wazenê {city} de hîna zaf merdimî bi komputeran çîyan bivirazê.',
+    noMoney: {
+      label: 'verê her çîyî',
+      title: 'Ma bexşîşê pereyî qebul nêkenê.',
+      body: 'Ne bi hewale, ne bi kart, ne zî bi pereyo nexd. Ca de ney ma destekê aynî wazenê: yew oda, yew laptop, yew fatûraya werdî ke ti direkt dana, yew şanî wextê muhendisanê to ra. No hesaban sade weno û her destekî aşkera keno.'
+    },
+    impact: {
+      title: 'Çi esto',
+      lead: 'Arşîvê aktîvîteyan û organîzasyonê GitHubî yo umûmî ra hûmarîyayo, bi dest nênusîyayo.',
+      since: '{date} ra nat',
+      events: {
+        label: 'aktîvîteyî',
+        body: 'Kombîyayîş, atolye, hackathon û AMAyê ke virazîyayî, her yew arşîvo umûmî de.'
+      },
+      merges: {
+        label: 'pull requestê merge bîyayeyî',
+        body: 'Vurîyayîşê merdiman, botî tede nîyê, ke kodê ma yê çimeyo akerde de qebul bîyê.'
+      },
+      repos: {
+        label: 'depoyê umûmîyî',
+        body: 'Her çîyo ke komel virazeno umûmî yo.'
+      },
+      projects: {
+        label: 'hacetî',
+        body: 'Hacetê çimeyo akerde yê weçînîtî ke komel virazeno û paweno.'
+      },
+      contributors: {
+        label: 'beşdarî',
+        body: 'Merdimê ke yew depoyo umûmî de tewr kêm yew commitê înan esto.'
+      },
+      volunteers: {
+        label: 'dilxwazî',
+        body: 'Merdimê ke ewro cayî îdare kenê. Înan ra yew zî meaş nêgêno.'
+      },
+      clubs: {
+        label: 'klubê unîversîteyan',
+        body: 'Unîversîteyanê Dîcle û Şirnexî de, û yew beşê lîseyî zî.'
+      }
+    },
+    ask: {
+      title: 'Ma çi wazenê',
+      lead: 'Her yew nînan ra direkt beno çîyêk ke merdimê tîyayî eşkenê bixebitnê. Ma rê vaje ke ti eşkena çi bidê, ma do vajê ke koti de bi kar yeno.',
+      items: {
+        host: {
+          title: 'Mazubanîye',
+          body: 'Seba yew şanî yan peynîya hefteyî yew oda, yew salon yan yew laboratuwar. Ca qerar dano ke yew aktîvîte beno yan nê.'
+        },
+        hardware: {
+          title: 'Hardware',
+          body: 'Merdimanê ke laptopê înan çin o rê laptop, kartê raverberdişî, printerî, parçeyî. Deyn bo yan dîyarî, xebitîyeno.'
+        },
+        events: {
+          title: 'Sponsorîya yew aktîvîte bike',
+          body: 'Seba yew hackathon yan atolye werd, çay, xelatî yan xercê cayî, ke ti direkt dana tedarikkerî.'
+        },
+        people: {
+          title: 'Qiseykerî û mentorî',
+          body: 'Yew muhendis ke qiseykerdişêk bido, yew atolye îdare bikero yan yew hackathon de projeyan kontrol bikero.'
+        },
+        partner: {
+          title: 'Hevkarîye û destekê aynî',
+          body: 'Programê kurûman, kredîyê cloudî, lîsansî, yan yew peymano dewamdar yew unîversîte yan şîrket reyde.'
+        }
+      }
+    },
+    where: {
+      title: 'Koti şono',
+      body: 'Aktîvîteyanê ke her kesê ke yeno rê akerde yê, û hardwareyo ke resen merdimanê ke bêyî ey bimanênê. Ma nêvanê ke yew aktîvîte bi çiqas pere virazîyena: zaf vurîyena, coka yew hûmara raşte nêdana. Bipers, ma do vajê ke yew aktîvîteya belîye rê çi lazim o.'
+    },
+    thanks: {
+      title: 'Ma senî sipas kenê',
+      body: 'Eke ti biwazê, nameyê to pela aktîvîteya ke to mumkin kerde de nusîyeno. Sozê ma no yo, û ma ey cayî anê.'
+    },
+    transparency: {
+      title: 'Ti kam reyde xebitîyena',
+      body: '{identity} Adresa qeydkerdeye û detayî <a>pela hiqûqî</a> de yê.',
+      open: 'Kodê ma, arşîvê aktîvîteyanê ma û merdimê ke cayî îdare kenê, pêro umûmî yê.'
+    },
+    contact: {
+      title: 'Bi yew e-poste dest pêke',
+      body: 'Çîyo ke aqilê to de yo binuse. Ekîb ra yew merdim cewab dano.',
+      individuals: 'Sey yew kesî destek dana? <a>Tîya de senî yo</a>.'
+    },
+    supportLink: 'Ti yew şîrket yan kurûmî temsîl kena? <a>Pela ma ya xêrxwazîye biwane</a>.'
+  },
+  shop: {
+    meta: {
+      title: 'Dikan',
+      description: 'Etîketê Happy Hacking Space. Dayîşê pereyî hema nêabîyo: {city} de yew kombîyayîşî de înan bigîre yan ma rê binuse.'
+    },
+    title: 'Dikan',
+    lead: '{city} ra etîketî, seba laptopê to. Nika sepete pirr ke; dayîşê pereyî dima abeno.',
+    status: {
+      closed: 'dayîşê pereyî: hema nêabîyo',
+      open: 'dayîşê pereyî: akerde yo'
+    },
+    products: {
+      pixelated: 'Pîkselî, sey ke ma hes kenê.',
+      believeIt: 'Seba şewa verê demoyî.',
+      frenz: 'Seba merdimanê ke ti înan reyde hack kena.',
+      fanta: 'Yew qutîya nasîyaye, bi renganê ma.',
+      minecraft: 'Blokin, sey viraştişanê tewr holan.',
+      pack: 'Her panc etîketî yew paket de.'
+    },
+    meanwhile: {
+      label: 'heta ke dayîşê pereyî abo',
+      title: 'Nika înan bigîre',
+      meetup: {
+        title: 'Yew kombîyayîşî de',
+        body: 'Her kombîyayîş de etîketî maseyî ser o yê. Bê û çend heban bigîre.',
+        link: 'Aktîvîteyê ameyoxî'
+      },
+      mail: {
+        title: 'Bi e-poste',
+        body: '<mail>{email}</mail> rê binuse ke ti çi wazena û ti koti de yê. Ma do to rê vajê ke ti senî eşkena bigîrê.'
+      }
+    },
+    legal: {
+      label: 'verê ke herînayîş abo',
+      title: 'Verê cû kaxidî',
+      body: 'Verê ke kes bieşko pere bido, ma do tîya peymanê rotişê dûrî, formê malumatdayîşê verênî û polîtîkaya peyserdayîşî ke qanûnê Tirkîya wazeno vila bikerê. Heta ê wextî qet pere nêgêrîyeno.',
+      seller: 'Rotox',
+      registry: 'Qeyd',
+      address: 'Adres',
+      email: 'E-poste'
     }
   }
 }

@@ -14,6 +14,13 @@ const dict: PartialDict = {
       philosophy: '理念',
       culture: '文化',
       stickers: '贴纸',
+      shop: '小店',
+      clubs: '俱乐部',
+      parents: '给家长',
+      safety: '安全保障',
+      philanthropy: '公益支持',
+      privacy: '隐私',
+      terms: '条款',
       team: '成员',
       rules: '规则',
       conduct: '行为准则',
@@ -345,6 +352,49 @@ const dict: PartialDict = {
       video: {
         play: '播放 {title}'
       }
+    },
+    shop: {
+      products: {
+        pixelated: '像素风',
+        believeIt: '信不信由你',
+        frenz: '伙伴们',
+        fanta: '芬达，HHS 版',
+        minecraft: '我的世界，HHS 版',
+        pack: '贴纸套装'
+      },
+      priceSoon: '价格待定',
+      add: '加入购物车',
+      addNamed: '把 {name} 加入购物车',
+      inCart: '购物车中：{n}',
+      cart: {
+        title: '购物车',
+        empty: '这里还是空的。挑一张贴纸吧。',
+        count: '件数：{n}',
+        more: '再加一个 {name}',
+        less: '减少一个 {name}',
+        remove: '移除 {name}',
+        max: '每种最多 {n} 个。',
+        total: '合计',
+        totalLater: '合计金额会在开放付款时确定。',
+        clear: '清空购物车',
+        added: '已加入 {name}。购物车中共 {n} 件。',
+        changed: '{name}：购物车中 {n} 个。',
+        removed: '已移除 {name}。',
+        cleared: '购物车已清空。'
+      },
+      checkout: {
+        button: '结账',
+        sending: '正在结账...',
+        paymentsClosed:
+          '付款尚未开放。在那之前，你可以<meetup>在聚会上领取贴纸</meetup>，或者写信到 <mail>{email}</mail>，告诉我们购物车里有什么。',
+        notPriced: '其中有些商品还没有定价，所以暂时无法在线付款。写信到 {email}，我们会帮你安排。',
+        badCart: '无法读取购物车。请清空后重试。',
+        unknownItem: '购物车里有商品已经下架。请移除后重试。',
+        badQuantity: '每件商品可以订购 1 到 {max} 个。',
+        tooManyItems: '一个订单里的商品种类太多了。',
+        soldOut: '购物车里有商品已经售罄。请移除后重试。',
+        failed: '结账没有开始。请重试，或写信到 {email}。'
+      }
     }
   },
   common: {
@@ -562,7 +612,8 @@ const dict: PartialDict = {
       hostedBy: '主持',
       attend: '加入社区即可参加',
       addToCalendar: '添加到日历',
-      next: '看看下一班出发'
+      next: '看看下一班出发',
+      recording: { label: '播放录像', note: '会加载 YouTube 播放器' }
     },
     collection: {
       comingUp: '即将到来',
@@ -624,7 +675,9 @@ const dict: PartialDict = {
       lead: '成员们把做了什么、学到了什么写下来。知道就要分享。',
       newsletterTitle: '通讯',
       newsletterLead: '新文章、近期活动和新发布的东西，大约每月一次。',
-      rss: '或者用 <a>RSS</a> 关注。'
+      rss: '或者用 <a>RSS</a> 关注。',
+      all: '全部',
+      topics: '主题'
     },
     philosophy: {
       metaTitle: '理念',
@@ -818,8 +871,35 @@ const dict: PartialDict = {
         title: '成员',
         description: '运营 Happy Hacking Space 的志愿者们，以及所有和他们一起交付的人。'
       },
-      title: '成员',
-      lead: '{count} 位志愿者带领俱乐部、运营空间，让每周二的活动持续下去。指向一张脸，好好认识一下他们。',
+      title: '由黑客创造，为黑客服务。',
+      lead: '我们相信，每个人都能有力量去成为自己希望在身边看到的改变。{count} 位志愿者带领俱乐部、运营空间，让每周二的活动持续下去。',
+      photo: 'Happy Hacking Space 团队合影',
+      board: {
+        title: '理事会与顾问',
+        roles: { founder: '创始人兼首席黑客官', cofounder: '联合创始人兼忍者' },
+        seat: '你的名字',
+        seatRole: '理事会顾问',
+        seatAsk: '有兴趣担任顾问？<a>给我们写信。</a>'
+      },
+      units: {
+        hq: { title: '总部', lead: '负责{city}的空间：工具、俱乐部、车库和每周的聚会。' },
+        campus: { title: '校园分部', lead: '由学生在自己的大学里运营的俱乐部。' },
+        school: { title: '高中分部', lead: '面向想早点起步的高中生。' }
+      },
+      teams: {
+        openSource: { title: '开源', lead: '维护工具，审阅大家提交的内容。' },
+        academy: { title: '学院与俱乐部', lead: '读书、写作、语言和游戏俱乐部，以及让它们持续聚会的人。' },
+        garage: { title: '车库', lead: '硬件、焊接，以及需要工作台的一切。' },
+        career: { title: '职业发展', lead: '简历、面试和第一份工作。' },
+        interns: { title: '实习生', lead: '通过实际运营 HHS 的一部分来学习。' },
+        dicle: { title: 'HHS Dicle', lead: '迪杰莱大学。' },
+        sirnak: { title: 'HHS Şırnak', lead: '舍尔纳克大学。' },
+        highschool: { title: '负责人', lead: '' }
+      },
+      leadsSoon: '负责人即将公布。<a>了解俱乐部</a>',
+      community: { title: '社区', lead: '头衔可有可无。下面每个人都交付过东西。' },
+      more: '展开阅读',
+      less: '收起',
       shippers: {
         title: '所有在这里交付过代码的人',
         lead: '任何在我们的开源项目里有过提交的人。头衔可有可无，提交不可或缺。点一张脸，在橡树上点亮他们的叶子。',
@@ -950,6 +1030,488 @@ const dict: PartialDict = {
         title: '贴纸',
         body: '<a>查看所有贴纸</a>，然后在聚会上拿到实物。'
       }
+    }
+  },
+  clubs: {
+    meta: {
+      title: '俱乐部',
+      description: 'Happy Hacking Space 在迪杰莱大学和舍尔纳克大学的俱乐部，以及如何在你自己的大学或高中创办一个。'
+    },
+    title: '俱乐部',
+    lead: 'Happy Hacking Space 在两所大学设有俱乐部。学生们在自己的校园里聚会，自己办活动，遵守和{city}的空间一样的三条规则。',
+    startCta: '创办俱乐部',
+    // Labels in each club's file-like header.
+    labels: {
+      university: '大学',
+      city: '城市',
+      people: '成员',
+      events: '活动'
+    },
+    list: {
+      dicle: { university: '迪杰莱大学', city: '{city}' },
+      sirnak: { university: '舍尔纳克大学', city: '舍尔纳克' }
+    },
+    soon: {
+      title: '负责人即将公布',
+      body: '在这里读书，想帮忙运营？<a>给我们写信</a>。'
+    },
+    noEvents: '还没有活动。第一场会列在这里。',
+    highSchool: {
+      title: '高中也可以',
+      body: 'HHS 高中分部把同样的想法带进高中。高中可以像大学一样创办俱乐部。',
+      ledBy: '由 {name} 带领。'
+    },
+    start: {
+      title: '在你的学校创办俱乐部',
+      lead: '不收费，也没有申请表。你需要几个想动手做东西的人、一个房间和一个固定的时间。',
+      steps: {
+        friends: {
+          title: '找两三个朋友',
+          body: '同班同学、实验搭档、别的系的人。俱乐部从几个想一起学习的人开始。'
+        },
+        write: {
+          title: '给我们写信',
+          body: '告诉我们你的学校、你是谁、你想做什么：<a>{email}</a>。我们会和你一起商量。'
+        },
+        first: {
+          title: '举行第一次聚会',
+          body: '订一个房间，带上笔记本电脑，选一样东西来学或来做。规模小没关系。'
+        },
+        weekly: {
+          title: '每周坚持下去',
+          body: '每周同一天、同一时间。固定的聚会比盛大的聚会更重要：HHS Weekly 就是这样在每个周二进行的。'
+        }
+      }
+    },
+    rules: {
+      title: '同样的三条规则',
+      lead: '俱乐部是 Happy Hacking Space 的一部分，所以遵循和空间一样的规则。'
+    },
+    offer: {
+      title: '我们能提供什么',
+      items: {
+        firstEvent: '帮你策划和举办第一场活动。',
+        speakers: '来自社区的讲者，为你们做讲座。',
+        playbook: '哪些做法对我们有效，哪些没有。',
+        stickers: '<a>贴纸</a>。'
+      },
+      not: '我们不资助俱乐部，也不发放硬件。俱乐部靠它的成员运转。'
+    },
+    close: {
+      title: '下一个是你的学校？',
+      body: '写信到 <a>{email}</a>，告诉我们你的学校、你的城市，以及有谁参与。'
+    }
+  },
+  care: {
+    parents: {
+      meta: {
+        title: '给家长',
+        description: 'Happy Hacking Space 是什么，年轻人在这里做什么，要花多少钱（不花钱），以及如何联系运营它的人。'
+      },
+      title: '给家长',
+      lead: '你的孩子提到了一个黑客空间。这里说明它在 HHS 意味着什么，由谁运营，以及有任何问题时如何联系我们。',
+      what: {
+        // Small monospace label, lowercase by design
+        label: '这是什么',
+        title: '一个通过动手做来学习的地方',
+        // {identity} is the registered-name sentence from the footer
+        body: 'Happy Hacking Space 是{city}的一个社区，成员们喜欢拆开东西、做出新东西，并且互相教学。{identity}',
+        hacking: '在这里，hacking 指的是好奇心：弄清楚一样东西是怎么运作的，并做出属于自己的东西。它和闯入别人的系统毫无关系。'
+      },
+      do: {
+        label: '他们做什么',
+        title: '年轻人在这里做什么',
+        items: {
+          weekly: '参加每周的聚会，认识新朋友，做自己好奇的事。',
+          workshops: '在动手的工作坊里学习：Git、电子、3D 打印、编程等等。',
+          projects: '和别人一起做项目，并以开源形式发布。',
+          teach: '把学到的东西教给别人。讲解一样东西，是理解它的最好方法。',
+          clubs: '加入读书、游戏、运动、英语或算法竞赛俱乐部。'
+        }
+      },
+      facts: {
+        cost: {
+          label: '费用',
+          value: '免费',
+          body: '活动、聚会和工作坊都免费。参加不需要付钱，我们也不接受金钱捐赠。'
+        },
+        where: {
+          label: '地点',
+          value: '公开场所',
+          body: '聚会在公共咖啡馆和我们位于{city}的空间举行。有些活动在线上。每个<events>活动页面</events>都写明了确切的地点和时间。'
+        },
+        who: {
+          label: '对象',
+          value: '任何好奇的人',
+          body: '不需要任何经验。有面向青少年的高中分部，也有面向大学生的<clubs>大学俱乐部</clubs>。'
+        }
+      },
+      people: {
+        label: '谁在运营',
+        title: '是志愿者，不是雇员',
+        body: 'HHS 由社区里的志愿者运营。你可以在<team>成员页面</team>上看到他们是谁，也可以在任何一场活动中和他们交谈。'
+      },
+      safety: {
+        label: '安全',
+        title: '基本原则',
+        rules: '每个人都遵守同样的三条规则：',
+        conduct: '<conduct>行为准则</conduct>适用于每一场活动和我们的所有线上空间。',
+        more: '我们如何保障活动和线上的安全，以及如何报告问题：<safety>安全保障</safety>。'
+      },
+      contact: {
+        title: '和我们聊聊',
+        body: '有任何问题请写信到 <a>{email}</a>，或者带孩子来参加一场活动，认识那里的人。'
+      },
+      faq: {
+        title: '常见问题',
+        items: {
+          cost: {
+            q: '需要花钱吗？',
+            a: '不需要。每场活动都免费，没有人会被要求付钱。我们不接受金钱捐赠。'
+          },
+          experience: {
+            q: '我的孩子需要会编程吗？',
+            a: '不需要。欢迎初学者，大多数人开始时什么都不会。有好奇心就够了。'
+          },
+          come: {
+            q: '我可以一起来吗？',
+            a: '可以。活动是开放的，一起来是亲眼看看这个地方的好办法。'
+          },
+          where: {
+            q: '活动在哪里、什么时候举行？',
+            a: '每周的聚会是最容易的开始。每个活动页面都写明确切的地点和时间；有些活动在线上。'
+          },
+          photos: {
+            q: '活动中会拍照吗？',
+            a: '会，有些照片会出现在本网站上。任何人都可以写信到 {email}，要求不被拍进照片，或要求删除某张照片。'
+          },
+          other: {
+            q: '我的问题不在这里。',
+            a: '写信到 {email}。团队里会有人读到并回复。'
+          }
+        }
+      }
+    },
+    safety: {
+      meta: {
+        title: '安全保障',
+        description: 'Happy Hacking Space 如何保障活动和线上空间的安全，以及如何报告问题。'
+      },
+      title: '安全保障',
+      lead: '每个人在 HHS 都应该感到安全，无论是线下还是线上。这里说明我们的期望，以及出了问题时该怎么做。',
+      report: {
+        label: '报告问题',
+        body: '写信到 <a>{email}</a>，或在活动现场告诉组织者。你不需要证据，也不需要确定。'
+      },
+      principles: {
+        label: '原则',
+        title: '我们的期望',
+        rules: '三条规则处处适用：',
+        conduct: '我们的<conduct>行为准则</conduct>写明了哪些行为不可接受。它适用于每一场活动和每一个线上空间。'
+      },
+      events: {
+        label: '活动现场',
+        title: '线下',
+        items: {
+          public: '聚会在公共场所举行：咖啡馆和我们位于{city}的空间。每个活动页面都写明确切的地点和时间。',
+          open: '活动是开放的。欢迎家长、朋友和第一次来的人来看看。',
+          organizers: '如果感觉有什么不对，马上告诉组织者。',
+          leave: '你随时可以走开或离开。没有人必须待在自己不喜欢的情境里。'
+        }
+      },
+      online: {
+        label: '线上',
+        title: '在我们的线上空间',
+        body: '社区在 <whatsapp>WhatsApp</whatsapp> 和 <discord>Discord</discord> 上交流。行为准则在那里和在现场一样适用。',
+        items: {
+          personal: '谨慎对待个人信息：你的住址、电话号码或学校。只分享你愿意分享的。',
+          dm: '如果有人私信你，让你感到不舒服，你可以不再回复，并告诉我们。',
+          report: '报告线上的问题也是一样：写信给我们，可以的话附上截图。'
+        }
+      },
+      photos: {
+        label: '照片与隐私',
+        title: '照片',
+        body: '我们会在活动中拍照，有些照片会出现在本网站上。如果你不想出现在照片里，告诉拍照的人。如需删除某张照片，请写信到 <a>{email}</a>。详见<privacy>隐私政策</privacy>。'
+      },
+      after: {
+        label: '报告之后',
+        title: '接下来会怎样',
+        items: {
+          read: '我们会阅读每一份报告。',
+          decide: '运营空间的人会依据行为准则决定如何处理，从一次谈话到请某人离开。',
+          ask: '如果你想知道报告的处理结果，可以问我们。'
+        }
+      },
+      software: '在我们的某个项目里发现了漏洞？那是另一回事：请看<security>安全政策</security>。',
+      contacts: {
+        label: '联系方式',
+        email: '电子邮件',
+        event: '在活动现场',
+        eventBody: '任何一位组织者',
+        online: '线上',
+        onlineBody: '私信组织者，或给我们发邮件'
+      }
+    }
+  },
+  legal: {
+    shared: {
+      updated: '最后更新于 {date}',
+      contents: '本页内容',
+      note: {
+        title: '通俗说明',
+        body: '这是一份通俗易懂的版本。依据土耳其法律具有约束力的版本将随后发布。有疑问？请写信到 <mail>{email}</mail>。'
+      }
+    },
+    privacy: {
+      meta: {
+        title: '隐私',
+        description: 'Happy Hacking Space 网站如何处理你的数据，以及你依据土耳其数据保护法（KVKK）享有的权利。'
+      },
+      title: '隐私',
+      lead: '浏览整个网站都不需要账户，我们也不追踪任何人。下面准确列出网站确实会处理的内容。',
+      sections: {
+        controller: {
+          title: '我们是谁',
+          p1: '{publicName} 是 {legalName} 的对外名称，这是一家在土耳其注册的非营利协会（{registry}）。依据土耳其《个人数据保护法》（KVKK，第 6698 号法律），该协会是本网站的数据控制者。',
+          p2: '地址：{address}。电子邮件：<mail>{email}</mail>。'
+        },
+        collect: {
+          title: '我们收集什么，以及为什么',
+          p1: '浏览本网站不需要你提供任何信息。以下是网站处理的全部内容：',
+          list: {
+            newsletter:
+              '<b>通讯。</b>如果你订阅，我们会把你填写的姓名和电子邮件地址发送给 Loops（为我们发送通讯的服务），并标记为网站订阅。我们只用它们给你发送通讯。对于 Gmail 地址，我们会先去掉其中的点和“+”标签，以免同一个收件箱多次订阅。这以你的同意为依据，你可以随时撤回。',
+            spam: '<b>防垃圾信息。</b>提交订阅表单时，我们的服务器会在内存中保留你的 IP 地址约十分钟，以限制同一地址在这段时间内最多订阅三次。它不会被写入磁盘，也不会被共享。表单还有一个隐藏字段，并记录表单打开了多久，用来识别机器人；这两者都不会被存储。',
+            logs: '<b>请求日志。</b>你打开的每个页面都会经过我们的托管服务商，其服务器会记录技术细节，例如你的 IP 地址、请求的地址、时间和你的浏览器。这些信息用于运行和保护网站。你在网站上输入的搜索内容和其他请求一样发送到我们自己的服务器；我们不会存储它们。',
+            language:
+              '<b>语言。</b>你的浏览器会告诉每个网站你偏好哪些语言。你第一次访问时，我们据此用你的语言显示网站，并且不会存储这一信息。',
+            email: '<b>来信。</b>如果你写信给我们，我们会收到你发送的内容，并用它来回复你。',
+            people:
+              '<b>网站上的人。</b>成员页面展示团队成员的姓名和照片，活动页面可能展示我们活动中的照片，动态信息流展示为我们项目做出贡献的人的公开 GitHub 用户名。如果你出现在某处并希望修改或删除，请写信给我们。'
+          }
+        },
+        storage: {
+          title: 'Cookie 与浏览器存储',
+          p1: '本网站设置一个 cookie 和一个浏览器存储项。两者都只是为了让网站正常运作，都不会追踪你。',
+          list: {
+            lang: '<code>hhs-lang</code>（cookie）：仅在你通过语言选择器选择语言时设置，让网站记住你的选择。它保存一个语言代码，一年后过期。',
+            ctf: '<code>hhs-ctf</code>（本地存储）：如果你玩隐藏的夺旗游戏，它会记住你找到了哪些旗子。它永远不会离开你的浏览器。'
+          }
+        },
+        never: {
+          title: '我们不做的事',
+          list: {
+            tracking: '没有分析工具、追踪像素或广告脚本。',
+            ads: '没有广告，也不会把你的数据出售或出租给任何人。',
+            profiling: '不做用户画像，也不对你做任何自动化决策。',
+            fonts: '不使用外部字体或脚本服务：字体由本网站提供。'
+          }
+        },
+        thirdParties: {
+          title: '第三方',
+          p1: '少数功能涉及其他服务。每当你的浏览器从其他服务加载内容时，该服务会看到你的 IP 地址和浏览器信息，并依据它自己的隐私政策处理。',
+          list: {
+            loops:
+              '<b>Loops</b> 存储通讯订阅者并发送通讯。它位于土耳其境外，因此订阅会把你的姓名和电子邮件地址传输到境外。',
+            hosting: '<b>我们的托管服务商</b>提供网站服务，并保存上文所述的请求日志。',
+            youtube:
+              '<b>YouTube。</b>直播页面和活动页面上的录像只有在你按下播放后，才会以 YouTube 的增强隐私模式（youtube-nocookie.com）加载播放器。在那之前，缩略图通过我们自己的服务器提供，你的浏览器不会联系 YouTube。',
+            kick: '<b>Kick。</b>直播播放器只有在你按下播放后才会加载。',
+            github:
+              '<b>GitHub。</b>我们展示的所有来自 GitHub 的内容（包括头像）都由我们的服务器获取，所以你浏览本网站时，你的浏览器不会联系 GitHub。',
+            links: '<b>链接</b>指向其他网站，例如 GitHub、WhatsApp 或社交网络，只有在你点击时才会让你连接到它们。'
+          }
+        },
+        retention: {
+          title: '我们保存多久',
+          list: {
+            newsletter: '<b>通讯：</b>直到你退订为止，可以通过任何一期通讯中的链接或写信给我们退订。之后我们会把你从名单中删除。',
+            spam: '<b>用于防垃圾信息的 IP 地址：</b>约十分钟，仅保存在内存中。',
+            logs: '<b>请求日志：</b>保存期限以我们的托管服务商的保存期限为准。',
+            storage: '<b>Cookie 和本地存储：</b>保存在你自己的浏览器中，直到过期或被你清除。'
+          }
+        },
+        rights: {
+          title: '你的权利',
+          p1: 'KVKK 第 11 条赋予你以下权利：',
+          list: {
+            learn: '了解我们是否处理与你有关的个人数据；',
+            info: '如果处理，要求获得相关信息；',
+            purpose: '了解处理的目的，以及数据是否按该目的使用；',
+            recipients: '知悉数据被传输给哪些境内或境外的第三方；',
+            correct: '在数据不完整或有误时要求更正；',
+            erase: '在第 7 条规定的条件下要求删除或销毁数据；',
+            notify: '要求将上述更正和删除通知接收过数据的第三方；',
+            object: '对完全基于自动化分析而产生的、对你不利的结果提出异议；',
+            compensation: '因数据被非法处理而遭受损害时，要求赔偿。'
+          },
+          p2: '如需行使上述任何权利，请写信到 <mail>{email}</mail>，或寄信到上述地址。请说明你是谁以及你的请求内容。KVKK 要求我们在 30 天内答复，原则上免费。',
+          p3: '如果你对我们的答复不满意，可以向个人数据保护委员会（Kişisel Verileri Koruma Kurulu）投诉。'
+        },
+        children: {
+          title: '儿童',
+          p1: '我们的活动既向成年人开放，也向青少年开放。网站本身不会从任何人（无论年龄大小）那里收集任何信息，除非他们订阅通讯。如果你是家长或监护人，并认为你的孩子未经你同意订阅了通讯，请写信给我们，我们会删除该地址。'
+        },
+        changes: {
+          title: '变更',
+          p1: '当网站处理数据的方式发生变化时，我们会更新本页及顶部的日期。'
+        }
+      }
+    },
+    terms: {
+      meta: {
+        title: '条款',
+        description: '使用 Happy Hacking Space 网站的条款：内容、许可证、活动、小店和责任。'
+      },
+      title: '条款',
+      lead: '使用本网站的规则，简短，用平实的语言写成。',
+      sections: {
+        operator: {
+          title: '谁在运营本网站',
+          p1: '本网站由 {legalName} 运营，这是一家在土耳其注册的非营利协会（{registry}），对外名称为 {publicName}。',
+          p2: '地址：{address}。电子邮件：<mail>{email}</mail>。'
+        },
+        use: {
+          title: '使用本网站',
+          p1: '本网站免费使用，无需账户。欢迎阅读、分享链接，以及使用它的订阅源、日历和机器可读接口。',
+          p2: '请不要攻击本网站、使其过载，或利用它从事违法行为。如果你发现安全问题，请按照我们的<security>安全政策</security>报告。'
+        },
+        content: {
+          title: '内容与许可证',
+          list: {
+            projects: '<b>项目</b>都是开源的，各自采用其代码仓库中的许可证。',
+            site: '<b>网站文字和照片</b>归 {publicName} 所有，另有说明的除外。',
+            brand: '<b>我们的名称和标志：</b>见<brand>品牌页面</brand>，那里也说明了如何使用。'
+          }
+        },
+        events: {
+          title: '活动与行为准则',
+          p1: '参加我们的活动，无论线上还是线下，都意味着遵守我们的<conduct>行为准则</conduct>。其中也说明了如何报告问题。'
+        },
+        shop: {
+          title: '小店',
+          p1: '小店正在筹备中。开放付款时，销售条款会先在那里公布，之后才能购买任何东西。'
+        },
+        warranty: {
+          title: '不提供担保',
+          p1: '我们尽力保证网站准确并正常运行，但按现状提供。活动时间、门的状态、实时数据和其他信息可能有误或过时。我们的软件按其自身许可证中的担保条款提供。'
+        },
+        liability: {
+          title: '责任',
+          p1: '在法律允许的范围内，{publicName} 不对因使用或依赖本网站而产生的损害承担责任。这不限制法律不允许限制的任何责任。'
+        },
+        law: {
+          title: '适用法律',
+          p1: '本条款受土耳其共和国法律管辖。'
+        },
+        changes: {
+          title: '变更',
+          p1: '我们可能会更新本条款。更新时，我们会修改本页及顶部的日期。'
+        },
+        contact: {
+          title: '联系',
+          p1: '对本条款有疑问？请写信到 <mail>{email}</mail>。'
+        }
+      }
+    }
+  },
+  give: {
+    meta: {
+      title: '公益支持',
+      description: '面向企业、基金会和机构：如何通过场地、硬件、活动和人员支持 Happy Hacking Space。'
+    },
+    title: '公益支持',
+    lead: '面向希望{city}有更多人用计算机创造东西的企业、基金会和机构。',
+    noMoney: {
+      label: '首先',
+      title: '我们不接受金钱捐赠。',
+      body: '不接受转账，不接受刷卡，也不接受现金。我们希望得到的是实物支持：一个房间、一台笔记本电脑、一笔由你直接支付的餐饮账单、你的工程师的一个晚上。这让账目保持简单，也让每一份支持都清晰可见。'
+    },
+    impact: {
+      title: '已经有的成果',
+      lead: '数据来自活动档案和公开的 GitHub 组织，不是手写的。',
+      since: '自 {date} 起',
+      events: { label: '活动', body: '举办过的聚会、工作坊、黑客松和 AMA，每一场都在公开档案里。' },
+      merges: { label: '合并的拉取请求', body: '由人（不含机器人）提交、被我们的开源代码接受的改动。' },
+      repos: { label: '公开仓库', body: '社区做的一切都是公开的。' },
+      projects: { label: '工具', body: '社区开发和维护的精选开源工具。' },
+      contributors: { label: '贡献者', body: '在公开仓库中至少有一次提交的人。' },
+      volunteers: { label: '志愿者', body: '如今运营这个空间的人。他们都没有报酬。' },
+      clubs: { label: '大学俱乐部', body: '在迪杰莱大学和舍尔纳克大学，另有一个高中分部。' }
+    },
+    ask: {
+      title: '我们需要什么',
+      lead: '以下每一项都会直接变成这里的人能用上的东西。告诉我们你能提供什么，我们会告诉你它适合用在哪里。',
+      items: {
+        host: { title: '提供场地', body: '一个晚上或一个周末的房间、礼堂或实验室。有没有场地，决定了一场活动能不能办起来。' },
+        hardware: { title: '硬件', body: '给没有电脑的人用的笔记本、开发板、打印机、零件。无论是借出还是赠送，它都会一直有人用。' },
+        events: { title: '赞助一场活动', body: '黑客松或工作坊的餐食、茶点、奖品或场地费用，由你直接支付给供应商。' },
+        people: { title: '讲者与导师', body: '一位工程师来做讲座、带工作坊，或在黑客松上评审项目。' },
+        partner: { title: '合作与实物资助', body: '机构项目、云服务额度、软件许可证，或与大学或企业的长期合作安排。' }
+      }
+    },
+    where: {
+      title: '支持用在哪里',
+      body: '用在向任何走进来的人开放的活动上，也用在会交到原本得不到它的人手里的硬件上。我们不给出一场活动的运营成本：差异太大，给不出一个诚实的数字。问我们，我们会告诉你某一场具体活动需要什么。'
+    },
+    thanks: {
+      title: '我们如何致谢',
+      body: '如果你愿意，你的名字会出现在你促成的那场活动的页面上。这是我们的承诺，我们说到做到。'
+    },
+    transparency: {
+      title: '你在和谁打交道',
+      // {identity} is the registered-name sentence from the footer
+      body: '{identity}注册地址和详细信息见<a>法律信息页面</a>。',
+      open: '我们的代码、活动档案和运营空间的人都是公开的。'
+    },
+    contact: {
+      title: '从一封邮件开始',
+      body: '写下你的想法。团队里会有一个真人回复你。',
+      individuals: '以个人身份支持？<a>看看怎么做</a>。'
+    },
+    supportLink: '代表企业或机构？<a>请阅读我们的公益支持页面</a>。'
+  },
+  shop: {
+    meta: {
+      title: '小店',
+      description: 'Happy Hacking Space 贴纸。付款尚未开放：可以在{city}的聚会上领取，或写信给我们。'
+    },
+    title: '小店',
+    lead: '来自{city}的贴纸，贴在你的笔记本电脑上。现在就可以装满购物车；付款稍后开放。',
+    status: {
+      closed: '付款：尚未开放',
+      open: '付款：已开放'
+    },
+    products: {
+      pixelated: '像素，就是我们喜欢的样子。',
+      believeIt: '献给演示前的那一夜。',
+      frenz: '献给和你一起 hack 的人。',
+      fanta: '熟悉的罐子，换上我们的颜色。',
+      minecraft: '方方正正，就像最棒的建筑。',
+      pack: '五张贴纸，一套装齐。'
+    },
+    meanwhile: {
+      label: '付款开放之前',
+      title: '现在就拿到',
+      meetup: {
+        title: '在聚会上',
+        body: '每次聚会的桌上都有贴纸。过来拿几张吧。',
+        link: '近期活动'
+      },
+      mail: {
+        title: '通过邮件',
+        body: '写信到 <mail>{email}</mail>，告诉我们你想要什么、你在哪里。我们会告诉你怎么拿到。'
+      }
+    },
+    legal: {
+      label: '结账开放之前',
+      title: '先把手续办好',
+      body: '在任何人付款之前，我们会在这里公布土耳其法律要求的远程销售合同、预先信息表和退货政策。在那之前不会收取任何费用。',
+      seller: '卖方',
+      registry: '注册信息',
+      address: '地址',
+      email: '电子邮件'
     }
   }
 }

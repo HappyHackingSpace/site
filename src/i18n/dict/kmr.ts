@@ -29,7 +29,14 @@ const dict: PartialDict = {
       closeMenu: 'Menûyê bigire',
       openTerminal: '$ termînalê veke',
       language: 'Ziman',
-      groups: { happen: 'diqewime', make: 'çêdikin', belong: 'aîdbûn', org: 'rêxistin' }
+      groups: { happen: 'diqewime', make: 'çêdikin', belong: 'aîdbûn', org: 'rêxistin' },
+      shop: 'Firoşgeh',
+      clubs: 'Klûb',
+      parents: 'Ji bo dêûbavan',
+      safety: 'Parastin',
+      philanthropy: 'Xêrxwazî',
+      privacy: 'Nepenî',
+      terms: 'Merc'
     },
     terminal: {
       label: 'Termînal',
@@ -345,6 +352,48 @@ const dict: PartialDict = {
       video: {
         play: '{title} bilîze'
       }
+    },
+    shop: {
+      products: {
+        pixelated: 'Pixelated',
+        believeIt: 'Believe it',
+        frenz: 'Frenz',
+        fanta: 'Fanta, çapa HHSê',
+        minecraft: 'Minecraft, çapa HHSê',
+        pack: 'Pakêta stîkeran'
+      },
+      priceSoon: 'biha di nêzîk de',
+      add: 'Têxe selikê',
+      addNamed: '{name} têxe selikê',
+      inCart: 'di selikê de: {n}',
+      cart: {
+        title: 'selik',
+        empty: 'Hîn tiştek li vir tune. Stîkerekê hilbijêre.',
+        count: 'tişt: {n}',
+        more: '{name} yekî din',
+        less: '{name} yekî kêmtir',
+        remove: '{name} rake',
+        max: 'Ji her yekê herî zêde {n}.',
+        total: 'giştî',
+        totalLater: 'Dema ku pere dayîn vebe, giştî tê diyarkirin.',
+        clear: 'Selikê vala bike',
+        added: '{name} hat zêdekirin. Tiştên di selikê de: {n}.',
+        changed: '{name}: {n} di selikê de.',
+        removed: '{name} hat rakirin.',
+        cleared: 'Selik vala ye.'
+      },
+      checkout: {
+        button: 'Kirînê temam bike',
+        sending: 'Kirîn tê temamkirin...',
+        paymentsClosed: 'Pere dayîn hîn venebûye. Heta ku vebe, <meetup>stîkerên xwe li hevdîtinekê bistîne</meetup> an ji <mail>{email}</mail> re binivîse ka çi di selika te de ye.',
+        notPriced: 'Hin ji van hîn bihayê wan tune, loma li ser înternetê nayên kirîn. Ji {email} re binivîse û em ê çareser bikin.',
+        badCart: 'Selik nehat xwendin. Vala bike û dîsa biceribîne.',
+        unknownItem: 'Tiştek di selikê de êdî di firoşgehê de tune. Rake û dîsa biceribîne.',
+        badQuantity: 'Her tişt dikare ji 1 heta {max} caran bê sipartin.',
+        tooManyItems: 'Ji bo siparîşekê ev gelek rêz in.',
+        soldOut: 'Tiştek di selikê de qediya. Rake û dîsa biceribîne.',
+        failed: 'Kirîn dest pê nekir. Dîsa biceribîne, an ji {email} re binivîse.'
+      }
     }
   },
   common: {
@@ -562,7 +611,11 @@ const dict: PartialDict = {
       hostedBy: 'mêvandar',
       attend: 'Ji bo beşdarbûnê tevlî civakê bibe',
       addToCalendar: 'Li salnameyê zêde bike',
-      next: 'Binêre ka ya bê çi ye'
+      next: 'Binêre ka ya bê çi ye',
+      recording: {
+        label: 'Tomarê bilîze',
+        note: 'lîstikvana YouTubeê bar dike'
+      }
     },
     collection: {
       comingUp: 'Yên bê',
@@ -624,7 +677,9 @@ const dict: PartialDict = {
       lead: 'Endam tiştên ku çêkirin û hîn bûn dinivîsin. Zanîn deyn e.',
       newsletterTitle: 'Bulten',
       newsletterLead: 'Nivîsên nû, çalakiyên bê û tiştên ku derketin, nêzî mehê carekê.',
-      rss: 'An jî bi <a>RSS</a> bişopîne.'
+      rss: 'An jî bi <a>RSS</a> bişopîne.',
+      all: 'Hemû',
+      topics: 'Mijar'
     },
     philosophy: {
       metaTitle: 'Felsefe',
@@ -818,8 +873,8 @@ const dict: PartialDict = {
         title: 'Mirov',
         description: 'Dilxwazên ku Happy Hacking Space birêve dibin, û her kesê ku bi wan re tiştan derdixe.'
       },
-      title: 'Mirov',
-      lead: '{count} dilxwaz klûban birêve dibin, cih dimeşînin û Sêşeman didomînin. Nîşanî rûyekî bide da ku wan baş nas bikî.',
+      title: 'Ji aliyê hackeran ve, ji bo hackeran.',
+      lead: 'Em bawer dikin bi dinyayeke ku her kes tê de xwedî hêz e ku bibe ew guherîna ku dixwaze li dora xwe bibîne. {count} dilxwaz klûban birêve dibin, cih dimeşînin û Sêşeman didomînin.',
       shippers: {
         title: 'Her kesê ku li vir kod derxistiye',
         lead: 'Her kesê ku di yek ji projeyên me yên çavkaniya vekirî de commiteke wî heye. Sernav ne şert in; commit şert in. Rûyekî hilbijêre da ku pelên wî di dara berûyê de geş bibin.',
@@ -830,7 +885,73 @@ const dict: PartialDict = {
         title: 'Spas',
         lead: 'Wan beşek ji tiştê ku li vir heye çêkir, paşê radestî yên din kir.'
       },
-      outro: 'Li vir kes nehat tayînkirin. Her yekî ji wan dît ku tiştek divê bê kirin, û kir. Ev qayde #2 e, û lîste vekirî ye.'
+      outro: 'Li vir kes nehat tayînkirin. Her yekî ji wan dît ku tiştek divê bê kirin, û kir. Ev qayde #2 e, û lîste vekirî ye.',
+      photo: 'Tîma Happy Hacking Space bi hev re',
+      board: {
+        title: 'Desteya rêveberiyê û şêwirmend',
+        roles: {
+          founder: 'Damezrîner û Serokê Hackkirinê',
+          cofounder: 'Hevdamezrîner û Ninja'
+        },
+        seat: 'Navê te li vir',
+        seatRole: 'Şêwirmendê desteyê',
+        seatAsk: 'Dixwazî şêwirmendiyê bikî? <a>Ji me re binivîse.</a>'
+      },
+      units: {
+        hq: {
+          title: 'Navend',
+          lead: 'Cihê li {city} dimeşîne: amûr, klûb, garaj û hevdîtinên heftane.'
+        },
+        campus: {
+          title: 'Beşa Kampusê',
+          lead: 'Klûbên ku xwendekar li zanîngehên xwe birêve dibin.'
+        },
+        school: {
+          title: 'Beşa Lîseyê',
+          lead: 'Ji bo xwendekarên lîseyê yên ku dixwazin zû dest pê bikin.'
+        }
+      },
+      teams: {
+        openSource: {
+          title: 'Çavkaniya vekirî',
+          lead: 'Amûran diparêze û tiştên ku mirov dişînin dinirxîne.'
+        },
+        academy: {
+          title: 'Akademî û klûb',
+          lead: 'Klûbên pirtûk, nivîsandin, ziman û lîstikan, û kesên ku wan didomînin.'
+        },
+        garage: {
+          title: 'Garaj',
+          lead: 'Hardware, lêhimkirin û tiştên ku maseya kar dixwazin.'
+        },
+        career: {
+          title: 'Kariyer',
+          lead: 'CV, hevpeyvînên karî û karên pêşîn.'
+        },
+        interns: {
+          title: 'Stajyer',
+          lead: 'Bi birêvebirina beşên rastîn ên HHSê hîn dibin.'
+        },
+        dicle: {
+          title: 'HHS Dicle',
+          lead: 'Zanîngeha Dîcleyê.'
+        },
+        sirnak: {
+          title: 'HHS Şırnak',
+          lead: 'Zanîngeha Şirnexê.'
+        },
+        highschool: {
+          title: 'Berpirsiyar',
+          lead: ''
+        }
+      },
+      leadsSoon: 'Berpirsiyar di nêzîk de tên ragihandin. <a>Derbarê klûban de</a>',
+      community: {
+        title: 'Civak',
+        lead: 'Sernav ne şert in. Her kesê li jêr tiştek derxistiye.'
+      },
+      more: 'Zêdetir bixwîne',
+      less: 'Kêmtir nîşan bide'
     },
     support: {
       meta: {
@@ -950,6 +1071,520 @@ const dict: PartialDict = {
         title: 'Stîker',
         body: '<a>Hemû stîkeran bibîne</a>, paşê yên rastîn li hevdîtinekê bistîne.'
       }
+    }
+  },
+  clubs: {
+    meta: {
+      title: 'Klûb',
+      description: 'Klûbên Happy Hacking Space li Zanîngeha Dîcleyê û Zanîngeha Şirnexê, û meriv çawa li zanîngeh an lîseya xwe yekê ava dike.'
+    },
+    title: 'Klûb',
+    lead: 'Happy Hacking Space li du zanîngehan klûbên xwe hene. Xwendekar li kampusa xwe hev dibînin, çalakiyên xwe li dar dixin û heman sê qaydeyên cihê li {city} diparêzin.',
+    startCta: 'Klûbekê ava bike',
+    labels: {
+      university: 'zanîngeh',
+      city: 'bajar',
+      people: 'mirov',
+      events: 'çalakî'
+    },
+    list: {
+      dicle: {
+        university: 'Zanîngeha Dîcleyê',
+        city: '{city}'
+      },
+      sirnak: {
+        university: 'Zanîngeha Şirnexê',
+        city: 'Şirnex'
+      }
+    },
+    soon: {
+      title: 'Berpirsiyar di nêzîk de tên ragihandin',
+      body: 'Li vir dixwînî û dixwazî alîkariya birêvebirinê bikî? <a>Ji me re binivîse</a>.'
+    },
+    noEvents: 'Hîn çalakî tune. Ya pêşîn dê li vir bê nîşandan.',
+    highSchool: {
+      title: 'Lîse jî',
+      body: 'Beşa Lîseyê ya HHSê heman ramanê dibe lîseyan. Lîseyek dikare bi heman awayê zanîngehekê klûbekê ava bike.',
+      ledBy: 'Bi berpirsiyariya {name}.'
+    },
+    start: {
+      title: 'Li dibistana xwe klûbekê ava bike',
+      lead: 'Ne heq heye, ne jî forma serlêdanê. Çend kesên ku dixwazin tiştan çêbikin, odeyek û demeke birêkûpêk bes e.',
+      steps: {
+        friends: {
+          title: 'Du-sê hevalan bibîne',
+          body: 'Hevpolek, hevalê laboratuvarê, kesek ji beşeke din. Klûb bi çend kesên ku dixwazin bi hev re hîn bibin dest pê dike.'
+        },
+        write: {
+          title: 'Ji me re binivîse',
+          body: 'Ji me re bibêje dibistana te kîjan e, tu kî yî û dixwazî çi bikî: <a>{email}</a>. Em ê bi te re li ser biaxivin.'
+        },
+        first: {
+          title: 'Hevdîtina pêşîn li dar bixe',
+          body: 'Odeyekê veqetîne, laptopan bîne, tiştekî ji bo hînbûn an çêkirinê hilbijêre. Biçûk jî baş e.'
+        },
+        weekly: {
+          title: 'Her hefte bidomîne',
+          body: 'Heman roj, heman saet, her hefte. Hevdîtineke birêkûpêk ji ya mezin girîngtir e: HHS Weekly jî her Sêşemê wisa dimeşe.'
+        }
+      }
+    },
+    rules: {
+      title: 'Heman sê qayde',
+      lead: 'Klûb beşek ji Happy Hacking Space e, loma li ser heman qaydeyên cih dimeşe.'
+    },
+    offer: {
+      title: 'Em çi tînin',
+      items: {
+        firstEvent: 'Alîkarî di plankirin û lidarxistina çalakiya te ya pêşîn de.',
+        speakers: 'Axaftvan ji civakê ji bo axaftinan.',
+        playbook: 'Tiştên ku ji me re bi kêr hatin, û yên ku nehatin.',
+        stickers: '<a>Stîker</a>.'
+      },
+      not: 'Em fona klûban nadin û hardware belav nakin. Klûb bi endamên xwe dimeşe.'
+    },
+    close: {
+      title: 'Dora dibistana te ye?',
+      body: 'Ji <a>{email}</a> re binivîse: dibistana te, bajarê te û kî tevlî ye.'
+    }
+  },
+  care: {
+    parents: {
+      meta: {
+        title: 'Ji bo dêûbavan',
+        description: 'Happy Hacking Space çi ye, ciwan li wir çi dikin, bihayê wê çi ye (tiştek) û meriv çawa digihîje kesên ku wê birêve dibin.'
+      },
+      title: 'Ji bo dêûbavan',
+      lead: 'Zarokê te behsa hackerspaceekê kir. Li vir e ka ev li HHSê tê çi wateyê, kî wê birêve dibe, û tu çawa dikarî bi her pirsê bigihîjî me.',
+      what: {
+        label: 'çi ye',
+        title: 'Cihek ji bo hînbûnê bi çêkirina tiştan',
+        body: 'Happy Hacking Space civakeke mirovan e li {city} ku hez dikin tiştan ji hev vekin, yên nû çêbikin û hînî hev bikin. {identity}',
+        hacking: 'Li vir, hackkirin tê wateya meraqê: fêrbûna ka tiştek çawa dixebite û çêkirina tiştekî ji xwe. Têkiliya wê bi ketina nav sîstemên kesên din re tune.'
+      },
+      do: {
+        label: 'çi dikin',
+        title: 'Ciwan li vir çi dikin',
+        items: {
+          weekly: 'Tên hevdîtina heftane, mirovan nas dikin û li ser her tiştê ku meraq dikin dixebitin.',
+          workshops: 'Di kargehên pratîk de hîn dibin: Git, elektronîk, çapkirina 3D, bernamenûsî û hwd.',
+          projects: 'Bi kesên din re projeyan çêdikin û wan wekî çavkaniya vekirî belav dikin.',
+          teach: 'Tiştên ku hîn bûne hînî kesên din dikin. Ravekirina tiştekî riya herî baş a fêmkirina wê ye.',
+          clubs: 'Tevlî klûbeke pirtûk, lîstik, werziş, îngilîzî an bernamenûsiya pêşbaziyê dibin.'
+        }
+      },
+      facts: {
+        cost: {
+          label: 'biha',
+          value: 'Belaş',
+          body: 'Çalakî, hevdîtin û kargeh belaş in. Kes ji bo beşdarbûnê pere nade, û em bexşînên diravî qebûl nakin.'
+        },
+        where: {
+          label: 'li ku',
+          value: 'Li cihên giştî',
+          body: 'Hevdîtin li qehwexaneyên giştî û li cihê me yê li {city} çêdibin. Hin çalakî li ser înternetê ne. Her <events>rûpela çalakiyê</events> cih û dema rast dide.'
+        },
+        who: {
+          label: 'kî',
+          value: 'Her kesê meraqdar',
+          body: 'Tecrûbe ne lazim e. Ji bo ciwanan Beşa Lîseyê heye, û ji bo xwendekaran <clubs>klûbên zanîngehê</clubs>.'
+        }
+      },
+      people: {
+        label: 'kî birêve dibe',
+        title: 'Dilxwaz, ne karmend',
+        body: 'HHS ji aliyê dilxwazên civakê ve tê birêvebirin. Tu dikarî li <team>rûpela tîmê</team> bibînî ka ew kî ne, û li çalakiyekê bi her yekî ji wan re biaxivî.'
+      },
+      safety: {
+        label: 'parastin',
+        title: 'Bingeh',
+        rules: 'Her kes heman sê qaydeyan dişopîne:',
+        conduct: '<conduct>Rêziknameya tevgerê</conduct> li her çalakiyê û di cihên me yên li ser înternetê de derbasdar e.',
+        more: 'Em parastinê li çalakiyan û li ser înternetê çawa birêve dibin, û meriv çawa pirsgirêkekê ragihîne: <safety>Parastin</safety>.'
+      },
+      contact: {
+        title: 'Bi me re biaxive',
+        body: 'Ji bo her pirsê ji <a>{email}</a> re binivîse, an bi zarokê xwe re were çalakiyekê û mirovên li wir nas bike.'
+      },
+      faq: {
+        title: 'Pirs',
+        items: {
+          cost: {
+            q: 'Pere dixwaze?',
+            a: 'Na. Her çalakî belaş e û ji kesî pere nayê xwestin. Em bexşînên diravî qebûl nakin.'
+          },
+          experience: {
+            q: 'Ma divê zarokê min kodkirinê bizane?',
+            a: 'Na. Destpêker bi xêr hatin, û piraniya mirovan bêyî ku tiştekî bizanin dest pê kirin. Meraq bes e.'
+          },
+          come: {
+            q: 'Ez jî dikarim bêm?',
+            a: 'Erê. Çalakî vekirî ne, û hatin riyeke baş e ku tu cih bi çavên xwe bibînî.'
+          },
+          where: {
+            q: 'Çalakî li ku û kengê çêdibin?',
+            a: 'Hevdîtina heftane destpêka herî hêsan e. Rûpela her çalakiyê cih û dema rast dide; hin çalakî li ser înternetê ne.'
+          },
+          photos: {
+            q: 'Li çalakiyan wêne tên kişandin?',
+            a: 'Erê, û hin ji wan li ser vê malperê derdikevin. Her kes dikare bixwaze ku neyê kişandin, an wêneyek bê rakirin, bi nivîsandina ji {email} re.'
+          },
+          other: {
+            q: 'Pirsa min li vir tune.',
+            a: 'Ji {email} re binivîse. Kesek ji tîmê dê bixwîne û bersiv bide.'
+          }
+        }
+      }
+    },
+    safety: {
+      meta: {
+        title: 'Parastin',
+        description: 'Happy Hacking Space çawa çalakî û cihên xwe yên li ser înternetê ewle dihêle, û meriv çawa pirsgirêkekê ragihîne.'
+      },
+      title: 'Parastin',
+      lead: 'Divê her kes li HHSê xwe ewle hîs bike, rûbirû û li ser înternetê. Li vir e ka em çi hêvî dikin, û dema tiştek ne rast be çi bikî.',
+      report: {
+        label: 'pirsgirêkekê ragihîne',
+        body: 'Ji <a>{email}</a> re binivîse an li çalakiyê bi organîzatorekî re biaxive. Delîl ne lazim e, û ne lazim e ku tu jê bawer bî.'
+      },
+      principles: {
+        label: 'prensîb',
+        title: 'Em çi hêvî dikin',
+        rules: 'Sê qayde li her derê derbasdar in:',
+        conduct: '<conduct>Rêziknameya tevgerê</conduct> ya me eşkere dike ka çi nayê qebûlkirin. Li her çalakiyê û li her cihê li ser înternetê derbasdar e.'
+      },
+      events: {
+        label: 'li çalakiyan',
+        title: 'Rûbirû',
+        items: {
+          public: 'Hevdîtin li cihên giştî çêdibin: qehwexane û cihê me yê li {city}. Rûpela her çalakiyê cih û dema rast dide.',
+          open: 'Çalakî vekirî ne. Dêûbav, heval û yên ku cara pêşîn tên, bi xêr hatin ku werin û bibînin.',
+          organizers: 'Heke tiştek xelet xuya dike, yekser ji organîzatorekî re bibêje.',
+          leave: 'Tu her tim dikarî dûr bikevî an derkevî. Ne mecbûr e ku kes di rewşeke ku jê hez nake de bimîne.'
+        }
+      },
+      online: {
+        label: 'li ser înternetê',
+        title: 'Di cihên me yên li ser înternetê de',
+        body: 'Civak li ser <whatsapp>WhatsApp</whatsapp> û <discord>Discord</discord> diaxive. Rêziknameya tevgerê li wir jî wekî di odeyê de derbasdar e.',
+        items: {
+          personal: 'Bi agahiyên kesane hişyar be: navnîşana te, hejmara telefonê an dibistana te. Tenê tiştê ku dixwazî parve bike.',
+          dm: 'Heke kesek bi taybetî ji te re binivîse û tu xwe nerehet hîs bikî, tu dikarî bersivê nedî û ji me re bibêjî.',
+          report: 'Ragihandina tiştekî li ser înternetê jî heman e: ji me re binivîse, û heke dikarî wêneyekî ekranê jî bişîne.'
+        }
+      },
+      photos: {
+        label: 'wêne û nepenî',
+        title: 'Wêne',
+        body: 'Em li çalakiyan wêneyan dikişînin û hin ji wan li ser vê malperê derdikevin. Heke tu naxwazî tê de bî, ji kesê ku wêneyan dikişîne re bibêje. Ji bo rakirina wêneyekê ji <a>{email}</a> re binivîse. Bêtir di <privacy>polîtîkaya nepeniyê</privacy> de.'
+      },
+      after: {
+        label: 'piştî ragihandinê',
+        title: 'Paşê çi dibe',
+        items: {
+          read: 'Em her ragihandinê dixwînin.',
+          decide: 'Kesên ku cih birêve dibin li gorî rêziknameya tevgerê biryar didin ka çi bikin, ji axaftinekê heta xwestina ku kesek derkeve.',
+          ask: 'Heke dixwazî bizanî ragihandina te gihîşt kû, ji me bipirse.'
+        }
+      },
+      software: 'Di yek ji projeyên me de qelsiyek dît? Ev tiştekî din e: li <security>polîtîkaya ewlehiyê</security> binêre.',
+      contacts: {
+        label: 'têkilî',
+        email: 'E-name',
+        event: 'Li çalakiyê',
+        eventBody: 'Her organîzatorek',
+        online: 'Li ser înternetê',
+        onlineBody: 'Ji organîzatorekî re peyam bişîne, an ji me re e-name bişîne'
+      }
+    }
+  },
+  legal: {
+    shared: {
+      updated: 'Nûkirina dawî {date}',
+      contents: 'li ser vê rûpelê',
+      note: {
+        title: 'zimanê sade',
+        body: 'Ev guhertoyeke bi zimanê sade ye. Guhertoyeke ku li gorî qanûnên Tirkiyeyê girêdayî be dê paşê bê. Pirs? Ji <mail>{email}</mail> re binivîse.'
+      }
+    },
+    privacy: {
+      meta: {
+        title: 'Nepenî',
+        description: 'Malpera Happy Hacking Space bi daneyên te çi dike, û mafên te li gorî qanûna parastina daneyan a Tirkiyeyê (KVKK).'
+      },
+      title: 'Nepenî',
+      lead: 'Tu dikarî hemû vê malperê bêyî hesabekê bixwînî, û em kesî naşopînin. Li vir bi rastî tê gotin ka ew çi bi kar tîne.',
+      sections: {
+        controller: {
+          title: 'Em kî ne',
+          p1: '{publicName} navê giştî yê {legalName} e, komeleyeke ne-qezencî ku li Tirkiyeyê qeydkirî ye ({registry}). Li gorî Qanûna Parastina Daneyên Kesane ya Tirkiyeyê (KVKK, Qanûna Hejmar 6698), komele berpirsiyarê daneyan ê vê malperê ye.',
+          p2: 'Navnîşan: {address}. E-name: <mail>{email}</mail>.'
+        },
+        collect: {
+          title: 'Em çi berhev dikin û çima',
+          p1: 'Xwendina malperê tiştekî ji te naxwaze. Ev hemû tiştên ku ew bi kar tîne ne:',
+          list: {
+            newsletter: '<b>Bulten.</b> Heke tu tomar bibî, em nav û navnîşana e-nameyê ya ku tu dinivîsî dişînin Loopsê, xizmeta ku bultena me dişîne, bi nîşana tomarkirina ji malperê. Em wan tenê ji bo şandina bultenê ji te re bi kar tînin. Ji bo navnîşanên Gmailê em pêşî xal û etîketên "+" radikin, da ku qutiyeke e-nameyê nikaribe gelek caran tomar bibe. Bingeha vê razîbûna te ye, ku tu dikarî her dem paşve bikişînî.',
+            spam: '<b>Parastina ji spamê.</b> Dema ku forma tomarkirinê tê şandin, servera me navnîşana IPya te nêzî deh deqîqeyan di bîrê de digire, da ku di wê demê de ji yek navnîşanê zêdetirî sê tomarkirinan nehêle. Ew qet li ser dîskê nayê nivîsandin û nayê parvekirin. Di formê de qadeke veşartî jî heye û ew nîşe dike ka form çiqas vekirî ma, da ku botan bigire; ti yek ji wan nayê tomarkirin.',
+            logs: '<b>Tomarên daxwazan.</b> Her rûpela ku tu vedikî di ser pêşkêşkarê me yê hostingê re derbas dibe, ku serverên wî hûrguliyên teknîkî tomar dikin, wekî navnîşana IPya te, navnîşana ku hat xwestin, dem û gerokê te. Ew ji bo xebitandin û parastina malperê tên bikaranîn. Lêgerînên ku tu li ser malperê dinivîsî wekî her daxwazeke din diçin servera me; em wan tomar nakin.',
+            language: '<b>Ziman.</b> Geroka te ji her malperê re dibêje ka tu kîjan zimanan tercîh dikî. Di serdana te ya pêşîn de em vê bi kar tînin da ku malperê bi zimanê te nîşan bidin, û em wê tomar nakin.',
+            email: '<b>Peyam.</b> Heke tu ji me re binivîsî, tiştê ku tu dişînî digihîje me û em wê ji bo bersivdana te bi kar tînin.',
+            people: '<b>Mirov li ser malperê.</b> Rûpela tîmê nav û wêneyên endamên tîmê nîşan dide, rûpelên çalakiyan dikarin wêneyên ji çalakiyên me nîşan bidin, û herikîna çalakiyan navên bikarhêner ên giştî yên GitHubê yên kesên ku beşdarî projeyên me dibin nîşan dide. Heke tu li derekê xuya dikî û dixwazî bê guhertin an rakirin, ji me re binivîse.'
+          }
+        },
+        storage: {
+          title: 'Cookie û depoya gerokê',
+          p1: 'Malper cookieyek û hêmaneke depoya gerokê datîne. Her du jî tenê ji bo ku malper bixebite hene, û ti yek ji wan te naşopîne.',
+          list: {
+            lang: '<code>hhs-lang</code> (cookie): tenê dema ku tu di hilbijêra ziman de zimanekî hilbijêrî tê danîn, da ku malper hilbijartina te bi bîr bîne. Koda zimanekî tê de ye û piştî salekê dema wê diqede.',
+            ctf: '<code>hhs-ctf</code> (depoya herêmî): heke tu lîstika veşartî ya capture-the-flag bilîzî, ew bi bîr tîne ka te kîjan ala dîtin. Ew qet ji geroka te dernakeve.'
+          }
+        },
+        never: {
+          title: 'Em çi nakin',
+          list: {
+            tracking: 'Ne analîtîk, ne pîkselên şopandinê, ne jî skrîptên reklamê.',
+            ads: 'Ne reklam, ne jî firotin an bi kirê dayîna daneyên te ji kesî re.',
+            profiling: 'Ne profîlkirin, ne jî biryarên otomatîk li ser te.',
+            fonts: 'Ne xizmetên derveyî yên tîp an skrîptan: tîp ji vê malperê tên.'
+          }
+        },
+        thirdParties: {
+          title: 'Aliyên sêyem',
+          p1: 'Çend taybetmendî xizmetên din jî tev li xwe dikin. Her gava ku geroka te tiştekî ji xizmeteke din bar dike, ew xizmet navnîşana IPya te û hûrguliyên gerokê dibîne û li gorî polîtîkaya xwe ya nepeniyê bi kar tîne.',
+          list: {
+            loops: '<b>Loops</b> aboneyên bultenê tomar dike û bultenê dişîne. Ew li derveyî Tirkiyeyê ye, loma tomarbûn nav û navnîşana e-nameyê ya te vediguhêze derveyî welêt.',
+            hosting: '<b>Pêşkêşkarê me yê hostingê</b> malperê pêşkêş dike û tomarên daxwazan ên li jor hatine ravekirin diparêze.',
+            youtube: '<b>YouTube.</b> Tomarên li ser rûpela zindî û rûpelên çalakiyan lîstikvanê, di moda nepeniya pêşxistî ya YouTubeê de (youtube-nocookie.com), tenê piştî ku tu lê bixî bar dikin. Heta wê demê, wêneyên biçûk di ser servera me re tên û geroka te bi YouTubeê re têkilî danayne.',
+            kick: '<b>Kick.</b> Lîstikvana weşana zindî tenê piştî ku tu lê bixî bar dibe.',
+            github: '<b>GitHub.</b> Her tiştê ku em ji GitHubê nîşan didin, wêneyên profîlê jî tê de, ji aliyê servera me ve tê anîn, loma dema ku tu malperê dixwînî geroka te bi GitHubê re têkilî danayne.',
+            links: '<b>Girêdanên</b> ber bi malperên din, wekî GitHub, WhatsApp an torên civakî, te tenê dema ku tu li wan bitikînî bi wan ve girê didin.'
+          }
+        },
+        retention: {
+          title: 'Em çiqas dihêlin',
+          list: {
+            newsletter: '<b>Bulten:</b> heta ku tu abonetiyê betal bikî, bi girêdana di her bultenê de an bi nivîsandina ji me re. Paşê em te ji lîsteyê radikin.',
+            spam: '<b>Navnîşana IPyê ji bo parastina ji spamê:</b> nêzî deh deqîqeyan, tenê di bîrê de.',
+            logs: '<b>Tomarên daxwazan:</b> heta ku pêşkêşkarê me yê hostingê wan dihêle.',
+            storage: '<b>Cookie û depoya herêmî:</b> di geroka te bi xwe de, heta ku dema wan biqede an tu wan paqij bikî.'
+          }
+        },
+        rights: {
+          title: 'Mafên te',
+          p1: 'Xala 11an a KVKKê van mafan dide te:',
+          list: {
+            learn: 'fêrbûn ka em daneyên kesane yên derbarê te de pêvajo dikin an na;',
+            info: 'heke em dikin, xwestina agahiyan li ser wan;',
+            purpose: 'fêrbûn ka em çima wan pêvajo dikin û ma ew li gorî wê armancê tên bikaranîn;',
+            recipients: 'zanîna aliyên sêyem, li Tirkiyeyê an li derveyî welêt, ku ew ji wan re tên veguhestin;',
+            correct: 'heke kêm an xelet bin, rastkirina wan;',
+            erase: 'li gorî şertên Xala 7an, jêbirin an tunekirina wan;',
+            notify: 'gihandina van rastkirin û jêbirinan ji aliyên sêyem ên ku ew wergirtine re;',
+            object: 'îtirazkirina li encameke li dijî te ku tenê ji analîza otomatîk derketiye;',
+            compensation: 'heke ji ber pêvajoya neqanûnî zirarê bibînî, xwestina tezmînatê.'
+          },
+          p2: 'Ji bo bikaranîna her yek ji van mafan, ji <mail>{email}</mail> re binivîse an nameyekê bişîne navnîşana li jor. Bibêje tu kî yî û çi dixwazî. KVKK ji me dixwaze ku em di nav 30 rojan de, û wekî qayde bêpere, bersiv bidin.',
+          p3: 'Heke tu ji bersiva me ne razî bî, tu dikarî gilîyê xwe ji Desteya Parastina Daneyên Kesane (Kişisel Verileri Koruma Kurulu) re bikî.'
+        },
+        children: {
+          title: 'Zarok',
+          p1: 'Çalakiyên me ji ciwanan û mezinan re vekirî ne. Malper bi xwe ji kesî tiştekî berhev nake, ciwan be an ne, heta ku tomarî bultenê nebe. Heke tu dêûbav an serperişt î û bawer dikî ku zarokê te bêyî razîbûna te tomar bûye, ji me re binivîse û em ê navnîşanê rakin.'
+        },
+        changes: {
+          title: 'Guhertin',
+          p1: 'Dema ku malper awayê bikaranîna daneyan biguherîne, em vê rûpelê û dîroka li jor nû dikin.'
+        }
+      }
+    },
+    terms: {
+      meta: {
+        title: 'Merc',
+        description: 'Mercên bikaranîna malpera Happy Hacking Space: naverok, lîsans, çalakî, firoşgeh û berpirsiyarî.'
+      },
+      title: 'Merc',
+      lead: 'Qaydeyên bikaranîna vê malperê, kurt û bi gotinên sade.',
+      sections: {
+        operator: {
+          title: 'Kî malperê birêve dibe',
+          p1: 'Ev malper ji aliyê {legalName} ve tê birêvebirin, komeleyeke ne-qezencî ku li Tirkiyeyê qeydkirî ye ({registry}), ku bi navê {publicName} tê nasîn.',
+          p2: 'Navnîşan: {address}. E-name: <mail>{email}</mail>.'
+        },
+        use: {
+          title: 'Bikaranîna malperê',
+          p1: 'Bikaranîna malperê belaş e û hesab ne lazim e. Xwendina wê, parvekirina girêdanên wê û bikaranîna feed, salname û xalên wê yên ku makîne dikarin bixwînin, hemû bi xêr hatin.',
+          p2: 'Ji kerema xwe êrîşî malperê neke, barê wê giran neke, û wê ji bo binpêkirina qanûnê bi kar neyne. Heke pirsgirêkeke ewlehiyê bibînî, bi rêya <security>polîtîkaya ewlehiyê</security> ya me ragihîne.'
+        },
+        content: {
+          title: 'Naverok û lîsans',
+          list: {
+            projects: '<b>Proje</b> çavkaniya vekirî ne, her yek di bin lîsansa di depoya xwe de.',
+            site: '<b>Nivîs û wêneyên malperê</b> aîdî {publicName} ne, heke berevajî wê nehatibe gotin.',
+            brand: '<b>Nav û logoyên me:</b> <brand>rûpela marqeyê</brand> wan û awayê bikaranîna wan dide.'
+          }
+        },
+        events: {
+          title: 'Çalakî û rêziknameya tevgerê',
+          p1: 'Beşdarbûna çalakiyên me, li ser înternetê an rûbirû, tê wateya şopandina <conduct>rêziknameya tevgerê</conduct> ya me. Ew her wiha rave dike ka meriv çawa pirsgirêkekê ragihîne.'
+        },
+        shop: {
+          title: 'Firoşgeh',
+          p1: 'Firoşgehek tê amadekirin. Dema ku pere dayîn vebe, mercên firotinê dê berî ku tiştek bê kirîn li wir bên weşandin.'
+        },
+        warranty: {
+          title: 'Garantî tune',
+          p1: 'Em çi ji destê me tê dikin da ku malper rast û xebitî bimîne, lê em wê wekî xwe pêşkêş dikin. Demên çalakiyan, rewşa derî, daneyên zindî û agahiyên din dikarin xelet an kevn bin. Nermalava me bi mercên garantiyê yên lîsansa xwe tê.'
+        },
+        liability: {
+          title: 'Berpirsiyarî',
+          p1: 'Bi qasî ku qanûn destûrê dide, {publicName} ji zirarên ku ji bikaranîna malperê an pêbaweriya bi wê derdikevin ne berpirsiyar e. Ev ti berpirsiyariyeke ku qanûn destûrê nade bê sînordarkirin sînordar nake.'
+        },
+        law: {
+          title: 'Qanûna derbasdar',
+          p1: 'Ev merc girêdayî qanûnên Komara Tirkiyeyê ne.'
+        },
+        changes: {
+          title: 'Guhertin',
+          p1: 'Dibe ku em van mercan nû bikin. Dema ku em wisa bikin, em vê rûpelê û dîroka li jor diguherînin.'
+        },
+        contact: {
+          title: 'Têkilî',
+          p1: 'Pirsên te li ser van mercan hene? Ji <mail>{email}</mail> re binivîse.'
+        }
+      }
+    }
+  },
+  give: {
+    meta: {
+      title: 'Xêrxwazî',
+      description: 'Ji bo şirket, weqf û saziyan: meriv çawa bi ode, hardware, çalakî û mirovan piştgiriya Happy Hacking Space dike.'
+    },
+    title: 'Xêrxwazî',
+    lead: 'Ji bo şirket, weqf û saziyên ku dixwazin li {city} bêtir mirov bi kompîturan tiştan çêbikin.',
+    noMoney: {
+      label: 'berî her tiştî',
+      title: 'Em bexşînên diravî qebûl nakin.',
+      body: 'Ne bi havaleyê, ne bi kartê, ne jî bi pereyê nexd. Li şûna wê em alîkariya bi tiştan dixwazin: odeyek, laptopek, fatûreyeke xwarinê ku tu rasterast didî, êvarekê ji dema endezyarên te. Ev hesaban sade dihêle û her piştgiriyê eşkere dike.'
+    },
+    impact: {
+      title: 'Çi jixwe heye',
+      lead: 'Ji arşîva çalakiyan û rêxistina giştî ya GitHubê hatine hejmartin, ne bi destan hatine nivîsandin.',
+      since: 'ji {date} ve',
+      events: {
+        label: 'çalakî',
+        body: 'Hevdîtin, kargeh, hackathon û AMAyên ku hatin lidarxistin, her yek di arşîva giştî de.'
+      },
+      merges: {
+        label: 'pull requestên merge bûyî',
+        body: 'Guhertinên mirovan, bot ne tê de, ku di koda me ya çavkaniya vekirî de hatine qebûlkirin.'
+      },
+      repos: {
+        label: 'depoyên giştî',
+        body: 'Her tiştê ku civak çêdike giştî ye.'
+      },
+      projects: {
+        label: 'amûr',
+        body: 'Amûrên çavkaniya vekirî yên bijartî ku civak çêdike û diparêze.'
+      },
+      contributors: {
+        label: 'beşdar',
+        body: 'Kesên ku di depoyeke giştî de herî kêm commiteke wan heye.'
+      },
+      volunteers: {
+        label: 'dilxwaz',
+        body: 'Kesên ku îro cih birêve dibin. Ti yek ji wan mûçe nagire.'
+      },
+      clubs: {
+        label: 'klûbên zanîngehê',
+        body: 'Li zanîngehên Dîcle û Şirnexê, û beşeke lîseyê jî.'
+      }
+    },
+    ask: {
+      title: 'Em çi dixwazin',
+      lead: 'Her yek ji van rasterast dibe tiştekî ku mirovên li vir dikarin bi kar bînin. Ji me re bibêje tu dikarî çi pêşkêş bikî, em ê bibêjin li ku bi kêr tê.',
+      items: {
+        host: {
+          title: 'Mêvandarî',
+          body: 'Odeyek, salonek an laboratuvarek ji bo êvarekê an dawiya hefteyê. Cih biryar dide ka çalakiyek çêdibe yan na.'
+        },
+        hardware: {
+          title: 'Hardware',
+          body: 'Laptop ji bo kesên ku tune ne, kartên pêşvebirinê, printer, parçe. Deyn be an diyarî, ew tê bikaranîn.'
+        },
+        events: {
+          title: 'Sponsoriya çalakiyekê bike',
+          body: 'Xwarin, çay, xelat an lêçûnên cih ji bo hackathon an kargehekê, ku tu rasterast didî dabînkerê.'
+        },
+        people: {
+          title: 'Axaftvan û mentor',
+          body: 'Endezyarek ku axaftinekê bide, kargehekê li dar bixe an li hackathonekê projeyan binirxîne.'
+        },
+        partner: {
+          title: 'Hevkarî û alîkariyên bi tiştan',
+          body: 'Bernameyên saziyan, krediyên cloudê, lîsans, an peymaneke domdar bi zanîngeh an şirketekê re.'
+        }
+      }
+    },
+    where: {
+      title: 'Diçe ku',
+      body: 'Ji bo çalakiyên ku ji her kesê ku tê re vekirî ne, û ji bo hardwareyê ku digihîje kesên ku wekî din wê tune bûya. Em nabêjin lêçûna çalakiyekê çiqas e: ew pir diguhere û hejmareke dilsoz nade. Bipirse, em ê bibêjin çalakiyeke diyar çi hewce dike.'
+    },
+    thanks: {
+      title: 'Em çawa spas dikin',
+      body: 'Heke tu bixwazî, navê te li ser rûpela çalakiya ku te mumkin kir tê nivîsandin. Soza me ev e, û em wê digirin.'
+    },
+    transparency: {
+      title: 'Tu bi kê re dixebitî',
+      body: '{identity} Navnîşana qeydkirî û hûrgulî li ser <a>rûpela fermî</a> ne.',
+      open: 'Koda me, arşîva çalakiyên me û kesên ku cih birêve dibin, hemû giştî ne.'
+    },
+    contact: {
+      title: 'Bi e-nameyekê dest pê bike',
+      body: 'Binivîse ka çi di hişê te de ye. Kesek ji tîmê bersiv dide.',
+      individuals: 'Wekî kesekî piştgirî didî? <a>Li vir e çawa</a>.'
+    },
+    supportLink: 'Tu nûnerê şirketek an saziyekê yî? <a>Rûpela me ya xêrxwaziyê bixwîne</a>.'
+  },
+  shop: {
+    meta: {
+      title: 'Firoşgeh',
+      description: 'Stîkerên Happy Hacking Space. Pere dayîn hîn venebûye: li hevdîtinekê li {city} wan bistîne an ji me re binivîse.'
+    },
+    title: 'Firoşgeh',
+    lead: 'Stîker ji {city}, ji bo laptopa te. Niha selikê dagire; pere dayîn paşê vedibe.',
+    status: {
+      closed: 'pere dayîn: hîn venebûye',
+      open: 'pere dayîn: vekirî ye'
+    },
+    products: {
+      pixelated: 'Pîksel, bi awayê ku em hez dikin.',
+      believeIt: 'Ji bo şeva berî demoyê.',
+      frenz: 'Ji bo kesên ku tu bi wan re hack dikî.',
+      fanta: 'Qutiyeke nas, bi rengên me.',
+      minecraft: 'Blokî, wekî avahiyên herî baş.',
+      pack: 'Hemû pênc stîker di pakêtekê de.'
+    },
+    meanwhile: {
+      label: 'heta ku pere dayîn vebe',
+      title: 'Niha wan bistîne',
+      meetup: {
+        title: 'Li hevdîtinekê',
+        body: 'Li her hevdîtinê stîker li ser maseyê ne. Were û çendan bibe.',
+        link: 'Çalakiyên bê'
+      },
+      mail: {
+        title: 'Bi e-nameyê',
+        body: 'Ji <mail>{email}</mail> re binivîse ka tu çi dixwazî û li ku yî. Em ê ji te re bibêjin tu çawa dikarî bistînî.'
+      }
+    },
+    legal: {
+      label: 'berî ku kirîn vebe',
+      title: 'Pêşî kaxez',
+      body: 'Berî ku kes bikaribe pere bide, em ê li vir peymana firotina ji dûr ve, forma agahdariya pêşîn û polîtîkaya vegerandinê ya ku qanûna Tirkiyeyê dixwaze biweşînin. Heta wê demê ti pere nayê girtin.',
+      seller: 'Firoşkar',
+      registry: 'Qeyd',
+      address: 'Navnîşan',
+      email: 'E-name'
     }
   }
 }

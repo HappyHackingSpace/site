@@ -29,7 +29,14 @@ const dict: PartialDict = {
       closeMenu: 'Menüyü kapat',
       openTerminal: '$ terminali aç',
       language: 'Dil',
-      groups: { happen: 'etkinlik', make: 'üretim', belong: 'topluluk', org: 'kurum' }
+      groups: { happen: 'etkinlik', make: 'üretim', belong: 'topluluk', org: 'kurum' },
+      shop: 'Mağaza',
+      clubs: 'Kulüpler',
+      parents: 'Veliler için',
+      safety: 'Güvenli ortam',
+      philanthropy: 'Hayırseverlik',
+      privacy: 'Gizlilik',
+      terms: 'Kullanım koşulları'
     },
     terminal: {
       label: 'Terminal',
@@ -345,6 +352,48 @@ const dict: PartialDict = {
       video: {
         play: 'Oynat: {title}'
       }
+    },
+    shop: {
+      products: {
+        pixelated: 'Pixelated',
+        believeIt: 'Believe it',
+        frenz: 'Frenz',
+        fanta: 'Fanta, HHS sürümü',
+        minecraft: 'Minecraft, HHS sürümü',
+        pack: 'Çıkartma paketi'
+      },
+      priceSoon: 'fiyat yakında',
+      add: 'Sepete ekle',
+      addNamed: 'Sepete ekle: {name}',
+      inCart: 'sepette: {n}',
+      cart: {
+        title: 'sepet',
+        empty: 'Burada henüz bir şey yok. Bir çıkartma seç.',
+        count: 'ürün: {n}',
+        more: 'Bir {name} daha ekle',
+        less: 'Bir {name} eksilt',
+        remove: 'Kaldır: {name}',
+        max: 'Her birinden en fazla {n} adet.',
+        total: 'toplam',
+        totalLater: 'Toplam tutar, ödemeler açılınca belli olacak.',
+        clear: 'Sepeti boşalt',
+        added: '{name} eklendi. Sepetteki ürün: {n}.',
+        changed: '{name}: sepette {n}.',
+        removed: '{name} kaldırıldı.',
+        cleared: 'Sepet boş.'
+      },
+      checkout: {
+        button: 'Ödemeye geç',
+        sending: 'Ödemeye geçiliyor...',
+        paymentsClosed: 'Ödemeler henüz açılmadı. Açılana kadar <meetup>çıkartmalarını bir buluşmadan al</meetup> ya da sepetindekileri yazıp <mail>{email}</mail> adresine gönder.',
+        notPriced: 'Bunlardan bazılarının henüz fiyatı yok, bu yüzden çevrimiçi ödenemiyor. {email} adresine yaz, birlikte hallederiz.',
+        badCart: 'Sepet okunamadı. Sepeti boşaltıp tekrar dene.',
+        unknownItem: 'Sepetteki bir ürün artık mağazada yok. Onu kaldırıp tekrar dene.',
+        badQuantity: 'Her üründen 1 ile {max} adet arasında sipariş verilebilir.',
+        tooManyItems: 'Tek bir sipariş için bu kadar çok satır fazla.',
+        soldOut: 'Sepetteki bir ürün tükendi. Onu kaldırıp tekrar dene.',
+        failed: 'Ödeme başlamadı. Tekrar dene ya da {email} adresine yaz.'
+      }
     }
   },
   common: {
@@ -562,7 +611,11 @@ const dict: PartialDict = {
       hostedBy: 'ev sahibi',
       attend: 'Katılmak için topluluğa katıl',
       addToCalendar: 'Takvime ekle',
-      next: 'Sırada ne kalkıyor, gör'
+      next: 'Sırada ne kalkıyor, gör',
+      recording: {
+        label: 'Kaydı oynat',
+        note: 'YouTube oynatıcısını yükler'
+      }
     },
     collection: {
       comingUp: 'Yaklaşan',
@@ -624,7 +677,9 @@ const dict: PartialDict = {
       lead: 'Üyeler yaptıklarını ve öğrendiklerini yazıyor. Bilmek borçtur.',
       newsletterTitle: 'Bülten',
       newsletterLead: 'Yeni yazılar, yaklaşan etkinlikler ve yayına çıkanlar, yaklaşık ayda bir.',
-      rss: 'Ya da <a>RSS</a> ile takip et.'
+      rss: 'Ya da <a>RSS</a> ile takip et.',
+      all: 'Tümü',
+      topics: 'Konular'
     },
     philosophy: {
       metaTitle: 'Felsefe',
@@ -818,8 +873,74 @@ const dict: PartialDict = {
         title: 'İnsanlar',
         description: 'Happy Hacking Space’i yürüten gönüllüler ve onlarla birlikte üreten herkes.'
       },
-      title: 'İnsanlar',
-      lead: '{count} gönüllü kulüplere öncülük ediyor, mekânı yürütüyor ve salıları sürdürüyor. Onlarla doğru düzgün tanışmak için bir yüzün üstüne gel.',
+      title: 'Hacker’lar tarafından, hacker’lar için.',
+      lead: 'Herkesin çevresinde görmek istediği değişim olabileceği bir dünyaya inanıyoruz. {count} gönüllü kulüplere öncülük ediyor, mekânı yürütüyor ve salıları sürdürüyor.',
+      photo: 'Happy Hacking Space ekibi bir arada',
+      board: {
+        title: 'Yönetim kurulu ve danışmanlar',
+        roles: {
+          founder: 'Kurucu ve Baş Hacking Sorumlusu',
+          cofounder: 'Kurucu ortak ve Ninja'
+        },
+        seat: 'Adın burada olabilir',
+        seatRole: 'Danışman',
+        seatAsk: 'Danışmanlık yapmak ister misin? <a>Bize yaz.</a>'
+      },
+      units: {
+        hq: {
+          title: 'Merkez',
+          lead: '{city} şehrindeki mekânı yürütür: araçlar, kulüpler, garaj ve haftalık buluşmalar.'
+        },
+        campus: {
+          title: 'Kampüs Birimi',
+          lead: 'Öğrencilerin kendi üniversitelerinde yürüttüğü kulüpler.'
+        },
+        school: {
+          title: 'Lise Birimi',
+          lead: 'Erken başlamak isteyen lise öğrencileri için.'
+        }
+      },
+      teams: {
+        openSource: {
+          title: 'Açık kaynak',
+          lead: 'Araçların bakımını yapar ve gönderilenleri inceler.'
+        },
+        academy: {
+          title: 'Akademi ve kulüpler',
+          lead: 'Kitap, yazı, dil ve oyun kulüpleri, bir de onların buluşmaya devam etmesini sağlayan insanlar.'
+        },
+        garage: {
+          title: 'Garaj',
+          lead: 'Donanım, lehim ve çalışma tezgâhı gerektiren işler.'
+        },
+        career: {
+          title: 'Kariyer',
+          lead: 'CV’ler, mülakatlar ve ilk işler.'
+        },
+        interns: {
+          title: 'Stajyerler',
+          lead: 'HHS’in gerçek parçalarını yürüterek öğreniyorlar.'
+        },
+        dicle: {
+          title: 'HHS Dicle',
+          lead: 'Dicle Üniversitesi.'
+        },
+        sirnak: {
+          title: 'HHS Şırnak',
+          lead: 'Şırnak Üniversitesi.'
+        },
+        highschool: {
+          title: 'Sorumlular',
+          lead: ''
+        }
+      },
+      leadsSoon: 'Sorumlular yakında açıklanacak. <a>Kulüpler hakkında</a>',
+      community: {
+        title: 'Topluluk',
+        lead: 'Unvan isteğe bağlı. Aşağıdaki herkes bir şey yayına çıkardı.'
+      },
+      more: 'Devamını oku',
+      less: 'Daha az göster',
       shippers: {
         title: 'Burada kod yayına çıkaran herkes',
         lead: 'Açık kaynak projelerimizden birinde commit’i olan herkes. Unvan isteğe bağlı, commit değil. Meşedeki yapraklarını yakmak için bir yüz seç.',
@@ -950,6 +1071,520 @@ const dict: PartialDict = {
         title: 'Çıkartmalar',
         body: '<a>Tüm çıkartmaları gör</a>, sonra gerçeklerini bir buluşmada al.'
       }
+    }
+  },
+  clubs: {
+    meta: {
+      title: 'Kulüpler',
+      description: 'Dicle Üniversitesi ve Şırnak Üniversitesi’ndeki Happy Hacking Space kulüpleri ve kendi üniversitende ya da lisende nasıl bir tane kurabileceğin.'
+    },
+    title: 'Kulüpler',
+    lead: 'Happy Hacking Space’in iki üniversitede kulübü var. Öğrenciler kendi kampüslerinde buluşuyor, kendi etkinliklerini düzenliyor ve {city} şehrindeki mekânla aynı üç kurala uyuyor.',
+    startCta: 'Kulüp kur',
+    labels: {
+      university: 'üniversite',
+      city: 'şehir',
+      people: 'kişi',
+      events: 'etkinlik'
+    },
+    list: {
+      dicle: {
+        university: 'Dicle Üniversitesi',
+        city: '{city}'
+      },
+      sirnak: {
+        university: 'Şırnak Üniversitesi',
+        city: 'Şırnak'
+      }
+    },
+    soon: {
+      title: 'Sorumlular yakında açıklanacak',
+      body: 'Burada okuyor ve yürütmeye yardım etmek mi istiyorsun? <a>Bize yaz</a>.'
+    },
+    noEvents: 'Henüz etkinlik yok. İlki burada listelenecek.',
+    highSchool: {
+      title: 'Liseler de',
+      body: 'HHS Lise Birimi aynı fikri liselere taşıyor. Bir lise de tıpkı bir üniversite gibi kulüp kurabilir.',
+      ledBy: 'Sorumlu: {name}.'
+    },
+    start: {
+      title: 'Okulunda bir kulüp kur',
+      lead: 'Ücret yok, başvuru formu yok. Bir şeyler yapmak isteyen birkaç kişi, bir oda ve düzenli bir saat yeterli.',
+      steps: {
+        friends: {
+          title: 'İki üç arkadaş bul',
+          body: 'Sınıf arkadaşların, laboratuvar eşin, başka bölümden biri. Bir kulüp, birlikte öğrenmek isteyen birkaç kişiyle başlar.'
+        },
+        write: {
+          title: 'Bize yaz',
+          body: 'Okulunu, kim olduğunu ve ne yapmak istediğini anlat: <a>{email}</a>. Seninle birlikte konuşup planlarız.'
+        },
+        first: {
+          title: 'İlk buluşmayı yap',
+          body: 'Bir oda ayarla, laptopları getirin, öğrenmek ya da yapmak için tek bir şey seçin. Küçük olması sorun değil.'
+        },
+        weekly: {
+          title: 'Her hafta sürdür',
+          body: 'Aynı gün, aynı saat, her hafta. Düzenli bir buluşma büyük bir buluşmadan daha önemlidir: HHS Weekly de her salı böyle yapılıyor.'
+        }
+      }
+    },
+    rules: {
+      title: 'Aynı üç kural',
+      lead: 'Kulüp, Happy Hacking Space’in bir parçasıdır; bu yüzden mekânın uyduğu kurallarla yürür.'
+    },
+    offer: {
+      title: 'Bizim katkımız',
+      items: {
+        firstEvent: 'İlk etkinliğinizi planlamak ve düzenlemek için yardım.',
+        speakers: 'Konuşmalar için topluluktan konuşmacılar.',
+        playbook: 'Bizde neyin işe yaradığı, neyin yaramadığı.',
+        stickers: '<a>Çıkartmalar</a>.'
+      },
+      not: 'Kulüplere para desteği vermiyor, donanım dağıtmıyoruz. Bir kulüp üyeleriyle yürür.'
+    },
+    close: {
+      title: 'Sıradaki senin okulun mu?',
+      body: 'Okulunu, şehrini ve kimlerin olduğunu <a>{email}</a> adresine yaz.'
+    }
+  },
+  care: {
+    parents: {
+      meta: {
+        title: 'Veliler için',
+        description: 'Happy Hacking Space nedir, gençler orada ne yapar, ücreti nedir (yok) ve yürütenlere nasıl ulaşılır.'
+      },
+      title: 'Veliler için',
+      lead: 'Çocuğunuz bir hackerspace’ten bahsetti. HHS’te bunun ne anlama geldiği, burayı kimin yürüttüğü ve her türlü sorunuz için bize nasıl ulaşacağınız burada.',
+      what: {
+        label: 'nedir',
+        title: 'Bir şeyler yaparak öğrenilen bir yer',
+        body: 'Happy Hacking Space, {city} şehrinde bir şeyleri söküp anlamayı, yenilerini yapmayı ve birbirine öğretmeyi seven insanlardan oluşan bir topluluk. {identity}',
+        hacking: 'Burada hacking merak demek: bir şeyin nasıl çalıştığını keşfetmek ve kendine ait bir şey yapmak. Başkalarının sistemlerine izinsiz girmekle hiçbir ilgisi yok.'
+      },
+      do: {
+        label: 'ne yapıyorlar',
+        title: 'Gençler burada ne yapıyor',
+        items: {
+          weekly: 'Haftalık buluşmaya gelip insanlarla tanışıyor ve merak ettikleri her neyse onun üzerinde çalışıyorlar.',
+          workshops: 'Uygulamalı atölyelerde öğreniyorlar: Git, elektronik, 3D baskı, programlama ve daha fazlası.',
+          projects: 'Başkalarıyla birlikte projeler yapıp bunları açık kaynak olarak yayımlıyorlar.',
+          teach: 'Öğrendiklerini öğretiyorlar. Bir şeyi anlamanın en iyi yolu onu anlatmaktır.',
+          clubs: 'Kitap, oyun, spor, İngilizce ya da rekabetçi programlama kulüplerine katılıyorlar.'
+        }
+      },
+      facts: {
+        cost: {
+          label: 'ücret',
+          value: 'Ücretsiz',
+          body: 'Etkinlikler, buluşmalar ve atölyeler ücretsiz. Katılmak için kimse para ödemez, biz de para bağışı kabul etmiyoruz.'
+        },
+        where: {
+          label: 'nerede',
+          value: 'Herkese açık yerlerde',
+          body: 'Buluşmalar herkese açık kafelerde ve {city} şehrindeki mekânımızda yapılıyor. Bazı etkinlikler çevrimiçi. Her <events>etkinlik sayfasında</events> tam yer ve saat yazar.'
+        },
+        who: {
+          label: 'kimler',
+          value: 'Merak eden herkes',
+          body: 'Deneyim gerekmez. Gençler için bir Lise Birimi, öğrenciler için de <clubs>üniversite kulüpleri</clubs> var.'
+        }
+      },
+      people: {
+        label: 'kim yürütüyor',
+        title: 'Çalışanlar değil, gönüllüler',
+        body: 'HHS’i topluluktan gönüllüler yürütür. Kim olduklarını <team>ekip sayfasında</team> görebilir, herhangi biriyle bir etkinlikte konuşabilirsiniz.'
+      },
+      safety: {
+        label: 'güvenlik',
+        title: 'Temel ilkeler',
+        rules: 'Herkes aynı üç kurala uyar:',
+        conduct: 'Her etkinlikte ve çevrimiçi alanlarımızda <conduct>davranış kuralları</conduct> geçerlidir.',
+        more: 'Etkinliklerde ve çevrimiçinde güvenliği nasıl sağladığımız ve bir sorunu nasıl bildireceğiniz: <safety>Güvenli ortam</safety>.'
+      },
+      contact: {
+        title: 'Bizimle konuşun',
+        body: 'Her türlü sorunuz için <a>{email}</a> adresine yazın ya da çocuğunuzla bir etkinliğe gelip oradaki insanlarla tanışın.'
+      },
+      faq: {
+        title: 'Sorular',
+        items: {
+          cost: {
+            q: 'Bir ücreti var mı?',
+            a: 'Hayır. Her etkinlik ücretsiz ve kimseden para istenmez. Para bağışı da kabul etmiyoruz.'
+          },
+          experience: {
+            q: 'Çocuğumun kod yazmayı bilmesi gerekiyor mu?',
+            a: 'Hayır. Yeni başlayanlar her zaman hoş karşılanır ve çoğumuz hiçbir şey bilmeden başladık. Merak yeterli.'
+          },
+          come: {
+            q: 'Ben de gelebilir miyim?',
+            a: 'Evet. Etkinlikler herkese açık ve birlikte gelmek, yeri kendi gözünüzle görmenin iyi bir yolu.'
+          },
+          where: {
+            q: 'Etkinlikler nerede ve ne zaman yapılıyor?',
+            a: 'En kolay başlangıç haftalık buluşma. Her etkinlik sayfasında tam yer ve saat yazar; bazı etkinlikler çevrimiçi.'
+          },
+          photos: {
+            q: 'Etkinliklerde fotoğraf çekiliyor mu?',
+            a: 'Evet, bazıları bu sitede yer alıyor. Herkes {email} adresine yazarak fotoğraflarda yer almamayı ya da bir fotoğrafın kaldırılmasını isteyebilir.'
+          },
+          other: {
+            q: 'Sorum burada yok.',
+            a: '{email} adresine yazın. Ekipten biri okuyup yanıtlayacak.'
+          }
+        }
+      }
+    },
+    safety: {
+      meta: {
+        title: 'Güvenli ortam',
+        description: 'Happy Hacking Space etkinliklerini ve çevrimiçi alanlarını nasıl güvenli tutuyor ve bir sorun nasıl bildirilir.'
+      },
+      title: 'Güvenli ortam',
+      lead: 'HHS’te herkes kendini güvende hissetmeli, yüz yüze de çevrimiçinde de. Beklentilerimiz ve bir şeyler ters gittiğinde ne yapacağın burada.',
+      report: {
+        label: 'bir sorun bildir',
+        body: '<a>{email}</a> adresine yaz ya da etkinlikte bir düzenleyiciyle konuş. Kanıt gerekmez, emin olman da gerekmez.'
+      },
+      principles: {
+        label: 'ilkeler',
+        title: 'Beklentilerimiz',
+        rules: 'Her yerde üç kural geçerli:',
+        conduct: '<conduct>Davranış kurallarımız</conduct> neyin kabul edilemez olduğunu açıkça yazar. Her etkinlikte ve her çevrimiçi alanda geçerlidir.'
+      },
+      events: {
+        label: 'etkinliklerde',
+        title: 'Yüz yüze',
+        items: {
+          public: 'Buluşmalar herkese açık yerlerde yapılır: kafelerde ve {city} şehrindeki mekânımızda. Her etkinlik sayfasında tam yer ve saat yazar.',
+          open: 'Etkinlikler herkese açık. Veliler, arkadaşlar ve ilk kez gelenler gelip görebilir.',
+          organizers: 'Bir şey ters geliyorsa hemen bir düzenleyiciye söyle.',
+          leave: 'Her zaman uzaklaşabilir ya da ayrılabilirsin. Kimse hoşlanmadığı bir durumda kalmak zorunda değil.'
+        }
+      },
+      online: {
+        label: 'çevrimiçi',
+        title: 'Çevrimiçi alanlarımızda',
+        body: 'Topluluk <whatsapp>WhatsApp</whatsapp> ve <discord>Discord</discord> üzerinde konuşuyor. Davranış kuralları orada da odadaki gibi geçerli.',
+        items: {
+          personal: 'Kişisel bilgilere dikkat et: adresin, telefon numaran ya da okulun. Yalnızca paylaşmak istediğini paylaş.',
+          dm: 'Biri sana özelden seni rahatsız eden bir şekilde yazarsa yanıt vermeyi bırakabilir ve bize söyleyebilirsin.',
+          report: 'Çevrimiçi bir şeyi bildirmek de aynı şekilde işler: bize yaz, mümkünse ekran görüntüsü ekle.'
+        }
+      },
+      photos: {
+        label: 'fotoğraflar ve gizlilik',
+        title: 'Fotoğraflar',
+        body: 'Etkinliklerde fotoğraf çekiyoruz ve bazıları bu sitede yer alıyor. Fotoğraflarda olmak istemiyorsan fotoğraf çeken kişiye söyle. Bir fotoğrafın kaldırılması için <a>{email}</a> adresine yaz. Ayrıntılar <privacy>gizlilik politikasında</privacy>.'
+      },
+      after: {
+        label: 'bildirimden sonra',
+        title: 'Sonra ne olur',
+        items: {
+          read: 'Her bildirimi okuruz.',
+          decide: 'Mekânı yürütenler, davranış kurallarına göre ne yapılacağına karar verir: bir konuşmadan birinden ayrılmasını istemeye kadar.',
+          ask: 'Bildiriminin nasıl sonuçlandığını öğrenmek istersen bize sor.'
+        }
+      },
+      software: 'Projelerimizden birinde bir zafiyet mi buldun? O başka bir konu: <security>güvenlik politikasına</security> bak.',
+      contacts: {
+        label: 'iletişim',
+        email: 'E-posta',
+        event: 'Etkinlikte',
+        eventBody: 'Herhangi bir düzenleyici',
+        online: 'Çevrimiçi',
+        onlineBody: 'Bir düzenleyiciye mesaj at ya da bize e-posta gönder'
+      }
+    }
+  },
+  legal: {
+    shared: {
+      updated: 'Son güncelleme: {date}',
+      contents: 'bu sayfada',
+      note: {
+        title: 'sade dil',
+        body: 'Bu, sade dille yazılmış bir sürümdür. Türk hukuku açısından bağlayıcı bir sürüm daha sonra yayımlanacak. Soruların mı var? <mail>{email}</mail> adresine yaz.'
+      }
+    },
+    privacy: {
+      meta: {
+        title: 'Gizlilik',
+        description: 'Happy Hacking Space web sitesinin verilerinle ne yaptığı ve Kişisel Verilerin Korunması Kanunu (KVKK) kapsamındaki hakların.'
+      },
+      title: 'Gizlilik',
+      lead: 'Bu sitenin tamamını hesap açmadan okuyabilirsin ve kimseyi takip etmiyoruz. Sitenin tam olarak neyi işlediği burada.',
+      sections: {
+        controller: {
+          title: 'Biz kimiz',
+          p1: '{publicName}, Türkiye’de kayıtlı kâr amacı gütmeyen bir dernek olan {legalName} adlı derneğin kamuya açık adıdır ({registry}). 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında bu web sitesi için veri sorumlusu dernektir.',
+          p2: 'Adres: {address}. E-posta: <mail>{email}</mail>.'
+        },
+        collect: {
+          title: 'Neyi, neden topluyoruz',
+          p1: 'Siteyi okumak senden hiçbir şey istemez. Sitenin işlediği her şey şunlardır:',
+          list: {
+            newsletter: '<b>Bülten.</b> Kaydolursan girdiğin adı ve e-posta adresini, bültenimizi gönderen hizmet olan Loops’a, web sitesi üzerinden yapılmış bir kayıt olarak işaretleyip iletiriz. Bunları yalnızca sana bülteni göndermek için kullanırız. Gmail adreslerinde, tek bir gelen kutusunun birden çok kez kaydolamaması için önce noktaları ve "+" eklerini kaldırırız. Bu işleme açık rızana dayanır; rızanı istediğin zaman geri alabilirsin.',
+            spam: '<b>Spam koruması.</b> Kayıt formu gönderildiğinde sunucumuz IP adresini yaklaşık on dakika boyunca bellekte tutar; böylece aynı adresten bu süre içinde üçten fazla kayıt yapılamaz. IP adresin hiçbir zaman diske yazılmaz ve kimseyle paylaşılmaz. Formda ayrıca botları yakalamak için gizli bir alan bulunur ve formun ne kadar süre açık kaldığı not edilir; ikisi de saklanmaz.',
+            logs: '<b>İstek kayıtları.</b> Açtığın her sayfa barındırma sağlayıcımızdan geçer; sağlayıcının sunucuları IP adresin, istenen adres, zaman ve tarayıcın gibi teknik bilgileri kaydeder. Bu kayıtlar siteyi çalıştırmak ve korumak için kullanılır. Sitede yaptığın aramalar da diğer istekler gibi kendi sunucumuza gelir; bunları saklamayız.',
+            language: '<b>Dil.</b> Tarayıcın, ziyaret ettiğin her web sitesine hangi dilleri tercih ettiğini bildirir. İlk ziyaretinde siteyi senin dilinde göstermek için bunu kullanırız ve saklamayız.',
+            email: '<b>Mesajlar.</b> Bize yazarsan gönderdiğin içerik bize ulaşır ve onu sana yanıt vermek için kullanırız.',
+            people: '<b>Sitedeki kişiler.</b> Ekip sayfasında ekip üyelerinin adları ve fotoğrafları yer alır, etkinlik sayfalarında etkinliklerimizden fotoğraflar olabilir, etkinlik akışında da projelerimize katkıda bulunan kişilerin herkese açık GitHub kullanıcı adları görünür. Bir yerde yer alıyorsan ve bunun değiştirilmesini ya da kaldırılmasını istiyorsan bize yaz.'
+          }
+        },
+        storage: {
+          title: 'Çerezler ve tarayıcı depolaması',
+          p1: 'Site bir çerez ve bir tarayıcı depolama öğesi kullanır. İkisi de yalnızca sitenin çalışması için vardır ve hiçbiri seni takip etmez.',
+          list: {
+            lang: '<code>hhs-lang</code> (çerez): yalnızca dil seçiciden bir dil seçtiğinde, sitenin seçimini hatırlaması için konur. Bir dil kodu içerir ve bir yıl sonra sona erer.',
+            ctf: '<code>hhs-ctf</code> (yerel depolama): gizli capture-the-flag oyununu oynarsan hangi bayrakları bulduğunu hatırlar. Tarayıcından hiç çıkmaz.'
+          }
+        },
+        never: {
+          title: 'Yapmadıklarımız',
+          list: {
+            tracking: 'Analitik, takip pikseli ya da reklam betiği yok.',
+            ads: 'Reklam yok; verilerini kimseye satmıyor ya da kiralamıyoruz.',
+            profiling: 'Profilleme yok, hakkında otomatik kararlar da yok.',
+            fonts: 'Dışarıdan yazı tipi ya da betik hizmeti yok: yazı tipleri bu siteden sunulur.'
+          }
+        },
+        thirdParties: {
+          title: 'Üçüncü taraflar',
+          p1: 'Birkaç özellik başka hizmetleri içerir. Tarayıcın başka bir hizmetten bir şey yüklediğinde, o hizmet IP adresini ve tarayıcı bilgilerini görür ve bunları kendi gizlilik politikasına göre işler.',
+          list: {
+            loops: '<b>Loops</b> bülten abonelerini saklar ve bülteni gönderir. Türkiye dışında yerleşiktir; bu yüzden kaydolduğunda adın ve e-posta adresin yurt dışına aktarılır.',
+            hosting: '<b>Barındırma sağlayıcımız</b> siteyi sunar ve yukarıda anlatılan istek kayıtlarını tutar.',
+            youtube: '<b>YouTube.</b> Canlı sayfadaki ve etkinlik sayfalarındaki kayıtlar, oynatıcıyı YouTube’un gelişmiş gizlilik modunda (youtube-nocookie.com) ve yalnızca oynata bastıktan sonra yükler. O zamana kadar küçük resimler kendi sunucumuz üzerinden gelir ve tarayıcın YouTube ile bağlantı kurmaz.',
+            kick: '<b>Kick.</b> Canlı yayın oynatıcısı yalnızca oynata bastıktan sonra yüklenir.',
+            github: '<b>GitHub.</b> GitHub’dan gösterdiğimiz her şeyi, profil resimleri dahil, sunucumuz çeker; bu yüzden siteyi okurken tarayıcın GitHub ile bağlantı kurmaz.',
+            links: 'GitHub, WhatsApp ya da sosyal ağlar gibi başka sitelere verilen <b>bağlantılar</b>, seni o sitelere yalnızca bağlantıya tıkladığında bağlar.'
+          }
+        },
+        retention: {
+          title: 'Ne kadar süre saklıyoruz',
+          list: {
+            newsletter: '<b>Bülten:</b> herhangi bir bültendeki bağlantıyla ya da bize yazarak abonelikten çıkana kadar. Ardından seni listeden çıkarırız.',
+            spam: '<b>Spam koruması için IP adresi:</b> yaklaşık on dakika, yalnızca bellekte.',
+            logs: '<b>İstek kayıtları:</b> barındırma sağlayıcımız onları tuttuğu sürece.',
+            storage: '<b>Çerez ve yerel depolama:</b> kendi tarayıcında, süreleri dolana ya da sen silene kadar.'
+          }
+        },
+        rights: {
+          title: 'Hakların',
+          p1: 'KVKK’nın 11. maddesi uyarınca şu haklara sahipsin:',
+          list: {
+            learn: 'kişisel verilerinin işlenip işlenmediğini öğrenme;',
+            info: 'işlenmişse buna ilişkin bilgi talep etme;',
+            purpose: 'işlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme;',
+            recipients: 'yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilme;',
+            correct: 'eksik veya yanlış işlenmişse düzeltilmesini isteme;',
+            erase: '7. maddede öngörülen şartlar çerçevesinde silinmesini veya yok edilmesini isteme;',
+            notify: 'bu düzeltme ve silme işlemlerinin, verilerin aktarıldığı üçüncü kişilere bildirilmesini isteme;',
+            object: 'münhasıran otomatik sistemlerle analiz edilmesi sonucunda aleyhine bir sonuç çıkmasına itiraz etme;',
+            compensation: 'kanuna aykırı işlenmesi sebebiyle zarara uğrarsan zararın giderilmesini talep etme.'
+          },
+          p2: 'Bu haklardan herhangi birini kullanmak için <mail>{email}</mail> adresine yaz ya da yukarıdaki adrese mektup gönder. Kim olduğunu ve ne talep ettiğini belirt. KVKK, başvurunu en geç 30 gün içinde ve kural olarak ücretsiz yanıtlamamızı gerektirir.',
+          p3: 'Yanıtımızdan memnun kalmazsan Kişisel Verileri Koruma Kurulu’na şikâyette bulunabilirsin.'
+        },
+        children: {
+          title: 'Çocuklar',
+          p1: 'Etkinliklerimiz yetişkinlerin yanı sıra gençlere de açık. Web sitesinin kendisi, bültene kaydolmadıkça genç ya da yetişkin kimseden hiçbir şey toplamaz. Bir ebeveyn ya da vasiysen ve çocuğunun senin onayın olmadan kaydolduğunu düşünüyorsan bize yaz, adresi kaldıralım.'
+        },
+        changes: {
+          title: 'Değişiklikler',
+          p1: 'Site verileri işleme biçimini değiştirdiğinde bu sayfayı ve en üstteki tarihi güncelleriz.'
+        }
+      }
+    },
+    terms: {
+      meta: {
+        title: 'Kullanım koşulları',
+        description: 'Happy Hacking Space web sitesinin kullanım koşulları: içerik, lisanslar, etkinlikler, mağaza ve sorumluluk.'
+      },
+      title: 'Kullanım koşulları',
+      lead: 'Bu web sitesini kullanmanın kuralları, kısa ve sade bir dille.',
+      sections: {
+        operator: {
+          title: 'Siteyi kim işletiyor',
+          p1: 'Bu web sitesi, Türkiye’de kayıtlı kâr amacı gütmeyen bir dernek olan {legalName} ({registry}) tarafından işletilir ve kamuoyunda {publicName} adıyla bilinir.',
+          p2: 'Adres: {address}. E-posta: <mail>{email}</mail>.'
+        },
+        use: {
+          title: 'Siteyi kullanmak',
+          p1: 'Siteyi kullanmak ücretsizdir ve hesap gerektirmez. Siteyi okumak, bağlantılarını paylaşmak, akışlarını, takvimini ve makine tarafından okunabilir uç noktalarını kullanmak serbesttir.',
+          p2: 'Lütfen siteye saldırma, onu aşırı yükleme ve onu yasaları çiğnemek için kullanma. Bir güvenlik sorunu bulursan <security>güvenlik politikamız</security> üzerinden bildir.'
+        },
+        content: {
+          title: 'İçerik ve lisanslar',
+          list: {
+            projects: '<b>Projeler</b> açık kaynaktır; her biri kendi deposundaki lisansa tabidir.',
+            site: '<b>Sitedeki metinler ve fotoğraflar</b>, aksi belirtilmedikçe {publicName}’e aittir.',
+            brand: '<b>Adımız ve logolarımız:</b> hepsi ve nasıl kullanılacakları <brand>marka sayfasında</brand>.'
+          }
+        },
+        events: {
+          title: 'Etkinlikler ve davranış kuralları',
+          p1: 'Çevrimiçi ya da yüz yüze etkinliklerimize katılmak, <conduct>davranış kurallarımıza</conduct> uymak anlamına gelir. Orada bir sorunun nasıl bildirileceği de anlatılır.'
+        },
+        shop: {
+          title: 'Mağaza',
+          p1: 'Bir mağaza hazırlanıyor. Ödemeler açıldığında, herhangi bir şey satın alınabilmeden önce satış koşulları orada yayımlanacak.'
+        },
+        warranty: {
+          title: 'Garanti yok',
+          p1: 'Siteyi doğru ve çalışır tutmak için elimizden geleni yapıyoruz, ama onu olduğu gibi sunuyoruz. Etkinlik saatleri, kapı durumu, canlı veriler ve diğer bilgiler yanlış ya da güncelliğini yitirmiş olabilir. Yazılımlarımız kendi lisanslarındaki garanti koşullarıyla gelir.'
+        },
+        liability: {
+          title: 'Sorumluluk',
+          p1: 'Kanunun izin verdiği ölçüde {publicName}, sitenin kullanılmasından ya da siteye güvenilmesinden doğan zararlardan sorumlu değildir. Bu, kanunun sınırlandırılmasına izin vermediği hiçbir sorumluluğu sınırlamaz.'
+        },
+        law: {
+          title: 'Uygulanacak hukuk',
+          p1: 'Bu koşullara Türkiye Cumhuriyeti kanunları uygulanır.'
+        },
+        changes: {
+          title: 'Değişiklikler',
+          p1: 'Bu koşulları güncelleyebiliriz. Güncellediğimizde bu sayfayı ve en üstteki tarihi değiştiririz.'
+        },
+        contact: {
+          title: 'İletişim',
+          p1: 'Bu koşullarla ilgili soruların mı var? <mail>{email}</mail> adresine yaz.'
+        }
+      }
+    }
+  },
+  give: {
+    meta: {
+      title: 'Hayırseverlik',
+      description: 'Şirketler, vakıflar ve kurumlar için: Happy Hacking Space’e odalar, donanım, etkinlikler ve insanlarla nasıl destek olunur.'
+    },
+    title: 'Hayırseverlik',
+    lead: '{city} şehrinde bilgisayarlarla bir şeyler yapan insanların çoğalmasını isteyen şirketler, vakıflar ve kurumlar için.',
+    noMoney: {
+      label: 'her şeyden önce',
+      title: 'Para bağışı kabul etmiyoruz.',
+      body: 'Havaleyle değil, kartla değil, nakit de değil. Bunun yerine ayni destek istiyoruz: bir oda, bir laptop, doğrudan sizin ödediğiniz bir ikram faturası, mühendislerinizin bir akşamı. Böylece hesaplar sade kalır ve her destek görünür olur.'
+    },
+    impact: {
+      title: 'Şu an var olanlar',
+      lead: 'Elle yazılmadı; etkinlik arşivinden ve herkese açık GitHub organizasyonundan sayıldı.',
+      since: '{date} tarihinden beri',
+      events: {
+        label: 'etkinlik',
+        body: 'Düzenlenen buluşmalar, atölyeler, hackathonlar ve AMA’ler; her biri herkese açık arşivde.'
+      },
+      merges: {
+        label: 'merge edilen pull request',
+        body: 'Açık kaynak kodumuza kabul edilen, botlar hariç insanların yaptığı değişiklikler.'
+      },
+      repos: {
+        label: 'herkese açık depo',
+        body: 'Topluluğun yaptığı her şey herkese açık.'
+      },
+      projects: {
+        label: 'araç',
+        body: 'Topluluğun yaptığı ve bakımını üstlendiği öne çıkan açık kaynak araçlar.'
+      },
+      contributors: {
+        label: 'katkıda bulunan',
+        body: 'Herkese açık bir depoda en az bir commit’i olan kişiler.'
+      },
+      volunteers: {
+        label: 'gönüllü',
+        body: 'Bugün mekânı yürüten insanlar. Hiçbiri ücret almıyor.'
+      },
+      clubs: {
+        label: 'üniversite kulübü',
+        body: 'Dicle ve Şırnak üniversitelerinde, artı bir lise birimi.'
+      }
+    },
+    ask: {
+      title: 'Ne istiyoruz',
+      lead: 'Bunların her biri doğrudan buradaki insanların kullanabileceği bir şeye dönüşür. Neler sunabileceğinizi söyleyin, nereye uyduğunu biz söyleyelim.',
+      items: {
+        host: {
+          title: 'Ev sahipliği',
+          body: 'Bir akşam ya da bir hafta sonu için bir oda, bir salon ya da bir laboratuvar. Bir etkinliğin olup olmayacağını mekân belirler.'
+        },
+        hardware: {
+          title: 'Donanım',
+          body: 'Laptopu olmayanlar için laptoplar, geliştirme kartları, yazıcılar, parçalar. Ödünç de verilse hediye de edilse kullanılmaya devam eder.'
+        },
+        events: {
+          title: 'Bir etkinliğe sponsor olun',
+          body: 'Bir hackathon ya da atölye için yemek, çay, ödüller ya da mekân masrafları; doğrudan sizin tarafınızdan tedarikçiye ödenir.'
+        },
+        people: {
+          title: 'Konuşmacılar ve mentorlar',
+          body: 'Bir hackathonda konuşma yapacak, atölye düzenleyecek ya da projeleri değerlendirecek bir mühendis.'
+        },
+        partner: {
+          title: 'Ortaklıklar ve ayni hibeler',
+          body: 'Kurumsal programlar, bulut kredileri, lisanslar ya da bir üniversite veya şirketle süregelen bir iş birliği.'
+        }
+      }
+    },
+    where: {
+      title: 'Nereye gidiyor',
+      body: 'Kapıdan giren herkese açık etkinliklere ve aksi halde donanımsız kalacak insanların eline geçen donanıma. Bir etkinliğin maliyeti için rakam vermiyoruz: dürüst bir rakam veremeyecek kadar çok değişiyor. Sorun, belirli bir etkinliğin neye ihtiyacı olduğunu söyleyelim.'
+    },
+    thanks: {
+      title: 'Nasıl teşekkür ediyoruz',
+      body: 'İsterseniz adınız, mümkün kıldığınız etkinliğin sayfasında yer alır. Söz verdiğimiz bu, ve sözümüzü tutarız.'
+    },
+    transparency: {
+      title: 'Kiminle muhatapsınız',
+      body: '{identity} Kayıtlı adres ve diğer bilgiler <a>yasal bilgiler sayfasında</a>.',
+      open: 'Kodumuz, etkinlik arşivimiz ve mekânı yürüten insanlar herkese açık.'
+    },
+    contact: {
+      title: 'Bir e-postayla başlayın',
+      body: 'Aklınızdakini yazın. Ekipten bir insan yanıt verir.',
+      individuals: 'Bireysel olarak mı destek olmak istiyorsunuz? <a>Nasıl olacağı burada</a>.'
+    },
+    supportLink: 'Bir şirketi ya da kurumu mu temsil ediyorsunuz? <a>Hayırseverlik sayfamızı okuyun</a>.'
+  },
+  shop: {
+    meta: {
+      title: 'Mağaza',
+      description: 'Happy Hacking Space çıkartmaları. Ödemeler henüz açılmadı: {city} şehrindeki bir buluşmadan al ya da bize yaz.'
+    },
+    title: 'Mağaza',
+    lead: '{city} şehrinden, laptopun için çıkartmalar. Sepetini şimdi doldur; ödemeler daha sonra açılacak.',
+    status: {
+      closed: 'ödemeler: henüz açık değil',
+      open: 'ödemeler: açık'
+    },
+    products: {
+      pixelated: 'Pikseller, tam sevdiğimiz gibi.',
+      believeIt: 'Demodan önceki gece için.',
+      frenz: 'Birlikte hacklediğin insanlar için.',
+      fanta: 'Tanıdık bir kutu, bizim renklerimizle.',
+      minecraft: 'En iyi yapılar gibi bloklu.',
+      pack: 'Beş çıkartmanın hepsi tek pakette.'
+    },
+    meanwhile: {
+      label: 'ödemeler açılana kadar',
+      title: 'Şimdi al',
+      meetup: {
+        title: 'Bir buluşmada',
+        body: 'Her buluşmada masada çıkartmalar olur. Uğra ve birkaç tane al.',
+        link: 'Sıradaki etkinlikler'
+      },
+      mail: {
+        title: 'E-postayla',
+        body: 'Ne istediğini ve nerede olduğunu <mail>{email}</mail> adresine yaz. Nasıl alabileceğini söyleriz.'
+      }
+    },
+    legal: {
+      label: 'ödeme açılmadan önce',
+      title: 'Önce evraklar',
+      body: 'Kimse ödeme yapmadan önce, Türk hukukunun gerektirdiği mesafeli satış sözleşmesini, ön bilgilendirme formunu ve iade politikasını burada yayımlayacağız. O zamana kadar hiçbir ücret alınmaz.',
+      seller: 'Satıcı',
+      registry: 'Sicil',
+      address: 'Adres',
+      email: 'E-posta'
     }
   }
 }

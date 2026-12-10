@@ -29,7 +29,14 @@ const dict: PartialDict = {
       closeMenu: 'Fermer le menu',
       openTerminal: '$ ouvrir le terminal',
       language: 'Langue',
-      groups: { happen: 'agenda', make: 'créer', belong: 'communauté', org: 'org' }
+      groups: { happen: 'agenda', make: 'créer', belong: 'communauté', org: 'org' },
+      shop: 'Boutique',
+      clubs: 'Clubs',
+      parents: 'Pour les parents',
+      safety: 'Sécurité des personnes',
+      philanthropy: 'Mécénat',
+      privacy: 'Confidentialité',
+      terms: 'Conditions'
     },
     terminal: {
       label: 'Terminal',
@@ -345,6 +352,49 @@ const dict: PartialDict = {
       video: {
         play: 'Lire {title}'
       }
+    },
+    shop: {
+      products: {
+        pixelated: 'Pixelated',
+        believeIt: 'Believe it',
+        frenz: 'Frenz',
+        fanta: 'Fanta, édition HHS',
+        minecraft: 'Minecraft, édition HHS',
+        pack: 'Pack de stickers'
+      },
+      priceSoon: 'prix bientôt',
+      add: 'Ajouter au panier',
+      addNamed: 'Ajouter {name} au panier',
+      inCart: 'dans le panier : {n}',
+      cart: {
+        title: 'panier',
+        empty: 'Rien ici pour l’instant. Choisis un sticker.',
+        count: 'articles : {n}',
+        more: 'Un {name} de plus',
+        less: 'Un {name} de moins',
+        remove: 'Retirer {name}',
+        max: '{n} maximum de chaque.',
+        total: 'total',
+        totalLater: 'Le total sera fixé à l’ouverture des paiements.',
+        clear: 'Vider le panier',
+        added: '{name} ajouté. Articles dans le panier : {n}.',
+        changed: '{name} : {n} dans le panier.',
+        removed: '{name} retiré.',
+        cleared: 'Le panier est vide.'
+      },
+      checkout: {
+        button: 'Passer au paiement',
+        sending: 'Passage au paiement...',
+        paymentsClosed:
+          'Les paiements ne sont pas encore ouverts. En attendant, <meetup>récupère tes stickers à un meetup</meetup> ou écris à <mail>{email}</mail> avec le contenu de ton panier.',
+        notPriced: 'Certains n’ont pas encore de prix, donc ils ne peuvent pas être payés en ligne. Écris à {email} et on trouvera une solution.',
+        badCart: 'Le panier n’a pas pu être lu. Vide-le et réessaie.',
+        unknownItem: 'Un article du panier n’est plus dans la boutique. Retire-le et réessaie.',
+        badQuantity: 'Chaque article peut être commandé de 1 à {max} fois.',
+        tooManyItems: 'Ça fait trop de lignes pour une seule commande.',
+        soldOut: 'Un article du panier est épuisé. Retire-le et réessaie.',
+        failed: 'Le paiement n’a pas démarré. Réessaie, ou écris à {email}.'
+      }
     }
   },
   common: {
@@ -562,7 +612,8 @@ const dict: PartialDict = {
       hostedBy: 'animé par',
       attend: 'Rejoins la communauté pour participer',
       addToCalendar: 'Ajouter à l’agenda',
-      next: 'Voir le prochain départ'
+      next: 'Voir le prochain départ',
+      recording: { label: 'Lire l’enregistrement', note: 'charge le lecteur YouTube' }
     },
     collection: {
       comingUp: 'À venir',
@@ -624,7 +675,9 @@ const dict: PartialDict = {
       lead: 'Les membres racontent ce qu’ils ont construit et appris. Savoir, c’est devoir.',
       newsletterTitle: 'La newsletter',
       newsletterLead: 'Nouveaux articles, événements à venir et ce qui est sorti, environ une fois par mois.',
-      rss: 'Ou suis-nous par <a>RSS</a>.'
+      rss: 'Ou suis-nous par <a>RSS</a>.',
+      all: 'Tous',
+      topics: 'Sujets'
     },
     philosophy: {
       metaTitle: 'Philosophie',
@@ -818,8 +871,9 @@ const dict: PartialDict = {
         title: 'Personnes',
         description: 'Les bénévoles qui font tourner Happy Hacking Space, et tous ceux qui livrent du code avec eux.'
       },
-      title: 'Personnes',
-      lead: '{count} bénévoles animent les clubs, font tourner l’espace et font vivre les mardis. Pointe un visage pour faire vraiment connaissance.',
+      title: 'Par les hackers, pour les hackers.',
+      lead:
+        'Nous croyons en un monde où chaque personne a le pouvoir d’être le changement qu’elle veut voir autour d’elle. {count} bénévoles animent les clubs, font tourner l’espace et font vivre les mardis.',
       shippers: {
         title: 'Tous ceux qui ont livré du code ici',
         lead: 'Toute personne avec un commit dans l’un de nos projets open source. Les titres sont facultatifs ; les commits, non. Choisis un visage pour allumer ses feuilles dans le chêne.',
@@ -830,7 +884,34 @@ const dict: PartialDict = {
         title: 'Merci',
         lead: 'Ils ont construit une partie de ce qui est là, puis ont passé le relais.'
       },
-      outro: 'Personne ici n’a été nommé. Chacun a vu quelque chose à faire et l’a fait. C’est la règle #2, et la liste est ouverte.'
+      outro: 'Personne ici n’a été nommé. Chacun a vu quelque chose à faire et l’a fait. C’est la règle #2, et la liste est ouverte.',
+      photo: 'L’équipe de Happy Hacking Space au complet',
+      board: {
+        title: 'Bureau et conseillers',
+        roles: { founder: 'Fondateur et Chief Hacking Officer', cofounder: 'Cofondateur et Ninja' },
+        seat: 'Ton nom ici',
+        seatRole: 'Conseiller',
+        seatAsk: 'Envie de nous conseiller ? <a>Écris-nous.</a>'
+      },
+      units: {
+        hq: { title: 'Siège', lead: 'Fait tourner l’espace à {city} : les outils, les clubs, le garage et les meetups hebdomadaires.' },
+        campus: { title: 'Division campus', lead: 'Des clubs animés par des étudiants dans leur propre université.' },
+        school: { title: 'Division lycée', lead: 'Pour les lycéens qui veulent commencer tôt.' }
+      },
+      teams: {
+        openSource: { title: 'Open source', lead: 'Maintient les outils et relit ce que les gens envoient.' },
+        academy: { title: 'Académie et clubs', lead: 'Clubs de lecture, d’écriture, de langues et de jeux, et les personnes qui les font vivre.' },
+        garage: { title: 'Garage', lead: 'Hardware, soudure et tout ce qui demande un établi.' },
+        career: { title: 'Carrière', lead: 'CV, entretiens et premiers emplois.' },
+        interns: { title: 'Stagiaires', lead: 'Apprendre en faisant tourner de vraies parties de HHS.' },
+        dicle: { title: 'HHS Dicle', lead: 'Université Dicle.' },
+        sirnak: { title: 'HHS Şırnak', lead: 'Université de Şırnak.' },
+        highschool: { title: 'Responsables', lead: '' }
+      },
+      leadsSoon: 'Responsables annoncés bientôt. <a>À propos des clubs</a>',
+      community: { title: 'Communauté', lead: 'Les titres sont facultatifs. Chaque personne ci-dessous a livré quelque chose.' },
+      more: 'Lire la suite',
+      less: 'Afficher moins'
     },
     support: {
       meta: {
@@ -950,6 +1031,492 @@ const dict: PartialDict = {
         title: 'Stickers',
         body: '<a>Vois tous les stickers</a>, puis récupère les vrais à un meetup.'
       }
+    }
+  },
+  clubs: {
+    meta: {
+      title: 'Clubs',
+      description: 'Les clubs Happy Hacking Space à l’Université Dicle et à l’Université de Şırnak, et comment en lancer un dans ton université ou ton lycée.'
+    },
+    title: 'Clubs',
+    lead:
+      'Happy Hacking Space a des clubs dans deux universités. Les étudiants se retrouvent sur leur propre campus, organisent leurs propres événements et suivent les trois mêmes règles que l’espace de {city}.',
+    startCta: 'Lancer un club',
+    labels: { university: 'université', city: 'ville', people: 'personnes', events: 'événements' },
+    list: {
+      dicle: { university: 'Université Dicle', city: '{city}' },
+      sirnak: { university: 'Université de Şırnak', city: 'Şırnak' }
+    },
+    soon: { title: 'Responsables annoncés bientôt', body: 'Tu étudies ici et tu veux aider à le faire tourner ? <a>Écris-nous</a>.' },
+    noEvents: 'Pas encore d’événement. Le premier apparaîtra ici.',
+    highSchool: {
+      title: 'Les lycées aussi',
+      body: 'La Division lycée de HHS apporte la même idée dans les lycées. Un lycée peut lancer un club de la même façon qu’une université.',
+      ledBy: 'Animée par {name}.'
+    },
+    start: {
+      title: 'Lance un club dans ton établissement',
+      lead:
+        'Pas de cotisation, pas de dossier de candidature. Il te faut quelques personnes qui ont envie de construire des choses, une salle et un horaire régulier.',
+      steps: {
+        friends: {
+          title: 'Trouve deux ou trois amis',
+          body:
+            'Des camarades de classe, un binôme de TP, quelqu’un d’un autre département. Un club commence avec quelques personnes qui veulent apprendre ensemble.'
+        },
+        write: { title: 'Écris-nous', body: 'Dis-nous ton établissement, qui tu es et ce que tu veux faire : <a>{email}</a>. On en parlera ensemble.' },
+        first: {
+          title: 'Organise une première réunion',
+          body: 'Réserve une salle, apportez vos portables, choisissez une chose à apprendre ou à construire. Petit, c’est très bien.'
+        },
+        weekly: {
+          title: 'Tiens le rythme chaque semaine',
+          body: 'Même jour, même heure, chaque semaine. Une réunion régulière compte plus qu’une grande : c’est comme ça que HHS Weekly tourne tous les mardis.'
+        }
+      }
+    },
+    rules: { title: 'Les trois mêmes règles', lead: 'Un club fait partie de Happy Hacking Space, donc il suit les règles de l’espace.' },
+    offer: {
+      title: 'Ce qu’on apporte',
+      items: {
+        firstEvent: 'De l’aide pour préparer et animer ton premier événement.',
+        speakers: 'Des intervenants de la communauté pour des conférences.',
+        playbook: 'Ce qui a marché pour nous, et ce qui n’a pas marché.',
+        stickers: '<a>Des stickers</a>.'
+      },
+      not: 'On ne finance pas les clubs et on ne distribue pas de matériel. Un club vit grâce à ses membres.'
+    },
+    close: { title: 'Ton établissement, le prochain ?', body: 'Écris à <a>{email}</a> avec ton établissement, ta ville et qui est partant.' }
+  },
+  care: {
+    parents: {
+      meta: {
+        title: 'Pour les parents',
+        description: 'Ce qu’est Happy Hacking Space, ce que les jeunes y font, ce que ça coûte (rien) et comment joindre les personnes qui le font tourner.'
+      },
+      title: 'Pour les parents',
+      lead: 'Votre enfant vous a parlé d’un hackerspace. Voici ce que ça veut dire chez HHS, qui le fait tourner, et comment nous joindre pour toute question.',
+      what: {
+        label: 'ce que c’est',
+        title: 'Un lieu pour apprendre en fabriquant',
+        body:
+          'Happy Hacking Space est une communauté de personnes à {city} qui aiment démonter des choses, en construire de nouvelles et s’apprendre des choses les unes aux autres. {identity}',
+        hacking:
+          'Ici, hacking veut dire curiosité : comprendre comment quelque chose fonctionne et fabriquer quelque chose à soi. Ça n’a rien à voir avec le fait de s’introduire dans les systèmes des autres.'
+      },
+      do: {
+        label: 'ce qu’ils font',
+        title: 'Ce que les jeunes font ici',
+        items: {
+          weekly: 'Venir au meetup hebdomadaire, rencontrer des gens et travailler sur ce qui les intrigue.',
+          workshops: 'Apprendre dans des ateliers pratiques : Git, électronique, impression 3D, programmation et plus encore.',
+          projects: 'Construire des projets avec d’autres et les publier en open source.',
+          teach: 'Enseigner ce qu’ils ont appris. Expliquer quelque chose est la meilleure façon de le comprendre.',
+          clubs: 'Rejoindre un club de lecture, de jeux, de sport, d’anglais ou de programmation compétitive.'
+        }
+      },
+      facts: {
+        cost: {
+          label: 'coût',
+          value: 'Gratuit',
+          body: 'Les événements, meetups et ateliers sont gratuits. Personne ne paie pour venir, et nous n’acceptons pas de dons en argent.'
+        },
+        where: {
+          label: 'où',
+          value: 'En public',
+          body:
+            'Les meetups ont lieu dans des cafés ouverts au public et dans notre espace à {city}. Certains événements sont en ligne. Chaque <events>page d’événement</events> indique le lieu et l’heure exacts.'
+        },
+        who: {
+          label: 'qui',
+          value: 'Toute personne curieuse',
+          body: 'Aucune expérience requise. Il y a une Division lycée pour les ados, et des <clubs>clubs universitaires</clubs> pour les étudiants.'
+        }
+      },
+      people: {
+        label: 'qui le fait tourner',
+        title: 'Des bénévoles, pas des salariés',
+        body:
+          'HHS est animé par des bénévoles de la communauté. Vous pouvez voir qui ils sont sur la <team>page de l’équipe</team>, et parler à n’importe lequel d’entre eux lors d’un événement.'
+      },
+      safety: {
+        label: 'sécurité',
+        title: 'L’essentiel',
+        rules: 'Tout le monde suit les trois mêmes règles :',
+        conduct: 'Un <conduct>code de conduite</conduct> s’applique à chaque événement et dans nos espaces en ligne.',
+        more: 'Comment nous assurons la sécurité aux événements et en ligne, et comment signaler un problème : <safety>Sécurité des personnes</safety>.'
+      },
+      contact: {
+        title: 'Parlez-nous',
+        body: 'Écrivez à <a>{email}</a> pour toute question, ou venez à un événement avec votre enfant pour rencontrer les gens sur place.'
+      },
+      faq: {
+        title: 'Questions',
+        items: {
+          cost: {
+            q: 'Est-ce que c’est payant ?',
+            a: 'Non. Tous les événements sont gratuits et on ne demande d’argent à personne. Nous n’acceptons pas de dons en argent.'
+          },
+          experience: {
+            q: 'Mon enfant doit-il savoir programmer ?',
+            a: 'Non. Les débutants sont les bienvenus et la plupart des gens ont commencé sans rien savoir. La curiosité suffit.'
+          },
+          come: { q: 'Puis-je l’accompagner ?', a: 'Oui. Les événements sont ouverts, et venir est une bonne façon de découvrir le lieu par vous-même.' },
+          where: {
+            q: 'Où et quand ont lieu les événements ?',
+            a:
+              'Le meetup hebdomadaire est le plus simple pour commencer. Chaque page d’événement donne le lieu et l’heure exacts ; certains événements sont en ligne.'
+          },
+          photos: {
+            q: 'Des photos sont-elles prises pendant les événements ?',
+            a: 'Oui, et certaines apparaissent sur ce site. Chacun peut demander à ne pas y figurer, ou à faire retirer une photo, en écrivant à {email}.'
+          },
+          other: { q: 'Ma question n’est pas ici.', a: 'Écrivez à {email}. Une personne de l’équipe la lira et vous répondra.' }
+        }
+      }
+    },
+    safety: {
+      meta: {
+        title: 'Sécurité des personnes',
+        description: 'Comment Happy Hacking Space assure la sécurité de ses événements et de ses espaces en ligne, et comment signaler un problème.'
+      },
+      title: 'Sécurité des personnes',
+      lead:
+        'Chacun doit se sentir en sécurité chez HHS, en personne comme en ligne. Voici ce qu’on attend de tout le monde, et quoi faire quand quelque chose ne va pas.',
+      report: {
+        label: 'signaler un problème',
+        body: 'Écris à <a>{email}</a> ou parle à une personne de l’organisation pendant l’événement. Tu n’as pas besoin de preuve, ni d’être sûr de toi.'
+      },
+      principles: {
+        label: 'principes',
+        title: 'Ce qu’on attend',
+        rules: 'Trois règles s’appliquent partout :',
+        conduct:
+          'Notre <conduct>code de conduite</conduct> détaille ce qui n’est pas acceptable. Il s’applique à chaque événement et dans chaque espace en ligne.'
+      },
+      events: {
+        label: 'aux événements',
+        title: 'En personne',
+        items: {
+          public: 'Les meetups ont lieu dans des lieux publics : des cafés et notre espace à {city}. Chaque page d’événement indique le lieu et l’heure exacts.',
+          open: 'Les événements sont ouverts. Parents, amis et nouveaux venus sont les bienvenus pour venir voir.',
+          organizers: 'Si quelque chose te semble anormal, préviens tout de suite une personne de l’organisation.',
+          leave: 'Tu peux toujours t’éloigner ou partir. Personne n’est obligé de rester dans une situation qui ne lui plaît pas.'
+        }
+      },
+      online: {
+        label: 'en ligne',
+        title: 'Dans nos espaces en ligne',
+        body:
+          'La communauté échange sur <whatsapp>WhatsApp</whatsapp> et <discord>Discord</discord>. Le code de conduite s’y applique de la même façon que dans la salle.',
+        items: {
+          personal:
+            'Fais attention à tes informations personnelles : ton adresse, ton numéro de téléphone ou ton école. Ne partage que ce que tu veux partager.',
+          dm: 'Si quelqu’un t’écrit en privé d’une manière qui te met mal à l’aise, tu peux arrêter de répondre et nous le dire.',
+          report: 'Signaler quelque chose en ligne fonctionne de la même façon : écris-nous, avec une capture d’écran si tu peux.'
+        }
+      },
+      photos: {
+        label: 'photos et vie privée',
+        title: 'Photos',
+        body:
+          'Nous prenons des photos pendant les événements et certaines apparaissent sur ce site. Si tu ne veux pas y figurer, dis-le à la personne qui prend les photos. Pour faire retirer une photo, écris à <a>{email}</a>. Plus de détails dans la <privacy>politique de confidentialité</privacy>.'
+      },
+      after: {
+        label: 'après un signalement',
+        title: 'Ce qui se passe ensuite',
+        items: {
+          read: 'Nous lisons chaque signalement.',
+          decide:
+            'Les personnes qui font tourner l’espace décident quoi faire selon le code de conduite, d’une simple conversation jusqu’à demander à quelqu’un de partir.',
+          ask: 'Si tu veux savoir ce qu’il est advenu de ton signalement, demande-nous.'
+        }
+      },
+      software: 'Tu as trouvé une vulnérabilité dans un de nos projets ? C’est autre chose : consulte la <security>politique de sécurité</security>.',
+      contacts: {
+        label: 'contacts',
+        email: 'E-mail',
+        event: 'À un événement',
+        eventBody: 'N’importe quelle personne de l’organisation',
+        online: 'En ligne',
+        onlineBody: 'Écris à une personne de l’organisation, ou envoie-nous un e-mail'
+      }
+    }
+  },
+  legal: {
+    shared: {
+      updated: 'Dernière mise à jour : {date}',
+      contents: 'sur cette page',
+      note: {
+        title: 'en clair',
+        body: 'Ceci est une version en langage clair. Une version ayant valeur juridique en droit turc suivra. Des questions ? Écris à <mail>{email}</mail>.'
+      }
+    },
+    privacy: {
+      meta: {
+        title: 'Confidentialité',
+        description: 'Ce que le site de Happy Hacking Space fait de tes données, et tes droits selon la loi turque sur la protection des données (KVKK).'
+      },
+      title: 'Confidentialité',
+      lead: 'Tu peux lire tout ce site sans compte, et nous ne pistons personne. Voici exactement ce qu’il traite.',
+      sections: {
+        controller: {
+          title: 'Qui nous sommes',
+          p1:
+            '{publicName} est le nom public de {legalName}, une association à but non lucratif enregistrée en Türkiye ({registry}). Au sens de la loi turque sur la protection des données personnelles (KVKK, loi n° 6698), l’association est le responsable du traitement pour ce site.',
+          p2: 'Adresse : {address}. E-mail : <mail>{email}</mail>.'
+        },
+        collect: {
+          title: 'Ce que nous collectons et pourquoi',
+          p1: 'Lire le site ne te demande rien. Voici tout ce qu’il traite :',
+          list: {
+            newsletter:
+              '<b>Newsletter.</b> Si tu t’inscris, nous envoyons le nom et l’adresse e-mail que tu saisis à Loops, le service qui envoie notre newsletter, avec la mention d’une inscription depuis le site. Nous les utilisons uniquement pour t’envoyer la newsletter. Pour les adresses Gmail, nous retirons d’abord les points et les suffixes « + », pour qu’une même boîte ne puisse pas s’inscrire plusieurs fois. Ce traitement repose sur ton consentement, que tu peux retirer à tout moment.',
+            spam:
+              '<b>Protection contre le spam.</b> Quand le formulaire d’inscription est envoyé, notre serveur garde ton adresse IP en mémoire pendant une dizaine de minutes, pour ne pas autoriser plus de trois inscriptions depuis une même adresse pendant ce temps. Elle n’est jamais écrite sur disque ni partagée. Le formulaire contient aussi un champ caché et note combien de temps il est resté ouvert, pour repérer les bots ; aucun des deux n’est conservé.',
+            logs:
+              '<b>Journaux de requêtes.</b> Chaque page que tu ouvres passe par notre hébergeur, dont les serveurs enregistrent des détails techniques comme ton adresse IP, l’adresse demandée, l’heure et ton navigateur. Ils servent à faire fonctionner et à protéger le site. Les recherches que tu tapes sur le site arrivent sur notre propre serveur comme n’importe quelle autre requête ; nous ne les conservons pas.',
+            language:
+              '<b>Langue.</b> Ton navigateur indique à chaque site les langues que tu préfères. Lors de ta première visite, nous nous en servons pour afficher le site dans ta langue, et nous ne la conservons pas.',
+            email: '<b>Messages.</b> Si tu nous écris, nous recevons ce que tu envoies et nous l’utilisons pour te répondre.',
+            people:
+              '<b>Personnes sur le site.</b> La page de l’équipe affiche les noms et photos des membres de l’équipe, les pages d’événements peuvent montrer des photos de nos événements, et le fil d’activité affiche les noms d’utilisateur GitHub publics des personnes qui contribuent à nos projets. Si tu apparais quelque part et que tu veux que ce soit modifié ou retiré, écris-nous.'
+          }
+        },
+        storage: {
+          title: 'Cookies et stockage du navigateur',
+          p1:
+            'Le site dépose un cookie et un élément de stockage du navigateur. Les deux existent uniquement pour que le site fonctionne, et aucun ne te piste.',
+          list: {
+            lang:
+              '<code>hhs-lang</code> (cookie) : déposé seulement quand tu choisis une langue dans le sélecteur de langue, pour que le site se souvienne de ton choix. Il contient un code de langue et expire au bout d’un an.',
+            ctf:
+              '<code>hhs-ctf</code> (stockage local) : si tu joues au capture-the-flag caché, il retient les flags que tu as trouvés. Il ne quitte jamais ton navigateur.'
+          }
+        },
+        never: {
+          title: 'Ce que nous ne faisons pas',
+          list: {
+            tracking: 'Pas d’outils d’analyse, de pixels de suivi ni de scripts publicitaires.',
+            ads: 'Pas de publicité, et aucune vente ni location de tes données à qui que ce soit.',
+            profiling: 'Pas de profilage ni de décision automatisée te concernant.',
+            fonts: 'Pas de service externe de polices ou de scripts : les polices sont servies depuis ce site.'
+          }
+        },
+        thirdParties: {
+          title: 'Tiers',
+          p1:
+            'Quelques fonctionnalités font appel à d’autres services. Chaque fois que ton navigateur charge quelque chose depuis un autre service, ce service voit ton adresse IP et les détails de ton navigateur, et les traite selon sa propre politique de confidentialité.',
+          list: {
+            loops:
+              '<b>Loops</b> conserve la liste des abonnés à la newsletter et envoie la newsletter. Il est établi hors de Türkiye, donc t’inscrire transfère ton nom et ton adresse e-mail à l’étranger.',
+            hosting: '<b>Notre hébergeur</b> sert le site et conserve les journaux de requêtes décrits plus haut.',
+            youtube:
+              '<b>YouTube.</b> Les enregistrements sur la page du direct et sur les pages d’événements chargent le lecteur, en mode de confidentialité renforcée de YouTube (youtube-nocookie.com), seulement après que tu as appuyé sur lecture. D’ici là, les miniatures passent par notre propre serveur et ton navigateur ne contacte pas YouTube.',
+            kick: '<b>Kick.</b> Le lecteur du direct ne se charge qu’après que tu as appuyé sur lecture.',
+            github:
+              '<b>GitHub.</b> Tout ce que nous affichons depuis GitHub, photos de profil comprises, est récupéré par notre serveur, donc ton navigateur ne contacte pas GitHub pendant que tu lis le site.',
+            links: '<b>Les liens</b> vers d’autres sites, comme GitHub, WhatsApp ou les réseaux sociaux, ne te connectent à eux que lorsque tu les suis.'
+          }
+        },
+        retention: {
+          title: 'Combien de temps nous conservons les données',
+          list: {
+            newsletter:
+              '<b>Newsletter :</b> jusqu’à ta désinscription, via le lien présent dans chaque newsletter ou en nous écrivant. Nous te retirons alors de la liste.',
+            spam: '<b>Adresse IP pour la protection contre le spam :</b> une dizaine de minutes, en mémoire uniquement.',
+            logs: '<b>Journaux de requêtes :</b> aussi longtemps que notre hébergeur les conserve.',
+            storage: '<b>Cookie et stockage local :</b> dans ton propre navigateur, jusqu’à leur expiration ou jusqu’à ce que tu les effaces.'
+          }
+        },
+        rights: {
+          title: 'Tes droits',
+          p1: 'L’article 11 de la KVKK te donne le droit :',
+          list: {
+            learn: 'de savoir si nous traitons des données personnelles te concernant ;',
+            info: 'de demander des informations à leur sujet si c’est le cas ;',
+            purpose: 'de connaître la finalité du traitement et de savoir si elles sont utilisées conformément à cette finalité ;',
+            recipients: 'de connaître les tiers, en Türkiye ou à l’étranger, auxquels elles sont transférées ;',
+            correct: 'de les faire rectifier si elles sont incomplètes ou inexactes ;',
+            erase: 'de les faire effacer ou détruire dans les conditions de l’article 7 ;',
+            notify: 'de faire communiquer ces rectifications et effacements aux tiers qui les ont reçues ;',
+            object: 'de t’opposer à un résultat qui t’est défavorable et qui découle exclusivement d’une analyse automatisée ;',
+            compensation: 'de demander réparation si tu subis un dommage parce qu’elles ont été traitées de manière illicite.'
+          },
+          p2:
+            'Pour exercer l’un de ces droits, écris à <mail>{email}</mail> ou envoie une lettre à l’adresse ci-dessus. Indique qui tu es et ce que tu demandes. La KVKK nous oblige à répondre dans un délai de 30 jours, et en règle générale gratuitement.',
+          p3:
+            'Si notre réponse ne te satisfait pas, tu peux porter plainte auprès de l’Autorité de protection des données personnelles (Kişisel Verileri Koruma Kurulu).'
+        },
+        children: {
+          title: 'Enfants',
+          p1:
+            'Nos événements sont ouverts aux adolescents comme aux adultes. Le site lui-même ne collecte rien auprès de personne, jeune ou non, sauf en cas d’inscription à la newsletter. Si tu es parent ou tuteur et que tu penses que ton enfant s’est inscrit sans ton accord, écris-nous et nous supprimerons l’adresse.'
+        },
+        changes: { title: 'Modifications', p1: 'Quand le site change sa façon de traiter les données, nous mettons à jour cette page et la date en haut.' }
+      }
+    },
+    terms: {
+      meta: {
+        title: 'Conditions',
+        description: 'Les conditions d’utilisation du site de Happy Hacking Space : contenu, licences, événements, boutique et responsabilité.'
+      },
+      title: 'Conditions',
+      lead: 'Les règles d’utilisation de ce site, en bref et en mots simples.',
+      sections: {
+        operator: {
+          title: 'Qui gère le site',
+          p1:
+            'Ce site est géré par {legalName}, une association à but non lucratif enregistrée en Türkiye ({registry}), connue publiquement sous le nom de {publicName}.',
+          p2: 'Adresse : {address}. E-mail : <mail>{email}</mail>.'
+        },
+        use: {
+          title: 'Utiliser le site',
+          p1:
+            'Le site est gratuit et ne demande aucun compte. Le lire, partager des liens vers lui et utiliser ses flux, son calendrier et ses points d’accès lisibles par machine, tout cela est bienvenu.',
+          p2:
+            'Merci de ne pas attaquer le site, de ne pas le surcharger et de ne pas t’en servir pour enfreindre la loi. Si tu trouves un problème de sécurité, signale-le selon notre <security>politique de sécurité</security>.'
+        },
+        content: {
+          title: 'Contenu et licences',
+          list: {
+            projects: '<b>Les projets</b> sont open source, chacun sous la licence de son propre dépôt.',
+            site: '<b>Les textes et photos du site</b> appartiennent à {publicName}, sauf mention contraire.',
+            brand: '<b>Notre nom et nos logos :</b> la <brand>page de la marque</brand> les propose, et explique comment les utiliser.'
+          }
+        },
+        events: {
+          title: 'Événements et code de conduite',
+          p1:
+            'Participer à nos événements, en ligne ou en personne, implique de respecter notre <conduct>code de conduite</conduct>. Il explique aussi comment signaler un problème.'
+        },
+        shop: {
+          title: 'Boutique',
+          p1:
+            'Une boutique est en préparation. À l’ouverture des paiements, les conditions de vente y seront publiées avant que quoi que ce soit puisse être acheté.'
+        },
+        warranty: {
+          title: 'Aucune garantie',
+          p1:
+            'Nous faisons de notre mieux pour que le site soit exact et fonctionne, mais nous le fournissons tel quel. Les horaires des événements, l’état de la porte, les données en direct et les autres informations peuvent être erronés ou dépassés. Nos logiciels sont fournis avec les conditions de garantie de leur propre licence.'
+        },
+        liability: {
+          title: 'Responsabilité',
+          p1:
+            'Dans la mesure permise par la loi, {publicName} n’est pas responsable des dommages résultant de l’utilisation du site ou de la confiance accordée à celui-ci. Cela ne limite aucune responsabilité que la loi ne permet pas de limiter.'
+        },
+        law: { title: 'Droit applicable', p1: 'Ces conditions sont régies par le droit de la République de Türkiye.' },
+        changes: { title: 'Modifications', p1: 'Nous pouvons mettre à jour ces conditions. Dans ce cas, nous modifions cette page et la date en haut.' },
+        contact: { title: 'Contact', p1: 'Des questions sur ces conditions ? Écris à <mail>{email}</mail>.' }
+      }
+    }
+  },
+  give: {
+    meta: {
+      title: 'Mécénat',
+      description:
+        'Pour les entreprises, fondations et institutions : comment soutenir Happy Hacking Space avec des salles, du matériel, des événements et des personnes.'
+    },
+    title: 'Mécénat',
+    lead: 'Pour les entreprises, fondations et institutions qui veulent que plus de gens à {city} construisent des choses avec des ordinateurs.',
+    noMoney: {
+      label: 'avant toute chose',
+      title: 'Nous n’acceptons pas de dons en argent.',
+      body:
+        'Ni par virement, ni par carte, ni en espèces. Ce que nous demandons à la place, c’est en nature : une salle, un portable, une facture de traiteur que vous réglez directement, une soirée du temps de vos ingénieurs. Ça garde les comptes simples et chaque soutien visible.'
+    },
+    impact: {
+      title: 'Ce qui existe déjà',
+      lead: 'Compté à partir des archives des événements et de l’organisation GitHub publique, pas écrit à la main.',
+      since: 'depuis {date}',
+      events: { label: 'événements', body: 'Meetups, ateliers, hackathons et AMA organisés, chacun dans les archives publiques.' },
+      merges: { label: 'pull requests fusionnées', body: 'Des modifications faites par des personnes, bots exclus, acceptées dans notre code open source.' },
+      repos: { label: 'dépôts publics', body: 'Tout ce que la communauté construit est public.' },
+      projects: { label: 'outils', body: 'Les outils open source phares que la communauté construit et maintient.' },
+      contributors: { label: 'contributeurs', body: 'Les personnes avec au moins un commit dans un dépôt public.' },
+      volunteers: { label: 'bénévoles', body: 'Les personnes qui font tourner l’espace aujourd’hui. Aucune n’est payée.' },
+      clubs: { label: 'clubs universitaires', body: 'Aux universités Dicle et de Şırnak, plus une division lycée.' }
+    },
+    ask: {
+      title: 'Ce que nous demandons',
+      lead:
+        'Chacun de ces soutiens devient directement quelque chose dont les gens ici peuvent se servir. Dites-nous ce que vous pouvez offrir et nous vous dirons où ça s’inscrit.',
+      items: {
+        host: {
+          title: 'Accueil',
+          body: 'Une salle, un amphi ou un labo pour une soirée ou un week-end. C’est le lieu qui décide si un événement a lieu ou non.'
+        },
+        hardware: {
+          title: 'Matériel',
+          body:
+            'Des portables pour celles et ceux qui n’en ont pas, des cartes de développement, des imprimantes, des pièces. Prêté ou donné, il reste en service.'
+        },
+        events: {
+          title: 'Sponsoriser un événement',
+          body: 'Repas, thé, lots ou frais de salle pour un hackathon ou un atelier, réglés par vous directement au fournisseur.'
+        },
+        people: {
+          title: 'Intervenants et mentors',
+          body: 'Un ingénieur ou une ingénieure pour donner une conférence, animer un atelier ou évaluer des projets lors d’un hackathon.'
+        },
+        partner: {
+          title: 'Partenariats et aides en nature',
+          body: 'Programmes institutionnels, crédits cloud, licences, ou un accord durable avec une université ou une entreprise.'
+        }
+      }
+    },
+    where: {
+      title: 'Où ça va',
+      body:
+        'Dans des événements ouverts à toute personne qui passe la porte, et dans du matériel qui finit entre les mains de gens qui s’en passeraient sinon. Nous n’annonçons pas ce que coûte un événement : ça varie trop pour donner un chiffre honnête. Demandez-nous, et nous vous dirons ce dont un événement précis a besoin.'
+    },
+    thanks: {
+      title: 'Comment nous disons merci',
+      body: 'Si vous le souhaitez, votre nom figure sur la page de l’événement que vous avez rendu possible. C’est ce que nous promettons, et nous le tenons.'
+    },
+    transparency: {
+      title: 'À qui vous avez affaire',
+      body: '{identity} L’adresse du siège et les informations légales sont sur <a>la page des mentions légales</a>.',
+      open: 'Notre code, nos archives d’événements et les personnes qui font tourner l’espace sont tous publics.'
+    },
+    contact: {
+      title: 'Commencez par un e-mail',
+      body: 'Écrivez ce que vous avez en tête. Une personne de l’équipe vous répond.',
+      individuals: 'Vous voulez nous soutenir à titre personnel ? <a>Voici comment</a>.'
+    },
+    supportLink: 'Vous représentez une entreprise ou une institution ? <a>Lisez notre page mécénat</a>.'
+  },
+  shop: {
+    meta: {
+      title: 'Boutique',
+      description: 'Les stickers de Happy Hacking Space. Les paiements ne sont pas encore ouverts : récupère-les à un meetup à {city} ou écris-nous.'
+    },
+    title: 'Boutique',
+    lead: 'Des stickers de {city}, pour ton portable. Remplis un panier dès maintenant ; les paiements ouvriront plus tard.',
+    status: { closed: 'paiements : pas encore ouverts', open: 'paiements : ouverts' },
+    products: {
+      pixelated: 'Des pixels, comme on les aime.',
+      believeIt: 'Pour la nuit avant la démo.',
+      frenz: 'Pour les gens avec qui tu hackes.',
+      fanta: 'Une canette familière, à nos couleurs.',
+      minecraft: 'En blocs, comme les meilleures constructions.',
+      pack: 'Les cinq stickers dans un seul pack.'
+    },
+    meanwhile: {
+      label: 'en attendant les paiements',
+      title: 'Récupère-les maintenant',
+      meetup: { title: 'À un meetup', body: 'Il y a des stickers sur la table à chaque meetup. Passe et prends-en quelques-uns.', link: 'Prochains événements' },
+      mail: { title: 'Par e-mail', body: 'Écris à <mail>{email}</mail> avec ce que tu veux et où tu es. On te dira comment l’obtenir.' }
+    },
+    legal: {
+      label: 'avant l’ouverture du paiement',
+      title: 'D’abord, la paperasse',
+      body:
+        'Avant que quiconque puisse payer, nous publierons ici le contrat de vente à distance, le formulaire d’information précontractuelle et la politique de retour exigés par la loi turque. D’ici là, rien n’est débité.',
+      seller: 'Vendeur',
+      registry: 'Registre',
+      address: 'Adresse',
+      email: 'E-mail'
     }
   }
 }
