@@ -22,7 +22,7 @@ export default async function ParentsPage() {
     <>
       <PageHeader path="/parents" title={p.title} lead={p.lead} />
 
-      <Section title={p.what.title} action={<Label>{p.what.label}</Label>}>
+      <Section title={p.what.title} kicker={p.what.label}>
         <div className="grid grid-cols-1 gap-12 md:grid-cols-2">
           <div className="min-w-0">
             <p className={text.lead}>{fmt(p.what.body, { city, identity })}</p>
@@ -62,7 +62,7 @@ export default async function ParentsPage() {
         </div>
       </Section>
 
-      <Section title={p.people.title} action={<Label>{p.people.label}</Label>}>
+      <Section title={p.people.title} kicker={p.people.label}>
         <div className="grid grid-cols-1 gap-12 md:grid-cols-2">
           <p className={`min-w-0 ${text.lead}`}>{rich(p.people.body, { team: c => <Link href="/team" className={text.link}>{c}</Link> })}</p>
           <div className="min-w-0">

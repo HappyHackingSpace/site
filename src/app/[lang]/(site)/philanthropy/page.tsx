@@ -31,14 +31,7 @@ export default async function PhilanthropyPage() {
       <PageHeader path="/philanthropy" title={c.title} lead={fmt(c.lead, { city })} />
 
       <Section>
-        <Statement
-          title={
-            <>
-              <span className="mb-4 block font-pixel text-[12px] font-normal text-basalt/70">{c.noMoney.label}</span>
-              {c.noMoney.title}
-            </>
-          }
-        >
+        <Statement label={c.noMoney.label} title={c.noMoney.title}>
           {c.noMoney.body}
         </Statement>
       </Section>

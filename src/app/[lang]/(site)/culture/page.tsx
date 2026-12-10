@@ -18,7 +18,7 @@ const em = (chunk: React.ReactNode) => <em>{chunk}</em>
 
 function Chapter({ id, kicker, title, children, aside }: { id: string; kicker: string; title: string; children: React.ReactNode; aside?: React.ReactNode }) {
   return (
-    <Section id={id} title={title} action={<Label>{kicker}</Label>}>
+    <Section id={id} title={title} kicker={kicker}>
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.85fr_1.15fr]">
         <div className={`min-w-0 space-y-4 ${text.body}`}>{children}</div>
         {aside && <div className="min-w-0">{aside}</div>}

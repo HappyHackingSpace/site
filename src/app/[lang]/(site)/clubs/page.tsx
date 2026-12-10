@@ -5,7 +5,7 @@ import { fmt, rich } from '@/i18n/rich'
 import { getT } from '@/i18n/server'
 import { PageHeader } from '@/components/page-header'
 import { Photo } from '@/components/photo'
-import { Bullets, Label, Num, Panel, Section, button, text } from '@/components/ui'
+import { Bullets, button, EmptySeat, Label, Num, Panel, Section, text } from '@/components/ui'
 import { clubEvents, clubPeople, clubs, highSchoolLeads, type Club } from '@/lib/clubs'
 import { formatDate, getEvents, type HHSEvent } from '@/lib/events'
 import { org } from '@/lib/organization'
@@ -132,11 +132,7 @@ async function ClubSection({ club, events }: { club: Club; events: HHSEvent[] })
           ) : (
             <Panel dashed className="flex items-center gap-5">
               {/* No leads yet: the same glider that marks an empty seat on the team page. */}
-              <svg viewBox="0 0 3 3" className="size-16 shrink-0 rounded-full border border-dashed border-white/15 p-4 text-shade" aria-hidden>
-                {[[1, 0], [2, 1], [0, 2], [1, 2], [2, 2]].map(([x, y]) => (
-                  <rect key={`${x}${y}`} x={x} y={y} width="0.86" height="0.86" fill="currentColor" />
-                ))}
-              </svg>
+              <EmptySeat className="size-16" />
               <div className="min-w-0">
                 <h3 className={text.h3}>{c.soon.title}</h3>
                 <p className={`mt-1 ${text.body}`}>{rich(c.soon.body, { a: mail })}</p>

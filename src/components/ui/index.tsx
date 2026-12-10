@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import Link from '@/i18n/link'
 
 // The site's shared vocabulary. Every page builds its body from these so
 // headings, panels, labels and lists look the same everywhere. See AGENTS.md.
@@ -15,6 +16,7 @@ export const text = {
 /** A page section: a hairline, its heading, an optional count and lead, then the content. */
 export function Section({
   id,
+  kicker,
   title,
   lead,
   count,
@@ -23,6 +25,8 @@ export function Section({
   className = ''
 }: {
   id?: string
+  // A short label above the title saying what kind of section this is.
+  kicker?: ReactNode
   title?: ReactNode
   lead?: ReactNode
   count?: number
@@ -35,6 +39,7 @@ export function Section({
       {(title || lead) && (
         <header className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4 border-t border-white/[0.08] pt-8">
           <div className="max-w-3xl">
+            {kicker && <p className={`mb-3 ${text.label}`}>{kicker}</p>}
             {title && (
               <h2 className={text.h2}>
                 {title}
@@ -51,9 +56,58 @@ export function Section({
   )
 }
 
-/** A bordered panel. `dashed` marks a place waiting to be filled. */
-export function Panel({ children, dashed = false, className = '', as: Tag = 'div' }: { children: ReactNode; dashed?: boolean; className?: string; as?: 'div' | 'li' | 'aside' | 'article' }) {
-  return <Tag className={`rounded-xl border p-6 ${dashed ? 'border-dashed border-white/15' : 'border-white/10'} ${className}`}>{children}</Tag>
+const panel = (dashed: boolean) => `rounded-xl border p-6 ${dashed ? 'border-dashed border-white/15' : 'border-white/10'}`
+
+/** A bordered panel. `dashed` marks a place waiting to be filled; `href` makes the whole panel a link. */
+export function Panel({
+  children,
+  dashed = false,
+  className = '',
+  as: Tag = 'div',
+  href
+}: {
+  children: ReactNode
+  dashed?: boolean
+  className?: string
+  as?: 'div' | 'li' | 'aside' | 'article' | 'section'
+  href?: string
+}) {
+  if (href) {
+    const cls = `group block ${panel(dashed)} transition-colors hover:border-white/30 ${className}`
+    return /^(https?:|mailto:)/.test(href) ? (
+      <a href={href} className={cls}>
+        {children}
+      </a>
+    ) : (
+      <Link href={href} className={cls}>
+        {children}
+      </Link>
+    )
+  }
+  return <Tag className={`${panel(dashed)} ${className}`}>{children}</Tag>
+}
+
+/** A reading column with a sticky sidebar, for long documents people jump around in. */
+export function DocLayout({ aside, children }: { aside: ReactNode; children: ReactNode }) {
+  return (
+    <Section>
+      <div className="grid grid-cols-1 gap-12 lg:grid-cols-[20rem_1fr]">
+        <aside className="h-fit min-w-0 space-y-6 lg:sticky lg:top-24">{aside}</aside>
+        <div className="min-w-0 max-w-3xl">{children}</div>
+      </div>
+    </Section>
+  )
+}
+
+/** A seat nobody has taken yet, drawn as a glider waiting to move in. */
+export function EmptySeat({ className = 'size-14' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 3 3" className={`shrink-0 rounded-full border border-dashed border-white/15 p-4 text-shade ${className}`} aria-hidden>
+      {[[1, 0], [2, 1], [0, 2], [1, 2], [2, 2]].map(([x, y]) => (
+        <rect key={`${x}${y}`} x={x} y={y} width="0.86" height="0.86" fill="currentColor" />
+      ))}
+    </svg>
+  )
 }
 
 /** Small mono label above a value or a group. Sentence case, never caps. */
@@ -81,10 +135,11 @@ export function Num({ children, className = 'text-5xl' }: { children: ReactNode;
 }
 
 /** The one loud block a page may have: flag yellow, a dot-matrix line and what to do about it. */
-export function Statement({ title, children, className = '' }: { title: ReactNode; children?: ReactNode; className?: string }) {
+export function Statement({ label, title, children, className = '' }: { label?: ReactNode; title: ReactNode; children?: ReactNode; className?: string }) {
   return (
     <div className={`rounded-2xl bg-flag p-8 text-basalt md:p-14 ${className}`}>
-      <p className="font-dot text-[clamp(2.2rem,5.5vw,5rem)] font-black leading-[0.9]">{title}</p>
+      {label && <p className="mb-4 font-pixel text-[12px] text-basalt/70">{label}</p>}
+      <h2 className="font-dot text-[clamp(2.2rem,5.5vw,5rem)] font-black leading-[0.9]">{title}</h2>
       {children && <div className="mt-6 max-w-2xl text-lg">{children}</div>}
     </div>
   )
@@ -93,5 +148,8 @@ export function Statement({ title, children, className = '' }: { title: ReactNod
 /** Primary and secondary actions. Pills, like the nav's join button. */
 export const button = {
   primary: 'inline-flex items-center gap-2 rounded-full bg-flag px-5 py-2.5 font-medium text-basalt hover:bg-white',
-  secondary: 'inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-2.5 font-medium hover:border-white'
+  secondary: 'inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-2.5 font-medium hover:border-white',
+  // Inside a Statement, where yellow would vanish into the block.
+  onFlag: 'inline-flex items-center gap-2 rounded-full bg-basalt px-5 py-2.5 font-medium text-white hover:bg-black/80',
+  onFlagSecondary: 'inline-flex items-center gap-2 rounded-full border border-black/25 px-5 py-2.5 font-medium hover:border-black'
 } as const

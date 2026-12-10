@@ -84,7 +84,7 @@ export default async function ShopPage() {
         </div>
       </Section>
 
-      <Section title={tx.meanwhile.title} action={<Label>{tx.meanwhile.label}</Label>}>
+      <Section title={tx.meanwhile.title} kicker={tx.meanwhile.label}>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <Panel>
             <h3 className={text.h3}>{tx.meanwhile.meetup.title}</h3>
@@ -102,7 +102,7 @@ export default async function ShopPage() {
         </div>
       </Section>
 
-      <Section title={tx.legal.title} lead={tx.legal.body} action={<Label>{tx.legal.label}</Label>}>
+      <Section title={tx.legal.title} lead={tx.legal.body} kicker={tx.legal.label}>
         {/* Registered identity stays verbatim and untranslated: buyers and reviewers match it against the registry. */}
         <Panel className="max-w-3xl">
           <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 text-sm">

@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { rich } from '@/i18n/rich'
 import { getT } from '@/i18n/server'
 import { PageHeader } from '@/components/page-header'
-import { Bullets, Label, Panel, Section, text } from '@/components/ui'
+import { Bullets, DocLayout, Label, Panel, Section, text } from '@/components/ui'
 import { formatDate } from '@/lib/events'
 import { org, registry } from '@/lib/organization'
 
@@ -10,18 +10,6 @@ type Tags = Record<string, (chunk: ReactNode) => ReactNode>
 // Strings are paragraphs and objects are lists, in reading order (see the legal dictionary).
 type Block = string | Record<string, string>
 type LegalSection = { title: string } & Record<string, Block>
-
-/** A reading column with a sticky sidebar, for long documents people jump around in. */
-export function DocLayout({ aside, children }: { aside: ReactNode; children: ReactNode }) {
-  return (
-    <Section>
-      <div className="grid grid-cols-1 gap-12 lg:grid-cols-[20rem_1fr]">
-        <aside className="h-fit min-w-0 space-y-6 lg:sticky lg:top-24">{aside}</aside>
-        <div className="min-w-0 max-w-3xl">{children}</div>
-      </div>
-    </Section>
-  )
-}
 
 /** Privacy and terms: a plain-language note, a contents list and the numbered sections. */
 export async function LegalPage({

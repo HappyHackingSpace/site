@@ -6,7 +6,7 @@ import { getT } from '@/i18n/server'
 import { Suspense } from 'react'
 import { Photo } from '@/components/photo'
 import { PageHeader } from '@/components/page-header'
-import { Label, Panel, Section, text } from '@/components/ui'
+import { EmptySeat, Label, Panel, Section, text } from '@/components/ui'
 import { getContributors } from '@/lib/github'
 import { org } from '@/lib/organization'
 import { alumni, board, members, openAdvisorSeats, structure, teamOf, type Member, type Unit } from '@/lib/team'
@@ -41,12 +41,7 @@ export default async function TeamPage() {
         <ul className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
           {Array.from({ length: openAdvisorSeats }, (_, i) => (
             <Panel key={i} as="li" dashed className="flex items-center gap-4">
-              {/* An empty seat is drawn as a glider waiting to move in. */}
-              <svg viewBox="0 0 3 3" className="size-14 shrink-0 rounded-full border border-dashed border-white/15 p-4 text-shade" aria-hidden>
-                {[[1, 0], [2, 1], [0, 2], [1, 2], [2, 2]].map(([x, y]) => (
-                  <rect key={`${x}${y}`} x={x} y={y} width="0.86" height="0.86" fill="currentColor" />
-                ))}
-              </svg>
+              <EmptySeat className="size-14" />
               <div className="min-w-0">
                 <p className="font-medium text-dust">{c.board.seat}</p>
                 <Label>{c.board.seatRole}</Label>

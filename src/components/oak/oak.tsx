@@ -48,7 +48,7 @@ const plural = (forms: { one: string; other: string }, n: number) => fmt(n === 1
 type Api = { find: (key: string | null) => void; select: (week: number) => void; sprout: (repo: string, who: string) => void }
 
 
-const FOX_VOXEL = 0.55
+const FOX_VOXEL = 0.42
 // How many voxels deep each part of the sprite is: a chunky body, thin ears.
 const foxDepth = (x: number, y: number, rows: string[]) => {
   const tail = x >= 13
@@ -192,7 +192,7 @@ export function Oak({ weeks }: { weeks: Week[] }) {
     const foxMat = new THREE.MeshLambertMaterial()
     const made = { sit: voxelFox('sit', foxGeo, foxMat), sleep: voxelFox('sleep', foxGeo, foxMat) }
     for (const f of Object.values(made)) {
-      f.position.set(reach * 0.3 + 4, -0.5, reach * 0.18 + 3)
+      f.position.set(reach * 0.42 + 5, -0.5, reach * 0.3 + 4)
       f.rotation.y = -0.5
       scene.add(f)
     }

@@ -3,7 +3,7 @@ import { Suspense } from 'react'
 import { ActivityGrid } from '@/components/home/activity-grid'
 import { DepartureBoard, type Departure } from '@/components/home/departure-board'
 import { Photo } from '@/components/photo'
-import { Label, Num, Panel, Section, Statement, text } from '@/components/ui'
+import { button, Label, Num, Panel, Section, Statement, text } from '@/components/ui'
 import { PixelIcon } from '@/components/pixel/pixel-icon'
 import { PegDrum } from '@/components/home/peg-drum'
 import { ToolCard } from '@/components/home/tool-card'
@@ -112,7 +112,7 @@ async function Page() {
         <DepartureBoard rows={departures} />
       </Section>
 
-      <Section title={t.jazari.title} action={<Label>{t.jazari.kicker}</Label>}>
+      <Section title={t.jazari.title} kicker={t.jazari.kicker}>
         <div className="grid grid-cols-1 gap-12 md:grid-cols-[0.9fr_1.1fr] md:items-center">
           <div className={`min-w-0 space-y-4 ${text.body}`}>
             <p>{rich(t.jazari.p1, { em: chunk => <em>{chunk}</em> })}</p>
@@ -123,7 +123,7 @@ async function Page() {
         </div>
       </Section>
 
-      <Section title={t.tools.title} action={<Label>{rich(t.tools.stars, { count: () => <StarCount /> })}</Label>}>
+      <Section title={t.tools.title} kicker={rich(t.tools.stars, { count: () => <StarCount /> })}>
         <ActivityGrid days={mergeDays} end={now} weeks={WEEKS} />
         <div className="mt-12">
           <LiveFeed limit={8} />
@@ -211,12 +211,11 @@ async function Page() {
       <Section>
         <Statement title={t.cta.title}>
           <p>{t.cta.body}</p>
-          {/* Inverted pills: button.primary is flag yellow and would vanish on the Statement. */}
           <div className="mt-8 flex flex-wrap gap-4">
-            <a href={links.join} className="rounded-full bg-basalt px-5 py-2.5 font-medium text-white hover:bg-black/80">
+            <a href={links.join} className={button.onFlag}>
               {t.cta.join}
             </a>
-            <a href={links.github} className="rounded-full border border-black/25 px-5 py-2.5 font-medium hover:border-black">
+            <a href={links.github} className={button.onFlagSecondary}>
               {t.cta.github}
             </a>
           </div>
