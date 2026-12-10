@@ -8,9 +8,8 @@ import { fmt } from '@/i18n/rich'
 import { moonLit, moonName, moonPhase } from '@/lib/moon'
 import { Fox } from './fox'
 import { drawLive, drawStatic, GROUND_FROM_BOTTOM, layout, type Layout } from './night-canvas'
-import { PALETTE, SPACE_FOX, type Face } from './sprites'
+import { PALETTE, SPACE_FOX, SPACE_FOX_KICK, type Face } from './sprites'
 
-const HEIGHT = 260
 const SIZE = 72
 const PX_PER_S = 70
 const STRIDE_MS = 150
@@ -32,18 +31,53 @@ type Walk = { from: number; to: number; start: number }
  * The fox lives at the gate of the old city. It sleeps while the door of the
  * space is locked, sits up when someone is in, and jumps when someone ships.
  */
+// Point at it and it paddles, wags and blinks; click it and it somersaults.
 function SpaceFox() {
+  const [hover, setHover] = useState(false)
+  const [tick, setTick] = useState(0)
+  const [flips, setFlips] = useState(0)
+  useEffect(() => {
+    if (!hover) return
+    const id = setInterval(() => setTick(n => n + 1), 170)
+    return () => clearInterval(id)
+  }, [hover])
+  const rows = hover && tick % 2 ? SPACE_FOX_KICK : SPACE_FOX
+  const blink = hover && tick % 9 === 4
   return (
-    <svg viewBox={`0 0 ${SPACE_FOX[0].length} ${SPACE_FOX.length}`} width={51} height={48} shapeRendering="crispEdges" aria-hidden>
-      <circle cx="8.5" cy="6" r="5.6" fill="rgba(239,233,220,0.07)" />
-      {SPACE_FOX.flatMap((row, y) =>
-        [...row].map((ch, x) =>
-          ch === '.' ? null : (
-            <rect key={`${x}-${y}`} x={x} y={y} width="1" height="1" fill={ch === 'H' ? 'rgba(239,233,220,0.75)' : PALETTE[ch]} />
+    <div
+      className="pointer-events-auto relative cursor-pointer"
+      onPointerEnter={() => setHover(true)}
+      onPointerLeave={() => setHover(false)}
+      onClick={() => setFlips(f => f + 1)}
+    >
+      <svg key={flips} viewBox={`0 0 ${rows[0].length} ${rows.length}`} width={68} height={64} shapeRendering="crispEdges" className={flips ? 'space-fox-flip' : ''}>
+        <circle cx="8.5" cy="6" r="5.6" fill="rgba(239,233,220,0.07)" />
+        {rows.flatMap((row, y) =>
+          [...row].map((ch, x) =>
+            ch === '.' ? null : (
+              <rect key={`${x}-${y}`} x={x} y={y} width="1" height="1" fill={ch === 'H' ? 'rgba(239,233,220,0.75)' : ch === 'E' && blink ? PALETTE.Y : PALETTE[ch]} />
+            )
           )
-        )
+        )}
+      </svg>
+      {flips > 0 && (
+        <span key={`b${flips}`} aria-hidden className="pointer-events-none absolute left-1/2 top-1/2">
+          {Array.from({ length: 8 }, (_, i) => (
+            <svg
+              key={i}
+              viewBox="0 0 3 3"
+              width="8"
+              height="8"
+              className="space-burst absolute"
+              style={{ '--dx': `${Math.cos((i / 8) * Math.PI * 2) * 56}px`, '--dy': `${Math.sin((i / 8) * Math.PI * 2) * 56}px` } as React.CSSProperties}
+              shapeRendering="crispEdges"
+            >
+              <path d="M1 0h1v3h-1zM0 1h3v1h-3z" fill={i % 2 ? '#efe9dc' : '#ffd82b'} />
+            </svg>
+          ))}
+        </span>
       )}
-    </svg>
+    </div>
   )
 }
 
@@ -62,6 +96,7 @@ export function NightScene() {
   const [hopping, setHopping] = useState(false)
   const [awakeUntil, setAwakeUntil] = useState(0)
   const [line, setLine] = useState(0)
+  const [lean, setLean] = useState<[number, number]>([0, 0])
   const seen = useRef<Set<string> | null>(null)
   const entered = useRef(false)
 
@@ -135,6 +170,7 @@ export function NightScene() {
     }
     const resize = () => {
       const w = el.clientWidth
+      const HEIGHT = el.clientHeight
       lay = layout(w, HEIGHT)
       for (const c of [cv, still]) {
         c.width = Math.round(w * dpr)
@@ -276,7 +312,10 @@ export function NightScene() {
   const flip = !!walk && walk.to < walk.from
 
   return (
-    <div ref={wrap} className="relative mt-10 overflow-hidden select-none" style={{ height: HEIGHT }} data-open={open ? '1' : '0'}>
+    <div ref={wrap} className="relative mt-10 h-[440px] overflow-hidden select-none md:h-[640px]" data-open={open ? '1' : '0'} onPointerMove={e => {
+      const r = e.currentTarget.getBoundingClientRect()
+      setLean([((e.clientX - r.left) / r.width - 0.5) * 60, ((e.clientY - r.top) / r.height - 0.4) * 40])
+    }} onPointerLeave={() => setLean([0, 0])}>
       <canvas
         ref={canvas}
         data-open={open ? '1' : '0'}
@@ -284,8 +323,19 @@ export function NightScene() {
         role="img"
         aria-label={fmt(open ? t.scene.ariaOpen : t.scene.aria, { city, moon })}
       />
-      <div aria-hidden className="space-fox pointer-events-none absolute left-0 top-3">
-        <SpaceFox />
+      <div aria-hidden className="pointer-events-none absolute left-1/2 top-[34%] -translate-x-1/2 -translate-y-1/2">
+        <div className="space-fox-lean" style={{ transform: `translate(${lean[0]}px, ${lean[1]}px)` }}>
+          <div className="space-fox-drift">
+            <div className="space-fox-bob relative">
+              <SpaceFox />
+              {[[-18, 30, 0], [62, 6, 1.3], [48, 52, 2.4]].map(([x, y, d]) => (
+                <svg key={d} viewBox="0 0 3 3" width="9" height="9" className="space-spark absolute" style={{ left: x, top: y, animationDelay: `${d}s` }} shapeRendering="crispEdges">
+                  <path d="M1 0h1v3h-1zM0 1h3v1h-3z" fill="#ffd82b" />
+                </svg>
+              ))}
+            </div>
+          </div>
+        </div>
       </div>
       {L && (
         <div className="absolute" style={{ left: 0, bottom: GROUND_FROM_BOTTOM - 1, transform: `translateX(${fx}px)` }}>

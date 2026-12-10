@@ -98,3 +98,11 @@ export const SPACE_FOX = [
   '.....WW...WW..YYY',
   '.....WW...WW...YW'
 ]
+
+// Its legs and tail mid-paddle, swapped in while someone points at it.
+export const SPACE_FOX_KICK = [
+  ...SPACE_FOX.slice(0, 13),
+  '..WW.WWWWWWW.WW..',
+  '....WW.....WW.YYY',
+  '...WW.......WWYW.'
+]

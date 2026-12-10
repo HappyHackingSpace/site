@@ -184,24 +184,43 @@ body {
 @keyframes fox-say {
   from { opacity: 0; transform: translateY(4px); }
 }
-/* Drifts across the whole sky in a minute and a half, bobbing and turning slowly. */
+/* The space fox floats: a slow sideways drift, a bob with a turn, and it leans toward the pointer. */
 @keyframes space-fox-drift {
-  from { transform: translateX(-80px); }
-  to { transform: translateX(calc(100vw + 80px)); }
+  from { translate: -16vw 0; }
+  to { translate: 16vw 0; }
 }
-@keyframes space-fox-float {
-  0%, 100% { translate: 0 0; rotate: -12deg; }
-  50% { translate: 0 18px; rotate: 14deg; }
+@keyframes space-fox-bob {
+  0%, 100% { translate: 0 -10px; rotate: -10deg; }
+  50% { translate: 0 14px; rotate: 12deg; }
 }
-.space-fox { animation: space-fox-drift 90s linear -38s infinite; }
-.space-fox > svg { animation: space-fox-float 7s ease-in-out infinite; }
+@keyframes space-spark {
+  0%, 100% { opacity: 0; scale: 0.4; }
+  50% { opacity: 1; scale: 1; }
+}
+@keyframes space-fox-flip {
+  0% { rotate: 0deg; scale: 1; }
+  40% { scale: 1.15; }
+  100% { rotate: 360deg; scale: 1; }
+}
+@keyframes space-burst {
+  from { translate: 0 0; opacity: 1; }
+  to { translate: var(--dx) var(--dy); opacity: 0; }
+}
+.space-fox-flip { animation: space-fox-flip 0.7s cubic-bezier(0.3, 0.6, 0.3, 1); }
+.space-burst { animation: space-burst 0.8s ease-out forwards; margin: -4px 0 0 -4px; }
+.space-fox-lean { transition: transform 1.4s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.space-fox-drift { animation: space-fox-drift 26s ease-in-out infinite alternate; }
+.space-fox-bob { animation: space-fox-bob 7s ease-in-out infinite; }
+.space-spark { animation: space-spark 2.6s ease-in-out infinite; opacity: 0; }
 .fox-hop { animation: fox-hop 0.6s ease-out; }
 .fox-z { animation: fox-z 3.3s ease-out infinite; opacity: 0; }
 .fox-breathe { animation: fox-breathe 3.2s ease-in-out infinite; }
 .fox-say { animation: fox-say 0.18s ease-out; }
 @media (prefers-reduced-motion: reduce) {
   .fox-hop, .fox-breathe, .fox-say { animation: none; }
-  .space-fox, .space-fox > svg { animation: none; }
-  .space-fox { transform: translateX(62vw); }
+  .space-fox-drift, .space-fox-bob, .space-spark, .space-fox-flip, .space-burst { animation: none; }
+  .space-burst { display: none; }
+  .space-spark { opacity: 0.8; }
+  .space-fox-lean { transition: none; }
   .fox-z { animation: none; opacity: 0.8; }
 }
