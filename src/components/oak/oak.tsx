@@ -9,7 +9,7 @@ import { fmt, rich } from '@/i18n/rich'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
-import { PALETTE, POSES } from '@/components/fox/sprites'
+import { COLS, PALETTE, POSES, ROWS, type Pose } from '@/components/fox/sprites'
 import { useLive } from '@/components/live/live'
 import { growOak, type Part, type Ref } from '@/lib/oak'
 import { hash, isHappening, isMerge, type Week } from '@/lib/spacetime-sim'
@@ -48,34 +48,21 @@ const plural = (forms: { one: string; other: string }, n: number) => fmt(n === 1
 type Api = { find: (key: string | null) => void; select: (week: number) => void; sprout: (repo: string, who: string) => void }
 
 
-const FOX_VOXEL = 0.42
-// How many voxels deep each part of the sprite is: a chunky body, thin ears.
-const foxDepth = (x: number, y: number, rows: string[]) => {
-  const tail = x >= 13
-  const ears = y < 4 && rows.length - y > 10
-  return ears ? 2 : tail ? 3 : 6
-}
+// The fox stays the flat 2D character it is everywhere else, but lives in the
+// scene as a billboard: it stands on the ground, the trunk hides it when it walks
+// behind, and it shares the tree's camera.
+const FOX_PX = 0.4
+const FOX_R = 8
 
-function voxelFox(pose: 'sit' | 'sleep', geo: THREE.BoxGeometry, mat: THREE.Material) {
-  const rows = POSES[pose]
-  const cells: [number, number, number, string][] = []
-  rows.forEach((row, y) =>
+function drawFox(ctx: CanvasRenderingContext2D, pose: Pose, blink: boolean, flip: boolean) {
+  ctx.clearRect(0, 0, COLS, ROWS)
+  POSES[pose].forEach((row, y) =>
     [...row].forEach((ch, x) => {
       if (ch === '.') return
-      const d = foxDepth(x, y, rows)
-      for (let z = 0; z < d; z++) cells.push([x, rows.length - 1 - y, z - (d - 1) / 2, PALETTE[ch]])
+      ctx.fillStyle = ch === 'E' && blink ? PALETTE.Y : PALETTE[ch]
+      ctx.fillRect(flip ? COLS - 1 - x : x, y, 1, 1)
     })
   )
-  const mesh = new THREE.InstancedMesh(geo, mat, cells.length)
-  const m = new THREE.Matrix4()
-  const c = new THREE.Color()
-  cells.forEach(([x, y, z, col], i) => {
-    m.makeTranslation((x - 8) * FOX_VOXEL, (y + 0.5) * FOX_VOXEL, z * FOX_VOXEL)
-    mesh.setMatrixAt(i, m)
-    mesh.setColorAt(i, c.set(col))
-  })
-  mesh.visible = pose === 'sit'
-  return mesh
 }
 
 const weekLabel = (at: number, lang: string) =>
@@ -84,7 +71,7 @@ const weekLabel = (at: number, lang: string) =>
 export function Oak({ weeks }: { weeks: Week[] }) {
   const mount = useRef<HTMLDivElement>(null)
   const counter = useRef<HTMLSpanElement>(null)
-  const foxes = useRef<Record<'sit' | 'sleep', THREE.Object3D> | null>(null)
+  const sleeping = useRef(false)
   const tip = useRef<HTMLDivElement>(null)
   const api = useRef<Api | null>(null)
   const [hover, setHover] = useState<Hover>(null)
@@ -186,17 +173,27 @@ export function Oak({ weeks }: { weeks: Week[] }) {
     ground.position.y = -0.5
     scene.add(ground)
 
-    // The fox is built from the same voxels as the oak, so it shares the
-    // tree's light and turns with it instead of floating over the canvas.
-    const foxGeo = new THREE.BoxGeometry(FOX_VOXEL * 0.96, FOX_VOXEL * 0.96, FOX_VOXEL * 0.96)
-    const foxMat = new THREE.MeshLambertMaterial()
-    const made = { sit: voxelFox('sit', foxGeo, foxMat), sleep: voxelFox('sleep', foxGeo, foxMat) }
-    for (const f of Object.values(made)) {
-      f.position.set(reach * 0.42 + 5, -0.5, reach * 0.3 + 4)
-      f.rotation.y = -0.5
-      scene.add(f)
-    }
-    foxes.current = made
+    const foxCanvas = document.createElement('canvas')
+    foxCanvas.width = COLS
+    foxCanvas.height = ROWS
+    const foxCtx = foxCanvas.getContext('2d')!
+    const foxTex = new THREE.CanvasTexture(foxCanvas)
+    foxTex.magFilter = foxTex.minFilter = THREE.NearestFilter
+    foxTex.colorSpace = THREE.SRGBColorSpace
+    const foxMat = new THREE.SpriteMaterial({ map: foxTex, alphaTest: 0.5 })
+    const fox = new THREE.Sprite(foxMat)
+    fox.center.set(0.5, 0)
+    fox.scale.set(COLS * FOX_PX, ROWS * FOX_PX, 1)
+    scene.add(fox)
+    const shadowGeo = new THREE.CircleGeometry(1, 24)
+    const shadowMat = new THREE.MeshBasicMaterial({ color: '#000', transparent: true, opacity: 0.5, depthWrite: false })
+    const shadow = new THREE.Mesh(shadowGeo, shadowMat)
+    shadow.rotation.x = -Math.PI / 2
+    scene.add(shadow)
+    // What the fox is doing: sit for a while, wander round the trunk, now and then hop.
+    const walk = { angle: 0.7, mode: 'sit' as 'sit' | 'walk', until: 0, dir: 1, hopAt: -1, frame: '' }
+    const here = new THREE.Vector3()
+    const ahead = new THREE.Vector3()
 
     let controls: OrbitControls | null = null
     if (!coarse) {
@@ -367,6 +364,33 @@ export function Oak({ weeks }: { weeks: Week[] }) {
         }
       }
 
+      if (t > walk.until && !still && !sleeping.current) {
+        const sit = walk.mode === 'walk' || Math.random() < 0.35
+        walk.mode = sit ? 'sit' : 'walk'
+        walk.until = t + (sit ? 2500 + Math.random() * 4000 : 2500 + Math.random() * 3500)
+        if (!sit) walk.dir = Math.random() < 0.5 ? -1 : 1
+        else if (Math.random() < 0.4) walk.hopAt = t
+      }
+      const walking = walk.mode === 'walk' && !still && !sleeping.current
+      if (walking) walk.angle += walk.dir * 0.00035 * 16
+      here.set(Math.sin(walk.angle) * FOX_R, -0.5, Math.cos(walk.angle) * FOX_R)
+      const hop = walk.hopAt >= 0 && t - walk.hopAt < 420 ? Math.sin(((t - walk.hopAt) / 420) * Math.PI) : 0
+      if (walk.hopAt >= 0 && t - walk.hopAt >= 420) walk.hopAt = -1
+      fox.position.set(here.x, here.y + hop * 1.6, here.z)
+      shadow.position.set(here.x, -0.48, here.z)
+      shadow.scale.set(2.6 - hop, 1.1 - hop * 0.4, 1)
+      // Face the way it is going on screen: the sprite looks left, so flip to go right.
+      ahead.set(Math.sin(walk.angle + walk.dir * 0.05) * FOX_R, -0.5, Math.cos(walk.angle + walk.dir * 0.05) * FOX_R).project(camera)
+      const flip = ahead.x > here.clone().project(camera).x
+      const pose: Pose = sleeping.current ? 'sleep' : hop > 0 ? 'jump' : walking ? (Math.floor(t / 160) % 2 ? 'walkA' : 'walkB') : 'sit'
+      const blink = pose === 'sit' && t % 4200 < 140
+      const frame = `${pose}${blink}${walking || hop ? flip : walk.frame.endsWith('true')}`
+      if (frame !== walk.frame) {
+        walk.frame = frame
+        drawFox(foxCtx, pose, blink, frame.endsWith('true'))
+        foxTex.needsUpdate = true
+      }
+
       renderer.render(scene, camera)
     }
     raf = requestAnimationFrame(loop)
@@ -379,9 +403,10 @@ export function Oak({ weeks }: { weeks: Week[] }) {
       mesh.geometry.dispose()
       ;(mesh.material as THREE.Material).dispose()
       ground.geometry.dispose()
-      foxGeo.dispose()
+      foxTex.dispose()
       foxMat.dispose()
-      foxes.current = null
+      shadowGeo.dispose()
+      shadowMat.dispose()
       renderer.dispose()
       renderer.domElement.remove()
       api.current = null
@@ -429,10 +454,8 @@ export function Oak({ weeks }: { weeks: Week[] }) {
   const door = data?.door
   const asleep = !!door && door.state === 'closed' && !door.stale
   useEffect(() => {
-    if (!foxes.current) return
-    foxes.current.sleep.visible = asleep
-    foxes.current.sit.visible = !asleep
-  }, [asleep, gl, oak])
+    sleeping.current = asleep
+  }, [asleep])
   const label = (w: number) => { const wk = weeks[Math.min(w, weeks.length - 1)]; return wk && weekLabel(wk.start, lang) }
   const monthOf = (at: number) => new Date(at).toLocaleDateString(intlOf(lang), { month: 'short', year: 'numeric' })
   const month = (w: number) => monthOf(weeks[Math.min(w, weeks.length - 1)].start)
