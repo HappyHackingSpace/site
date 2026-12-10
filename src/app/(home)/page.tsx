@@ -7,7 +7,7 @@ import { PegDrum } from '@/components/home/peg-drum'
 import { ToolCard } from '@/components/home/tool-card'
 import { RuleScene } from '@/components/fox/rule-scenes'
 import { CopyCommand } from '@/components/copy-command'
-import { Spacetime } from '@/components/spacetime/spacetime-lazy'
+import { Oak } from '@/components/oak/oak-lazy'
 import { PATTERNS } from '@/lib/spacetime-sim'
 import { getSpacetime } from '@/lib/spacetime'
 import { LiveFeed, LiveLine, StarCount } from '@/components/live/live'
@@ -63,7 +63,7 @@ async function Page() {
   return (
     <>
       <section className="relative h-[100svh] min-h-[680px] overflow-hidden">
-        <Spacetime weeks={weeks} />
+        <Oak weeks={weeks} />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-basalt from-45% via-basalt/50 to-transparent md:bg-gradient-to-r md:from-basalt md:from-0% md:via-basalt/10 md:to-transparent" />
         <SiteNav variant="overlay" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 mx-auto max-w-7xl px-5 pb-12 md:pb-16">
@@ -90,10 +90,9 @@ async function Page() {
             </TerminalButton>
           </div>
           <p className="mt-8 max-w-lg text-[13px] leading-relaxed text-ash">
-            The tower is {weeks.length} weeks of HHS, one layer a week. Each of {mergeTotal} merged pull requests dropped a{' '}
-            <Pattern p="merge" /> into Conway&rsquo;s Game of Life, each weekly meetup a <Pattern p="meetup" />, each workshop a{' '}
-            <Pattern p="workshop" />, each hackathon an <Pattern p="hackathon" /> and each talk a <Pattern p="event" />, and the
-            universe ran on. Hover a week to see what happened. New work lands on top while you watch.
+            This oak is {weeks.length} weeks of HHS, grown from the record. Each of {mergeTotal} merged pull requests is a clump of
+            leaves shaped like a <Pattern p="merge" />, on its project&rsquo;s branch. Each year is a limb, each meetup series a root, and
+            every workshop, hackathon and talk an acorn on the ground. Hover anything to see what it is. New merges sprout while you watch.
           </p>
 
         </div>

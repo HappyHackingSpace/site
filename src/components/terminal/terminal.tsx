@@ -96,7 +96,7 @@ export function Terminal({ data }: { data: TerminalData }) {
             out('jazari            who programmed machines here first'),
             out('ctf               three flags are hidden in this site'),
             out('mcp               connect your AI agent to this site'),
-            out('finger <login>    light up one person\'s gliders in the tower'),
+            out('finger <login>    light up one person\'s leaves in the oak'),
             out('fox               find the fox at the gate'),
             out('date, door, whoami, clear, exit')
           )
@@ -206,7 +206,7 @@ export function Terminal({ data }: { data: TerminalData }) {
         case 'finger': {
           const login = args[0]?.replace(/^@/, '')
           if (!login || !/^[a-z\d-]{1,39}$/i.test(login)) return print({ kind: 'err', text: 'usage: finger <github login>' })
-          print(out(`Lighting up ${login}'s gliders in the tower.`))
+          print(out(`Lighting up ${login}'s leaves in the oak.`))
           setOpen(false)
           router.push(`/?who=${encodeURIComponent(login)}`)
           return

@@ -76,8 +76,8 @@ async function Shippers() {
         <span className="font-pixel text-[12px] font-normal text-ash">{people.length}</span>
       </h2>
       <p className="mt-2 max-w-xl text-dust">
-        Anyone with a commit in one of our open source projects. Titles are optional; commits are not. Pick a face to light up their gliders in
-        the tower.
+        Anyone with a commit in one of our open source projects. Titles are optional; commits are not. Pick a face to light up their leaves in
+        the oak.
       </p>
       <ul className="mt-8 grid grid-cols-[repeat(auto-fill,minmax(4.5rem,1fr))] gap-3">
         {people.map(p => (

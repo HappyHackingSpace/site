@@ -1,4 +1,4 @@
-// Diyarbakır at night, drawn in square dots like the tower's cells. The static
+// Diyarbakır at night, drawn in square dots like the oak's voxels. The static
 // city is drawn once per resize; only stars, river and the gate move.
 
 export const STEP = 5

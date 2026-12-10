@@ -130,8 +130,8 @@ function DoOcracy() {
   )
 }
 
-// A lightweight spaceship, the pattern that stands for a workshop in the tower:
-// it carries something across the board without falling apart.
+// A lightweight spaceship from the Game of Life: it carries something across
+// the board without falling apart.
 const W = 30
 const H = 6
 const SHIP = [[1, 1], [4, 1], [5, 2], [1, 3], [5, 3], [2, 4], [3, 4], [4, 4], [5, 4]]
