@@ -9,6 +9,7 @@ import { MobileMenu } from '@/components/site/mobile-menu'
 const items = [
   { href: '/events', label: 'Events', key: 'E' },
   { href: '/projects', label: 'Projects', key: 'P' },
+  { href: '/live', label: 'Live', key: 'L' },
   { href: '/team', label: 'People' },
   { href: '/rules', label: 'Rules' },
   { href: '/visit', label: 'Visit' },
@@ -25,7 +26,7 @@ export function SiteNav({ variant = 'bar' }: { variant?: 'overlay' | 'bar' }) {
           : 'sticky top-0 z-40 border-b border-white/[0.08] bg-basalt/80 backdrop-blur-md'
       }
     >
-      <Shortcuts map={{ e: '/events', p: '/projects', j: links.join }} />
+      <Shortcuts map={{ e: '/events', p: '/projects', l: '/live', j: links.join }} />
       <nav className={`mx-auto flex max-w-7xl items-center gap-7 px-5 text-sm ${variant === 'overlay' ? 'h-20' : 'h-16'}`}>
         <Link href="/" aria-label="Happy Hacking Space home" className="shrink-0">
           <Image src="/flag.svg" alt="" width={variant === 'overlay' ? 56 : 40} height={variant === 'overlay' ? 47 : 33} priority />
