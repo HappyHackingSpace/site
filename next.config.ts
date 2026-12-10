@@ -35,6 +35,7 @@ const nextConfig: NextConfig = {
       ['/jobs', '/support#volunteer'],
       ['/legal', '/about#legal'],
       ['/acknowledged', '/team'],
+      ['/people', '/team'],
       ['/branding', '/brand'],
       ['/banner', '/brand'],
       ['/ama', '/amas'],
