@@ -24,7 +24,7 @@ export function Spacetime({ weeks }: { weeks: Week[] }) {
   const mount = useRef<HTMLDivElement>(null)
   const labels = useRef<HTMLDivElement>(null)
   const counter = useRef<HTMLSpanElement>(null)
-  const api = useRef<{ drop: (seed: Seed) => void; find: (login: string | null) => void; select: (week: number) => void } | null>(null)
+  const api = useRef<{ drop: (seed: Seed) => void; find: (key: string | null) => void; select: (week: number) => void } | null>(null)
   const tip = useRef<HTMLDivElement>(null)
   const [hover, setHover] = useState(-1)
   const [dropped, setDropped] = useState<{ text: string; key: string } | null>(null)
@@ -33,6 +33,7 @@ export function Spacetime({ weeks }: { weeks: Week[] }) {
   const seen = useRef<Set<string> | null>(null)
   const params = useSearchParams()
   const asked = params.get('who') ?? ''
+  const repo = params.get('repo')
   const [who, setWho] = useState(asked)
   // A new ?who= (from `finger` in the terminal, say) replaces what was typed.
   const [lastAsked, setLastAsked] = useState(asked)
@@ -81,14 +82,16 @@ export function Spacetime({ weeks }: { weeks: Week[] }) {
       total + SPARE
     )
     const weekOf = new Uint16Array(total + SPARE)
-    // Who dropped the glider each cell came from (0 for nobody), and the colour to go back to.
+    // Who dropped the glider each cell came from, and into which repo (0 for
+    // neither), plus the colour to go back to after a highlight.
     const ownerOf = new Uint16Array(total + SPARE)
+    const repoOf = new Uint16Array(total + SPARE)
     const base = new Float32Array((total + SPARE) * 3)
-    const people = new Map<string, number>()
-    const personId = (login: string) => {
-      const key = login.toLowerCase()
-      if (!people.has(key)) people.set(key, people.size + 1)
-      return people.get(key)!
+    const ids = new Map<string, number>()
+    const idOf = (key: string) => {
+      const k = key.toLowerCase()
+      if (!ids.has(k)) ids.set(k, ids.size + 1)
+      return ids.get(k)!
     }
     const firstOf: number[] = []
     const m = new THREE.Matrix4()
@@ -102,7 +105,8 @@ export function Spacetime({ weeks }: { weeks: Week[] }) {
         m.makeTranslation((k % SIZE) - SIZE / 2 + 0.5, w * LAYER_H, Math.floor(k / SIZE) - SIZE / 2 + 0.5)
         mesh.setMatrixAt(i, m)
         const seed = layer.seeded[k] ? seeds[layer.seeded[k] - 1] : undefined
-        ownerOf[i] = seed && isMerge(seed) ? personId(seed.who) : 0
+        ownerOf[i] = seed && isMerge(seed) ? idOf(`who:${seed.who}`) : 0
+        repoOf[i] = seed && isMerge(seed) ? idOf(`repo:${seed.repo}`) : 0
         if (live) c.copy(HOT)
         else if (seed) c.copy(SEED)
         else c.copy(OLD).lerp(RECENT, age ** 2)
@@ -234,12 +238,13 @@ export function Spacetime({ weeks }: { weeks: Week[] }) {
         if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true
         total = i
       },
-      find: login => {
-        const id = login ? people.get(login.toLowerCase()) ?? -1 : 0
+      find: key => {
+        const id = key ? ids.get(key.toLowerCase()) ?? -1 : 0
+        const of = key?.startsWith('repo:') ? repoOf : ownerOf
         for (let k = 0; k < i; k++) {
           c.fromArray(base, k * 3)
-          if (id && ownerOf[k] === id) c.copy(HOT)
-          else if (id) c.multiplyScalar(0.35)
+          if (id && of[k] === id) c.copy(HOT)
+          else if (id) c.multiplyScalar(0.15)
           mesh.setColorAt(k, c)
         }
         if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true
@@ -349,10 +354,17 @@ export function Spacetime({ weeks }: { weeks: Week[] }) {
     return { login: who.trim(), count: merges.length, repos: [...new Set(merges.map(s => s.repo))], since: merges[0]?.at }
   }, [who, weeks])
 
+  // A repository's history: every glider dropped into it, and by how many people.
+  const theirs = useMemo(() => {
+    if (!repo || who.trim()) return null
+    const merges = weeks.flatMap(w => w.seeds.filter(isMerge).filter(s => s.repo.toLowerCase() === repo.toLowerCase()).map(s => ({ ...s, at: w.start })))
+    return { repo, count: merges.length, people: new Set(merges.map(s => s.who)).size, since: merges[0]?.at }
+  }, [repo, who, weeks])
+
   useEffect(() => {
-    lit.current = mine?.count ? mine.login : null
+    lit.current = mine?.count ? `who:${mine.login}` : theirs?.count ? `repo:${theirs.repo}` : null
     api.current?.find(lit.current)
-  }, [mine])
+  }, [mine, theirs])
 
   useEffect(() => {
     api.current?.select(pinned)
@@ -444,6 +456,19 @@ export function Spacetime({ weeks }: { weeks: Week[] }) {
             spellCheck={false}
             className="mt-2 w-full rounded-md border border-seam bg-void/80 px-3 py-2 font-pixel text-[12px] text-mortar placeholder:text-shade focus:border-flag focus:outline-none"
           />
+          {theirs && (
+            <p className="mt-2 text-[12px] leading-snug text-dust" role="status">
+              {theirs.count > 0 ? (
+                <>
+                  <span className="text-flag">{theirs.repo}</span>: {theirs.count} glider{theirs.count > 1 ? 's' : ''} from {theirs.people}{' '}
+                  {theirs.people === 1 ? 'person' : 'people'} since{' '}
+                  {new Date(theirs.since!).toLocaleDateString('en-GB', { month: 'short', year: 'numeric' })}. They are lit.
+                </>
+              ) : (
+                <>Nothing merged into {theirs.repo} yet.</>
+              )}
+            </p>
+          )}
           {mine && (
             <p className="mt-2 text-[12px] leading-snug text-dust" role="status">
               {mine.count > 0 ? (

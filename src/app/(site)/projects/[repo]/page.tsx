@@ -47,6 +47,9 @@ async function Repo({ params }: Props) {
           {r.language && <span>{r.language}</span>}
           <span>pushed {relativeTime(r.pushedAt, now)}</span>
           {curated?.meaning && <span>Kurdish for &ldquo;{curated.meaning}&rdquo;</span>}
+          <Link href={`/?repo=${encodeURIComponent(r.name)}`} className="text-mortar underline decoration-white/20 underline-offset-4 hover:text-flag">
+            see it in the tower
+          </Link>
           <a href={repoUrl(r.name)} className="rounded-full border border-white/20 px-4 py-2 text-mortar hover:border-flag hover:text-flag">
             contribute on github
           </a>

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
+import Link from 'next/link'
 import { Suspense } from 'react'
 import { DitherPhoto } from '@/components/home/dither-photo'
 import { PageHeader } from '@/components/page-header'
@@ -74,11 +75,18 @@ async function Shippers() {
         Everyone who has shipped code here
         <span className="font-pixel text-[12px] font-normal text-ash">{people.length}</span>
       </h2>
-      <p className="mt-2 max-w-xl text-dust">Anyone with a commit in one of our open source projects. Titles are optional; commits are not.</p>
+      <p className="mt-2 max-w-xl text-dust">
+        Anyone with a commit in one of our open source projects. Titles are optional; commits are not. Pick a face to light up their gliders in
+        the tower.
+      </p>
       <ul className="mt-8 grid grid-cols-[repeat(auto-fill,minmax(4.5rem,1fr))] gap-3">
         {people.map(p => (
           <li key={p.login}>
-            <a href={`https://github.com/${p.login}`} className="group block text-center" title={`@${p.login}: ${p.commits} commits in ${p.repos} ${p.repos === 1 ? 'project' : 'projects'}`}>
+            <Link
+              href={`/?who=${encodeURIComponent(p.login)}`}
+              className="group block text-center"
+              title={`@${p.login}: ${p.commits} commits in ${p.repos} ${p.repos === 1 ? 'project' : 'projects'}`}
+            >
               <Image
                 src={`https://github.com/${p.login}.png?size=96`}
                 alt=""
@@ -88,7 +96,7 @@ async function Shippers() {
               />
               <span className="mt-1.5 block truncate font-pixel text-[10px] text-ash group-hover:text-flag">{p.login}</span>
               <span className="block font-pixel text-[10px] text-flag/80">{p.commits}</span>
-            </a>
+            </Link>
           </li>
         ))}
       </ul>
