@@ -54,7 +54,7 @@ const PAGES: Record<string, string> = {
   home: '/'
 }
 
-const COMMANDS = ['help', 'next', 'tools', 'man', 'rules', 'log', 'ls', 'join', 'open', 'whoami', 'date', 'ctf', 'submit', 'mcp', 'grep', 'fortune', 'glider', 'jazari', 'door', 'stats', 'clear', 'exit']
+const COMMANDS = ['help', 'next', 'tools', 'man', 'rules', 'log', 'ls', 'join', 'open', 'whoami', 'date', 'ctf', 'submit', 'mcp', 'grep', 'issues', 'fortune', 'glider', 'jazari', 'door', 'stats', 'clear', 'exit']
 
 export function Terminal({ data }: { data: TerminalData }) {
   const [open, setOpen] = useState(false)
@@ -87,6 +87,7 @@ export function Terminal({ data }: { data: TerminalData }) {
             out('log               what people are doing on GitHub, live'),
             out('ls /              every page; `open <page>` to go'),
             out('grep <words>      search events, posts, projects and people'),
+            out('issues            open work anyone can pick up'),
             out('join              get in'),
             out('stats             numbers, live'),
             out('fortune           a line from the people who came before'),
@@ -160,6 +161,20 @@ export function Terminal({ data }: { data: TerminalData }) {
                 : print(out(`Nothing matches "${arg}".`))
             )
             .catch(() => print({ kind: 'err', text: 'Search is unavailable right now.' }))
+          return
+        }
+        case 'issues':
+        case 'todo': {
+          void fetch('/api/issues')
+            .then(r => r.json())
+            .then(({ total, items }: { total: number; items: { repo: string; number: number; title: string; url: string }[] }) =>
+              print(
+                out(`${total} open issues nobody has claimed. Newest newcomer-friendly first:`),
+                ...items.map(i => out(`  ${`${i.repo}#${i.number}`.padEnd(22)}${i.title}`, i.url)),
+                out('Comment that you are on it, then open a pull request. That is rule #2.')
+              )
+            )
+            .catch(() => print({ kind: 'err', text: 'GitHub is not answering right now.' }))
           return
         }
         case 'mcp':

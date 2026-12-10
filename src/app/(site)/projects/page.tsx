@@ -7,7 +7,7 @@ import { ToolCard } from '@/components/home/tool-card'
 import { PageHeader } from '@/components/page-header'
 import { LiveFeed } from '@/components/live/live'
 import { currentTime } from '@/lib/events'
-import { getMergeDays, getOwnRepos, getRecentMerges, relativeTime } from '@/lib/github'
+import { getMergeDays, getOpenIssues, getOwnRepos, getRecentMerges, relativeTime } from '@/lib/github'
 import { links } from '@/lib/links'
 import { mcpInstall } from '@/lib/links'
 import { projects, skillsInstall, skillsRepo } from '@/lib/projects'
@@ -36,10 +36,11 @@ export default function ProjectsPage() {
 
 async function Projects() {
   const now = await currentTime()
-  const [own, merges, days] = await Promise.all([
+  const [own, merges, days, issues] = await Promise.all([
     getOwnRepos(),
     getRecentMerges(12),
-    getMergeDays(new Date(now - WEEKS * 7 * 24 * 3600_000).toISOString().slice(0, 10))
+    getMergeDays(new Date(now - WEEKS * 7 * 24 * 3600_000).toISOString().slice(0, 10)),
+    getOpenIssues(8)
   ])
   const repos = own.filter(r => !r.archived)
   const archived = own.filter(r => r.archived)
@@ -63,6 +64,37 @@ async function Projects() {
         </ul>
         <p className="mt-3 font-pixel text-[11px] text-ash">Each pattern is seeded from the tool&rsquo;s name. Hover to run it.</p>
       </section>
+
+      {issues.items.length > 0 && (
+        <section className="mx-auto max-w-7xl px-5 pt-24">
+          <h2 className="text-2xl font-semibold tracking-tight">Pick something up</h2>
+          <p className="mt-2 max-w-xl text-dust">
+            {issues.total} open issues nobody has claimed yet. Newcomer-friendly ones come first. Comment that you are on it, then open a pull request.
+          </p>
+          <ul className="mt-6 grid border-t border-white/[0.08] md:grid-cols-2 md:gap-x-10">
+            {issues.items.map(i => (
+              <li key={i.url} className="border-b border-white/[0.08]">
+                <a href={i.url} className="group grid grid-cols-[1fr_auto] items-baseline gap-x-4 py-3">
+                  <span>
+                    <span className="group-hover:text-flag">{i.title}</span>
+                    <span className="mt-0.5 block font-pixel text-[11px] text-ash">
+                      {i.repo} #{i.number}
+                      {i.labels
+                        .filter(l => /good first|help wanted/i.test(l))
+                        .map(l => (
+                          <span key={l} className="ml-2 text-flag">
+                            {l}
+                          </span>
+                        ))}
+                    </span>
+                  </span>
+                  <span className="font-pixel text-[11px] text-ash">{relativeTime(i.at, now)}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <section className="mx-auto max-w-7xl px-5 pt-24">
         <h2 className="text-2xl font-semibold tracking-tight">Every repository</h2>

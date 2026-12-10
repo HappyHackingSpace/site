@@ -40,7 +40,7 @@ Agent skills for these tools: \`${skillsInstall}\`
 - [About and legal](${site}/about), [Brand](${site}/brand)
 - Live state of the space (door, activity): ${site}/spaceapi.json
 - Blog feed: ${site}/feed.xml
-- MCP server (streamable HTTP, no auth): ${site}/mcp with tools upcoming_events, search_events, list_projects, rules, space_status, how_to_join
+- MCP server (streamable HTTP, no auth): ${site}/mcp with tools upcoming_events, search_events, list_projects, open_issues, rules, space_status, how_to_join
 - [Join the community](${links.join})
 `
   return new Response(body, { headers: { 'content-type': 'text/plain; charset=utf-8' } })

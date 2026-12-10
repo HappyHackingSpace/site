@@ -3,7 +3,7 @@ import { WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/
 import { z } from 'zod'
 import { getDoor } from '@/lib/door'
 import { formatDate, getPast, getUpcoming, plainText, type HHSEvent } from '@/lib/events'
-import { getOwnRepos } from '@/lib/github'
+import { getOpenIssues, getOwnRepos } from '@/lib/github'
 import { links } from '@/lib/links'
 import { org } from '@/lib/organization'
 import { rules } from '@/lib/rules'
@@ -36,6 +36,9 @@ function server() {
   )
   s.registerTool('list_projects', { description: 'Open-source repositories the community builds, with stars and descriptions.' }, async () =>
     text((await getOwnRepos()).filter(r => !r.archived).map(r => ({ name: r.name, description: r.description, stars: r.stars, language: r.language, url: `${site}/projects/${r.name}` })))
+  )
+  s.registerTool('open_issues', { description: 'Unclaimed open issues across the community repositories, newcomer-friendly first.' }, async () =>
+    text(await getOpenIssues(10))
   )
   s.registerTool('rules', { description: 'The three rules of Happy Hacking Space.' }, async () => text(rules.map(r => ({ number: r.number, title: r.title, meaning: r.body }))))
   s.registerTool('space_status', { description: 'Whether someone is in the space right now (from the door lock), whether the community is streaming, and what happens next.' }, async () => {

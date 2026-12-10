@@ -277,3 +277,39 @@ export async function getCommitWeeks(repo: string): Promise<number[] | null> {
   else cacheLife({ stale: 30, revalidate: 60, expire: 120 })
   return weeks
 }
+
+export type OpenIssue = { repo: string; number: number; title: string; url: string; labels: string[]; comments: number; at: string }
+type IssueSearch = {
+  total_count: number
+  items: { title: string; number: number; html_url: string; repository_url: string; comments: number; created_at: string; labels: { name: string }[] }[]
+}
+
+/**
+ * Work anyone can pick up: issues labelled for newcomers first, then the
+ * newest unassigned ones. Rule #2 in practice.
+ */
+export async function getOpenIssues(limit = 8): Promise<{ total: number; items: OpenIssue[] }> {
+  'use cache'
+  cacheLife('minutes')
+  const base = `org:${ORG} is:public is:issue is:open no:assignee`
+  const search = (q: string, n: number) => gh<IssueSearch>(`/search/issues?q=${encodeURIComponent(q)}&sort=created&order=desc&per_page=${n}`)
+  const [first, help, rest] = await Promise.all([
+    search(`${base} label:"good first issue"`, limit),
+    search(`${base} label:"help wanted"`, limit),
+    search(base, limit * 2)
+  ])
+  const seen = new Set<string>()
+  const items = [...(first?.items ?? []), ...(help?.items ?? []), ...(rest?.items ?? [])]
+    .filter(i => !seen.has(i.html_url) && seen.add(i.html_url))
+    .slice(0, limit)
+    .map(i => ({
+      repo: i.repository_url.split('/').pop() ?? '',
+      number: i.number,
+      title: i.title,
+      url: i.html_url,
+      labels: i.labels.map(l => l.name),
+      comments: i.comments,
+      at: i.created_at
+    }))
+  return { total: rest?.total_count ?? 0, items }
+}
