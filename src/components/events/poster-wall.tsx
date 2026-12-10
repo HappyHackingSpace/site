@@ -1,8 +1,8 @@
 import Link from '@/i18n/link'
 import { Photo } from '@/components/photo'
 import { text } from '@/components/ui'
+import type { Poster } from '@/lib/posters'
 
-export type Poster = { photo: string; slug: string; title: string; date: string; uses: number }
 
 /**
  * Every poster HHS has made, once each, as pixel tiles that resolve when you

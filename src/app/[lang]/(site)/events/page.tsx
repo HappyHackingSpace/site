@@ -5,7 +5,8 @@ import { fmt } from '@/i18n/rich'
 import { EventSearch } from '@/components/events/event-search'
 import { Suspense } from 'react'
 import { ArchiveMap, type ArchiveEvent } from '@/components/events/archive-map'
-import { PosterWall, type Poster } from '@/components/events/poster-wall'
+import { PosterWall } from '@/components/events/poster-wall'
+import { postersOf } from '@/lib/posters'
 import { DepartureBoard } from '@/components/home/departure-board'
 import { PageHeader } from '@/components/page-header'
 import { button, Label, Num, Section, text } from '@/components/ui'
@@ -55,16 +56,8 @@ async function Events() {
     photo: e.photo
   }))
   const years = [...new Set(archive.map(e => e.year))]
-  // Newest first, so each poster links to the latest event it announced.
-  const posters = [...past.filter(e => e.photo)]
-    .reduce((wall, e) => {
-      const seen = wall.get(e.photo!)
-      if (seen) seen.uses++
-      else wall.set(e.photo!, { photo: e.photo!, slug: e.slug, title: e.title, date: formatDate(e.start, { month: 'short', year: 'numeric' }, lang), uses: 1 })
-      return wall
-    }, new Map<string, Poster>())
-    .values()
-    .toArray()
+  // Past events come newest first, so each poster links to the latest event it announced.
+  const posters = postersOf(past, d => formatDate(d, { month: 'short', year: 'numeric' }, lang))
 
   return (
     <>
