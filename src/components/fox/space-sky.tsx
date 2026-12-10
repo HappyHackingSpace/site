@@ -138,6 +138,9 @@ export function SpaceSky({ asleep, onPoke, label, children }: { asleep: boolean;
     let shown = 0
     // It lifts off from the city below the first time the sky comes into view.
     let launchedAt = -1
+    // Left alone, every few seconds it does something: a slow roll, or a long look at the moon.
+    let beat: { kind: 'roll' | 'moon'; at: number } | null = null
+    let nextBeat = performance.now() + 9000
     let progress = still ? 1 : 0
     let last = performance.now()
     const born = last
@@ -166,7 +169,18 @@ export function SpaceSky({ asleep, onPoke, label, children }: { asleep: boolean;
         vx = vy = 0
       } else if (!still) {
         const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v))
+        if (pointer || sleeping.current || lift < 1) nextBeat = Math.max(nextBeat, now + 6000)
+        else if (!beat && now > nextBeat) beat = { kind: Math.random() < 0.5 ? 'roll' : 'moon', at: now }
+        if (beat && now - beat.at > 2600) {
+          beat = null
+          nextBeat = now + 7000 + Math.random() * 6000
+        }
         const target = pointer && !sleeping.current ? { x: clamp(pointer.x, 0.1, 0.9), y: clamp(pointer.y, 0.12, 0.88) } : { ...HOME }
+        // The moon sits at the top left; drift a little toward it while looking.
+        if (beat?.kind === 'moon' && !pointer) {
+          target.x -= 0.06
+          target.y -= 0.05
+        }
         target.x += 0.028 * Math.sin(0.45 * t) + 0.018 * Math.sin(0.19 * t + 1.7)
         target.y += 0.045 * Math.sin(0.62 * t + 0.8) + 0.03 * Math.sin(0.27 * t + 2.4)
         vx += ((target.x - x) * 0.12 - 0.8 * vx) * dt
@@ -183,7 +197,7 @@ export function SpaceSky({ asleep, onPoke, label, children }: { asleep: boolean;
       if (shown > 0) {
         const face = idleFace(now, 5)
         // Looking toward the pointer when there is one, glancing about when not.
-        const look = pointer ? Math.sign(Math.round((pointer.x - x) * 8)) : (face.look ?? 0)
+        const look = pointer ? Math.sign(Math.round((pointer.x - x) * 8)) : beat?.kind === 'moon' ? -1 : (face.look ?? 0)
         const run = frames.loop[String(look)]
         const fps = lift < 1 || hovered ? FPS * 2.4 : FPS
         const f = sleeping.current && lift >= 1 ? frames.sleep : face.blink ? frames.blink : run[Math.floor(t * fps) % run.length]
@@ -217,7 +231,8 @@ export function SpaceSky({ asleep, onPoke, label, children }: { asleep: boolean;
         fctx.save()
         fctx.globalAlpha = shown
         fctx.translate(x * w, y * h)
-        fctx.rotate(((tilt + 360 * ease(spun)) * Math.PI) / 180)
+        const roll = beat?.kind === 'roll' && !still ? 360 * (0.5 - 0.5 * Math.cos(Math.min(1, (now - beat.at) / 2400) * Math.PI)) : 0
+        fctx.rotate(((tilt + 360 * ease(spun) + roll) * Math.PI) / 180)
         fctx.translate(0, bob)
         fctx.drawImage(f, -fw / 2, -fh / 2, fw, fh)
         fctx.restore()
