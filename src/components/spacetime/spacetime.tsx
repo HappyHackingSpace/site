@@ -6,6 +6,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { useLive } from '@/components/live/live'
+import { Footprint } from './footprint'
 import { isHappening, isMerge, SIZE, simulate, stamp, type Layer, type Seed, type Week } from '@/lib/spacetime-sim'
 
 const LAYER_H = 0.42
@@ -19,6 +20,15 @@ const SEED = new THREE.Color('#c79f0c')
 const HOT = new THREE.Color('#fff4c2')
 const OLD = new THREE.Color('#0b0a0a')
 const RECENT = new THREE.Color('#24221f')
+
+// Asking for a context up front keeps three.js from throwing on browsers
+// without WebGL; the tower is then drawn flat instead.
+function hasWebGL() {
+  const c = document.createElement('canvas')
+  const ctx = c.getContext('webgl2') ?? c.getContext('webgl')
+  ctx?.getExtension('WEBGL_lose_context')?.loseContext()
+  return !!ctx
+}
 
 export function Spacetime({ weeks }: { weeks: Week[] }) {
   const mount = useRef<HTMLDivElement>(null)
@@ -45,9 +55,11 @@ export function Spacetime({ weeks }: { weeks: Week[] }) {
   // Read by the scene when it is built, so a ?who= link lights up on first paint.
   const lit = useRef<string | null>(null)
 
+  const [gl] = useState(hasWebGL)
+
   useEffect(() => {
     const el = mount.current
-    if (!el) return
+    if (!el || !gl) return
     let renderer: THREE.WebGLRenderer
     try {
       renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' })
@@ -328,7 +340,7 @@ export function Spacetime({ weeks }: { weeks: Week[] }) {
       years.forEach(y => y.el.remove())
       api.current = null
     }
-  }, [weeks, router])
+  }, [weeks, router, gl])
 
   // Anything that happens on GitHub while the page is open lands on top.
   useEffect(() => {
@@ -378,7 +390,7 @@ export function Spacetime({ weeks }: { weeks: Week[] }) {
 
   return (
     <div className="absolute inset-0">
-      <div ref={mount} className="absolute inset-0 cursor-grab active:cursor-grabbing" aria-hidden />
+      {gl ? <div ref={mount} className="absolute inset-0 cursor-grab active:cursor-grabbing" aria-hidden /> : <Footprint weeks={weeks} />}
       <div ref={labels} className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden />
       <p className="pointer-events-none absolute right-5 top-24 font-pixel text-[11px] text-ash md:right-8" aria-hidden>
         <span ref={counter}>&nbsp;</span>

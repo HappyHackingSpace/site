@@ -15,7 +15,7 @@ const nextConfig: NextConfig = {
         headers: [
           { key: 'X-Content-Type-Options', value: 'nosniff' },
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
-          { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), interest-cohort=()' },
+          { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
           { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains' },
           // Scripts are left to Next's defaults; these cover framing, plugins and form hijacking.
           { key: 'Content-Security-Policy', value: "frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'" }
@@ -47,6 +47,8 @@ const nextConfig: NextConfig = {
     ].map(([source, destination]) => ({ source, destination, permanent: true }))
   },
   images: {
+    // 70 for the dithered photos, which are re-drawn in two colours anyway.
+    qualities: [70, 75],
     remotePatterns: [
       { protocol: 'https', hostname: 'github.com' },
       { protocol: 'https', hostname: '*.githubusercontent.com' },
