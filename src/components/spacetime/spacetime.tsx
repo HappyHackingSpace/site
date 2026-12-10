@@ -32,7 +32,14 @@ export function Spacetime({ weeks }: { weeks: Week[] }) {
   const { data } = useLive()
   const seen = useRef<Set<string> | null>(null)
   const params = useSearchParams()
-  const [who, setWho] = useState(params.get('who') ?? '')
+  const asked = params.get('who') ?? ''
+  const [who, setWho] = useState(asked)
+  // A new ?who= (from `finger` in the terminal, say) replaces what was typed.
+  const [lastAsked, setLastAsked] = useState(asked)
+  if (asked !== lastAsked) {
+    setLastAsked(asked)
+    setWho(asked)
+  }
   const [pinned, setPinned] = useState(-1)
   // Read by the scene when it is built, so a ?who= link lights up on first paint.
   const lit = useRef<string | null>(null)

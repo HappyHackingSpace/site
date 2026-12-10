@@ -54,7 +54,7 @@ const PAGES: Record<string, string> = {
   home: '/'
 }
 
-const COMMANDS = ['help', 'next', 'tools', 'man', 'rules', 'log', 'ls', 'join', 'open', 'whoami', 'date', 'ctf', 'submit', 'mcp', 'grep', 'issues', 'fortune', 'glider', 'jazari', 'door', 'stats', 'clear', 'exit']
+const COMMANDS = ['help', 'next', 'tools', 'man', 'rules', 'log', 'ls', 'join', 'open', 'whoami', 'finger', 'date', 'ctf', 'submit', 'mcp', 'grep', 'issues', 'fortune', 'glider', 'jazari', 'door', 'stats', 'clear', 'exit']
 
 export function Terminal({ data }: { data: TerminalData }) {
   const [open, setOpen] = useState(false)
@@ -95,6 +95,7 @@ export function Terminal({ data }: { data: TerminalData }) {
             out('jazari            who programmed machines here first'),
             out('ctf               three flags are hidden in this site'),
             out('mcp               connect your AI agent to this site'),
+            out('finger <login>    light up one person\'s gliders in the tower'),
             out('date, door, whoami, clear, exit')
           )
         case 'next':
@@ -198,6 +199,14 @@ export function Terminal({ data }: { data: TerminalData }) {
             const n = solved().length
             print(out(n === flags.length ? `Correct. That is all ${n}. Come show us at a meetup: you have earned a sticker.` : `Correct. ${n} of ${flags.length} found.`))
           })
+          return
+        }
+        case 'finger': {
+          const login = args[0]?.replace(/^@/, '')
+          if (!login || !/^[a-z\d-]{1,39}$/i.test(login)) return print({ kind: 'err', text: 'usage: finger <github login>' })
+          print(out(`Lighting up ${login}'s gliders in the tower.`))
+          setOpen(false)
+          router.push(`/?who=${encodeURIComponent(login)}`)
           return
         }
         case 'whoami':
