@@ -53,7 +53,7 @@ const PAGES: Record<string, string> = {
   home: '/'
 }
 
-const COMMANDS = ['help', 'next', 'tools', 'man', 'rules', 'join', 'open', 'whoami', 'fortune', 'glider', 'jazari', 'door', 'stats', 'clear', 'exit']
+const COMMANDS = ['help', 'next', 'tools', 'man', 'rules', 'log', 'ls', 'join', 'open', 'whoami', 'fortune', 'glider', 'jazari', 'door', 'stats', 'clear', 'exit']
 
 export function Terminal({ data }: { data: TerminalData }) {
   const [open, setOpen] = useState(false)
@@ -64,7 +64,8 @@ export function Terminal({ data }: { data: TerminalData }) {
   const input = useRef<HTMLInputElement>(null)
   const scroller = useRef<HTMLDivElement>(null)
   const router = useRouter()
-  const door = useLive().data?.door
+  const live = useLive().data
+  const door = live?.door
 
   const print = (...out: Line[]) => setLines(l => [...l, ...out])
   const out = (text: string, href?: string): Line => ({ kind: 'out', text, href })
@@ -81,8 +82,9 @@ export function Terminal({ data }: { data: TerminalData }) {
           return print(
             out('next              what is on this week'),
             out('tools             the tools we build, with `man <tool>` for one'),
-            out('rules             the three rules'),
-            out('open <page>       events, projects, people, rules, about, brand'),
+            out('rules [n]         the three rules, or open poster n'),
+            out('log               what people are doing on GitHub, live'),
+            out('ls /              every page; `open <page>` to go'),
             out('join              get in'),
             out('stats             numbers, live'),
             out('fortune           a line from the people who came before'),
@@ -95,8 +97,15 @@ export function Terminal({ data }: { data: TerminalData }) {
           return print(...data.events.slice(0, 6).map(e => out(`${e.when.padEnd(18)}${e.title}, ${e.place}`, e.href)))
         case 'ls':
         case 'tools':
+          if (cmd.toLowerCase() === 'ls' && (arg === '/' || arg === '~'))
+            return print(...Object.entries(PAGES).map(([name, href]) => out(`${name.padEnd(18)}${href}`, href)))
           return print(
-            ...data.tools.map(t => out(`${t.name.padEnd(18)}${t.meaning ? `(${t.meaning}) ` : ''}${t.summary}`, t.repo))
+            ...data.tools.map(t => out(`${t.name.padEnd(18)}${t.meaning ? `(${t.meaning}) ` : ''}${t.summary}`, `/projects/${t.repo.split('/').pop()}`))
+          )
+        case 'log':
+          if (!live?.activity.length) return print(out('No activity has loaded yet. Try again in a moment.'))
+          return print(
+            ...live.activity.slice(0, 10).map(a => out(`${a.who.padEnd(18)}${a.what} ${a.repo}${a.detail ? `: ${a.detail}` : ''}`, `/projects/${a.repo}`))
           )
         case 'man': {
           const t = data.tools.find(t => t.name.toLowerCase() === arg || t.repo.toLowerCase().endsWith(`/${arg}`))
@@ -111,6 +120,11 @@ export function Terminal({ data }: { data: TerminalData }) {
           )
         }
         case 'rules':
+          if (/^[123]$/.test(arg)) {
+            setOpen(false)
+            router.push(`/rules/${arg}`)
+            return
+          }
           return print(...data.rules.flatMap(r => [out(`#${r.number} ${r.title}`), out(`   ${r.body}`)]))
         case 'join':
           print(out(`Opening ${data.join}`, data.join))
@@ -130,7 +144,8 @@ export function Terminal({ data }: { data: TerminalData }) {
           return print(
             out(`${data.eventCount} events since 2022`),
             out(`${data.mergeCount} pull requests merged by people`),
-            out(`${data.tools.length} open-source tools`, data.github)
+            out(`${data.tools.length} open-source tools`, '/projects'),
+            ...(live ? [out(`${live.stars} stars across our repositories, live`)] : [])
           )
         case 'fortune': {
           const [q, who] = FORTUNES[Math.floor(Math.random() * FORTUNES.length)]
@@ -178,7 +193,7 @@ export function Terminal({ data }: { data: TerminalData }) {
           return print({ kind: 'err', text: `${cmd}: command not found. Type \`help\`.` })
       }
     },
-    [data, router, door]
+    [data, router, door, live]
   )
 
   useEffect(() => {
