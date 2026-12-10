@@ -28,9 +28,10 @@ Content
 - Every public repository gets `/projects/<repo>` with its README; the code of conduct and security policy render from the org's `.github` repository.
 
 Live data
-- `src/lib/github.ts` reads the GitHub API, cached with `'use cache'`. Set `GITHUB_TOKEN`: the anonymous limit (60 requests an hour) runs out.
+- `src/lib/github.ts` reads the GitHub API, cached with `'use cache'`. Set `GITHUB_TOKEN`: the anonymous limit (60 requests an hour) runs out. Every query is restricted to public repositories; keep it that way, since a token can see private ones.
+- `src/lib/stream.ts` asks Kick whether the community is streaming; `src/lib/youtube.ts` reads the channel's public feed for recordings. Neither needs a key.
 - `src/lib/door.ts` reads the door lock: directly from Seam when `SEAM_API_KEY` and `LOCK_DEVICE_ID` are set, otherwise from the file the door-status job commits. A report older than a week is shown as history, never as the current state.
-- `/api/live` serves both to the browser; `LiveProvider` polls it every 30 seconds.
+- `/api/live` serves door, activity, stars, stream and the next events to the browser; `LiveProvider` polls it every 30 seconds. `/api/search` and `/api/issues` back the terminal's `grep` and `issues`.
 
 Design
 - Tokens live in `src/app/globals.css` under `@theme`. Use the named colors (`basalt`, `void`, `panel`, `seam`, `mortar`, `chalk`, `dust`, `ash`, `shade`, `flag`, `go`, `stop`), never raw hex in class names. The flag yellow is the only accent; `go` and `stop` are for status.
@@ -39,4 +40,4 @@ Design
 
 Machine-readable: `/mcp` (a stateless MCP server, `src/app/mcp/route.ts`), `/llms.txt`, `/feed.xml`, `/events.ics`, `/spaceapi.json` and `/.well-known/security.txt` are generated from the same data. Update the data, not those routes.
 
-Commands: `npm run dev`, `npm run build`, `npm run lint`.
+Commands: `npm run dev`, `npm run build`, `npm run lint`, `npm run typecheck`, `npm test` (Vitest, `src/**/*.test.ts`). CI runs all of them.
