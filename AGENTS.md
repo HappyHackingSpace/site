@@ -46,6 +46,17 @@ Design
 - Tokens live in `src/app/globals.css` under `@theme`. Use the named colors (`basalt`, `void`, `panel`, `seam`, `mortar`, `chalk`, `dust`, `ash`, `shade`, `flag`, `go`, `stop`), never raw hex in class names. The flag yellow is the only accent; `go` and `stop` are for status.
 - Type: Doto (`font-dot`) for display, Departure Mono (`font-pixel`) for labels and the terminal, Geist for reading.
 - Motion comes from the Game of Life (`src/components/life/`). Respect `prefers-reduced-motion`.
+- One design language. Build every page body from `src/components/ui` and nothing ad hoc:
+  - Page top: `PageHeader` (prompt, Doto title, Life band; `image` for pages about people). Never a custom hero.
+  - Sections: `Section` (hairline, Geist h2, optional count and lead). Sub-headings use `text.h3`. No other heading styles.
+  - Doto appears only in page titles, `Num` (numbers, times, dates as data), and `Statement`. Never as a section or card heading.
+  - Labels: `Label` / `text.label` (Departure Mono, 12px, ash, sentence case). Yellow text is for numbers, active states and hover, not for labels.
+  - Containers: `Panel` (1px white/10 border, rounded-xl, p-6; `dashed` for an empty place). No tinted or yellow-bordered boxes, no shadows.
+  - Lists: `Bullets` (single lit cell markers). Numbered markers only for real sequences.
+  - `Statement` is the one solid-yellow block; at most one per page (home join, philanthropy). Solid yellow elsewhere only for a featured pixel-icon tile and the rule posters.
+  - Actions: `button.primary` / `button.secondary` (pills). Inline links: `text.link`.
+  - Photos: `Photo` (monochrome on the dot screen, colour on hover or focus). Never a raw `<Image>` for community photos.
+  - Icons: `PixelIcon` (16x16, plays on hover). No icon fonts or emoji.
 
 Machine-readable: `/mcp` (a stateless MCP server, `src/app/mcp/route.ts`), `/llms.txt`, `/feed.xml`, `/events.ics`, `/spaceapi.json` and `/.well-known/security.txt` are generated from the same data. Update the data, not those routes.
 
