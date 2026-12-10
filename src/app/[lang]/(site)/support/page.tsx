@@ -27,7 +27,7 @@ export default async function SupportPage() {
     <>
       <PageHeader path="/support" title={c.title} lead={c.lead} />
       <section className="mx-auto max-w-7xl px-5 pt-16">
-        <ul className="grid gap-px overflow-hidden rounded-xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
           {ways.map(([key, href]) => (
             <li key={key} className="bg-basalt">
               <a href={href} className="group block h-full p-6">
@@ -38,7 +38,7 @@ export default async function SupportPage() {
           ))}
         </ul>
       </section>
-      <section id="volunteer" className="mx-auto grid max-w-7xl scroll-mt-24 gap-10 px-5 pt-24 md:grid-cols-2">
+      <section id="volunteer" className="mx-auto grid grid-cols-1 max-w-7xl scroll-mt-24 gap-10 px-5 pt-24 md:grid-cols-2">
         <div>
           <h2 className="text-[clamp(2rem,4vw,3rem)] font-semibold leading-none tracking-[-0.04em]">{c.roles.title}</h2>
           <p className="mt-5 text-[17px] leading-relaxed text-dust">{c.roles.body}</p>

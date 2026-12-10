@@ -117,7 +117,7 @@ async function Page() {
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-7xl gap-12 px-5 pt-32 md:grid-cols-[0.9fr_1.1fr] md:items-center md:pt-48">
+      <section className="mx-auto grid grid-cols-1 max-w-7xl gap-12 px-5 pt-32 md:grid-cols-[0.9fr_1.1fr] md:items-center md:pt-48">
         <div>
           <p className="font-pixel text-[12px] text-flag">{t.jazari.kicker}</p>
           <h2 className={`mt-4 ${h2}`}>{t.jazari.title}</h2>
@@ -142,7 +142,7 @@ async function Page() {
           <LiveFeed limit={8} />
         </div>
 
-        <ul className="mt-16 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-16 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {localProjects(dict).map(p => (
             <ToolCard
               key={p.name}
@@ -156,8 +156,8 @@ async function Page() {
         </ul>
         <p className="mt-3 font-pixel text-[11px] text-ash">{t.tools.patternHint}</p>
 
-        <div className="mt-14 grid gap-6 rounded-xl border border-white/10 p-6 md:grid-cols-[1fr_1.2fr] md:items-center md:p-8">
-          <div>
+        <div className="mt-14 grid grid-cols-1 gap-6 rounded-xl border border-white/10 p-6 md:grid-cols-[1fr_1.2fr] md:items-center md:p-8">
+          <div className="min-w-0">
             <h3 className="text-xl font-semibold tracking-tight">{t.tools.agentTitle}</h3>
             <p className={`mt-2 ${muted}`}>
               {rich(t.tools.agentBody, {
@@ -195,7 +195,7 @@ async function Page() {
 
       <section className="mx-auto max-w-7xl px-5 pt-32 md:pt-48">
         <h2 className={`max-w-3xl ${h2}`}>{t.rules.title}</h2>
-        <ol className="mt-12 grid gap-10 md:grid-cols-3">
+        <ol className="mt-12 grid grid-cols-1 gap-10 md:grid-cols-3">
           {localRules(dict).map(r => (
             <li key={r.number}>
               <Link href={r.href} className="group block">
@@ -258,7 +258,7 @@ async function Kinds() {
   return (
     <section className="mx-auto max-w-7xl px-5 pt-32 md:pt-48">
       <h2 className={`max-w-3xl ${h2}`}>{t.title}</h2>
-      <ul className="mt-12 grid gap-px overflow-hidden rounded-xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
+      <ul className="mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
         {kinds.map(k => (
           <li key={k.href} className="bg-basalt">
             <Link href={k.href} className="group block h-full p-6">

@@ -38,7 +38,7 @@ export default async function RulesPage() {
             key={rule.number}
             className={`border-b border-white/[0.08] ${i === 1 ? 'bg-flag text-basalt' : ''}`}
           >
-            <div className="mx-auto grid max-w-7xl items-end gap-8 px-5 py-20 md:grid-cols-[auto_1fr] md:gap-16 md:py-28">
+            <div className="mx-auto grid grid-cols-1 max-w-7xl items-end gap-8 px-5 py-20 md:grid-cols-[auto_1fr] md:gap-16 md:py-28">
               <span aria-hidden className={`font-dot text-[clamp(9rem,22vw,18rem)] font-black leading-[0.75] ${i === 1 ? '' : 'text-flag'}`}>
                 {rule.number}
               </span>
@@ -58,7 +58,7 @@ export default async function RulesPage() {
       </ol>
 
       <section className="mx-auto max-w-7xl px-5 pt-28">
-        <div className="grid gap-10 md:grid-cols-[1fr_1.4fr]">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-[1fr_1.4fr]">
           <div>
             <h2 className="text-[clamp(2rem,4vw,3rem)] font-semibold leading-none tracking-[-0.04em]">{r.originTitle}</h2>
             <p className="mt-5 text-[17px] leading-relaxed text-dust">

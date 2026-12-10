@@ -20,7 +20,7 @@ const em = (chunk: React.ReactNode) => <em>{chunk}</em>
 
 function Chapter({ id, kicker, title, children, aside }: { id: string; kicker: string; title: string; children: React.ReactNode; aside?: React.ReactNode }) {
   return (
-    <section id={id} className="mx-auto grid max-w-7xl scroll-mt-24 gap-10 px-5 pt-28 lg:grid-cols-[0.85fr_1.15fr]">
+    <section id={id} className="mx-auto grid grid-cols-1 max-w-7xl scroll-mt-24 gap-10 px-5 pt-28 lg:grid-cols-[0.85fr_1.15fr]">
       <div>
         <p className="font-pixel text-[12px] text-flag">{kicker}</p>
         <h2 className={`mt-4 ${h2}`}>{title}</h2>
@@ -38,7 +38,7 @@ export default async function CulturePage() {
     <>
       <PageHeader path="/culture" title={c.title} lead={c.lead} />
 
-      <nav aria-label={c.chapters} className="mx-auto max-w-7xl overflow-x-auto px-5 pt-10">
+      <nav aria-label={c.chapters} className="relative mx-auto max-w-7xl overflow-x-auto px-5 pt-10">
         <ol className="flex gap-px rounded-xl border border-white/10 bg-white/10">
           {localLineage(t).map((l, i) => (
             <li key={l.when} className="min-w-44 flex-1 bg-basalt first:rounded-s-xl last:rounded-e-xl">

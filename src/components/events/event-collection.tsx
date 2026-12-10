@@ -14,7 +14,7 @@ export async function EventCollection({ match, empty }: { match: RegExp; empty: 
       <section className="mx-auto max-w-7xl px-5 pt-16">
         <h2 className="text-2xl font-semibold tracking-tight">{t.events.collection.comingUp}</h2>
         {next.length ? (
-          <ul className="mt-6 grid gap-3 md:grid-cols-2">
+          <ul className="mt-6 grid grid-cols-1 gap-3 md:grid-cols-2">
             {next.map(e => (
               <Card key={e.slug} e={e} lang={lang} />
             ))}
@@ -27,7 +27,7 @@ export async function EventCollection({ match, empty }: { match: RegExp; empty: 
         <h2 className="text-2xl font-semibold tracking-tight">
           {t.events.collection.past} <span className="font-pixel text-[12px] font-normal text-ash">{done.length}</span>
         </h2>
-        <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {done.map(e => (
             <Card key={e.slug} e={e} lang={lang} />
           ))}

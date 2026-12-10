@@ -190,7 +190,7 @@ export function NowBoard() {
     { label: t.board.stars, value: data ? String(data.stars) : '...', href: '/projects' }
   ]
   return (
-    <ul className="grid gap-px overflow-hidden rounded-xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
+    <ul className="grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
       {cells.map(c => {
         const body = (
           <>

@@ -156,7 +156,7 @@ function YearList({ year, events, t, lang }: { year: number; events: HHSEvent[];
           ))}
         </ul>
       )}
-      <ul className="mt-6 grid border-t border-white/[0.08] md:grid-cols-2 md:gap-x-10">
+      <ul className="mt-6 grid grid-cols-1 border-t border-white/[0.08] md:grid-cols-2 md:gap-x-10">
         {oneOffs.map(e => (
           <li key={e.slug} className="border-b border-white/[0.08]">
             <Link href={`/events/${e.slug}`} className="group grid grid-cols-[5.5rem_1fr] items-baseline gap-4 py-3">

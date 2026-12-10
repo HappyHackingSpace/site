@@ -22,7 +22,7 @@ export async function ActivityGrid({ days, end, weeks = 26 }: { days: Record<str
 
   return (
     <figure>
-      <div className="flex gap-[3px] overflow-x-auto pb-1" role="img" aria-label={fmt(t.label, { total, weeks })}>
+      <div className="relative flex gap-[3px] overflow-x-auto pb-1" role="img" aria-label={fmt(t.label, { total, weeks })}>
         {columns.map((col, w) => (
           <div key={w} className="grid shrink-0 grid-rows-7 gap-[3px]">
             {col.map(c => (

@@ -32,7 +32,7 @@ export default async function LivePage() {
       <section className="mx-auto max-w-7xl px-5 pt-16">
         <NowBoard />
       </section>
-      <section className="mx-auto grid max-w-7xl gap-10 px-5 pt-16 lg:grid-cols-[1.5fr_1fr]">
+      <section className="mx-auto grid grid-cols-1 max-w-7xl gap-10 px-5 pt-16 lg:grid-cols-[1.5fr_1fr]">
         <div>
           <div className="flex flex-wrap items-baseline justify-between gap-3">
             <h2 className="text-2xl font-semibold tracking-tight">{tx.onAir}</h2>
@@ -83,7 +83,7 @@ async function Recordings() {
           {tx.subscribe}
         </a>
       </div>
-      <ul className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="mt-8 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
         {videos.map(v => {
           const e = eventOf.get(v.id)
           return (

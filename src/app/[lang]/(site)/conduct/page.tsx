@@ -19,7 +19,7 @@ export default async function ConductPage() {
   return (
     <>
       <PageHeader path="/conduct" title={c.title} lead={c.lead} />
-      <div className="mx-auto grid max-w-7xl gap-12 px-5 pt-16 lg:grid-cols-[20rem_1fr]">
+      <div className="mx-auto grid grid-cols-1 max-w-7xl gap-12 px-5 pt-16 lg:grid-cols-[20rem_1fr]">
         <aside className="h-fit space-y-6 lg:sticky lg:top-24">
           <div className="rounded-xl border border-flag/50 bg-flag/[0.06] p-6">
             <p className="font-pixel text-[12px] text-flag">{c.report.title}</p>

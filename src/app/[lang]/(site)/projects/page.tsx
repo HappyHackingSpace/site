@@ -51,7 +51,7 @@ async function Projects() {
   return (
     <>
       <section className="mx-auto max-w-7xl px-5 pt-16">
-        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {projects.map(p => {
             const copy: { summary: string; meaning?: string } = t.projects.tools[projectSlug(p)]
             return (
@@ -73,7 +73,7 @@ async function Projects() {
         <section id="issues" className="mx-auto max-w-7xl scroll-mt-20 px-5 pt-24">
           <h2 className="text-2xl font-semibold tracking-tight">{c.issues.title}</h2>
           <p className="mt-2 max-w-xl text-dust">{fmt(c.issues.lead, { count: issues.total.toLocaleString(intlOf(lang)) })}</p>
-          <ul className="mt-6 grid border-t border-white/[0.08] md:grid-cols-2 md:gap-x-10">
+          <ul className="mt-6 grid grid-cols-1 border-t border-white/[0.08] md:grid-cols-2 md:gap-x-10">
             {issues.items.map(i => (
               <li key={i.url} className="border-b border-white/[0.08]">
                 <a href={i.url} className="group grid grid-cols-[1fr_auto] items-baseline gap-x-4 py-3">
@@ -101,7 +101,7 @@ async function Projects() {
       <section className="mx-auto max-w-7xl px-5 pt-24">
         <h2 className="text-2xl font-semibold tracking-tight">{c.repos.title}</h2>
         <p className="mt-2 text-dust">{fmt(c.repos.lead, { count: repos.length })}</p>
-        <ul className="mt-6 grid border-t border-white/[0.08] md:grid-cols-2 md:gap-x-10 lg:grid-cols-3">
+        <ul className="mt-6 grid grid-cols-1 border-t border-white/[0.08] md:grid-cols-2 md:gap-x-10 lg:grid-cols-3">
           {repos.map(r => (
             <li key={r.name} className="border-b border-white/[0.08]">
               <Link href={`/projects/${r.name}`} className="group grid grid-cols-[1fr_auto] gap-x-3 py-3">
@@ -138,7 +138,7 @@ async function Projects() {
         <div className="mt-6">
           <ActivityGrid days={days} end={now} weeks={WEEKS} />
         </div>
-        <div className="mt-14 grid gap-10 lg:grid-cols-[1.4fr_1fr]">
+        <div className="mt-14 grid grid-cols-1 gap-10 lg:grid-cols-[1.4fr_1fr]">
           <div className="space-y-14">
             <LiveFeed limit={12} />
             <div>

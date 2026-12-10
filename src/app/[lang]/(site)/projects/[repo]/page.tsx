@@ -60,7 +60,7 @@ async function Repo({ params }: Props) {
           </a>
         </div>
       </PageHeader>
-      <div className="mx-auto grid max-w-7xl gap-12 px-5 pt-14 lg:grid-cols-[1fr_20rem]">
+      <div className="mx-auto grid grid-cols-1 max-w-7xl gap-12 px-5 pt-14 lg:grid-cols-[1fr_20rem]">
         <article className="min-w-0">
           {readme ? <Markdown repo={r.name}>{readme}</Markdown> : <p className="text-dust">{c.noReadme}</p>}
         </article>

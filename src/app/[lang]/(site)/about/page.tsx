@@ -24,7 +24,7 @@ export default async function AboutPage() {
     <>
       <PageHeader path="/about" title={a.header.title} lead={fmt(a.header.lead, { city })} />
 
-      <section className="mx-auto grid max-w-7xl gap-12 px-5 pt-20 md:grid-cols-2">
+      <section className="mx-auto grid grid-cols-1 max-w-7xl gap-12 px-5 pt-20 md:grid-cols-2">
         <div>
           <h2 className="text-[clamp(2rem,4vw,3rem)] font-semibold leading-none tracking-[-0.04em]">{a.hacking.title}</h2>
           <p className="mt-5 text-[17px] leading-relaxed text-dust">
@@ -46,7 +46,7 @@ export default async function AboutPage() {
           <h2 className="text-[clamp(2rem,4vw,3rem)] font-semibold leading-none tracking-[-0.04em]">{a.lineage.title}</h2>
           <p className="mt-3 max-w-xl text-dust">{a.lineage.hint}</p>
         </div>
-        <ol className="mt-10 flex snap-x gap-px overflow-x-auto border-y border-white/[0.08] bg-white/[0.08] [scrollbar-width:thin] md:px-[max(1.25rem,calc((100vw_-_80rem)/2_+_1.25rem))]">
+        <ol className="relative mt-10 flex snap-x gap-px overflow-x-auto border-y border-white/[0.08] bg-white/[0.08] [scrollbar-width:thin] md:px-[max(1.25rem,calc((100vw_-_80rem)/2_+_1.25rem))]">
           {localLineage(t).map(l => (
             <li key={l.when} className="w-72 shrink-0 snap-start bg-basalt md:w-80">
               <Link href={`/culture#${l.id}`} className="group block h-full p-6">
@@ -61,7 +61,7 @@ export default async function AboutPage() {
         </ol>
       </section>
 
-      <section className="mx-auto grid max-w-7xl gap-12 px-5 pt-28 lg:grid-cols-[1.3fr_1fr]">
+      <section className="mx-auto grid grid-cols-1 max-w-7xl gap-12 px-5 pt-28 lg:grid-cols-[1.3fr_1fr]">
         <div>
           <h2 className="text-[clamp(2rem,4vw,3rem)] font-semibold leading-none tracking-[-0.04em]">{a.faq.title}</h2>
           <div className="mt-8 border-t border-white/[0.08]">

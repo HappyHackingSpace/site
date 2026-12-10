@@ -25,7 +25,7 @@ export default async function ContactPage() {
   return (
     <>
       <PageHeader path="/contact" title={c.title} lead={c.lead} />
-      <section className="mx-auto grid max-w-7xl gap-6 px-5 pt-16 md:grid-cols-2">
+      <section className="mx-auto grid grid-cols-1 max-w-7xl gap-6 px-5 pt-16 md:grid-cols-2">
         <a href={`mailto:${org.email}`} className="group rounded-xl border border-flag/50 bg-flag/[0.06] p-6">
           <p className="font-pixel text-[12px] text-flag">{c.email.title}</p>
           <p className="mt-4 break-all font-dot text-[clamp(1.25rem,3.4vw,2.8rem)] font-black leading-none text-flag">{org.email}</p>
@@ -44,7 +44,7 @@ export default async function ContactPage() {
           </Link>
         </div>
       </section>
-      <section className="mx-auto grid max-w-7xl gap-10 px-5 pt-20 sm:grid-cols-2 lg:grid-cols-4">
+      <section className="mx-auto grid grid-cols-1 max-w-7xl gap-10 px-5 pt-20 sm:grid-cols-2 lg:grid-cols-4">
         {channels(c.channels).map(([group, list]) => (
           <div key={group}>
             <h2 className="font-pixel text-[12px] text-ash">{c.groups[group]}</h2>

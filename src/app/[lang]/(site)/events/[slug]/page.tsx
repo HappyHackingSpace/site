@@ -57,7 +57,7 @@ async function EventDetail({ params }: Props) {
         guest@hhs:<span className="text-flag">~/events/{event.slug.slice(0, 32)}</span>$ cd ..
       </Link>
 
-      <header className="mt-10 grid gap-10 border-b border-white/[0.08] pb-12 lg:grid-cols-[1fr_auto] lg:items-end">
+      <header className="mt-10 grid grid-cols-1 gap-10 border-b border-white/[0.08] pb-12 lg:grid-cols-[1fr_auto] lg:items-end">
         <div>
           <p className="font-pixel text-[12px] text-flag">
             {fmt(isPast ? tx.departed : event.isCanceled ? tx.canceled : tx.departing, {
@@ -88,7 +88,7 @@ async function EventDetail({ params }: Props) {
         </div>
       </header>
 
-      <div className="mt-12 grid gap-12 lg:grid-cols-[1fr_20rem]">
+      <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-[1fr_20rem]">
         <div className="min-w-0">
           {video ? (
             <iframe

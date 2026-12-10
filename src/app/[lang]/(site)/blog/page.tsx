@@ -22,7 +22,7 @@ export default async function BlogPage() {
       <ol className="mx-auto max-w-7xl px-5 pt-10">
         {posts.map(p => (
           <li key={p.slug} className="border-b border-white/[0.08]">
-            <Link href={`/blog/${p.slug}`} className="group grid gap-4 py-10 md:grid-cols-[12rem_1fr]">
+            <Link href={`/blog/${p.slug}`} className="group grid grid-cols-1 gap-4 py-10 md:grid-cols-[12rem_1fr]">
               <span className="font-pixel text-[12px] text-ash">
                 {date(p.date)}
                 <span className="block">{p.author}</span>

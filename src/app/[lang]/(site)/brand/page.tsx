@@ -47,7 +47,7 @@ export default async function BrandPage() {
 
       <section className="mx-auto max-w-7xl px-5 pt-16">
         <h2 className="text-2xl font-semibold tracking-tight">{c.logos.title}</h2>
-        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {logos.map(l => (
             <li key={l.src}>
               <a href={l.src} download className="group block">
@@ -61,7 +61,7 @@ export default async function BrandPage() {
         </ul>
       </section>
 
-      <section className="mx-auto grid max-w-7xl gap-10 px-5 pt-20 lg:grid-cols-[1fr_1.3fr]">
+      <section className="mx-auto grid grid-cols-1 max-w-7xl gap-10 px-5 pt-20 lg:grid-cols-[1fr_1.3fr]">
         <div>
           <h2 className="text-2xl font-semibold tracking-tight">{c.alive.title}</h2>
           <p className="mt-3 text-dust">{c.alive.body}</p>
@@ -74,7 +74,7 @@ export default async function BrandPage() {
 
       <section className="mx-auto max-w-7xl px-5 pt-20">
         <h2 className="text-2xl font-semibold tracking-tight">{c.colors.title}</h2>
-        <ul className="mt-6 grid gap-4 sm:grid-cols-3 lg:grid-cols-5">
+        <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3 lg:grid-cols-5">
           {colors.map(color => (
             <li key={color.name}>
               <div className="aspect-[4/3] rounded-xl border border-white/10" style={{ background: color.hex }} />
@@ -90,7 +90,7 @@ export default async function BrandPage() {
         <h2 className="text-2xl font-semibold tracking-tight">{c.type.title}</h2>
         <ul className="mt-6 border-t border-white/[0.08]">
           {type.map(face => (
-            <li key={face.name} className="grid gap-4 border-b border-white/[0.08] py-8 md:grid-cols-[16rem_1fr]">
+            <li key={face.name} className="grid grid-cols-1 gap-4 border-b border-white/[0.08] py-8 md:grid-cols-[16rem_1fr]">
               <div>
                 <p className="font-medium">{face.name}</p>
                 <p className="text-sm text-dust">{c.type.roles[face.role]}</p>

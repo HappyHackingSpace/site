@@ -22,7 +22,7 @@ export function NewsletterForm() {
 
   if (state === 'done') return <p className="font-pixel text-[13px] text-flag">{tx.done}</p>
   return (
-    <form action={submit} onFocus={() => (opened.current ||= Date.now())} className="grid gap-3 sm:grid-cols-[1fr_1.4fr_auto]">
+    <form action={submit} onFocus={() => (opened.current ||= Date.now())} className="grid grid-cols-1 gap-3 sm:grid-cols-[1fr_1.4fr_auto]">
       <label className="sr-only" htmlFor="nl-name">{tx.name}</label>
       <input id="nl-name" name="name" required autoComplete="given-name" placeholder={tx.namePlaceholder} className="rounded-full border border-white/15 bg-transparent px-4 py-2.5 placeholder:text-ash focus:border-flag" />
       <label className="sr-only" htmlFor="nl-email">{tx.email}</label>

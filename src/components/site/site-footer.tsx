@@ -21,7 +21,7 @@ export async function SiteFooter() {
   return (
     <>
       <footer className="mx-auto mt-32 max-w-7xl border-t border-white/[0.08] px-5 pb-12 pt-12 text-sm text-ash">
-        <div className="grid gap-10 lg:grid-cols-[1.2fr_0.9fr_2.6fr_0.8fr_auto]">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1.2fr_0.9fr_2.6fr_0.8fr_auto]">
           <div>
             <Image
               src="/flag.svg"

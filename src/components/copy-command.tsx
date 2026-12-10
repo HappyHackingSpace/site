@@ -13,11 +13,11 @@ export function CopyCommand({ command }: { command: string }) {
     setTimeout(() => setCopied(false), 1600)
   }
   return (
-    <div className="flex items-center gap-3 rounded-lg border border-seam bg-basalt px-4 py-3 font-mono text-sm text-mortar">
+    <div dir="ltr" className="flex min-w-0 items-center gap-3 rounded-lg border border-seam bg-basalt px-4 py-3 font-mono text-sm text-mortar">
       <span aria-hidden className="select-none text-flag">
         &gt;
       </span>
-      <code className="flex-1 overflow-x-auto whitespace-nowrap">{command}</code>
+      <code className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap">{command}</code>
       <button
         type="button"
         onClick={copy}

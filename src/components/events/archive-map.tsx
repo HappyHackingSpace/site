@@ -24,8 +24,8 @@ export function ArchiveMap({ events }: { events: ArchiveEvent[] }) {
   const shown = active ? byCell.get(active) ?? [] : []
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[1fr_20rem]">
-      <div className="overflow-x-auto pb-2">
+    <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1fr_20rem]">
+      <div className="relative overflow-x-auto pb-2">
         <div className="min-w-[760px]">
           {years.map(y => {
             const count = events.filter(e => e.year === y).length

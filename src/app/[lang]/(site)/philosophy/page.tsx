@@ -16,7 +16,7 @@ export default async function PhilosophyPage() {
   return (
     <>
       <PageHeader path="/philosophy" title={tx.title} lead={page.summary} />
-      <div className="mx-auto grid max-w-7xl gap-12 px-5 pt-16 lg:grid-cols-[1fr_18rem]">
+      <div className="mx-auto grid grid-cols-1 max-w-7xl gap-12 px-5 pt-16 lg:grid-cols-[1fr_18rem]">
         <div className="text-lg">
           <Markdown>{page.body}</Markdown>
         </div>

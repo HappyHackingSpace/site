@@ -32,7 +32,7 @@ export default async function VisitPage() {
         title={tx.title}
         lead={tx.lead}
       />
-      <section className="mx-auto grid max-w-7xl gap-4 px-5 pt-16 md:grid-cols-3">
+      <section className="mx-auto grid grid-cols-1 max-w-7xl gap-4 px-5 pt-16 md:grid-cols-3">
         <Suspense fallback={<div className="rounded-xl border border-white/10 p-6" />}>
           <NextOne />
         </Suspense>
@@ -61,7 +61,7 @@ export default async function VisitPage() {
         </div>
       </section>
       <section className="mx-auto max-w-7xl px-5 pt-20">
-        <ol className="grid gap-px overflow-hidden rounded-xl border border-white/10 bg-white/10 md:grid-cols-4">
+        <ol className="grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-white/10 bg-white/10 md:grid-cols-4">
           {steps.map(([key, href], i) => (
             <li key={key} className="bg-basalt">
               <Link href={href} className="group block h-full p-6">
