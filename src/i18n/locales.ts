@@ -20,6 +20,20 @@ export const locales = [
   { code: 'ja', name: '日本語', dir: 'ltr', city: 'ディヤルバクル' }
 ] as const
 
+// What Intl should format dates and numbers with. Dialects without their own
+// locale data fall back to the nearest one that has it.
+const intl: Record<string, string[]> = {
+  en: ['en-GB'],
+  kmr: ['ku', 'tr'],
+  ckb: ['ckb'],
+  sdh: ['sdh', 'ckb'],
+  zza: ['zza', 'ku', 'tr'],
+  hac: ['hac', 'ckb'],
+  zh: ['zh-CN'],
+  pt: ['pt-BR']
+}
+export const intlOf = (l: string): string[] => intl[l] ?? [l]
+
 export type Locale = (typeof locales)[number]['code']
 export const defaultLocale: Locale = 'en'
 export const LOCALE_COOKIE = 'hhs-lang'

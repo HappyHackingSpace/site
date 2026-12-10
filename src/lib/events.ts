@@ -1,3 +1,4 @@
+import { intlOf } from '@/i18n/locales'
 import { readdir, readFile } from 'node:fs/promises'
 import { join, basename } from 'node:path'
 import { cacheLife } from 'next/cache'
@@ -122,8 +123,8 @@ export async function getEvent(slug: string) {
   return event ? rollWeekly(event, await currentTime()) : null
 }
 
-export const formatDate = (d: Date, opts: Intl.DateTimeFormatOptions) =>
-  new Intl.DateTimeFormat('en-GB', { timeZone: TIME_ZONE, ...opts }).format(d)
+export const formatDate = (d: Date, opts: Intl.DateTimeFormatOptions, lang = 'en') =>
+  new Intl.DateTimeFormat(intlOf(lang), { timeZone: TIME_ZONE, ...opts }).format(d)
 
 export const plainText = (html: string) =>
   html

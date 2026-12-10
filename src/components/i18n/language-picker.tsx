@@ -8,6 +8,12 @@ import { LOCALE_COOKIE, locales, switchPath, type Locale } from '@/i18n/locales'
 const kurdish = locales.filter(l => 'kurdish' in l)
 const others = locales.filter(l => !('kurdish' in l))
 
+// The choice is remembered so the browser's language never overrides it again.
+function go(path: string, to: Locale) {
+  document.cookie = `${LOCALE_COOKIE}=${to}; path=/; max-age=31536000; samesite=lax`
+  window.location.assign(switchPath(path, to))
+}
+
 export function LanguagePicker({ className = '' }: { className?: string }) {
   const { lang, t } = useI18n()
   const path = usePathname()
@@ -26,11 +32,7 @@ export function LanguagePicker({ className = '' }: { className?: string }) {
     }
   }, [open])
 
-  // The choice is remembered so the browser's language never overrides it again.
-  const pick = (to: Locale) => {
-    document.cookie = `${LOCALE_COOKIE}=${to}; path=/; max-age=31536000; samesite=lax`
-    window.location.assign(switchPath(path, to))
-  }
+  const pick = (to: Locale) => go(path, to)
   const item = (l: (typeof locales)[number]) => (
     <li key={l.code}>
       <button
