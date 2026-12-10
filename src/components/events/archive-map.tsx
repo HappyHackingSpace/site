@@ -28,8 +28,8 @@ export function ArchiveMap({ events }: { events: ArchiveEvent[] }) {
             const count = events.filter(e => e.year === y).length
             return (
               <div key={y} className="flex items-center gap-3 py-[3px]">
-                <span className="w-24 shrink-0 font-pixel text-[11px] text-[#7d7a74]">
-                  <span className="text-[#efe9dc]">{y}</span> {count}
+                <span className="w-24 shrink-0 font-pixel text-[11px] text-ash">
+                  <span className="text-mortar">{y}</span> {count}
                 </span>
                 <div className="grid flex-1 grid-cols-[repeat(53,minmax(0,1fr))] gap-[3px]">
                   {Array.from({ length: 53 }, (_, w) => {
@@ -55,7 +55,7 @@ export function ArchiveMap({ events }: { events: ArchiveEvent[] }) {
           })}
           <div className="mt-2 flex gap-3">
             <span className="w-24 shrink-0" />
-            <div className="flex flex-1 justify-between font-pixel text-[10px] text-[#5d5a55]">
+            <div className="flex flex-1 justify-between font-pixel text-[10px] text-shade">
               {['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'].map(m => (
                 <span key={m}>{m}</span>
               ))}
@@ -63,7 +63,7 @@ export function ArchiveMap({ events }: { events: ArchiveEvent[] }) {
           </div>
         </div>
       </div>
-      <div className="h-fit min-h-40 overflow-hidden rounded-xl border border-white/10 bg-[#050506] p-5" aria-live="polite">
+      <div className="h-fit min-h-40 overflow-hidden rounded-xl border border-white/10 bg-void p-5" aria-live="polite">
         {shown[0]?.photo && (
           // The week's poster or photo, so scrubbing the map feels like flipping through the archive.
           <Image key={shown[0].photo} src={shown[0].photo} alt="" width={640} height={360} className="-mx-5 -mt-5 mb-5 aspect-video w-[calc(100%+2.5rem)] max-w-none rounded-t-xl object-cover" />
@@ -76,12 +76,12 @@ export function ArchiveMap({ events }: { events: ArchiveEvent[] }) {
                 <Link href={`/events/${e.slug}`} className="text-lg font-medium leading-snug hover:text-flag">
                   {e.title}
                 </Link>
-                <p className="text-sm text-[#7d7a74]">{e.place}</p>
+                <p className="text-sm text-ash">{e.place}</p>
               </li>
             ))}
           </ul>
         ) : (
-          <p className="font-pixel text-[11px] text-[#7d7a74]">Point at a lit cell.</p>
+          <p className="font-pixel text-[11px] text-ash">Point at a lit cell.</p>
         )}
       </div>
     </div>

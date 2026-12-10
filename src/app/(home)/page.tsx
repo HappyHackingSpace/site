@@ -22,12 +22,12 @@ const DAY = 24 * 3600_000
 const WEEKS = 52
 
 const h2 = 'text-[clamp(2rem,4.2vw,3.5rem)] font-semibold leading-[1] tracking-[-0.04em] text-balance'
-const muted = 'text-[#a9a59d]'
+const muted = 'text-dust'
 const localDay = (t: number) => Date.parse(new Intl.DateTimeFormat('en-CA', { timeZone: TIME_ZONE }).format(t))
 
 export default function Home() {
   return (
-    <div className="bg-[#0a0a0b] text-[#efe9dc]">
+    <div className="bg-basalt text-mortar">
       <Suspense fallback={<section className="h-[100svh] min-h-[680px]" />}>
         <Page />
       </Suspense>
@@ -57,7 +57,7 @@ async function Page() {
 
       <section className="relative h-[100svh] min-h-[680px] overflow-hidden">
         <LifeField />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0a0a0b] via-[#0a0a0b]/60 to-transparent md:via-[#0a0a0b]/20" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-basalt via-basalt/60 to-transparent md:via-basalt/20" />
         <SiteNav variant="overlay" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 mx-auto max-w-7xl px-5 pb-12 md:pb-16">
           <div className="pointer-events-auto min-h-5">
@@ -72,14 +72,14 @@ async function Page() {
             We are hackers from in and around Mesopotamia who hack together. Open source, open doors, every week in Diyarbakır.
           </p>
           <div className="pointer-events-auto mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
-            <a href={links.join} className="rounded-full bg-flag px-5 py-2.5 font-medium text-[#0a0a0b] hover:bg-white">
+            <a href={links.join} className="rounded-full bg-flag px-5 py-2.5 font-medium text-basalt hover:bg-white">
               Join us
             </a>
             <TerminalButton className="rounded-full border border-white/20 px-5 py-2.5 font-pixel text-[13px] hover:border-flag hover:text-flag" command="help">
               $ open the terminal <kbd className="ml-1 opacity-60">/</kbd>
             </TerminalButton>
           </div>
-          <p className="mt-8 max-w-xl font-pixel text-[11px] leading-relaxed text-[#7d7a74]">
+          <p className="mt-8 max-w-xl font-pixel text-[11px] leading-relaxed text-ash">
             The grid is Conway&rsquo;s Game of Life. Move across it to seed cells. The shapes flying off the flag are gliders, the hacker emblem.
           </p>
         </div>
@@ -115,7 +115,7 @@ async function Page() {
               One was a band of automaton musicians. Pegs on a turning drum lifted levers that played them, so moving the pegs changed
               the music. It is arguably one of the first programmable machines, and he wrote down how it worked for anyone to build.
             </p>
-            <p className="text-[#efe9dc]">Move the pegs and turn the drum.</p>
+            <p className="text-mortar">Move the pegs and turn the drum.</p>
           </div>
         </div>
         <PegDrum />
@@ -123,7 +123,7 @@ async function Page() {
 
       <section className="mx-auto max-w-7xl px-5 pt-32 md:pt-48">
         <h2 className={`max-w-3xl ${h2}`}>We build the tools we wanted to learn with, in the open.</h2>
-        <p className="mt-4 font-pixel text-[12px] text-[#7d7a74]">
+        <p className="mt-4 font-pixel text-[12px] text-ash">
           <StarCount /> stars across our repositories, counted live.
         </p>
         <div className="mt-10">
@@ -145,7 +145,7 @@ async function Page() {
             />
           ))}
         </ul>
-        <p className="mt-3 font-pixel text-[11px] text-[#7d7a74]">Each pattern is seeded from the tool&rsquo;s name. Hover to run it.</p>
+        <p className="mt-3 font-pixel text-[11px] text-ash">Each pattern is seeded from the tool&rsquo;s name. Hover to run it.</p>
 
         <div className="mt-14 grid gap-6 rounded-xl border border-white/10 p-6 md:grid-cols-[1fr_1.2fr] md:items-center md:p-8">
           <div>
@@ -187,18 +187,18 @@ async function Page() {
           <DitherPhoto src="/photos/hhs7.jpg" alt="A smiling participant holding a trophy" className="aspect-square" />
           <DitherPhoto src="/photos/hhs.jpg" alt="Students presenting their project on stage" className="col-span-2 aspect-[16/8]" />
         </div>
-        <p className="mt-3 font-pixel text-[11px] text-[#7d7a74]">Hover a photo to see it as it was.</p>
+        <p className="mt-3 font-pixel text-[11px] text-ash">Hover a photo to see it as it was.</p>
       </section>
 
       <section className="mx-auto max-w-7xl px-5 pt-32 md:pt-48">
-        <div className="rounded-2xl bg-flag p-8 text-[#0a0a0b] md:p-14">
+        <div className="rounded-2xl bg-flag p-8 text-basalt md:p-14">
           <h2 className="font-dot text-[clamp(2.5rem,6vw,5.5rem)] font-black leading-[0.9]">Show up once.</h2>
           <p className="mt-5 max-w-xl text-lg">
             That is the whole application. Join the community on WhatsApp to hear about the next meetup, then come say hi. Beginners are
             the point.
           </p>
           <div className="mt-8 flex flex-wrap gap-4">
-            <a href={links.join} className="rounded-full bg-[#0a0a0b] px-5 py-2.5 font-medium text-white hover:bg-black/80">
+            <a href={links.join} className="rounded-full bg-basalt px-5 py-2.5 font-medium text-white hover:bg-black/80">
               Join the community
             </a>
             <a href={links.github} className="rounded-full border border-black/25 px-5 py-2.5 font-medium hover:border-black">

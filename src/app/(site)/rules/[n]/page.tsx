@@ -34,18 +34,18 @@ async function Rule({ params }: Props) {
   return (
     <div className="mx-auto max-w-7xl px-5 pt-12 print:p-0">
       <div className="flex flex-wrap items-center justify-between gap-4 print:hidden">
-        <Link href="/rules" className="font-pixel text-[12px] text-[#7d7a74] hover:text-white">
+        <Link href="/rules" className="font-pixel text-[12px] text-ash hover:text-white">
           guest@hhs:<span className="text-flag">~/rules/{r.number}</span>$ cd ..
         </Link>
         <PrintButton />
       </div>
       {/* 50 x 70 cm, the size the posters are printed at in the space. */}
-      <article className="poster relative mx-auto mt-8 flex aspect-[5/7] w-full max-w-2xl flex-col overflow-hidden bg-flag p-[7%] text-[#0a0a0b] print:mt-0 print:max-w-none">
+      <article className="poster relative mx-auto mt-8 flex aspect-[5/7] w-full max-w-2xl flex-col overflow-hidden bg-flag p-[7%] text-basalt print:mt-0 print:max-w-none">
         <p className="font-pixel text-[clamp(0.6rem,1.6vw,0.9rem)]">Happy Hacking Space, rule</p>
         <p className="font-dot text-[clamp(9rem,42vw,24rem)] font-black leading-[0.8]">{r.number}</p>
         <h1 className="mt-auto text-[clamp(2.4rem,9vw,5.5rem)] font-semibold leading-[0.92] tracking-[-0.05em]">{r.title}</h1>
         <p className="mt-6 max-w-[30ch] text-[clamp(1rem,2.4vw,1.35rem)] leading-snug">{r.body}</p>
-        <div className="mt-[8%] flex items-end justify-between border-t-2 border-[#0a0a0b] pt-4 font-pixel text-[clamp(0.6rem,1.5vw,0.85rem)]">
+        <div className="mt-[8%] flex items-end justify-between border-t-2 border-basalt pt-4 font-pixel text-[clamp(0.6rem,1.5vw,0.85rem)]">
           <span>
             A community space for
             <br />
@@ -53,7 +53,7 @@ async function Rule({ params }: Props) {
           </span>
           <span className="flex items-center gap-3">
             happyhacking.space
-            <Glider size={22} on="fill-[#0a0a0b]" />
+            <Glider size={22} on="fill-basalt" />
           </span>
         </div>
       </article>

@@ -105,7 +105,7 @@ export function Decay({ text }: { text: string }) {
   return (
     <div>
       <canvas ref={ref} className="h-[42vh] min-h-64 w-full" aria-label={text} role="img" />
-      <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 font-pixel text-[12px] text-[#7d7a74]">
+      <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 font-pixel text-[12px] text-ash">
         <span>generation {gen}</span>
         <span>{pop} cells alive</span>
         <button type="button" onClick={() => setRun(r => r + 1)} className="text-flag hover:underline">

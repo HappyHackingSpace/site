@@ -25,7 +25,7 @@ export default function StickersPage() {
             >
               <Image src={src} alt={alt} width={400} height={400} className="aspect-square w-full object-contain drop-shadow-[0_12px_18px_rgba(0,0,0,0.6)]" />
             </div>
-            <p className="mt-3 text-center font-pixel text-[11px] text-[#7d7a74]">{alt}</p>
+            <p className="mt-3 text-center font-pixel text-[11px] text-ash">{alt}</p>
           </li>
         ))}
       </ul>

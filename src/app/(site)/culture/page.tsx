@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 }
 
 const h2 = 'text-[clamp(2rem,4.2vw,3.25rem)] font-semibold leading-[1] tracking-[-0.04em]'
-const p = 'text-[17px] leading-relaxed text-[#a9a59d]'
+const p = 'text-[17px] leading-relaxed text-dust'
 
 function Chapter({ id, kicker, title, children, aside }: { id: string; kicker: string; title: string; children: React.ReactNode; aside?: React.ReactNode }) {
   return (
@@ -38,10 +38,10 @@ export default function CulturePage() {
       <nav aria-label="Chapters" className="mx-auto max-w-7xl overflow-x-auto px-5 pt-10">
         <ol className="flex gap-px rounded-xl border border-white/10 bg-white/10">
           {lineage.map((l, i) => (
-            <li key={l.when} className="min-w-44 flex-1 bg-[#0a0a0b] first:rounded-l-xl last:rounded-r-xl">
+            <li key={l.when} className="min-w-44 flex-1 bg-basalt first:rounded-l-xl last:rounded-r-xl">
               <a href={`#${l.id}`} className="group block h-full p-4">
                 <span className="font-dot text-2xl font-black text-flag">{l.when}</span>
-                <span className="mt-2 block text-sm leading-snug text-[#a9a59d] group-hover:text-white">{l.what}</span>
+                <span className="mt-2 block text-sm leading-snug text-dust group-hover:text-white">{l.what}</span>
                 <span className="sr-only">Chapter {i + 1}</span>
               </a>
             </li>
@@ -63,7 +63,7 @@ export default function CulturePage() {
           Nobody owns it. Anyone who shares the culture can use it, with one condition Raymond spelled out: it marks people who build, not
           people who break in. You will find it in our footer and running behind our home page.
         </p>
-        <p className="text-[#efe9dc]">Run the board. Then load the glider gun and watch the emblem being born.</p>
+        <p className="text-mortar">Run the board. Then load the glider gun and watch the emblem being born.</p>
       </Chapter>
 
       <Chapter id="jazari" kicker="amid, 1206" title="The first programmable machine in this city." aside={<PegDrum />}>

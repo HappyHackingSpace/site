@@ -10,7 +10,7 @@ export default async function SecurityPage() {
   return (
     <>
       <PageHeader path="/security" title="Report a vulnerability" lead="We build security tools, so we take reports seriously. Thank you for telling us first." />
-      <article className="mx-auto max-w-3xl px-5 pt-16">{text ? <Markdown repo=".github">{text}</Markdown> : <p className="text-[#a9a59d]">The policy could not be loaded right now.</p>}</article>
+      <article className="mx-auto max-w-3xl px-5 pt-16">{text ? <Markdown repo=".github">{text}</Markdown> : <p className="text-dust">The policy could not be loaded right now.</p>}</article>
     </>
   )
 }

@@ -26,10 +26,10 @@ export default function SupportPage() {
       <section className="mx-auto max-w-7xl px-5 pt-16">
         <ul className="grid gap-px overflow-hidden rounded-xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
           {ways.map(([title, body, href]) => (
-            <li key={title} className="bg-[#0a0a0b]">
+            <li key={title} className="bg-basalt">
               <a href={href} className="group block h-full p-6">
                 <h2 className="text-xl font-semibold tracking-tight group-hover:text-flag">{title}</h2>
-                <p className="mt-2 text-[#a9a59d]">{body}</p>
+                <p className="mt-2 text-dust">{body}</p>
               </a>
             </li>
           ))}
@@ -38,13 +38,13 @@ export default function SupportPage() {
       <section id="volunteer" className="mx-auto grid max-w-7xl scroll-mt-24 gap-10 px-5 pt-24 md:grid-cols-2">
         <div>
           <h2 className="text-[clamp(2rem,4vw,3rem)] font-semibold leading-none tracking-[-0.04em]">Open roles</h2>
-          <p className="mt-5 text-[17px] leading-relaxed text-[#a9a59d]">
+          <p className="mt-5 text-[17px] leading-relaxed text-dust">
             There are no paid positions, and no open roles to apply for right now. Every role here is volunteer, and most of them started
             because someone did the work before anyone asked. That is do-ocracy.
           </p>
           <Link href="/team" className="mt-5 inline-block text-white underline decoration-flag underline-offset-4">Meet the people who did</Link>
         </div>
-        <div className="rounded-xl border border-white/10 p-6 text-sm text-[#a9a59d]">
+        <div className="rounded-xl border border-white/10 p-6 text-sm text-dust">
           <p className="font-pixel text-[12px] text-flag">for institutions</p>
           <p className="mt-3">
             {org.publicName} is the public name of {org.legalName}, a nonprofit association registered in Türkiye ({registry}). Partnership

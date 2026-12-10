@@ -38,7 +38,7 @@ export function ActivityGrid({ days, end, weeks = 26 }: { days: Record<string, n
           </div>
         ))}
       </div>
-      <figcaption className="mt-3 font-pixel text-[11px] text-[#7d7a74]">
+      <figcaption className="mt-3 font-pixel text-[11px] text-ash">
         {total} pull requests merged by people in {weeks} weeks. One square, one day.
       </figcaption>
     </figure>

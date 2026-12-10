@@ -18,12 +18,12 @@ export async function EventCollection({ match, empty }: { match: RegExp; empty: 
             ))}
           </ul>
         ) : (
-          <p className="mt-4 max-w-xl text-[#a9a59d]">{empty}</p>
+          <p className="mt-4 max-w-xl text-dust">{empty}</p>
         )}
       </section>
       <section className="mx-auto max-w-7xl px-5 pt-20">
         <h2 className="text-2xl font-semibold tracking-tight">
-          Past <span className="font-pixel text-[12px] font-normal text-[#7d7a74]">{done.length}</span>
+          Past <span className="font-pixel text-[12px] font-normal text-ash">{done.length}</span>
         </h2>
         <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {done.map(e => (
@@ -47,7 +47,7 @@ function Card({ e }: { e: HHSEvent }) {
         <div className="p-5">
           <p className="font-pixel text-[11px] text-flag">{formatDate(e.start, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}</p>
           <p className="mt-1 text-lg font-medium leading-snug group-hover:text-flag">{e.title}</p>
-          <p className="text-sm text-[#7d7a74]">{e.location}</p>
+          <p className="text-sm text-ash">{e.location}</p>
         </div>
       </Link>
     </li>

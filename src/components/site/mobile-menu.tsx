@@ -43,8 +43,8 @@ export function MobileMenu() {
       </button>
       {/* Portaled: the header's backdrop blur would otherwise trap this fixed panel inside it. */}
       {open && createPortal(
-        <div id="mobile-menu" className="fixed inset-x-0 bottom-0 top-16 z-50 overflow-y-auto bg-[#0a0a0b] px-5 pb-10 pt-6 lg:hidden">
-          <div className="flex items-center justify-between font-pixel text-[12px] text-[#7d7a74]">
+        <div id="mobile-menu" className="fixed inset-x-0 bottom-0 top-16 z-50 overflow-y-auto bg-basalt px-5 pb-10 pt-6 lg:hidden">
+          <div className="flex items-center justify-between font-pixel text-[12px] text-ash">
             <DoorDot />
             <TerminalButton className="text-flag">$ open the terminal</TerminalButton>
           </div>

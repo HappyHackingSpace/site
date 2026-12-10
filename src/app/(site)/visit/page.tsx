@@ -37,7 +37,7 @@ export default function VisitPage() {
               <span key={l} className="block">{l}</span>
             ))}
           </address>
-          <p className="mt-4 text-sm text-[#7d7a74]">Some events happen in cafés or online. Each event page says where.</p>
+          <p className="mt-4 text-sm text-ash">Some events happen in cafés or online. Each event page says where.</p>
         </div>
         <div className="rounded-xl border border-white/10 p-6">
           <p className="font-pixel text-[12px] text-flag">bring</p>
@@ -51,11 +51,11 @@ export default function VisitPage() {
       <section className="mx-auto max-w-7xl px-5 pt-20">
         <ol className="grid gap-px overflow-hidden rounded-xl border border-white/10 bg-white/10 md:grid-cols-4">
           {steps.map(([title, body, href], i) => (
-            <li key={title} className="bg-[#0a0a0b]">
+            <li key={title} className="bg-basalt">
               <Link href={href} className="group block h-full p-6">
                 <span className="font-dot text-5xl font-black text-flag">{i + 1}</span>
                 <h2 className="mt-4 text-xl font-semibold tracking-tight group-hover:text-flag">{title}</h2>
-                <p className="mt-2 text-[#a9a59d]">{body}</p>
+                <p className="mt-2 text-dust">{body}</p>
               </Link>
             </li>
           ))}
@@ -63,7 +63,7 @@ export default function VisitPage() {
       </section>
       <section className="mx-auto max-w-7xl px-5 pt-20">
         <h2 className="text-2xl font-semibold tracking-tight">Get in touch first</h2>
-        <p className="mt-3 max-w-xl text-[#a9a59d]">
+        <p className="mt-3 max-w-xl text-dust">
           Questions before you come, a talk you want to give, or a school group to bring: write to{' '}
           <a href={`mailto:${org.email}`} className="text-white underline decoration-flag underline-offset-4">{org.email}</a>.
         </p>
@@ -83,7 +83,7 @@ async function NextOne() {
             {formatDate(next.start, { weekday: 'short', hour: '2-digit', minute: '2-digit' })}
           </span>
           <span className="mt-3 block text-lg font-medium group-hover:text-flag">{next.title}</span>
-          <span className="block text-sm text-[#a9a59d]">
+          <span className="block text-sm text-dust">
             {formatDate(next.start, { day: 'numeric', month: 'long' })}, {next.location}
           </span>
         </Link>

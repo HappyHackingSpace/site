@@ -77,7 +77,7 @@ async function Events() {
 
       <section className="mx-auto max-w-7xl px-5 pt-24">
         <h2 className="text-2xl font-semibold tracking-tight">Every event we have run</h2>
-        <p className="mt-2 max-w-xl text-[#a9a59d]">One row per year, one cell per week. Brighter cells had more than one event.</p>
+        <p className="mt-2 max-w-xl text-dust">One row per year, one cell per week. Brighter cells had more than one event.</p>
         <div className="mt-8">
           <ArchiveMap events={archive} />
         </div>
@@ -107,10 +107,10 @@ function YearList({ year, events }: { year: number; events: HHSEvent[] }) {
         {events.map(e => (
           <li key={e.slug} className="border-b border-white/[0.08]">
             <Link href={`/events/${e.slug}`} className="group grid grid-cols-[5.5rem_1fr] items-baseline gap-4 py-3">
-              <span className="font-pixel text-[12px] text-[#7d7a74]">{formatDate(e.start, { day: '2-digit', month: 'short' })}</span>
+              <span className="font-pixel text-[12px] text-ash">{formatDate(e.start, { day: '2-digit', month: 'short' })}</span>
               <span>
                 <span className="group-hover:text-flag">{e.title}</span>
-                <span className="block text-sm text-[#7d7a74]">{e.location}</span>
+                <span className="block text-sm text-ash">{e.location}</span>
               </span>
             </Link>
           </li>

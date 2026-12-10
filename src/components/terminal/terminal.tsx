@@ -219,16 +219,16 @@ export function Terminal({ data }: { data: TerminalData }) {
         aria-modal="true"
         aria-label="Terminal"
         onClick={e => e.stopPropagation()}
-        className="w-full max-w-2xl overflow-hidden rounded-lg border border-white/15 bg-[#0c0c0d] font-pixel text-[13px] leading-[1.65] text-[#e8e4da] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.8)]"
+        className="w-full max-w-2xl overflow-hidden rounded-lg border border-white/15 bg-panel font-pixel text-[13px] leading-[1.65] text-mortar shadow-[0_30px_80px_-20px_rgba(0,0,0,0.8)]"
       >
-        <div className="flex items-center justify-between border-b border-white/10 px-4 py-2 text-[11px] text-[#7d7a74]">
+        <div className="flex items-center justify-between border-b border-white/10 px-4 py-2 text-[11px] text-ash">
           <span>guest@hhs: ~</span>
           <span>esc to close</span>
         </div>
         <div ref={scroller} className="max-h-[50vh] overflow-y-auto px-4 py-3" aria-live="polite">
           <p className="text-flag">Happy Hacking Space, Amid. Type `help`.</p>
           {lines.map((l, i) => (
-            <p key={i} className={`whitespace-pre-wrap ${l.kind === 'in' ? 'mt-2 text-white' : l.kind === 'err' ? 'text-[#ff8a7a]' : 'text-[#bdb8ad]'}`}>
+            <p key={i} className={`whitespace-pre-wrap ${l.kind === 'in' ? 'mt-2 text-white' : l.kind === 'err' ? 'text-stop' : 'text-dust'}`}>
               {l.kind === 'in' && <span className="text-flag">$ </span>}
               {l.href ? (
                 <a href={l.href} className="hover:text-flag hover:underline">{l.text}</a>

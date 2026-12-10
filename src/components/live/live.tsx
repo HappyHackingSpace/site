@@ -48,9 +48,9 @@ function countdown(ms: number) {
 const clock = (t: number) => new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Istanbul', hour: '2-digit', minute: '2-digit', second: '2-digit' }).format(t)
 
 const DOOR = {
-  open: { label: 'door open', dot: 'bg-[#46e08a] shadow-[0_0_12px_#46e08a]', text: 'Someone is in the space right now.' },
-  closed: { label: 'door closed', dot: 'bg-[#ff6b5b]', text: 'Nobody is in the space right now.' },
-  unknown: { label: 'door unknown', dot: 'border border-[#7d7a74]', text: 'The door sensor is not reporting.' }
+  open: { label: 'door open', dot: 'bg-go shadow-[0_0_12px_var(--color-go)]', text: 'Someone is in the space right now.' },
+  closed: { label: 'door closed', dot: 'bg-stop', text: 'Nobody is in the space right now.' },
+  unknown: { label: 'door unknown', dot: 'border border-ash', text: 'The door sensor is not reporting.' }
 }
 
 const day = (t: number) => new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Istanbul', day: 'numeric', month: 'short' }).format(t)
@@ -80,7 +80,7 @@ export function LiveLine() {
   const current = data.events.find(e => e.start <= now && e.end > now)
   const next = data.events.find(e => e.start > now)
   return (
-    <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-pixel text-[12px] text-[#a9a59d]">
+    <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-pixel text-[12px] text-dust">
       <DoorDot />
       <span>diyarbakır {clock(now)}</span>
       {current ? (
@@ -110,7 +110,7 @@ export function LiveFeed({ limit = 8 }: { limit?: number }) {
   }, [data])
   return (
     <div>
-      <p className="flex items-center gap-2 font-pixel text-[11px] text-[#7d7a74]">
+      <p className="flex items-center gap-2 font-pixel text-[11px] text-ash">
         <span className="size-1.5 animate-pulse rounded-full bg-flag motion-reduce:animate-none" />
         live from github, refreshes every 30s
       </p>
@@ -119,11 +119,11 @@ export function LiveFeed({ limit = 8 }: { limit?: number }) {
           <li key={a.id} className={`grid grid-cols-[28px_1fr_auto] items-center gap-3 border-b border-white/[0.08] py-2.5 ${fresh.has(a.id) ? 'animate-[flash_2s_ease-out]' : ''}`}>
             <Image src={a.avatar} alt="" width={28} height={28} className="rounded-full" unoptimized />
             <p className="min-w-0 truncate text-[15px]">
-              <span className="font-medium">{a.who}</span> <span className="text-[#a9a59d]">{a.what}</span>{' '}
+              <span className="font-medium">{a.who}</span> <span className="text-dust">{a.what}</span>{' '}
               <Link href={`/projects/${a.repo}`} className="hover:text-flag">{a.repo}</Link>
-              {a.detail && <span className="text-[#7d7a74]">: {a.detail}</span>}
+              {a.detail && <span className="text-ash">: {a.detail}</span>}
             </p>
-            <span className="font-pixel text-[11px] tabular-nums text-[#7d7a74]">{now ? ago(a.at, now) : ''}</span>
+            <span className="font-pixel text-[11px] tabular-nums text-ash">{now ? ago(a.at, now) : ''}</span>
           </li>
         ))}
       </ul>
@@ -148,7 +148,7 @@ export function Countdown({ start, end }: { start: number; end: number }) {
   if (!now || now > end) return null
   const on = now >= start
   return (
-    <p className={`font-dot text-[clamp(1.8rem,4vw,2.6rem)] font-black leading-none ${on ? 'text-flag' : 'text-[#efe9dc]'}`}>
+    <p className={`font-dot text-[clamp(1.8rem,4vw,2.6rem)] font-black leading-none ${on ? 'text-flag' : 'text-mortar'}`}>
       {on ? 'happening now' : `T-${span(start - now)}`}
     </p>
   )

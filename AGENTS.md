@@ -18,12 +18,25 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 ## Happy Hacking Space site
 
-One Next.js app for everything HHS publishes. Content is plain files so a person or an agent can change the site with one small pull request.
+One Next.js app for everything HHS publishes. Content is plain files so a person or an agent can change the site with one small pull request. Content lives on the site: link out only for actions (joining WhatsApp, contributing on GitHub).
 
-- `content/events/` holds events as Markdown with flat frontmatter. One-off events go in `past/` or `upcoming/`; series definitions go in `recurring/` (`cadence`, `next`, `durationMinutes`). Times are Diyarbakır local time (UTC+3), written without an offset.
-- `content/team.json` holds the team; photos live in `public/team/`.
-- `src/lib/projects.ts`, `src/lib/rules.ts` and `src/lib/organization.ts` hold projects, the three rules and the registered nonprofit identity. Keep the identity verbatim: reviewers match it against the registry.
-- Design tokens live in `src/app/globals.css` under `@theme`. Use the named colors (`basalt`, `wall`, `seam`, `mortar`, `dust`, `flag`), never raw hex in components. The flag yellow is the only accent.
-- `/llms.txt` is generated from the same data. Update the data, not that route.
+Content
+- `content/events/` holds events as Markdown with flat frontmatter. One-off events go in `past/` or `upcoming/`; series definitions go in `recurring/` (`cadence`, `next`, `durationMinutes`). Times are Diyarbakır local time (UTC+3), written without an offset. Hackathons, workshops and AMAs are filtered from these by title.
+- `content/blog/` holds posts; `content/pages/` holds long-form pages (philosophy).
+- `content/team.json` holds the team (`acknowledged: true` marks past members); photos live in `public/team/`.
+- `src/lib/projects.ts`, `src/lib/rules.ts`, `src/lib/culture.ts`, `src/lib/sitemap.ts` and `src/lib/organization.ts` hold curated projects, the three rules, the hacker-culture lineage, the page map and the registered nonprofit identity. Keep the identity verbatim: reviewers match it against the registry.
+- Every public repository gets `/projects/<repo>` with its README; the code of conduct and security policy render from the org's `.github` repository.
+
+Live data
+- `src/lib/github.ts` reads the GitHub API, cached with `'use cache'`. Set `GITHUB_TOKEN`: the anonymous limit (60 requests an hour) runs out.
+- `src/lib/door.ts` reads the door lock: directly from Seam when `SEAM_API_KEY` and `LOCK_DEVICE_ID` are set, otherwise from the file the door-status job commits. A report older than a week is shown as history, never as the current state.
+- `/api/live` serves both to the browser; `LiveProvider` polls it every 30 seconds.
+
+Design
+- Tokens live in `src/app/globals.css` under `@theme`. Use the named colors (`basalt`, `void`, `panel`, `seam`, `mortar`, `chalk`, `dust`, `ash`, `shade`, `flag`, `go`, `stop`), never raw hex in class names. The flag yellow is the only accent; `go` and `stop` are for status.
+- Type: Doto (`font-dot`) for display, Departure Mono (`font-pixel`) for labels and the terminal, Geist for reading.
+- Motion comes from the Game of Life (`src/components/life/`). Respect `prefers-reduced-motion`.
+
+Machine-readable: `/llms.txt`, `/events.ics`, `/spaceapi.json` and `/.well-known/security.txt` are generated from the same data. Update the data, not those routes.
 
 Commands: `npm run dev`, `npm run build`, `npm run lint`.

@@ -46,7 +46,7 @@ async function EventDetail({ params }: Props) {
 
   return (
     <article className="mx-auto max-w-7xl px-5 pt-12">
-      <Link href="/events" className="font-pixel text-[12px] text-[#7d7a74] hover:text-white">
+      <Link href="/events" className="font-pixel text-[12px] text-ash hover:text-white">
         guest@hhs:<span className="text-flag">~/events/{event.slug.slice(0, 32)}</span>$ cd ..
       </Link>
 
@@ -61,7 +61,7 @@ async function EventDetail({ params }: Props) {
           <p className="font-dot text-[clamp(3rem,8vw,6rem)] font-black leading-[0.85] text-flag">
             {formatDate(event.start, { day: '2-digit', month: '2-digit' }).replace('/', '.')}
           </p>
-          <p className="mt-2 font-pixel text-[13px] text-[#a9a59d]">
+          <p className="mt-2 font-pixel text-[13px] text-dust">
             {formatDate(event.start, { year: 'numeric' })}, {formatDate(event.start, { hour: '2-digit', minute: '2-digit' })} to{' '}
             {formatDate(event.end, { hour: '2-digit', minute: '2-digit' })} Diyarbakır time
           </p>
@@ -95,7 +95,7 @@ async function EventDetail({ params }: Props) {
           </dl>
           {!isPast && !event.isCanceled && (
             <div className="space-y-3">
-              <a href={links.join} className="block rounded-full bg-flag px-4 py-3 text-center font-medium text-[#0a0a0b] hover:bg-white">
+              <a href={links.join} className="block rounded-full bg-flag px-4 py-3 text-center font-medium text-basalt hover:bg-white">
                 Join the community to attend
               </a>
               <a
@@ -120,7 +120,7 @@ async function EventDetail({ params }: Props) {
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="grid grid-cols-[6rem_1fr] gap-3 py-3">
-      <dt className="font-pixel text-[12px] text-[#7d7a74]">{label}</dt>
+      <dt className="font-pixel text-[12px] text-ash">{label}</dt>
       <dd>{children}</dd>
     </div>
   )

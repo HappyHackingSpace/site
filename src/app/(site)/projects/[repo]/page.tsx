@@ -41,47 +41,47 @@ async function Repo({ params }: Props) {
   return (
     <>
       <PageHeader path={`/projects/${r.name}`} title={curated?.name ?? r.name} lead={curated?.summary ?? r.description ?? undefined}>
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-3 font-pixel text-[12px] text-[#a9a59d]">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3 font-pixel text-[12px] text-dust">
           <span>{r.stars}★</span>
           {r.language && <span>{r.language}</span>}
           <span>pushed {relativeTime(r.pushedAt, now)}</span>
           {curated?.meaning && <span>Kurdish for &ldquo;{curated.meaning}&rdquo;</span>}
-          <a href={repoUrl(r.name)} className="rounded-full border border-white/20 px-4 py-2 text-[#efe9dc] hover:border-flag hover:text-flag">
+          <a href={repoUrl(r.name)} className="rounded-full border border-white/20 px-4 py-2 text-mortar hover:border-flag hover:text-flag">
             contribute on github
           </a>
         </div>
       </PageHeader>
       <div className="mx-auto grid max-w-7xl gap-12 px-5 pt-14 lg:grid-cols-[1fr_20rem]">
         <article className="min-w-0">
-          {readme ? <Markdown repo={r.name}>{readme}</Markdown> : <p className="text-[#a9a59d]">This repository has no README yet. Writing one is a good first pull request.</p>}
+          {readme ? <Markdown repo={r.name}>{readme}</Markdown> : <p className="text-dust">This repository has no README yet. Writing one is a good first pull request.</p>}
         </article>
         <aside className="h-fit space-y-8 lg:sticky lg:top-24">
           {curated?.install && (
             <div>
-              <h2 className="font-pixel text-[12px] text-[#7d7a74]">install</h2>
+              <h2 className="font-pixel text-[12px] text-ash">install</h2>
               <div className="mt-3">
                 <CopyCommand command={curated.install} />
               </div>
             </div>
           )}
           <div>
-            <h2 className="font-pixel text-[12px] text-[#7d7a74]">merged recently</h2>
+            <h2 className="font-pixel text-[12px] text-ash">merged recently</h2>
             {merges.length ? (
               <ul className="mt-3 border-t border-white/[0.08] text-sm">
                 {merges.map(m => (
                   <li key={m.url} className="border-b border-white/[0.08] py-2.5">
                     <a href={m.url} className="hover:text-flag">{m.title}</a>
-                    <span className="block font-pixel text-[11px] text-[#7d7a74]">
+                    <span className="block font-pixel text-[11px] text-ash">
                       @{m.author}, {relativeTime(m.at, now)}
                     </span>
                   </li>
                 ))}
               </ul>
             ) : (
-              <p className="mt-3 text-sm text-[#a9a59d]">No merged pull requests yet. Yours could be the first.</p>
+              <p className="mt-3 text-sm text-dust">No merged pull requests yet. Yours could be the first.</p>
             )}
           </div>
-          <Link href="/projects" className="block font-pixel text-[12px] text-[#7d7a74] hover:text-white">
+          <Link href="/projects" className="block font-pixel text-[12px] text-ash hover:text-white">
             all projects
           </Link>
         </aside>

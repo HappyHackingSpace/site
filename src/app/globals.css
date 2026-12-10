@@ -5,19 +5,20 @@
   lime mortar between the stones, and the HHS flag yellow.
 */
 @theme {
+  /* Diyarbakır is built of black basalt held together by pale lime mortar. */
   --color-basalt: #0a0a0b;
-  --color-wall: #121214;
+  --color-void: #050506;
+  --color-panel: #0c0c0d;
   --color-seam: #232326;
   --color-mortar: #efe9dc;
+  --color-chalk: #cfcabf;
   --color-dust: #a9a59d;
+  --color-ash: #7d7a74;
+  --color-shade: #5d5a55;
   --color-flag: #ffd82b;
-
-  /* Light lab concepts */
-  --color-paper: #f7f7f5;
-  --color-ink: #101114;
-  --color-graphite: #5b606a;
-  --color-rule: #e4e4e0;
-  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
+  /* Status only: the door and terminal errors. */
+  --color-go: #46e08a;
+  --color-stop: #ff6b5b;
 
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;

@@ -58,19 +58,19 @@ async function Projects() {
             />
           ))}
         </ul>
-        <p className="mt-3 font-pixel text-[11px] text-[#7d7a74]">Each pattern is seeded from the tool&rsquo;s name. Hover to run it.</p>
+        <p className="mt-3 font-pixel text-[11px] text-ash">Each pattern is seeded from the tool&rsquo;s name. Hover to run it.</p>
       </section>
 
       <section className="mx-auto max-w-7xl px-5 pt-24">
         <h2 className="text-2xl font-semibold tracking-tight">Every repository</h2>
-        <p className="mt-2 text-[#a9a59d]">{repos.length} public, newest push first. Each one has a page here with its README.</p>
+        <p className="mt-2 text-dust">{repos.length} public, newest push first. Each one has a page here with its README.</p>
         <ul className="mt-6 grid border-t border-white/[0.08] md:grid-cols-2 md:gap-x-10 lg:grid-cols-3">
           {repos.map(r => (
             <li key={r.name} className="border-b border-white/[0.08]">
               <Link href={`/projects/${r.name}`} className="group grid grid-cols-[1fr_auto] gap-x-3 py-3">
                 <span className="truncate font-medium group-hover:text-flag">{r.name}</span>
-                <span className="font-pixel text-[11px] text-[#7d7a74]">{r.stars}★</span>
-                <span className="col-span-2 truncate text-sm text-[#7d7a74]">
+                <span className="font-pixel text-[11px] text-ash">{r.stars}★</span>
+                <span className="col-span-2 truncate text-sm text-ash">
                   {r.language ? `${r.language}, ` : ''}pushed {relativeTime(r.pushedAt, now)}
                   {r.description ? `. ${r.description}` : ''}
                 </span>
@@ -89,14 +89,14 @@ async function Projects() {
           <div className="space-y-14">
             <LiveFeed limit={12} />
             <div>
-            <h3 className="font-pixel text-[12px] text-[#7d7a74]">merged recently, by {authors.size} people</h3>
+            <h3 className="font-pixel text-[12px] text-ash">merged recently, by {authors.size} people</h3>
             <ul className="mt-3 border-t border-white/[0.08]">
               {merges.items.map(m => (
                 <li key={m.url}>
                   <a href={m.url} className="group grid grid-cols-[1fr_auto] gap-x-4 border-b border-white/[0.08] py-3">
                     <span className="truncate group-hover:text-flag">{m.title}</span>
-                    <span className="font-pixel text-[11px] text-[#7d7a74]">{relativeTime(m.at, now)}</span>
-                    <span className="font-pixel text-[11px] text-[#7d7a74]">
+                    <span className="font-pixel text-[11px] text-ash">{relativeTime(m.at, now)}</span>
+                    <span className="font-pixel text-[11px] text-ash">
                       {m.repo} by @{m.author}
                     </span>
                   </a>
@@ -107,11 +107,11 @@ async function Projects() {
           </div>
           <aside className="h-fit rounded-xl border border-white/10 p-6">
             <h3 className="text-xl font-semibold tracking-tight">Use them from your agent</h3>
-            <p className="mt-2 text-[#a9a59d]">Every tool ships as a skill for Claude Code, Codex and Gemini CLI.</p>
+            <p className="mt-2 text-dust">Every tool ships as a skill for Claude Code, Codex and Gemini CLI.</p>
             <div className="mt-5">
               <CopyCommand command={skillsInstall} />
             </div>
-            <div className="mt-4 flex gap-5 text-sm text-[#a9a59d]">
+            <div className="mt-4 flex gap-5 text-sm text-dust">
               <a href={skillsRepo} className="underline decoration-white/20 underline-offset-4 hover:text-white">Skills on GitHub</a>
               <a href={links.github} className="underline decoration-white/20 underline-offset-4 hover:text-white">All repositories</a>
             </div>

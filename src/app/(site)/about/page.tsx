@@ -32,7 +32,7 @@ export default function AboutPage() {
       <section className="mx-auto grid max-w-7xl gap-12 px-5 pt-20 md:grid-cols-2">
         <div>
           <h2 className="text-[clamp(2rem,4vw,3rem)] font-semibold leading-none tracking-[-0.04em]">What we mean by hacking</h2>
-          <p className="mt-5 text-[17px] leading-relaxed text-[#a9a59d]">
+          <p className="mt-5 text-[17px] leading-relaxed text-dust">
             Exploring the edges of what is possible with a playful spirit. Taking things apart to see how they work, building the thing nobody
             asked for, and sharing what you learned. The word started on a model railroad in 1955, and it still means that here.
           </p>
@@ -56,18 +56,18 @@ export default function AboutPage() {
       <section className="pt-28">
         <div className="mx-auto max-w-7xl px-5">
           <h2 className="text-[clamp(2rem,4vw,3rem)] font-semibold leading-none tracking-[-0.04em]">The lineage</h2>
-          <p className="mt-3 max-w-xl text-[#a9a59d]">Scroll sideways. Each entry opens its story.</p>
+          <p className="mt-3 max-w-xl text-dust">Scroll sideways. Each entry opens its story.</p>
         </div>
         <ol className="mt-10 flex snap-x gap-px overflow-x-auto border-y border-white/[0.08] bg-white/[0.08] [scrollbar-width:thin] md:px-[max(1.25rem,calc((100vw_-_80rem)/2_+_1.25rem))]">
           {lineage.map(l => (
-            <li key={l.when} className="w-72 shrink-0 snap-start bg-[#0a0a0b] md:w-80">
+            <li key={l.when} className="w-72 shrink-0 snap-start bg-basalt md:w-80">
               <Link href={`/culture#${l.id}`} className="group block h-full p-6">
                 <span className="font-dot text-5xl font-black text-flag">{l.when}</span>
-                <p className="mt-4 leading-relaxed text-[#cfcabf] group-hover:text-white">{l.what}</p>
+                <p className="mt-4 leading-relaxed text-chalk group-hover:text-white">{l.what}</p>
               </Link>
             </li>
           ))}
-          <li className="w-72 shrink-0 snap-start bg-flag text-[#0a0a0b] md:w-80">
+          <li className="w-72 shrink-0 snap-start bg-flag text-basalt md:w-80">
             <Suspense fallback={<div className="p-6" />}>
               <Founded />
             </Suspense>
@@ -85,29 +85,29 @@ export default function AboutPage() {
                   {q}
                   <span className="font-pixel text-flag transition-transform group-open:rotate-45">+</span>
                 </summary>
-                <p className="mt-3 max-w-2xl leading-relaxed text-[#a9a59d]">{a}</p>
+                <p className="mt-3 max-w-2xl leading-relaxed text-dust">{a}</p>
               </details>
             ))}
           </div>
-          <p className="mt-6 text-[#a9a59d]">
+          <p className="mt-6 text-dust">
             Still curious? <Link href="/visit" className="text-white underline decoration-flag underline-offset-4">Plan a first visit</Link> or{' '}
             <a href={links.join} className="text-white underline decoration-flag underline-offset-4">join the community</a>.
           </p>
         </div>
         <aside id="legal" className="h-fit scroll-mt-24 rounded-xl border border-white/10 p-6 text-sm">
           <h2 className="font-pixel text-[12px] text-flag">legal identity</h2>
-          <p className="mt-3 text-[#a9a59d]">{identityStatement}</p>
+          <p className="mt-3 text-dust">{identityStatement}</p>
           <dl className="mt-5 space-y-4">
             <div>
-              <dt className="text-[#7d7a74]">Legal name</dt>
+              <dt className="text-ash">Legal name</dt>
               <dd className="mt-1">{org.legalName}</dd>
             </div>
             <div>
-              <dt className="text-[#7d7a74]">Registry</dt>
+              <dt className="text-ash">Registry</dt>
               <dd className="mt-1 font-pixel">{registry}</dd>
             </div>
             <div>
-              <dt className="text-[#7d7a74]">Address</dt>
+              <dt className="text-ash">Address</dt>
               <dd className="mt-1">
                 {org.address.lines.map(l => (
                   <span key={l} className="block">{l}</span>
@@ -115,7 +115,7 @@ export default function AboutPage() {
               </dd>
             </div>
             <div>
-              <dt className="text-[#7d7a74]">Email</dt>
+              <dt className="text-ash">Email</dt>
               <dd className="mt-1">
                 <a href={`mailto:${org.email}`} className="hover:text-flag">{org.email}</a>
               </dd>

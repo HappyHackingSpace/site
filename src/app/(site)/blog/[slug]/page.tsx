@@ -31,12 +31,12 @@ async function Post({ params }: Props) {
   if (!post) notFound()
   return (
     <article className="mx-auto max-w-3xl px-5 pt-16">
-      <Link href="/blog" className="font-pixel text-[12px] text-[#7d7a74] hover:text-white">
+      <Link href="/blog" className="font-pixel text-[12px] text-ash hover:text-white">
         guest@hhs:<span className="text-flag">~/blog</span>$ cd ..
       </Link>
       <h1 className="mt-8 text-[clamp(2.25rem,5vw,3.75rem)] font-semibold leading-[1.02] tracking-[-0.04em]">{post.title}</h1>
-      {post.subtitle && post.subtitle !== post.title && <p className="mt-3 text-xl text-[#cfcabf]">{post.subtitle}</p>}
-      <p className="mt-6 font-pixel text-[12px] text-[#7d7a74]">
+      {post.subtitle && post.subtitle !== post.title && <p className="mt-3 text-xl text-chalk">{post.subtitle}</p>}
+      <p className="mt-6 font-pixel text-[12px] text-ash">
         {post.author}, {new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(post.date))}
       </p>
       <div className="mt-12 text-lg">

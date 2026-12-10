@@ -32,7 +32,7 @@ export default function RulesPage() {
         {rules.map((r, i) => (
           <li
             key={r.number}
-            className={`border-b border-white/[0.08] ${i === 1 ? 'bg-flag text-[#0a0a0b]' : ''}`}
+            className={`border-b border-white/[0.08] ${i === 1 ? 'bg-flag text-basalt' : ''}`}
           >
             <div className="mx-auto grid max-w-7xl items-end gap-8 px-5 py-20 md:grid-cols-[auto_1fr] md:gap-16 md:py-28">
               <span aria-hidden className={`font-dot text-[clamp(9rem,22vw,18rem)] font-black leading-[0.75] ${i === 1 ? '' : 'text-flag'}`}>
@@ -43,8 +43,8 @@ export default function RulesPage() {
                   <span className="sr-only">Rule {r.number}: </span>
                   {r.title}
                 </h2>
-                <p className={`mt-6 max-w-xl text-xl leading-relaxed ${i === 1 ? 'text-black/75' : 'text-[#a9a59d]'}`}>{r.body}</p>
-                <Link href={r.href} className={`mt-8 inline-block font-pixel text-[12px] underline underline-offset-4 ${i === 1 ? 'decoration-black/30 hover:decoration-black' : 'text-[#7d7a74] decoration-white/20 hover:text-white'}`}>
+                <p className={`mt-6 max-w-xl text-xl leading-relaxed ${i === 1 ? 'text-black/75' : 'text-dust'}`}>{r.body}</p>
+                <Link href={r.href} className={`mt-8 inline-block font-pixel text-[12px] underline underline-offset-4 ${i === 1 ? 'decoration-black/30 hover:decoration-black' : 'text-ash decoration-white/20 hover:text-white'}`}>
                   open the poster and print it
                 </Link>
               </div>
@@ -57,12 +57,12 @@ export default function RulesPage() {
         <div className="grid gap-10 md:grid-cols-[1fr_1.4fr]">
           <div>
             <h2 className="text-[clamp(2rem,4vw,3rem)] font-semibold leading-none tracking-[-0.04em]">Where the rules come from</h2>
-            <p className="mt-5 text-[17px] leading-relaxed text-[#a9a59d]">
+            <p className="mt-5 text-[17px] leading-relaxed text-dust">
               &ldquo;Be excellent to each other&rdquo; and do-ocracy are how hackerspaces like Noisebridge have run for years. Underneath
               them sits the older hacker ethic: Steven Levy wrote it down in 1984, and the Chaos Computer Club added two lines about data
               that matter even more to a space that builds security tools.
             </p>
-            <Link href="/culture#ethic" className="mt-5 inline-block font-pixel text-[12px] text-[#7d7a74] underline decoration-white/20 underline-offset-4 hover:text-white">
+            <Link href="/culture#ethic" className="mt-5 inline-block font-pixel text-[12px] text-ash underline decoration-white/20 underline-offset-4 hover:text-white">
               the story behind it
             </Link>
           </div>
@@ -72,7 +72,7 @@ export default function RulesPage() {
                 <span className="font-pixel text-[12px] text-flag">{String(i + 1).padStart(2, '0')}</span>
                 <span>
                   <span className="text-lg leading-snug">{line}</span>
-                  <span className="block font-pixel text-[11px] text-[#7d7a74]">{who}</span>
+                  <span className="block font-pixel text-[11px] text-ash">{who}</span>
                 </span>
               </li>
             ))}

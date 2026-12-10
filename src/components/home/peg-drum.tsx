@@ -144,7 +144,7 @@ export function PegDrum() {
           )
         })}
         {LABELS.map((l, v) => (
-          <text key={l} x={x0 + v * dx} y={H - 6} textAnchor="middle" className="fill-[#7d7a74] font-pixel text-[11px]">
+          <text key={l} x={x0 + v * dx} y={H - 6} textAnchor="middle" className="fill-ash font-pixel text-[11px]">
             {l}
           </text>
         ))}
@@ -153,7 +153,7 @@ export function PegDrum() {
       <div className="mt-6 grid gap-1.5" role="group" aria-label="Pegs: four voices by sixteen steps">
         {pegs.map((row, v) => (
           <div key={v} className="flex items-center gap-1.5">
-            <span className="w-20 shrink-0 font-pixel text-[11px] text-[#7d7a74]">{LABELS[v]}</span>
+            <span className="w-20 shrink-0 font-pixel text-[11px] text-ash">{LABELS[v]}</span>
             {row.map((on, s) => (
               <button
                 key={s}
@@ -163,20 +163,20 @@ export function PegDrum() {
                 onClick={() => toggle(v, s)}
                 className={`h-6 flex-1 rounded-[3px] border transition-colors ${
                   on ? 'border-flag bg-flag' : 'border-white/15 hover:border-white/40'
-                } ${playing && s === step ? 'ring-1 ring-white/70 ring-offset-1 ring-offset-[#0a0a0b]' : ''} ${s % 4 === 0 ? 'ml-1' : ''}`}
+                } ${playing && s === step ? 'ring-1 ring-white/70 ring-offset-1 ring-offset-basalt' : ''} ${s % 4 === 0 ? 'ml-1' : ''}`}
               />
             ))}
           </div>
         ))}
       </div>
       <div className="mt-6 flex flex-wrap items-center gap-4">
-        <button type="button" onClick={play} className="rounded-full bg-flag px-5 py-2.5 font-medium text-[#0a0a0b] hover:bg-white">
+        <button type="button" onClick={play} className="rounded-full bg-flag px-5 py-2.5 font-medium text-basalt hover:bg-white">
           {playing ? 'Stop the drum' : 'Turn the drum'}
         </button>
-        <button type="button" onClick={() => setPegs(VOICES.map(() => Array(STEPS).fill(false)))} className="text-sm text-[#a9a59d] underline decoration-white/20 underline-offset-4 hover:text-white">
+        <button type="button" onClick={() => setPegs(VOICES.map(() => Array(STEPS).fill(false)))} className="text-sm text-dust underline decoration-white/20 underline-offset-4 hover:text-white">
           Pull every peg
         </button>
-        <span className="font-pixel text-[11px] text-[#7d7a74]">sound plays only after you press</span>
+        <span className="font-pixel text-[11px] text-ash">sound plays only after you press</span>
       </div>
     </div>
   )

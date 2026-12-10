@@ -40,8 +40,8 @@ export function DepartureBoard({ rows }: { rows: Departure[] }) {
   }, [])
 
   return (
-    <div ref={ref} className="overflow-hidden rounded-xl border border-white/10 bg-[#050506]">
-      <div className="grid grid-cols-[4.5rem_4rem_1fr] gap-4 border-b border-white/10 px-5 py-3 font-pixel text-[11px] text-[#7d7a74] md:grid-cols-[5rem_4.5rem_1fr_16rem_8rem]">
+    <div ref={ref} className="overflow-hidden rounded-xl border border-white/10 bg-void">
+      <div className="grid grid-cols-[4.5rem_4rem_1fr] gap-4 border-b border-white/10 px-5 py-3 font-pixel text-[11px] text-ash md:grid-cols-[5rem_4.5rem_1fr_16rem_8rem]">
         <span>day</span>
         <span>time</span>
         <span>event</span>
@@ -54,13 +54,13 @@ export function DepartureBoard({ rows }: { rows: Departure[] }) {
             <Link
               href={r.href}
               aria-label={`${r.day} ${r.time}, ${r.title}, ${r.place}, ${r.status}`}
-              className="group grid grid-cols-[4.5rem_4rem_1fr] items-baseline gap-4 border-b border-white/[0.06] px-5 py-3.5 font-pixel text-[14px] uppercase text-[#efe9dc] last:border-0 hover:bg-white/[0.03] md:grid-cols-[5rem_4.5rem_1fr_16rem_8rem]"
+              className="group grid grid-cols-[4.5rem_4rem_1fr] items-baseline gap-4 border-b border-white/[0.06] px-5 py-3.5 font-pixel text-[14px] uppercase text-mortar last:border-0 hover:bg-white/[0.03] md:grid-cols-[5rem_4.5rem_1fr_16rem_8rem]"
             >
-              <span className="text-[#a9a59d]"><Flap text={r.day} delay={i * 120} run={run} /></span>
+              <span className="text-dust"><Flap text={r.day} delay={i * 120} run={run} /></span>
               <span className="text-flag"><Flap text={r.time} delay={i * 120 + 60} run={run} /></span>
               <span className="truncate group-hover:text-flag"><Flap text={r.title} delay={i * 120 + 120} run={run} /></span>
-              <span className="hidden truncate text-[#a9a59d] md:block"><Flap text={r.place} delay={i * 120 + 180} run={run} /></span>
-              <span className={`hidden md:block ${r.status === 'today' || r.status === 'tomorrow' ? 'text-flag' : 'text-[#7d7a74]'}`}>
+              <span className="hidden truncate text-dust md:block"><Flap text={r.place} delay={i * 120 + 180} run={run} /></span>
+              <span className={`hidden md:block ${r.status === 'today' || r.status === 'tomorrow' ? 'text-flag' : 'text-ash'}`}>
                 <Flap text={r.status} delay={i * 120 + 240} run={run} />
               </span>
             </Link>

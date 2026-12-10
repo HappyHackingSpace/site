@@ -7,10 +7,10 @@ import { PageHeader } from '@/components/page-header'
 export const metadata: Metadata = { title: 'Brand', description: 'Happy Hacking Space logos, colors, type and stickers.' }
 
 const logos = [
-  { src: '/flag.svg', label: 'Flag, color', bg: 'bg-[#efe9dc]' },
-  { src: '/flag-bw.svg', label: 'Flag, white', bg: 'bg-[#0a0a0b]' },
-  { src: '/hhs-white.png', label: 'Wordmark, white', bg: 'bg-[#0a0a0b]' },
-  { src: '/hhs-black.png', label: 'Wordmark, black', bg: 'bg-[#efe9dc]' }
+  { src: '/flag.svg', label: 'Flag, color', bg: 'bg-mortar' },
+  { src: '/flag-bw.svg', label: 'Flag, white', bg: 'bg-basalt' },
+  { src: '/hhs-white.png', label: 'Wordmark, white', bg: 'bg-basalt' },
+  { src: '/hhs-black.png', label: 'Wordmark, black', bg: 'bg-mortar' }
 ]
 
 // Kept in step with the @theme tokens in globals.css.
@@ -32,7 +32,7 @@ export default function BrandPage() {
   return (
     <>
       <PageHeader path="/brand" title="Brand" lead="Logos, colors and type for anyone making something with or about HHS. Use them freely; keep the flag yellow.">
-        <a href="/downloads/hhs-branding.zip" download className="rounded-full bg-flag px-5 py-2.5 font-medium text-[#0a0a0b] hover:bg-white">
+        <a href="/downloads/hhs-branding.zip" download className="rounded-full bg-flag px-5 py-2.5 font-medium text-basalt hover:bg-white">
           Download everything (.zip)
         </a>
       </PageHeader>
@@ -46,7 +46,7 @@ export default function BrandPage() {
                 <div className={`flex aspect-[4/3] items-center justify-center rounded-xl border border-white/10 ${l.bg}`}>
                   <Image src={l.src} alt={l.label} width={160} height={132} className="h-24 w-auto object-contain" />
                 </div>
-                <p className="mt-3 text-sm text-[#a9a59d] group-hover:text-white">Download {l.label.toLowerCase()}</p>
+                <p className="mt-3 text-sm text-dust group-hover:text-white">Download {l.label.toLowerCase()}</p>
               </a>
             </li>
           ))}
@@ -56,7 +56,7 @@ export default function BrandPage() {
       <section className="mx-auto grid max-w-7xl gap-10 px-5 pt-20 lg:grid-cols-[1fr_1.3fr]">
         <div>
           <h2 className="text-2xl font-semibold tracking-tight">The flag is alive</h2>
-          <p className="mt-3 text-[#a9a59d]">
+          <p className="mt-3 text-dust">
             On the web, the flag is drawn in Game of Life cells and launches gliders, the hacker emblem. Use the cell version for screens and
             motion; use the vector flag for print.
           </p>
@@ -74,8 +74,8 @@ export default function BrandPage() {
             <li key={c.name}>
               <div className="aspect-[4/3] rounded-xl border border-white/10" style={{ background: c.hex }} />
               <p className="mt-3 font-medium">{c.name}</p>
-              <p className="font-pixel text-[12px] text-[#7d7a74]">{c.hex}</p>
-              <p className="mt-1 text-sm text-[#a9a59d]">{c.note}</p>
+              <p className="font-pixel text-[12px] text-ash">{c.hex}</p>
+              <p className="mt-1 text-sm text-dust">{c.note}</p>
             </li>
           ))}
         </ul>
@@ -88,7 +88,7 @@ export default function BrandPage() {
             <li key={t.name} className="grid gap-4 border-b border-white/[0.08] py-8 md:grid-cols-[16rem_1fr]">
               <div>
                 <p className="font-medium">{t.name}</p>
-                <p className="text-sm text-[#a9a59d]">{t.role}</p>
+                <p className="text-sm text-dust">{t.role}</p>
               </div>
               <p className={t.className}>{t.sample}</p>
             </li>
@@ -98,7 +98,7 @@ export default function BrandPage() {
 
       <section className="mx-auto max-w-7xl px-5 pt-20">
         <h2 className="text-2xl font-semibold tracking-tight">Stickers</h2>
-        <p className="mt-3 text-[#a9a59d]">
+        <p className="mt-3 text-dust">
           <Link href="/stickers" className="text-white underline decoration-flag underline-offset-4">See all the stickers</Link>, then get the real ones at a meetup.
         </p>
       </section>

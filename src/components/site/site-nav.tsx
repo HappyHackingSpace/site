@@ -22,7 +22,7 @@ export function SiteNav({ variant = 'bar' }: { variant?: 'overlay' | 'bar' }) {
       className={
         variant === 'overlay'
           ? 'absolute inset-x-0 top-0 z-40'
-          : 'sticky top-0 z-40 border-b border-white/[0.08] bg-[#0a0a0b]/80 backdrop-blur-md'
+          : 'sticky top-0 z-40 border-b border-white/[0.08] bg-basalt/80 backdrop-blur-md'
       }
     >
       <Shortcuts map={{ e: '/events', p: '/projects', j: links.join }} />
@@ -30,10 +30,10 @@ export function SiteNav({ variant = 'bar' }: { variant?: 'overlay' | 'bar' }) {
         <Link href="/" aria-label="Happy Hacking Space home" className="shrink-0">
           <Image src="/flag.svg" alt="" width={variant === 'overlay' ? 56 : 40} height={variant === 'overlay' ? 47 : 33} priority />
         </Link>
-        <span className={`hidden font-pixel text-[11px] text-[#7d7a74] ${variant === 'bar' ? 'xl:inline-flex' : ''}`}>
+        <span className={`hidden font-pixel text-[11px] text-ash ${variant === 'bar' ? 'xl:inline-flex' : ''}`}>
           <DoorDot />
         </span>
-        <ul className="ml-auto hidden items-center gap-6 text-[#a9a59d] lg:flex">
+        <ul className="ml-auto hidden items-center gap-6 text-dust lg:flex">
           {items.map(i => (
             <li key={i.href}>
               <Link href={i.href} className="hover:text-white">
@@ -43,7 +43,7 @@ export function SiteNav({ variant = 'bar' }: { variant?: 'overlay' | 'bar' }) {
             </li>
           ))}
         </ul>
-        <TerminalButton className="ml-auto hidden font-pixel text-[12px] text-[#a9a59d] hover:text-flag sm:block lg:ml-0">
+        <TerminalButton className="ml-auto hidden font-pixel text-[12px] text-dust hover:text-flag sm:block lg:ml-0">
           $_ <Key>/</Key>
         </TerminalButton>
         <a href={links.join} className="rounded-full border border-white/20 px-4 py-2 font-medium hover:border-flag hover:text-flag max-sm:ml-auto">

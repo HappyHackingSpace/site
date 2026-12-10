@@ -88,16 +88,16 @@ export function LifeSandbox() {
             type="button"
             onClick={() => load(name)}
             aria-pressed={pattern === name}
-            className={`rounded-full border px-3 py-1.5 ${pattern === name ? 'border-flag bg-flag text-[#0a0a0b]' : 'border-white/15 hover:border-white/40'}`}
+            className={`rounded-full border px-3 py-1.5 ${pattern === name ? 'border-flag bg-flag text-basalt' : 'border-white/15 hover:border-white/40'}`}
           >
             {name}
           </button>
         ))}
-        <span className="ml-auto text-[#7d7a74]">
+        <span className="ml-auto text-ash">
           gen {gen} / {population} alive
         </span>
       </div>
-      <p className="mt-3 min-h-6 text-[#a9a59d]">{PATTERNS[pattern].note}</p>
+      <p className="mt-3 min-h-6 text-dust">{PATTERNS[pattern].note}</p>
       <div
         className="mt-4 grid touch-none select-none gap-px overflow-hidden rounded-lg border border-white/10 bg-white/[0.04]"
         style={{ gridTemplateColumns: `repeat(${COLS}, minmax(0, 1fr))` }}
@@ -114,12 +114,12 @@ export function LifeSandbox() {
               set(i, painting.current)
             }}
             onPointerEnter={() => painting.current !== null && set(i, painting.current)}
-            className={`aspect-square ${on ? 'bg-flag' : 'bg-[#0a0a0b] hover:bg-white/10'}`}
+            className={`aspect-square ${on ? 'bg-flag' : 'bg-basalt hover:bg-white/10'}`}
           />
         ))}
       </div>
       <div className="mt-4 flex flex-wrap gap-3">
-        <button type="button" onClick={() => setRunning(r => !r)} className="rounded-full bg-flag px-5 py-2.5 font-medium text-[#0a0a0b] hover:bg-white">
+        <button type="button" onClick={() => setRunning(r => !r)} className="rounded-full bg-flag px-5 py-2.5 font-medium text-basalt hover:bg-white">
           {running ? 'Pause' : 'Run'}
         </button>
         <button
@@ -143,7 +143,7 @@ export function LifeSandbox() {
         >
           Clear
         </button>
-        <span className="self-center font-pixel text-[11px] text-[#7d7a74]">Click or drag on the board to draw.</span>
+        <span className="self-center font-pixel text-[11px] text-ash">Click or drag on the board to draw.</span>
       </div>
     </div>
   )

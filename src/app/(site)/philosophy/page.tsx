@@ -23,7 +23,7 @@ export default async function PhilosophyPage() {
             &ldquo;Hacking means exploring the boundaries of what is possible with a playful spirit. Activities that demonstrate playful
             intelligence have hack value.&rdquo;
           </blockquote>
-          <p className="mt-3 font-pixel text-[11px] text-[#7d7a74]">Richard M. Stallman</p>
+          <p className="mt-3 font-pixel text-[11px] text-ash">Richard M. Stallman</p>
           <Link href="/culture" className="mt-6 block font-pixel text-[12px] text-flag hover:underline">
             where this comes from
           </Link>

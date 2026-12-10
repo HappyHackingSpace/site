@@ -22,7 +22,7 @@ export default function LivePage() {
             className="aspect-video w-full"
           />
         </div>
-        <p className="mt-3 font-pixel text-[11px] text-[#7d7a74]">If the player is dark, we are not live. The next event is on the departure board.</p>
+        <p className="mt-3 font-pixel text-[11px] text-ash">If the player is dark, we are not live. The next event is on the departure board.</p>
       </section>
       <Suspense fallback={null}>
         <Recordings />
@@ -47,11 +47,11 @@ async function Recordings() {
               className="aspect-video w-full rounded-xl border border-white/10"
             />
             <Link href={`/events/${e.slug}`} className="mt-3 block font-medium hover:text-flag">{e.title}</Link>
-            <p className="font-pixel text-[11px] text-[#7d7a74]">{formatDate(e.start, { day: 'numeric', month: 'long', year: 'numeric' })}</p>
+            <p className="font-pixel text-[11px] text-ash">{formatDate(e.start, { day: 'numeric', month: 'long', year: 'numeric' })}</p>
           </li>
         ))}
       </ul>
-      <p className="mt-8 max-w-xl text-[#a9a59d]">
+      <p className="mt-8 max-w-xl text-dust">
         More talks are on the community&rsquo;s channel. <a href={links.youtube} className="text-white underline decoration-flag underline-offset-4">Subscribe on YouTube</a> to
         hear when the next one goes up.
       </p>

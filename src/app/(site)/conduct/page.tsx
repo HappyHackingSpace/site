@@ -17,7 +17,7 @@ export default async function ConductPage() {
         <aside className="h-fit space-y-6 lg:sticky lg:top-24">
           <div className="rounded-xl border border-flag/50 bg-flag/[0.06] p-6">
             <p className="font-pixel text-[12px] text-flag">report a problem</p>
-            <p className="mt-3 text-[#cfcabf]">
+            <p className="mt-3 text-chalk">
               Write to <a href={`mailto:${org.email}`} className="text-white underline decoration-flag underline-offset-4">{org.email}</a>, or tell
               any team member in person. Reports are kept confidential.
             </p>
@@ -30,9 +30,9 @@ export default async function ConductPage() {
               </li>
             ))}
           </ol>
-          <Link href="/rules" className="block font-pixel text-[12px] text-[#7d7a74] hover:text-white">the three rules</Link>
+          <Link href="/rules" className="block font-pixel text-[12px] text-ash hover:text-white">the three rules</Link>
         </aside>
-        <article className="min-w-0">{text ? <Markdown repo=".github">{text}</Markdown> : <p className="text-[#a9a59d]">The full text could not be loaded right now.</p>}</article>
+        <article className="min-w-0">{text ? <Markdown repo=".github">{text}</Markdown> : <p className="text-dust">The full text could not be loaded right now.</p>}</article>
       </div>
     </>
   )

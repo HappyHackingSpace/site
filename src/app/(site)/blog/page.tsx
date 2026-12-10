@@ -16,14 +16,14 @@ export default async function BlogPage() {
         {posts.map(p => (
           <li key={p.slug} className="border-b border-white/[0.08]">
             <Link href={`/blog/${p.slug}`} className="group grid gap-4 py-10 md:grid-cols-[12rem_1fr]">
-              <span className="font-pixel text-[12px] text-[#7d7a74]">
+              <span className="font-pixel text-[12px] text-ash">
                 {date(p.date)}
                 <span className="block">{p.author}</span>
               </span>
               <span>
                 <span className="block text-[clamp(1.6rem,3vw,2.4rem)] font-semibold leading-tight tracking-[-0.03em] group-hover:text-flag">{p.title}</span>
-                {p.subtitle && p.subtitle !== p.title && <span className="mt-1 block text-lg text-[#cfcabf]">{p.subtitle}</span>}
-                <span className="mt-3 line-clamp-3 block max-w-3xl text-[#a9a59d]">{p.summary}</span>
+                {p.subtitle && p.subtitle !== p.title && <span className="mt-1 block text-lg text-chalk">{p.subtitle}</span>}
+                <span className="mt-3 line-clamp-3 block max-w-3xl text-dust">{p.summary}</span>
                 <span className="mt-3 flex gap-2 font-pixel text-[11px] text-flag/80">
                   {p.tags.map(t => (
                     <span key={t}>#{t}</span>

@@ -42,7 +42,7 @@ export function DitherPhoto({ src, alt, className = '' }: { src: string; alt: st
 
   return (
     <figure
-      className={`relative overflow-hidden rounded-lg bg-[#0a0a0b] ${className}`}
+      className={`relative overflow-hidden rounded-lg bg-basalt ${className}`}
       onPointerMove={e => {
         const r = e.currentTarget.getBoundingClientRect()
         setLens({ x: e.clientX - r.left, y: e.clientY - r.top })

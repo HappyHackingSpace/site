@@ -21,7 +21,7 @@ export default function ContactPage() {
         <a href={`mailto:${org.email}`} className="group rounded-xl border border-flag/50 bg-flag/[0.06] p-6">
           <p className="font-pixel text-[12px] text-flag">email</p>
           <p className="mt-4 break-all font-dot text-[clamp(1.25rem,3.4vw,2.8rem)] font-black leading-none text-flag">{org.email}</p>
-          <p className="mt-4 text-[#a9a59d]">Talks, partnerships, school visits, press. A person reads every one.</p>
+          <p className="mt-4 text-dust">Talks, partnerships, school visits, press. A person reads every one.</p>
         </a>
         <div className="rounded-xl border border-white/10 p-6">
           <p className="font-pixel text-[12px] text-flag">post</p>
@@ -31,7 +31,7 @@ export default function ContactPage() {
               <span key={l} className="block">{l}</span>
             ))}
           </address>
-          <Link href="/visit" className="mt-4 inline-block font-pixel text-[12px] text-[#a9a59d] underline decoration-white/20 underline-offset-4 hover:text-white">
+          <Link href="/visit" className="mt-4 inline-block font-pixel text-[12px] text-dust underline decoration-white/20 underline-offset-4 hover:text-white">
             plan a visit instead
           </Link>
         </div>
@@ -39,13 +39,13 @@ export default function ContactPage() {
       <section className="mx-auto grid max-w-7xl gap-10 px-5 pt-20 sm:grid-cols-2 lg:grid-cols-4">
         {channels.map(([group, list]) => (
           <div key={group}>
-            <h2 className="font-pixel text-[12px] text-[#7d7a74]">{group.toLowerCase()}</h2>
+            <h2 className="font-pixel text-[12px] text-ash">{group.toLowerCase()}</h2>
             <ul className="mt-3 border-t border-white/[0.08]">
               {list.map(([label, href]) => (
                 <li key={href}>
                   <a href={href} className="flex justify-between border-b border-white/[0.08] py-3 hover:text-flag">
                     {label}
-                    <span aria-hidden className="font-pixel text-[11px] text-[#7d7a74]">↗</span>
+                    <span aria-hidden className="font-pixel text-[11px] text-ash">↗</span>
                   </a>
                 </li>
               ))}
