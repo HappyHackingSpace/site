@@ -164,3 +164,31 @@ body {
     -webkit-print-color-adjust: exact;
   }
 }
+
+/* The fox: a squash before the jump sells the weight. */
+@keyframes fox-hop {
+  0% { transform: none; }
+  15% { transform: scale(1.1, 0.88); }
+  45% { transform: translateY(-30px) scale(0.94, 1.06); }
+  78% { transform: scale(1.08, 0.92); }
+  100% { transform: none; }
+}
+@keyframes fox-z {
+  0% { opacity: 0; transform: translate(0, 0); }
+  20% { opacity: 0.9; }
+  100% { opacity: 0; transform: translate(14px, -30px); }
+}
+@keyframes fox-breathe {
+  50% { transform: scaleY(1.05); }
+}
+@keyframes fox-say {
+  from { opacity: 0; transform: translateY(4px); }
+}
+.fox-hop { animation: fox-hop 0.6s ease-out; }
+.fox-z { animation: fox-z 3.3s ease-out infinite; opacity: 0; }
+.fox-breathe { animation: fox-breathe 3.2s ease-in-out infinite; }
+.fox-say { animation: fox-say 0.18s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .fox-hop, .fox-breathe, .fox-say { animation: none; }
+  .fox-z { animation: none; opacity: 0.8; }
+}
