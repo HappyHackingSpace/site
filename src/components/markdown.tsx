@@ -2,6 +2,7 @@ import ReactMarkdown, { defaultUrlTransform } from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import rehypeRaw from 'rehype-raw'
 import rehypeSanitize from 'rehype-sanitize'
+import rehypeTidy from '@/lib/rehype-tidy'
 
 // Event bodies and READMEs mix Markdown with raw HTML, so it is parsed and
 // then sanitized. `repo` resolves a README's relative links and images.
@@ -16,7 +17,7 @@ export function Markdown({ children, repo }: { children: string; repo?: string }
   }
   return (
     <div className="prose-hhs">
-      <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw, rehypeSanitize]} urlTransform={resolve}>
+      <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw, rehypeTidy, rehypeSanitize]} urlTransform={resolve}>
         {children}
       </ReactMarkdown>
     </div>
