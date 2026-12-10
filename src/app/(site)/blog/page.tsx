@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { NewsletterForm } from '@/components/newsletter-form'
 import { PageHeader } from '@/components/page-header'
 import { getPosts } from '@/lib/content'
 
@@ -34,6 +35,18 @@ export default async function BlogPage() {
           </li>
         ))}
       </ol>
+      {process.env.LOOPS_API_KEY && (
+        <section className="mx-auto max-w-7xl px-5 pt-20">
+          <h2 className="text-2xl font-semibold tracking-tight">The newsletter</h2>
+          <p className="mt-2 max-w-xl text-dust">New posts, upcoming events and what shipped, about once a month.</p>
+          <div className="mt-6 max-w-3xl">
+            <NewsletterForm />
+          </div>
+        </section>
+      )}
+      <p className="mx-auto max-w-7xl px-5 pt-10 font-pixel text-[12px] text-ash">
+        Or follow along with <a href="/feed.xml" className="text-flag hover:underline">RSS</a>.
+      </p>
     </>
   )
 }
