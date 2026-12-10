@@ -6,7 +6,7 @@ import { CopyCommand } from '@/components/copy-command'
 import { Markdown } from '@/components/markdown'
 import { PageHeader } from '@/components/page-header'
 import { currentTime } from '@/lib/events'
-import { getReadme, getRepoMerges, getRepos, relativeTime, repoUrl } from '@/lib/github'
+import { getCommitWeeks, getReadme, getRepoMerges, getRepos, relativeTime, repoUrl } from '@/lib/github'
 import { projects } from '@/lib/projects'
 
 type Props = { params: Promise<{ repo: string }> }
@@ -35,7 +35,7 @@ async function Repo({ params }: Props) {
   const { repo } = await params
   const r = (await getRepos()).find(x => x.name.toLowerCase() === repo.toLowerCase())
   if (!r) notFound()
-  const [readme, merges, now] = await Promise.all([getReadme(r.name), getRepoMerges(r.name), currentTime()])
+  const [readme, merges, weeks, now] = await Promise.all([getReadme(r.name), getRepoMerges(r.name), getCommitWeeks(r.name), currentTime()])
   const curated = projects.find(p => p.repo.toLowerCase().endsWith(`/${r.name.toLowerCase()}`))
 
   return (
@@ -64,6 +64,7 @@ async function Repo({ params }: Props) {
               </div>
             </div>
           )}
+          {weeks && <CommitWeeks weeks={weeks} />}
           <div>
             <h2 className="font-pixel text-[12px] text-ash">merged recently</h2>
             {merges.length ? (
@@ -87,5 +88,32 @@ async function Repo({ params }: Props) {
         </aside>
       </div>
     </>
+  )
+}
+
+// One column per week, stacked cells like the Game of Life grid: a year at a glance.
+function CommitWeeks({ weeks }: { weeks: number[] }) {
+  const max = Math.max(1, ...weeks)
+  const total = weeks.reduce((a, b) => a + b, 0)
+  return (
+    <div>
+      <h2 className="font-pixel text-[12px] text-ash">
+        {total} commits in 52 weeks
+      </h2>
+      <div className="mt-3 flex h-16 items-end gap-[2px]" role="img" aria-label={`${total} commits in the last 52 weeks`}>
+        {weeks.map((n, i) => (
+          <span
+            key={i}
+            className={`flex-1 rounded-[1px] ${n ? 'bg-flag' : 'bg-white/[0.06]'}`}
+            style={{ height: n ? `${Math.max(8, (n / max) * 100)}%` : '8%', opacity: n ? 0.45 + (n / max) * 0.55 : 1 }}
+            title={`${n} commits`}
+          />
+        ))}
+      </div>
+      <div className="mt-1 flex justify-between font-pixel text-[10px] text-shade">
+        <span>a year ago</span>
+        <span>this week</span>
+      </div>
+    </div>
   )
 }

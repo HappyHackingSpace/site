@@ -18,7 +18,7 @@ async function gh<T>(path: string): Promise<T | null> {
   if (process.env.GITHUB_TOKEN) headers.authorization = `Bearer ${process.env.GITHUB_TOKEN}`
   const res = await fetch(`${API}${path}`, { headers }).catch(() => null)
   // 204 (an empty repository, for one) is ok but has no body.
-  if (!res?.ok || res.status === 204) return null
+  if (!res?.ok || res.status === 204 || res.status === 202) return null
   return (await res.json().catch(() => null)) as T | null
 }
 
@@ -240,4 +240,18 @@ export async function getRepoFile(repo: string, path: string): Promise<string | 
   if (process.env.GITHUB_TOKEN) headers.authorization = `Bearer ${process.env.GITHUB_TOKEN}`
   const res = await fetch(`${API}/repos/${ORG}/${repo}/contents/${path}`, { headers }).catch(() => null)
   return res?.ok ? res.text() : null
+}
+
+// Commits per week for the last 52 weeks. GitHub answers 202 while it computes
+// the stats, which can take a while the first time; an empty answer is only
+// cached for a minute so the chart appears on a later visit.
+export async function getCommitWeeks(repo: string): Promise<number[] | null> {
+  'use cache'
+  const headers: HeadersInit = process.env.GITHUB_TOKEN ? { authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {}
+  const res = await fetch(`${API}/repos/${ORG}/${repo}/stats/commit_activity`, { headers }).catch(() => null)
+  const data = res?.status === 200 ? ((await res.json().catch(() => null)) as { total: number }[] | null) : null
+  const weeks = Array.isArray(data) && data.length ? data.map(w => w.total) : null
+  if (weeks) cacheLife('hours')
+  else cacheLife({ stale: 30, revalidate: 60, expire: 120 })
+  return weeks
 }
