@@ -39,11 +39,7 @@ Sonuç olarak, makine öğrenmesi, yapay zekânın gerçek zekâ ve öğrenme ka
 
 Derin öğrenmeyi açıklayan bir makalede şöyle bir tanım vardır: Derin öğrenme, verilerin yüksek düzeyde soyutlamalarını modellemeye çalışan bir makine öğrenmesi dalıdır ve bu, karmaşık yapılar veya doğrusal olmayan dönüşümlerden oluşan çoklu sinir katmanları kullanarak yapılır [3]. Tanım biraz karmaşık gelmiş olabilir fakat daha açıklayıcı olmak gerekirsek Derin öğrenme, bilgisayarların insan gibi düşünmesini sağlamaya çalışan bir yapıdır. Bu yapı, bilgisayarların çok büyük veri yığınlarından, kendi başlarına öğrenmelerini ve çeşitli görevleri yerine getirebilmelerini sağlar.
 
-<img
-  src="/blog/022025/image1.jpg" 
-  alt="Derin öğrenmenin verileri birden fazla katman aracılığıyla nasıl işlediğine dair bir örnek" 
-  style={{ width: "50%" }}
-/>
+![Derin öğrenmenin verileri birden fazla katman aracılığıyla nasıl işlediğine dair bir örnek](/blog/022025/image1.jpg)
 
 
 Bir örnekle açıklayalım: Farz edelim ki bilgisayara çok sayıda fotoğraf gösteriyorsunuz. Bu fotoğrafların bazıları Kadın, bazıları ise Erkek. Başlangıçta bilgisayar hiçbir şey anlamaz, ama zamanla kadınlar ve erkekleri ayırt etmeyi öğrenir. Derin öğrenme sayesinde, bilgisayar, fotoğrafları tek tek inceleyerek, "bu bir kadın, bu bir erkek" gibi etiketler koymayı öğrenir. Her seferinde daha fazla veri gösterdikçe, bilgisayar daha doğru tahminler yapmaya başlar. Yani bu örnekten da anlaşıldığı üzere bilgisayara sunulan fotoğraflar bilgisayarın deneyim kazanmasına ve aslında spesifik ve onun hiç bilmediği bir durumu öğrenerek yorumlamasına zemin hazırlamış oluyor. Tabi bu durum verdiğim örnekteki kadar kolay bir şekilde gerçekleşmiyor.
@@ -80,11 +76,7 @@ Yine farklı bir çalışmada da şöyle bir açıklamaya yer verilmiştir: Yapa
   Modelin sınıflandırmalar, tahminler veya ilgili göreve dayalı diğer sonuçları ürettiği katmandır.
 
 
-<img
-  src="/blog/022025/image2.jpg" 
-  alt="Basit bir yapay sinir ağının çizimi" 
-  style={{ width: "50%" }}
-/>
+![Basit bir yapay sinir ağının çizimi](/blog/022025/image2.jpg)
 
 
 Yukarıda gördüğümüz görsel, basit bir yapay sinir ağını göstermektedir. Görselde giriş katmanı, gizli katman ve çıkış katmanı sırasıyla yer almaktadır. Bu yapıyı daha anlaşılır hale getirmek için bir örnek üzerinden inceleyebiliriz. Örneğimiz, derin öğrenmeye yeni başlayanların bilebileceği bir duruma dayanıyor: Kiralık bir ev arayan bir aileyi düşünelim. Bu ailenin evde aradığı bazı özellikler var; bunlar evin büyüklüğü, oda sayısı, evin yaşı ve konumu gibi kriterler olabilir. Bu özellikleri yapay sinir ağına giriş (girdi) olarak veriyoruz.
@@ -108,18 +100,10 @@ Derin öğrenme modellerinin başarısı, büyük miktarda etiketlenmiş veriler
 
 Farklı bir örnek daha vererek anlattıklarımızın daha doğru bir şekilde anlaşılmasını sağlayabiliriz örneğimiz bir görsel olsun mesela: Elinizde 64x64 boyutlarında bir araba görseli olduğunu varsayalım. Bu görselde her bir piksel, belirli bir renk veya yoğunluk değeri taşır. Bu pikselleri giriş katmanına ileteceğiz. Her piksel, yapay sinir ağına veriyi tanıtmak için bir nöron gibi işlev görür. Bu durumda, ağın giriş katmanında toplam 4,096 nöron (64 x 64 piksel) olacaktır. Şimdi, teorik kısmı örneğinizle birleştirerek nasıl işlediğini açıklayalım.
 
-<img
-  src="/blog/022025/image3.jpg" 
-  alt="Motosiklet örneği" 
-  style={{ width: "50%" }}
-/>
+![Motosiklet örneği](/blog/022025/image3.jpg)
 
 
-<img
-  src="/blog/022025/image4.jpg" 
-  alt="Araba örneği" 
-  style={{ width: "50%" }}
-/>
+![Araba örneği](/blog/022025/image4.jpg)
 
 
 - **Giriş Katmanı**  
@@ -148,11 +132,7 @@ Bu süreç, derin öğrenme modellerindeki özellik çıkarımının ve otomatik
 	Derin öğrenme, çok katmanlı yapılar kullanarak özellikleri otomatik olarak çıkarma yeteneğine sahiptir. Derin Sinir Ağları (Deep Neural Networks - DNN) olarak bilinen bu yapılar, birden fazla gizli katmana sahip olduklarından daha fazla veri işleyebilir ve daha karmaşık ilişkileri öğrenebilir. Bu gizli katmanlar sayesinde sinir ağı, verideki özellikleri hiyerarşik olarak, yani temel özelliklerden karmaşık özelliklere doğru çıkarır. Örneğin, bir görüntü işleme probleminde ilk katmanlar kenarları tanırken, sonraki katmanlar daha karmaşık şekilleri ve nesneleri tanıyabilir. Aşağıda temel bir derin sinir ağı yapısı görülmektedir.
 
 
-<img
-  src="/blog/022025/image5.jpg" 
-  alt="Derin Sinir Ağının Katmanlı Yapısının Görselleştirilmesi" 
-  style={{ width: "50%" }}
-/>
+![Derin Sinir Ağının Katmanlı Yapısının Görselleştirilmesi](/blog/022025/image5.jpg)
 
 
 -  **Makine Öğrenmesinde Sinir Ağı Yapısı**  
