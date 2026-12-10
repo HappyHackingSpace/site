@@ -7,6 +7,9 @@ import { idleFace, PALETTE, SPACE_FOX, SPACE_FOX_KICK } from './sprites'
 const PX = 2.7
 const FPS = 7
 const HOME = { x: 0.5, y: 0.58 }
+const LAUNCH = 2.2
+const SPIN = 0.8
+const ease = (k: number) => 1 - (1 - k) ** 3
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 // One canvas per frame of the fox, drawn once: paddling legs, a flickering jet and blinking eyes.
@@ -54,7 +57,9 @@ function foxFrames() {
 /**
  * The sky and the fox floating in it. Like the character on claude.dev, the fox
  * drifts after your pointer on a slow spring, tilts with its speed and bobs;
- * clicking empty sky sends a shooting star. Clicking the fox makes it talk.
+ * clicking empty sky sends a shooting star. It lifts off from the city the
+ * first time the sky shows; pointing at it speeds its paddling, and clicking
+ * it makes it somersault and talk.
  */
 export function SpaceSky({ asleep, onPoke, label, children }: { asleep: boolean; onPoke: () => void; label: string; children?: React.ReactNode }) {
   const stage = useRef<HTMLDivElement>(null)
@@ -114,12 +119,25 @@ export function SpaceSky({ asleep, onPoke, label, children }: { asleep: boolean;
     el.addEventListener('pointermove', move)
     el.addEventListener('pointerleave', leave)
 
+    // Pointing at the fox makes it paddle faster; clicking it makes it somersault.
+    let hovered = false
+    let spunAt = -1
+    const enter = () => (hovered = true)
+    const out = () => (hovered = false)
+    const spin = () => (spunAt = performance.now())
+    const button = hit.current
+    button?.addEventListener('pointerenter', enter)
+    button?.addEventListener('pointerleave', out)
+    button?.addEventListener('click', spin)
+
     let x = HOME.x
     let y = HOME.y
     let vx = 0
     let vy = 0
     let tilt = 0
     let shown = 0
+    // It lifts off from the city below the first time the sky comes into view.
+    let launchedAt = -1
     let progress = still ? 1 : 0
     let last = performance.now()
     const born = last
@@ -138,10 +156,15 @@ export function SpaceSky({ asleep, onPoke, label, children }: { asleep: boolean;
       last = now
       const r = el.getBoundingClientRect()
       progress = still ? 1 : Math.max(0, Math.min(1, (innerHeight - r.top) / (0.85 * r.height)))
-      // The fox shows up once the sky is a quarter of the way in, and fades in.
-      if (progress > 0.25) shown = Math.min(1, shown + dt / 1.4)
+      if (progress > 0.25 && launchedAt < 0) launchedAt = now
+      const lift = still ? 1 : launchedAt < 0 ? 0 : Math.min(1, (now - launchedAt) / 1000 / LAUNCH)
+      shown = still ? 1 : launchedAt < 0 ? 0 : Math.min(1, lift * 4)
 
-      if (!still) {
+      if (!still && lift < 1) {
+        x = HOME.x + 0.04 * Math.sin(lift * Math.PI)
+        y = 1.15 + (HOME.y - 1.15) * ease(lift)
+        vx = vy = 0
+      } else if (!still) {
         const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v))
         const target = pointer && !sleeping.current ? { x: clamp(pointer.x, 0.1, 0.9), y: clamp(pointer.y, 0.12, 0.88) } : { ...HOME }
         target.x += 0.028 * Math.sin(0.45 * t) + 0.018 * Math.sin(0.19 * t + 1.7)
@@ -162,14 +185,39 @@ export function SpaceSky({ asleep, onPoke, label, children }: { asleep: boolean;
         // Looking toward the pointer when there is one, glancing about when not.
         const look = pointer ? Math.sign(Math.round((pointer.x - x) * 8)) : (face.look ?? 0)
         const run = frames.loop[String(look)]
-        const f = sleeping.current ? frames.sleep : face.blink ? frames.blink : run[Math.floor(t * FPS) % run.length]
+        const fps = lift < 1 || hovered ? FPS * 2.4 : FPS
+        const f = sleeping.current && lift >= 1 ? frames.sleep : face.blink ? frames.blink : run[Math.floor(t * fps) % run.length]
         const fw = f.width * PX
         const fh = f.height * PX
-        const bob = still ? 0 : 4 * Math.sin(1.1 * t)
+        const bob = still || lift < 1 ? 0 : 4 * Math.sin(1.1 * t)
+        const spun = spunAt < 0 || still ? 1 : Math.min(1, (now - spunAt) / 1000 / SPIN)
+        fctx.fillStyle = shot
+        // A dotted exhaust trail on the grid while it climbs, and a ring of sparks when it flips.
+        if (lift < 1) {
+          for (let i = 1; i < 12; i++) {
+            const ty = y * h + fh / 2 + i * 9
+            const r = 2.4 * (1 - i / 12) * (1 - lift * 0.5)
+            if (r < 0.4 || ty > h) continue
+            fctx.beginPath()
+            fctx.arc(Math.round((x * w - fw * 0.3) / 9) * 9, Math.round(ty / 9) * 9, r, 0, Math.PI * 2)
+            fctx.fill()
+          }
+        }
+        if (spun < 1) {
+          for (let i = 0; i < 8; i++) {
+            const a = (i / 8) * Math.PI * 2
+            const d = fw * 0.6 + ease(spun) * 26
+            fctx.globalAlpha = 1 - spun
+            fctx.beginPath()
+            fctx.arc(x * w + Math.cos(a) * d, y * h + bob + Math.sin(a) * d, 1.8, 0, Math.PI * 2)
+            fctx.fill()
+          }
+          fctx.globalAlpha = 1
+        }
         fctx.save()
         fctx.globalAlpha = shown
         fctx.translate(x * w, y * h)
-        fctx.rotate((tilt * Math.PI) / 180)
+        fctx.rotate(((tilt + 360 * ease(spun)) * Math.PI) / 180)
         fctx.translate(0, bob)
         fctx.drawImage(f, -fw / 2, -fh / 2, fw, fh)
         fctx.restore()
@@ -218,6 +266,9 @@ export function SpaceSky({ asleep, onPoke, label, children }: { asleep: boolean;
       el.removeEventListener('pointermove', move)
       el.removeEventListener('pointerleave', leave)
       el.removeEventListener('click', click)
+      button?.removeEventListener('pointerenter', enter)
+      button?.removeEventListener('pointerleave', out)
+      button?.removeEventListener('click', spin)
     }
   }, [])
 
