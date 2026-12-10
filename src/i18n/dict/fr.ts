@@ -401,7 +401,7 @@ const dict: PartialDict = {
     skip: 'Aller au contenu',
     siteDescription: 'Un hackerspace associatif à {city}. Outils de sécurité open source, événements, hackathons et ateliers, ouverts à toute personne qui veut apprendre.',
     footer: {
-      identity: '{publicName} est le nom public de {legalName}, une association à but non lucratif enregistrée en Türkiye ({registry}).',
+      identity: '{publicName} est le nom public de {legalName}, une association à but non lucratif enregistrée ({registry}).',
       sitemap: 'Plan du site',
       emblem: 'L’emblème hacker',
       signoff: 'Happy hacking.'
@@ -725,7 +725,7 @@ const dict: PartialDict = {
   about: {
     meta: {
       title: 'À propos',
-      description: 'Happy Hacking Space est un hackerspace associatif à {city}, en Türkiye, et voici d’où il vient.'
+      description: 'Happy Hacking Space est un hackerspace associatif à {city}, et voici d’où il vient.'
     },
     header: {
       title: 'Un foyer pour les hackers de Mésopotamie',
@@ -1249,13 +1249,13 @@ const dict: PartialDict = {
       contents: 'sur cette page',
       note: {
         title: 'en clair',
-        body: 'Ceci est une version en langage clair. Une version ayant valeur juridique en droit turc suivra. Des questions ? Écris à <mail>{email}</mail>.'
+        body: 'Ceci est une version en langage clair. Une version juridiquement contraignante suivra. Des questions ? Écris à <mail>{email}</mail>.'
       }
     },
     privacy: {
       meta: {
         title: 'Confidentialité',
-        description: 'Ce que le site de Happy Hacking Space fait de tes données, et tes droits selon la loi turque sur la protection des données (KVKK).'
+        description: 'Ce que le site de Happy Hacking Space fait de tes données, et tes droits selon la loi sur la protection des données (KVKK).'
       },
       title: 'Confidentialité',
       lead: 'Tu peux lire tout ce site sans compte, et nous ne pistons personne. Voici exactement ce qu’il traite.',
@@ -1263,7 +1263,7 @@ const dict: PartialDict = {
         controller: {
           title: 'Qui nous sommes',
           p1:
-            '{publicName} est le nom public de {legalName}, une association à but non lucratif enregistrée en Türkiye ({registry}). Au sens de la loi turque sur la protection des données personnelles (KVKK, loi n° 6698), l’association est le responsable du traitement pour ce site.',
+            '{publicName} est le nom public de {legalName}, une association à but non lucratif enregistrée ({registry}). Au sens de la loi sur la protection des données personnelles (KVKK, loi n° 6698), l’association est le responsable du traitement pour ce site.',
           p2: 'Adresse : {address}. E-mail : <mail>{email}</mail>.'
         },
         collect: {
@@ -1309,7 +1309,7 @@ const dict: PartialDict = {
             'Quelques fonctionnalités font appel à d’autres services. Chaque fois que ton navigateur charge quelque chose depuis un autre service, ce service voit ton adresse IP et les détails de ton navigateur, et les traite selon sa propre politique de confidentialité.',
           list: {
             loops:
-              '<b>Loops</b> conserve la liste des abonnés à la newsletter et envoie la newsletter. Il est établi hors de Türkiye, donc t’inscrire transfère ton nom et ton adresse e-mail à l’étranger.',
+              '<b>Loops</b> conserve la liste des abonnés à la newsletter et envoie la newsletter. Il est établi à l’étranger, donc t’inscrire transfère ton nom et ton adresse e-mail à l’étranger.',
             hosting: '<b>Notre hébergeur</b> sert le site et conserve les journaux de requêtes décrits plus haut.',
             youtube:
               '<b>YouTube.</b> Les enregistrements sur la page du direct et sur les pages d’événements chargent le lecteur, en mode de confidentialité renforcée de YouTube (youtube-nocookie.com), seulement après que tu as appuyé sur lecture. D’ici là, les miniatures passent par notre propre serveur et ton navigateur ne contacte pas YouTube.',
@@ -1336,7 +1336,7 @@ const dict: PartialDict = {
             learn: 'de savoir si nous traitons des données personnelles te concernant ;',
             info: 'de demander des informations à leur sujet si c’est le cas ;',
             purpose: 'de connaître la finalité du traitement et de savoir si elles sont utilisées conformément à cette finalité ;',
-            recipients: 'de connaître les tiers, en Türkiye ou à l’étranger, auxquels elles sont transférées ;',
+            recipients: 'de connaître les tiers, dans le pays ou à l’étranger, auxquels elles sont transférées ;',
             correct: 'de les faire rectifier si elles sont incomplètes ou inexactes ;',
             erase: 'de les faire effacer ou détruire dans les conditions de l’article 7 ;',
             notify: 'de faire communiquer ces rectifications et effacements aux tiers qui les ont reçues ;',
@@ -1367,7 +1367,7 @@ const dict: PartialDict = {
         operator: {
           title: 'Qui gère le site',
           p1:
-            'Ce site est géré par {legalName}, une association à but non lucratif enregistrée en Türkiye ({registry}), connue publiquement sous le nom de {publicName}.',
+            'Ce site est géré par {legalName}, une association à but non lucratif enregistrée ({registry}), connue publiquement sous le nom de {publicName}.',
           p2: 'Adresse : {address}. E-mail : <mail>{email}</mail>.'
         },
         use: {
@@ -1512,7 +1512,7 @@ const dict: PartialDict = {
       label: 'avant l’ouverture du paiement',
       title: 'D’abord, la paperasse',
       body:
-        'Avant que quiconque puisse payer, nous publierons ici le contrat de vente à distance, le formulaire d’information précontractuelle et la politique de retour exigés par la loi turque. D’ici là, rien n’est débité.',
+        'Avant que quiconque puisse payer, nous publierons ici le contrat de vente à distance, le formulaire d’information précontractuelle et la politique de retour exigés par la loi. D’ici là, rien n’est débité.',
       seller: 'Vendeur',
       registry: 'Registre',
       address: 'Adresse',

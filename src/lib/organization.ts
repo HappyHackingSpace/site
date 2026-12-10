@@ -23,4 +23,4 @@ export const org = {
 
 export const registry = `${org.registryLabel}: ${org.registryNumber}`
 
-export const identityStatement = `${org.publicName} is the public name of ${org.legalName}, a nonprofit association registered in Türkiye (${registry}).`
+export const identityStatement = `${org.publicName} is the public name of ${org.legalName}, a registered nonprofit association (${registry}).`

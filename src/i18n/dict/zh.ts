@@ -401,7 +401,7 @@ const dict: PartialDict = {
     skip: '跳到正文',
     siteDescription: '{city}的一家非营利黑客空间。开源安全工具、活动、黑客松和工作坊，向所有想学习的人开放。',
     footer: {
-      identity: '{publicName} 是 {legalName} 的对外名称，这是一家在土耳其注册的非营利协会（{registry}）。',
+      identity: '{publicName} 是 {legalName} 的对外名称，这是一家依法注册的非营利协会（{registry}）。',
       sitemap: '网站地图',
       emblem: '黑客徽标',
       signoff: 'Happy hacking.'
@@ -725,7 +725,7 @@ const dict: PartialDict = {
   about: {
     meta: {
       title: '关于',
-      description: 'Happy Hacking Space 是土耳其{city}的一家非营利黑客空间，以及它的由来。'
+      description: 'Happy Hacking Space 是{city}的一家非营利黑客空间，以及它的由来。'
     },
     header: {
       title: '美索不达米亚黑客的家',
@@ -1260,20 +1260,20 @@ const dict: PartialDict = {
       contents: '本页内容',
       note: {
         title: '通俗说明',
-        body: '这是一份通俗易懂的版本。依据土耳其法律具有约束力的版本将随后发布。有疑问？请写信到 <mail>{email}</mail>。'
+        body: '这是一份通俗易懂的版本。具有法律约束力的版本将随后发布。有疑问？请写信到 <mail>{email}</mail>。'
       }
     },
     privacy: {
       meta: {
         title: '隐私',
-        description: 'Happy Hacking Space 网站如何处理你的数据，以及你依据土耳其数据保护法（KVKK）享有的权利。'
+        description: 'Happy Hacking Space 网站如何处理你的数据，以及你依据数据保护法（KVKK）享有的权利。'
       },
       title: '隐私',
       lead: '浏览整个网站都不需要账户，我们也不追踪任何人。下面准确列出网站确实会处理的内容。',
       sections: {
         controller: {
           title: '我们是谁',
-          p1: '{publicName} 是 {legalName} 的对外名称，这是一家在土耳其注册的非营利协会（{registry}）。依据土耳其《个人数据保护法》（KVKK，第 6698 号法律），该协会是本网站的数据控制者。',
+          p1: '{publicName} 是 {legalName} 的对外名称，这是一家依法注册的非营利协会（{registry}）。依据《个人数据保护法》（KVKK，第 6698 号法律），该协会是本网站的数据控制者。',
           p2: '地址：{address}。电子邮件：<mail>{email}</mail>。'
         },
         collect: {
@@ -1313,7 +1313,7 @@ const dict: PartialDict = {
           p1: '少数功能涉及其他服务。每当你的浏览器从其他服务加载内容时，该服务会看到你的 IP 地址和浏览器信息，并依据它自己的隐私政策处理。',
           list: {
             loops:
-              '<b>Loops</b> 存储通讯订阅者并发送通讯。它位于土耳其境外，因此订阅会把你的姓名和电子邮件地址传输到境外。',
+              '<b>Loops</b> 存储通讯订阅者并发送通讯。它位于境外，因此订阅会把你的姓名和电子邮件地址传输到境外。',
             hosting: '<b>我们的托管服务商</b>提供网站服务，并保存上文所述的请求日志。',
             youtube:
               '<b>YouTube。</b>直播页面和活动页面上的录像只有在你按下播放后，才会以 YouTube 的增强隐私模式（youtube-nocookie.com）加载播放器。在那之前，缩略图通过我们自己的服务器提供，你的浏览器不会联系 YouTube。',
@@ -1369,7 +1369,7 @@ const dict: PartialDict = {
       sections: {
         operator: {
           title: '谁在运营本网站',
-          p1: '本网站由 {legalName} 运营，这是一家在土耳其注册的非营利协会（{registry}），对外名称为 {publicName}。',
+          p1: '本网站由 {legalName} 运营，这是一家依法注册的非营利协会（{registry}），对外名称为 {publicName}。',
           p2: '地址：{address}。电子邮件：<mail>{email}</mail>。'
         },
         use: {
@@ -1507,7 +1507,7 @@ const dict: PartialDict = {
     legal: {
       label: '结账开放之前',
       title: '先把手续办好',
-      body: '在任何人付款之前，我们会在这里公布土耳其法律要求的远程销售合同、预先信息表和退货政策。在那之前不会收取任何费用。',
+      body: '在任何人付款之前，我们会在这里公布法律要求的远程销售合同、预先信息表和退货政策。在那之前不会收取任何费用。',
       seller: '卖方',
       registry: '注册信息',
       address: '地址',

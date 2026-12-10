@@ -2,7 +2,7 @@ export const common = {
   skip: 'Skip to content',
   siteDescription: 'A nonprofit hackerspace in {city}. Open-source security tools, events, hackathons and workshops, open to anyone who wants to learn.',
   footer: {
-    identity: '{publicName} is the public name of {legalName}, a nonprofit association registered in Türkiye ({registry}).',
+    identity: '{publicName} is the public name of {legalName}, a registered nonprofit association ({registry}).',
     sitemap: 'Site map',
     emblem: 'The hacker emblem',
     signoff: 'Happy hacking.'

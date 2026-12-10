@@ -400,7 +400,7 @@ const dict: PartialDict = {
     skip: 'Derbasî naverokê bibe',
     siteDescription: 'Hackerspaceke ne-qezencî li {city}. Amûrên ewlehiyê yên çavkaniya vekirî, çalakî, hackathon û kargeh, ji her kesê ku dixwaze hîn bibe re vekirî.',
     footer: {
-      identity: '{publicName} navê giştî yê {legalName} e, komeleyeke ne-qezencî ku li Tirkiyeyê qeydkirî ye ({registry}).',
+      identity: '{publicName} navê giştî yê {legalName} e, komeleyeke ne-qezencî ya qeydkirî ({registry}).',
       sitemap: 'Nexşeya malperê',
       emblem: 'Amblema hackeran',
       signoff: 'Hackkirina xweş.'
@@ -727,7 +727,7 @@ const dict: PartialDict = {
   about: {
     meta: {
       title: 'Derbarê me de',
-      description: 'Happy Hacking Space hackerspaceke ne-qezencî ye li {city}, Tirkiye, û ev e koka wê.'
+      description: 'Happy Hacking Space hackerspaceke ne-qezencî ye li {city}, û ev e koka wê.'
     },
     header: {
       title: 'Malek ji bo hackerên Mezopotamyayê',
@@ -1304,20 +1304,20 @@ const dict: PartialDict = {
       contents: 'li ser vê rûpelê',
       note: {
         title: 'zimanê sade',
-        body: 'Ev guhertoyeke bi zimanê sade ye. Guhertoyeke ku li gorî qanûnên Tirkiyeyê girêdayî be dê paşê bê. Pirs? Ji <mail>{email}</mail> re binivîse.'
+        body: 'Ev guhertoyeke bi zimanê sade ye. Guhertoyeke ku ji aliyê qanûnî ve girêdayî be dê paşê bê. Pirs? Ji <mail>{email}</mail> re binivîse.'
       }
     },
     privacy: {
       meta: {
         title: 'Nepenî',
-        description: 'Malpera Happy Hacking Space bi daneyên te çi dike, û mafên te li gorî qanûna parastina daneyan a Tirkiyeyê (KVKK).'
+        description: 'Malpera Happy Hacking Space bi daneyên te çi dike, û mafên te li gorî qanûna parastina daneyan (KVKK).'
       },
       title: 'Nepenî',
       lead: 'Tu dikarî hemû vê malperê bêyî hesabekê bixwînî, û em kesî naşopînin. Li vir bi rastî tê gotin ka ew çi bi kar tîne.',
       sections: {
         controller: {
           title: 'Em kî ne',
-          p1: '{publicName} navê giştî yê {legalName} e, komeleyeke ne-qezencî ku li Tirkiyeyê qeydkirî ye ({registry}). Li gorî Qanûna Parastina Daneyên Kesane ya Tirkiyeyê (KVKK, Qanûna Hejmar 6698), komele berpirsiyarê daneyan ê vê malperê ye.',
+          p1: '{publicName} navê giştî yê {legalName} e, komeleyeke ne-qezencî ya qeydkirî ({registry}). Li gorî Qanûna Parastina Daneyên Kesane (KVKK, Qanûna Hejmar 6698), komele berpirsiyarê daneyan ê vê malperê ye.',
           p2: 'Navnîşan: {address}. E-name: <mail>{email}</mail>.'
         },
         collect: {
@@ -1353,7 +1353,7 @@ const dict: PartialDict = {
           title: 'Aliyên sêyem',
           p1: 'Çend taybetmendî xizmetên din jî tev li xwe dikin. Her gava ku geroka te tiştekî ji xizmeteke din bar dike, ew xizmet navnîşana IPya te û hûrguliyên gerokê dibîne û li gorî polîtîkaya xwe ya nepeniyê bi kar tîne.',
           list: {
-            loops: '<b>Loops</b> aboneyên bultenê tomar dike û bultenê dişîne. Ew li derveyî Tirkiyeyê ye, loma tomarbûn nav û navnîşana e-nameyê ya te vediguhêze derveyî welêt.',
+            loops: '<b>Loops</b> aboneyên bultenê tomar dike û bultenê dişîne. Ew li derveyî welêt e, loma tomarbûn nav û navnîşana e-nameyê ya te vediguhêze derveyî welêt.',
             hosting: '<b>Pêşkêşkarê me yê hostingê</b> malperê pêşkêş dike û tomarên daxwazan ên li jor hatine ravekirin diparêze.',
             youtube: '<b>YouTube.</b> Tomarên li ser rûpela zindî û rûpelên çalakiyan lîstikvanê, di moda nepeniya pêşxistî ya YouTubeê de (youtube-nocookie.com), tenê piştî ku tu lê bixî bar dikin. Heta wê demê, wêneyên biçûk di ser servera me re tên û geroka te bi YouTubeê re têkilî danayne.',
             kick: '<b>Kick.</b> Lîstikvana weşana zindî tenê piştî ku tu lê bixî bar dibe.',
@@ -1377,7 +1377,7 @@ const dict: PartialDict = {
             learn: 'fêrbûn ka em daneyên kesane yên derbarê te de pêvajo dikin an na;',
             info: 'heke em dikin, xwestina agahiyan li ser wan;',
             purpose: 'fêrbûn ka em çima wan pêvajo dikin û ma ew li gorî wê armancê tên bikaranîn;',
-            recipients: 'zanîna aliyên sêyem, li Tirkiyeyê an li derveyî welêt, ku ew ji wan re tên veguhestin;',
+            recipients: 'zanîna aliyên sêyem, li hundirê welêt an li derveyî welêt, ku ew ji wan re tên veguhestin;',
             correct: 'heke kêm an xelet bin, rastkirina wan;',
             erase: 'li gorî şertên Xala 7an, jêbirin an tunekirina wan;',
             notify: 'gihandina van rastkirin û jêbirinan ji aliyên sêyem ên ku ew wergirtine re;',
@@ -1407,7 +1407,7 @@ const dict: PartialDict = {
       sections: {
         operator: {
           title: 'Kî malperê birêve dibe',
-          p1: 'Ev malper ji aliyê {legalName} ve tê birêvebirin, komeleyeke ne-qezencî ku li Tirkiyeyê qeydkirî ye ({registry}), ku bi navê {publicName} tê nasîn.',
+          p1: 'Ev malper ji aliyê {legalName} ve tê birêvebirin, komeleyeke ne-qezencî ya qeydkirî ({registry}), ku bi navê {publicName} tê nasîn.',
           p2: 'Navnîşan: {address}. E-name: <mail>{email}</mail>.'
         },
         use: {
@@ -1580,7 +1580,7 @@ const dict: PartialDict = {
     legal: {
       label: 'berî ku kirîn vebe',
       title: 'Pêşî kaxez',
-      body: 'Berî ku kes bikaribe pere bide, em ê li vir peymana firotina ji dûr ve, forma agahdariya pêşîn û polîtîkaya vegerandinê ya ku qanûna Tirkiyeyê dixwaze biweşînin. Heta wê demê ti pere nayê girtin.',
+      body: 'Berî ku kes bikaribe pere bide, em ê li vir peymana firotina ji dûr ve, forma agahdariya pêşîn û polîtîkaya vegerandinê ya ku qanûn dixwaze biweşînin. Heta wê demê ti pere nayê girtin.',
       seller: 'Firoşkar',
       registry: 'Qeyd',
       address: 'Navnîşan',

@@ -400,7 +400,7 @@ const dict: PartialDict = {
     skip: 'İçeriğe geç',
     siteDescription: '{city} şehrinde kâr amacı gütmeyen bir hackerspace. Açık kaynak güvenlik araçları, etkinlikler, hackathonlar ve atölyeler; öğrenmek isteyen herkese açık.',
     footer: {
-      identity: '{publicName}, {legalName} adlı derneğin kamuya açık adıdır. Kâr amacı gütmeyen bu dernek Türkiye’de kayıtlıdır ({registry}).',
+      identity: '{publicName}, {legalName} adlı derneğin kamuya açık adıdır. Kâr amacı gütmeyen bu dernek resmi olarak kayıtlıdır ({registry}).',
       sitemap: 'Site haritası',
       emblem: 'Hacker amblemi',
       signoff: 'Happy hacking.'
@@ -727,7 +727,7 @@ const dict: PartialDict = {
   about: {
     meta: {
       title: 'Hakkında',
-      description: 'Happy Hacking Space, Türkiye’de, {city} şehrinde kâr amacı gütmeyen bir hackerspace. Nereden geldiğimizi de burada anlatıyoruz.'
+      description: 'Happy Hacking Space, {city} şehrinde kâr amacı gütmeyen bir hackerspace. Nereden geldiğimizi de burada anlatıyoruz.'
     },
     header: {
       title: 'Mezopotamya’da hacker’lar için bir yuva',
@@ -1304,7 +1304,7 @@ const dict: PartialDict = {
       contents: 'bu sayfada',
       note: {
         title: 'sade dil',
-        body: 'Bu, sade dille yazılmış bir sürümdür. Türk hukuku açısından bağlayıcı bir sürüm daha sonra yayımlanacak. Soruların mı var? <mail>{email}</mail> adresine yaz.'
+        body: 'Bu, sade dille yazılmış bir sürümdür. Hukuken bağlayıcı bir sürüm daha sonra yayımlanacak. Soruların mı var? <mail>{email}</mail> adresine yaz.'
       }
     },
     privacy: {
@@ -1317,7 +1317,7 @@ const dict: PartialDict = {
       sections: {
         controller: {
           title: 'Biz kimiz',
-          p1: '{publicName}, Türkiye’de kayıtlı kâr amacı gütmeyen bir dernek olan {legalName} adlı derneğin kamuya açık adıdır ({registry}). 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında bu web sitesi için veri sorumlusu dernektir.',
+          p1: '{publicName}, kayıtlı, kâr amacı gütmeyen bir dernek olan {legalName} adlı derneğin kamuya açık adıdır ({registry}). 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında bu web sitesi için veri sorumlusu dernektir.',
           p2: 'Adres: {address}. E-posta: <mail>{email}</mail>.'
         },
         collect: {
@@ -1353,7 +1353,7 @@ const dict: PartialDict = {
           title: 'Üçüncü taraflar',
           p1: 'Birkaç özellik başka hizmetleri içerir. Tarayıcın başka bir hizmetten bir şey yüklediğinde, o hizmet IP adresini ve tarayıcı bilgilerini görür ve bunları kendi gizlilik politikasına göre işler.',
           list: {
-            loops: '<b>Loops</b> bülten abonelerini saklar ve bülteni gönderir. Türkiye dışında yerleşiktir; bu yüzden kaydolduğunda adın ve e-posta adresin yurt dışına aktarılır.',
+            loops: '<b>Loops</b> bülten abonelerini saklar ve bülteni gönderir. Yurt dışında yerleşiktir; bu yüzden kaydolduğunda adın ve e-posta adresin yurt dışına aktarılır.',
             hosting: '<b>Barındırma sağlayıcımız</b> siteyi sunar ve yukarıda anlatılan istek kayıtlarını tutar.',
             youtube: '<b>YouTube.</b> Canlı sayfadaki ve etkinlik sayfalarındaki kayıtlar, oynatıcıyı YouTube’un gelişmiş gizlilik modunda (youtube-nocookie.com) ve yalnızca oynata bastıktan sonra yükler. O zamana kadar küçük resimler kendi sunucumuz üzerinden gelir ve tarayıcın YouTube ile bağlantı kurmaz.',
             kick: '<b>Kick.</b> Canlı yayın oynatıcısı yalnızca oynata bastıktan sonra yüklenir.',
@@ -1407,7 +1407,7 @@ const dict: PartialDict = {
       sections: {
         operator: {
           title: 'Siteyi kim işletiyor',
-          p1: 'Bu web sitesi, Türkiye’de kayıtlı kâr amacı gütmeyen bir dernek olan {legalName} ({registry}) tarafından işletilir ve kamuoyunda {publicName} adıyla bilinir.',
+          p1: 'Bu web sitesi, kayıtlı, kâr amacı gütmeyen bir dernek olan {legalName} ({registry}) tarafından işletilir ve kamuoyunda {publicName} adıyla bilinir.',
           p2: 'Adres: {address}. E-posta: <mail>{email}</mail>.'
         },
         use: {
@@ -1580,7 +1580,7 @@ const dict: PartialDict = {
     legal: {
       label: 'ödeme açılmadan önce',
       title: 'Önce evraklar',
-      body: 'Kimse ödeme yapmadan önce, Türk hukukunun gerektirdiği mesafeli satış sözleşmesini, ön bilgilendirme formunu ve iade politikasını burada yayımlayacağız. O zamana kadar hiçbir ücret alınmaz.',
+      body: 'Kimse ödeme yapmadan önce, mevzuatın gerektirdiği mesafeli satış sözleşmesini, ön bilgilendirme formunu ve iade politikasını burada yayımlayacağız. O zamana kadar hiçbir ücret alınmaz.',
       seller: 'Satıcı',
       registry: 'Sicil',
       address: 'Adres',

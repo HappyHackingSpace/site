@@ -6,20 +6,20 @@ export const legal = {
     contents: 'on this page',
     note: {
       title: 'plain language',
-      body: 'This is a plain-language version. A version binding under Turkish law will follow. Questions? Write to <mail>{email}</mail>.'
+      body: 'This is a plain-language version. A legally binding version will follow. Questions? Write to <mail>{email}</mail>.'
     }
   },
   privacy: {
     meta: {
       title: 'Privacy',
-      description: 'What the Happy Hacking Space website does with your data, and your rights under Turkish data protection law (KVKK).'
+      description: 'What the Happy Hacking Space website does with your data, and your rights under data protection law (KVKK).'
     },
     title: 'Privacy',
     lead: 'You can read this whole site without an account, and we track no one. Here is exactly what it does handle.',
     sections: {
       controller: {
         title: 'Who we are',
-        p1: '{publicName} is the public name of {legalName}, a nonprofit association registered in Türkiye ({registry}). Under the Turkish Personal Data Protection Law (KVKK, Law No. 6698), the association is the data controller for this website.',
+        p1: '{publicName} is the public name of {legalName}, a registered nonprofit association ({registry}). Under the Personal Data Protection Law (KVKK, Law No. 6698), the association is the data controller for this website.',
         p2: 'Address: {address}. Email: <mail>{email}</mail>.'
       },
       collect: {
@@ -59,7 +59,7 @@ export const legal = {
         p1: 'A few features involve other services. Whenever your browser loads something from another service, that service sees your IP address and browser details and handles them under its own privacy policy.',
         list: {
           loops:
-            '<b>Loops</b> stores newsletter subscribers and sends the newsletter. It is based outside Türkiye, so signing up transfers your name and email address abroad.',
+            '<b>Loops</b> stores newsletter subscribers and sends the newsletter. It is based abroad, so signing up transfers your name and email address abroad.',
           hosting: '<b>Our hosting provider</b> serves the site and keeps the request logs described above.',
           youtube:
             '<b>YouTube.</b> Recordings on the live page and on event pages load the player, in YouTube’s privacy-enhanced mode (youtube-nocookie.com), only after you press play. Until then, thumbnails come through our own server and your browser does not contact YouTube.',
@@ -85,7 +85,7 @@ export const legal = {
           learn: 'learn whether we process personal data about you;',
           info: 'ask for information about it if we do;',
           purpose: 'learn why we process it and whether it is used for that purpose;',
-          recipients: 'know the third parties, in Türkiye or abroad, it is transferred to;',
+          recipients: 'know the third parties, at home or abroad, it is transferred to;',
           correct: 'have it corrected if it is incomplete or wrong;',
           erase: 'have it deleted or destroyed under the conditions of Article 7;',
           notify: 'have those corrections and deletions passed on to the third parties who received it;',
@@ -115,7 +115,7 @@ export const legal = {
     sections: {
       operator: {
         title: 'Who runs the site',
-        p1: 'This website is run by {legalName}, a nonprofit association registered in Türkiye ({registry}), known publicly as {publicName}.',
+        p1: 'This website is run by {legalName}, a registered nonprofit association ({registry}), known publicly as {publicName}.',
         p2: 'Address: {address}. Email: <mail>{email}</mail>.'
       },
       use: {

@@ -33,7 +33,7 @@ export const shop = {
   legal: {
     label: 'before checkout opens',
     title: 'The paperwork comes first',
-    body: 'Before anyone can pay, we will publish here the distance sales contract, the pre-information form and the return policy that Turkish law requires. Until then nothing is charged.',
+    body: 'Before anyone can pay, we will publish here the distance sales contract, the pre-information form and the return policy the law requires. Until then nothing is charged.',
     seller: 'Seller',
     registry: 'Registry',
     address: 'Address',

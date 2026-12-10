@@ -401,7 +401,7 @@ const dict: PartialDict = {
     skip: '本文へスキップ',
     siteDescription: '{city}の非営利ハッカースペース。オープンソースのセキュリティツール、イベント、ハッカソン、ワークショップ。学びたい人なら誰でも歓迎します。',
     footer: {
-      identity: '{publicName} は、トルコで登録された非営利団体 {legalName}（{registry}）の通称です。',
+      identity: '{publicName} は、登録された非営利団体 {legalName}（{registry}）の通称です。',
       sitemap: 'サイトマップ',
       emblem: 'ハッカーエンブレム',
       signoff: 'Happy hacking.'
@@ -725,7 +725,7 @@ const dict: PartialDict = {
   about: {
     meta: {
       title: '概要',
-      description: 'Happy Hacking Space はトルコ・{city}の非営利ハッカースペースです。その成り立ちについて。'
+      description: 'Happy Hacking Space は{city}の非営利ハッカースペースです。その成り立ちについて。'
     },
     header: {
       title: 'メソポタミアのハッカーの居場所',
@@ -1260,20 +1260,20 @@ const dict: PartialDict = {
       contents: 'このページの内容',
       note: {
         title: 'わかりやすい言葉で',
-        body: 'これはわかりやすい言葉で書いた版です。トルコ法上の拘束力をもつ版は追って公開します。ご質問は <mail>{email}</mail> までどうぞ。'
+        body: 'これはわかりやすい言葉で書いた版です。法的拘束力をもつ版は追って公開します。ご質問は <mail>{email}</mail> までどうぞ。'
       }
     },
     privacy: {
       meta: {
         title: 'プライバシー',
-        description: 'Happy Hacking Space のウェブサイトがあなたのデータをどう扱うか、そしてトルコの個人データ保護法（KVKK）に基づくあなたの権利。'
+        description: 'Happy Hacking Space のウェブサイトがあなたのデータをどう扱うか、そして個人データ保護法（KVKK）に基づくあなたの権利。'
       },
       title: 'プライバシー',
       lead: 'このサイトはアカウントなしですべて読むことができ、私たちは誰も追跡しません。サイトが実際に扱うものを正確に説明します。',
       sections: {
         controller: {
           title: '私たちについて',
-          p1: '{publicName} は、トルコで登録された非営利団体 {legalName}（{registry}）の通称です。トルコの個人データ保護法（KVKK、法律第 6698 号）のもとで、この団体が本ウェブサイトのデータ管理者です。',
+          p1: '{publicName} は、登録された非営利団体 {legalName}（{registry}）の通称です。個人データ保護法（KVKK、法律第 6698 号）のもとで、この団体が本ウェブサイトのデータ管理者です。',
           p2: '住所：{address}。メール：<mail>{email}</mail>。'
         },
         collect: {
@@ -1313,7 +1313,7 @@ const dict: PartialDict = {
           p1: 'いくつかの機能には、ほかのサービスが関わります。ブラウザがほかのサービスから何かを読み込むたびに、そのサービスはあなたの IP アドレスとブラウザの情報を受け取り、そのサービス自身のプライバシーポリシーに従って扱います。',
           list: {
             loops:
-              '<b>Loops</b> はニュースレターの購読者を保存し、ニュースレターを配信します。トルコ国外の事業者のため、登録するとあなたの名前とメールアドレスが国外に移転されます。',
+              '<b>Loops</b> はニュースレターの購読者を保存し、ニュースレターを配信します。国外の事業者のため、登録するとあなたの名前とメールアドレスが国外に移転されます。',
             hosting: '<b>ホスティング事業者</b>はサイトを配信し、上記のリクエストログを保持します。',
             youtube:
               '<b>YouTube。</b>ライブページとイベントページの録画は、再生ボタンを押したときにだけ、YouTube のプライバシー強化モード（youtube-nocookie.com）でプレイヤーを読み込みます。それまでは、サムネイルは私たち自身のサーバーを経由して届き、ブラウザが YouTube に接続することはありません。',
@@ -1369,7 +1369,7 @@ const dict: PartialDict = {
       sections: {
         operator: {
           title: 'サイトの運営者',
-          p1: 'このウェブサイトは、トルコで登録された非営利団体 {legalName}（{registry}）が運営しています。通称は {publicName} です。',
+          p1: 'このウェブサイトは、登録された非営利団体 {legalName}（{registry}）が運営しています。通称は {publicName} です。',
           p2: '住所：{address}。メール：<mail>{email}</mail>。'
         },
         use: {
@@ -1507,7 +1507,7 @@ const dict: PartialDict = {
     legal: {
       label: '購入手続きの開始前に',
       title: 'まずは書類から',
-      body: '誰かが支払いをする前に、トルコの法律が求める通信販売契約書、事前情報提供書、返品ポリシーをここで公開します。それまでは一切請求しません。',
+      body: '誰かが支払いをする前に、法律が求める通信販売契約書、事前情報提供書、返品ポリシーをここで公開します。それまでは一切請求しません。',
       seller: '販売者',
       registry: '登録情報',
       address: '住所',

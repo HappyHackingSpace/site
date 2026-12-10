@@ -401,7 +401,7 @@ const dict: PartialDict = {
     skip: 'Zum Inhalt springen',
     siteDescription: 'Ein gemeinnütziger Hackerspace in {city}. Open-Source-Sicherheitstools, Events, Hackathons und Workshops, offen für alle, die lernen wollen.',
     footer: {
-      identity: '{publicName} ist der öffentliche Name von {legalName}, einem gemeinnützigen Verein, eingetragen in der Türkei ({registry}).',
+      identity: '{publicName} ist der öffentliche Name von {legalName}, einem eingetragenen gemeinnützigen Verein ({registry}).',
       sitemap: 'Sitemap',
       emblem: 'Das Hacker-Emblem',
       signoff: 'Happy hacking.'
@@ -725,7 +725,7 @@ const dict: PartialDict = {
   about: {
     meta: {
       title: 'Über uns',
-      description: 'Happy Hacking Space ist ein gemeinnütziger Hackerspace in {city}, Türkei, und das ist seine Herkunft.'
+      description: 'Happy Hacking Space ist ein gemeinnütziger Hackerspace in {city}, und das ist seine Herkunft.'
     },
     header: {
       title: 'Ein Zuhause für Hacker in Mesopotamien',
@@ -1252,13 +1252,13 @@ const dict: PartialDict = {
       contents: 'auf dieser Seite',
       note: {
         title: 'in einfacher Sprache',
-        body: 'Dies ist eine Fassung in einfacher Sprache. Eine nach türkischem Recht verbindliche Fassung folgt. Fragen? Schreib an <mail>{email}</mail>.'
+        body: 'Dies ist eine Fassung in einfacher Sprache. Eine rechtsverbindliche Fassung folgt. Fragen? Schreib an <mail>{email}</mail>.'
       }
     },
     privacy: {
       meta: {
         title: 'Datenschutz',
-        description: 'Was die Website von Happy Hacking Space mit deinen Daten macht, und deine Rechte nach dem türkischen Datenschutzgesetz (KVKK).'
+        description: 'Was die Website von Happy Hacking Space mit deinen Daten macht, und deine Rechte nach dem Datenschutzgesetz (KVKK).'
       },
       title: 'Datenschutz',
       lead: 'Du kannst diese ganze Website ohne Konto lesen, und wir tracken niemanden. Hier steht genau, was sie verarbeitet.',
@@ -1266,7 +1266,7 @@ const dict: PartialDict = {
         controller: {
           title: 'Wer wir sind',
           p1:
-            '{publicName} ist der öffentliche Name von {legalName}, einem gemeinnützigen Verein, eingetragen in der Türkei ({registry}). Nach dem türkischen Gesetz zum Schutz personenbezogener Daten (KVKK, Gesetz Nr. 6698) ist der Verein der Verantwortliche für diese Website.',
+            '{publicName} ist der öffentliche Name von {legalName}, einem eingetragenen gemeinnützigen Verein ({registry}). Nach dem Gesetz zum Schutz personenbezogener Daten (KVKK, Gesetz Nr. 6698) ist der Verein der Verantwortliche für diese Website.',
           p2: 'Adresse: {address}. E-Mail: <mail>{email}</mail>.'
         },
         collect: {
@@ -1312,7 +1312,7 @@ const dict: PartialDict = {
             'Ein paar Funktionen binden andere Dienste ein. Immer wenn dein Browser etwas von einem anderen Dienst lädt, sieht dieser Dienst deine IP-Adresse und Browserangaben und verarbeitet sie nach seiner eigenen Datenschutzerklärung.',
           list: {
             loops:
-              '<b>Loops</b> speichert die Newsletter-Abonnenten und verschickt den Newsletter. Der Dienst sitzt außerhalb der Türkei, deshalb werden bei der Anmeldung dein Name und deine E-Mail-Adresse ins Ausland übermittelt.',
+              '<b>Loops</b> speichert die Newsletter-Abonnenten und verschickt den Newsletter. Der Dienst sitzt im Ausland, deshalb werden bei der Anmeldung dein Name und deine E-Mail-Adresse ins Ausland übermittelt.',
             hosting: '<b>Unser Hosting-Anbieter</b> liefert die Website aus und hält die oben beschriebenen Server-Logs vor.',
             youtube:
               '<b>YouTube.</b> Aufzeichnungen auf der Live-Seite und auf Eventseiten laden den Player im erweiterten Datenschutzmodus von YouTube (youtube-nocookie.com), und zwar erst, nachdem du auf Abspielen gedrückt hast. Bis dahin kommen die Vorschaubilder über unseren eigenen Server, und dein Browser kontaktiert YouTube nicht.',
@@ -1369,7 +1369,7 @@ const dict: PartialDict = {
         operator: {
           title: 'Wer die Website betreibt',
           p1:
-            'Diese Website wird von {legalName} betrieben, einem gemeinnützigen Verein, eingetragen in der Türkei ({registry}), öffentlich bekannt als {publicName}.',
+            'Diese Website wird von {legalName} betrieben, einem eingetragenen gemeinnützigen Verein ({registry}), öffentlich bekannt als {publicName}.',
           p2: 'Adresse: {address}. E-Mail: <mail>{email}</mail>.'
         },
         use: {
@@ -1511,7 +1511,7 @@ const dict: PartialDict = {
       label: 'bevor die Kasse öffnet',
       title: 'Erst der Papierkram',
       body:
-        'Bevor irgendwer bezahlen kann, veröffentlichen wir hier den Fernabsatzvertrag, das Formular zur Vorabinformation und die Rückgaberichtlinie, die das türkische Recht verlangt. Bis dahin wird nichts berechnet.',
+        'Bevor irgendwer bezahlen kann, veröffentlichen wir hier den Fernabsatzvertrag, das Formular zur Vorabinformation und die Rückgaberichtlinie, die das Gesetz verlangt. Bis dahin wird nichts berechnet.',
       seller: 'Verkäufer',
       registry: 'Register',
       address: 'Adresse',

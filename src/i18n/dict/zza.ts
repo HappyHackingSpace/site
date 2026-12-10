@@ -400,7 +400,7 @@ const dict: PartialDict = {
     skip: 'Şo naverokî',
     siteDescription: '{city} de yew hackerspace yo ke qazanc nêwazeno. Hacetê ewlehîye yê çimeyê akerdeyî, aktîvîteyî, hackathonî û atolyeyî; her kesê ke wazeno bimuso rê akerde yo.',
     footer: {
-      identity: '{publicName} nameyo umûmî yê {legalName} o, yew komeleyo ke qazanc nêwazeno û Tirkîya de qeyd bîyo ({registry}).',
+      identity: '{publicName} nameyo umûmî yê {legalName} o, yew komeleyo ke qazanc nêwazeno û qeyd bîyo ({registry}).',
       sitemap: 'Xerîtaya keyepelî',
       emblem: 'Nîşanê hackeran',
       signoff: 'Happy hacking.'
@@ -727,7 +727,7 @@ const dict: PartialDict = {
   about: {
     meta: {
       title: 'Heqê ma de',
-      description: 'Happy Hacking Space, {city} de, Tirkîya de yew hackerspace yo ke qazanc nêwazeno, û koti ra yeno.'
+      description: 'Happy Hacking Space, {city} de yew hackerspace yo ke qazanc nêwazeno, û koti ra yeno.'
     },
     header: {
       title: 'Mezopotamya de keyeyêk seba hackeran',
@@ -1304,20 +1304,20 @@ const dict: PartialDict = {
       contents: 'na pele de',
       note: {
         title: 'ziwano sade',
-        body: 'No versiyonêko bi ziwano sade yo. Versiyonêko ke goreyê qanûnê Tirkîya girêdaye yo, do dima bêro. Persî? <mail>{email}</mail> rê binuse.'
+        body: 'No versiyonêko bi ziwano sade yo. Versiyonêko ke hetê qanûnî ra girêdaye yo, do dima bêro. Persî? <mail>{email}</mail> rê binuse.'
       }
     },
     privacy: {
       meta: {
         title: 'Nimitîye',
-        description: 'Keyepelê Happy Hacking Space daneyanê to reyde çi keno, û goreyê qanûnê pawitişê daneyan ê Tirkîya (KVKK) heqê to.'
+        description: 'Keyepelê Happy Hacking Space daneyanê to reyde çi keno, û goreyê qanûnê pawitişê daneyan (KVKK) heqê to.'
       },
       title: 'Nimitîye',
       lead: 'Ti eşkena na keyepel pêrine bê hesab biwanê, û ma kesî taqîb nêkenê. Tîya de raşt vajîyeno ke a çi xebitnena.',
       sections: {
         controller: {
           title: 'Ma kam ê',
-          p1: '{publicName} nameyo umûmî yê {legalName} o, yew komeleyo ke qazanc nêwazeno û Tirkîya de qeyd bîyo ({registry}). Goreyê Qanûnê Pawitişê Daneyanê Şexsîyan yê Tirkîya (KVKK, Qanûna Hûmara 6698), komele seba na keyepel berpirsîyarê daneyan o.',
+          p1: '{publicName} nameyo umûmî yê {legalName} o, yew komeleyo ke qazanc nêwazeno û qeyd bîyo ({registry}). Goreyê Qanûnê Pawitişê Daneyanê Şexsîyan (KVKK, Qanûna Hûmara 6698), komele seba na keyepel berpirsîyarê daneyan o.',
           p2: 'Adres: {address}. E-poste: <mail>{email}</mail>.'
         },
         collect: {
@@ -1353,7 +1353,7 @@ const dict: PartialDict = {
           title: 'Hetê hîreyinî',
           p1: 'Tayê xisusîyetî servîsanê bînan zî kenê mîyanê xo. Her wext ke browserê to yewna servîs ra çîyêk bar keno, o servîs adresa IPya to û detayanê browserî vîneno û goreyê polîtîkaya xo ya nimitîye xebitneno.',
           list: {
-            loops: '<b>Loops</b> aboneyanê bultenî qeyd keno û bultenî şiraweno. O Tirkîya ra teber de yo, coka qeydbîyayîş name û adresa e-posteyî ya to beno teber.',
+            loops: '<b>Loops</b> aboneyanê bultenî qeyd keno û bultenî şiraweno. O welat ra teber de yo, coka qeydbîyayîş name û adresa e-posteyî ya to beno teber.',
             hosting: '<b>Hostingdarê ma</b> keyepelî pêşkêş keno û qeydanê waştişan ê ke cor de vajîyayê weno.',
             youtube: '<b>YouTube.</b> Qeydê ke pela zindî û pelanê aktîvîteyan de yê playerî, modê nimitîye yo raverberdeyî yê YouTubeyî de (youtube-nocookie.com), tena dima ke ti play bitepişnê bar kenê. Heta ê wextî, resmê qijkekî serverê ma ser ra yenê û browserê to YouTube rê têkilî nêronano.',
             kick: '<b>Kick.</b> Playerê weşana zindî tena dima ke ti play bitepişnê bar beno.',
@@ -1377,7 +1377,7 @@ const dict: PartialDict = {
             learn: 'musayîşo ke ma daneyê şexsîyê to proses kenê yan nê;',
             info: 'eke ma kenê, waştişê malumatî heqê înan de;',
             purpose: 'musayîşo ke ma çira înan proses kenê û ê goreyê ê armancî xebitîyenê yan nê;',
-            recipients: 'zanayîşê hetanê hîreyinan, Tirkîya de yan teber de, ke ê înan rê şirawîyenê;',
+            recipients: 'zanayîşê hetanê hîreyinan, welat de yan teber de, ke ê înan rê şirawîyenê;',
             correct: 'eke kêm yan xelet bê, raştkerdişê înan;',
             erase: 'goreyê şertanê Maddeya 7., esternayîş yan wedarîyayîşê înan;',
             notify: 'nê raştkerdiş û esternayîşan hetanê hîreyinan ê ke înan girewtî rê resnayîş;',
@@ -1407,7 +1407,7 @@ const dict: PartialDict = {
       sections: {
         operator: {
           title: 'Keyepelî kam îdare keno',
-          p1: 'Na keyepel {legalName} ra îdare bena, yew komeleyo ke qazanc nêwazeno û Tirkîya de qeyd bîyo ({registry}), ke bi nameyê {publicName} nas beno.',
+          p1: 'Na keyepel {legalName} ra îdare bena, yew komeleyo ke qazanc nêwazeno û qeyd bîyo ({registry}), ke bi nameyê {publicName} nas beno.',
           p2: 'Adres: {address}. E-poste: <mail>{email}</mail>.'
         },
         use: {
@@ -1580,7 +1580,7 @@ const dict: PartialDict = {
     legal: {
       label: 'verê ke herînayîş abo',
       title: 'Verê cû kaxidî',
-      body: 'Verê ke kes bieşko pere bido, ma do tîya peymanê rotişê dûrî, formê malumatdayîşê verênî û polîtîkaya peyserdayîşî ke qanûnê Tirkîya wazeno vila bikerê. Heta ê wextî qet pere nêgêrîyeno.',
+      body: 'Verê ke kes bieşko pere bido, ma do tîya peymanê rotişê dûrî, formê malumatdayîşê verênî û polîtîkaya peyserdayîşî ke qanûn wazeno vila bikerê. Heta ê wextî qet pere nêgêrîyeno.',
       seller: 'Rotox',
       registry: 'Qeyd',
       address: 'Adres',

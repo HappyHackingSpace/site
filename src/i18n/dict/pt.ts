@@ -401,7 +401,7 @@ const dict: PartialDict = {
     skip: 'Pular para o conteúdo',
     siteDescription: 'Um hackerspace sem fins lucrativos em {city}. Ferramentas de segurança open source, eventos, hackathons e oficinas, abertos a qualquer pessoa que queira aprender.',
     footer: {
-      identity: '{publicName} é o nome público de {legalName}, uma associação sem fins lucrativos registrada na Türkiye ({registry}).',
+      identity: '{publicName} é o nome público de {legalName}, uma associação sem fins lucrativos registrada ({registry}).',
       sitemap: 'Mapa do site',
       emblem: 'O emblema hacker',
       signoff: 'Happy hacking.'
@@ -725,7 +725,7 @@ const dict: PartialDict = {
   about: {
     meta: {
       title: 'Sobre',
-      description: 'O Happy Hacking Space é um hackerspace sem fins lucrativos em {city}, na Türkiye, e de onde ele vem.'
+      description: 'O Happy Hacking Space é um hackerspace sem fins lucrativos em {city}, e de onde ele vem.'
     },
     header: {
       title: 'Uma casa para hackers na Mesopotâmia',
@@ -1241,13 +1241,13 @@ const dict: PartialDict = {
       contents: 'nesta página',
       note: {
         title: 'linguagem simples',
-        body: 'Esta é uma versão em linguagem simples. Uma versão vinculante segundo a lei turca virá em seguida. Dúvidas? Escreva para <mail>{email}</mail>.'
+        body: 'Esta é uma versão em linguagem simples. Uma versão juridicamente vinculante virá em seguida. Dúvidas? Escreva para <mail>{email}</mail>.'
       }
     },
     privacy: {
       meta: {
         title: 'Privacidade',
-        description: 'O que o site do Happy Hacking Space faz com seus dados, e seus direitos segundo a lei turca de proteção de dados (KVKK).'
+        description: 'O que o site do Happy Hacking Space faz com seus dados, e seus direitos segundo a lei de proteção de dados (KVKK).'
       },
       title: 'Privacidade',
       lead: 'Você pode ler este site inteiro sem conta, e não rastreamos ninguém. Aqui está exatamente o que ele trata.',
@@ -1255,7 +1255,7 @@ const dict: PartialDict = {
         controller: {
           title: 'Quem somos',
           p1:
-            '{publicName} é o nome público de {legalName}, uma associação sem fins lucrativos registrada na Türkiye ({registry}). Nos termos da Lei turca de Proteção de Dados Pessoais (KVKK, Lei nº 6698), a associação é a controladora dos dados deste site.',
+            '{publicName} é o nome público de {legalName}, uma associação sem fins lucrativos registrada ({registry}). Nos termos da Lei de Proteção de Dados Pessoais (KVKK, Lei nº 6698), a associação é a controladora dos dados deste site.',
           p2: 'Endereço: {address}. E-mail: <mail>{email}</mail>.'
         },
         collect: {
@@ -1300,7 +1300,7 @@ const dict: PartialDict = {
             'Alguns recursos envolvem outros serviços. Sempre que o seu navegador carrega algo de outro serviço, esse serviço vê o seu endereço IP e os detalhes do seu navegador, e os trata segundo a sua própria política de privacidade.',
           list: {
             loops:
-              '<b>A Loops</b> armazena os inscritos na newsletter e envia a newsletter. Ela fica fora da Türkiye, então ao se inscrever o seu nome e o seu e-mail são transferidos para o exterior.',
+              '<b>A Loops</b> armazena os inscritos na newsletter e envia a newsletter. Ela fica no exterior, então ao se inscrever o seu nome e o seu e-mail são transferidos para o exterior.',
             hosting: '<b>Nosso provedor de hospedagem</b> serve o site e mantém os logs de requisições descritos acima.',
             youtube:
               '<b>YouTube.</b> As gravações na página ao vivo e nas páginas de eventos carregam o player, no modo de privacidade aprimorada do YouTube (youtube-nocookie.com), só depois que você aperta o play. Até lá, as miniaturas passam pelo nosso próprio servidor e o seu navegador não contata o YouTube.',
@@ -1327,7 +1327,7 @@ const dict: PartialDict = {
             learn: 'saber se tratamos dados pessoais sobre você;',
             info: 'pedir informações sobre eles, se tratarmos;',
             purpose: 'saber por que os tratamos e se são usados para essa finalidade;',
-            recipients: 'conhecer os terceiros, na Türkiye ou no exterior, para quem eles são transferidos;',
+            recipients: 'conhecer os terceiros, no país ou no exterior, para quem eles são transferidos;',
             correct: 'tê-los corrigidos se estiverem incompletos ou errados;',
             erase: 'tê-los apagados ou destruídos nas condições do artigo 7;',
             notify: 'ter essas correções e exclusões comunicadas aos terceiros que os receberam;',
@@ -1354,7 +1354,7 @@ const dict: PartialDict = {
         operator: {
           title: 'Quem mantém o site',
           p1:
-            'Este site é mantido por {legalName}, uma associação sem fins lucrativos registrada na Türkiye ({registry}), conhecida publicamente como {publicName}.',
+            'Este site é mantido por {legalName}, uma associação sem fins lucrativos registrada ({registry}), conhecida publicamente como {publicName}.',
           p2: 'Endereço: {address}. E-mail: <mail>{email}</mail>.'
         },
         use: {
@@ -1496,7 +1496,7 @@ const dict: PartialDict = {
       label: 'antes de abrir o pagamento',
       title: 'Primeiro, a papelada',
       body:
-        'Antes que alguém possa pagar, vamos publicar aqui o contrato de venda a distância, o formulário de informações prévias e a política de devolução que a lei turca exige. Até lá, nada é cobrado.',
+        'Antes que alguém possa pagar, vamos publicar aqui o contrato de venda a distância, o formulário de informações prévias e a política de devolução que a lei exige. Até lá, nada é cobrado.',
       seller: 'Vendedor',
       registry: 'Registro',
       address: 'Endereço',

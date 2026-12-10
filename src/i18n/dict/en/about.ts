@@ -1,7 +1,7 @@
 export const about = {
   meta: {
     title: 'About',
-    description: 'Happy Hacking Space is a nonprofit hackerspace in {city}, Türkiye, and where it comes from.'
+    description: 'Happy Hacking Space is a nonprofit hackerspace in {city}, and where it comes from.'
   },
   header: {
     title: 'A home for hackers in Mesopotamia',
