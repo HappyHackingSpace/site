@@ -190,5 +190,5 @@ body {
 .fox-say { animation: fox-say 0.18s ease-out; }
 @media (prefers-reduced-motion: reduce) {
   .fox-hop, .fox-breathe, .fox-say { animation: none; }
-  .space-spark, .space-fox-flip,         .fox-z { animation: none; opacity: 0.8; }
+  .fox-z { animation: none; opacity: 0.8; }
 }
