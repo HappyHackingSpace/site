@@ -153,3 +153,45 @@ export function Countdown({ start, end }: { start: number; end: number }) {
     </p>
   )
 }
+
+/** The space at a glance: big readouts that all change on their own. */
+export function NowBoard() {
+  const { data, now } = useLive()
+  const current = data && now ? data.events.find(e => e.start <= now && e.end > now) : undefined
+  const next = data && now ? data.events.find(e => e.start > now) : undefined
+  const door = data?.door
+  const doorText = !door || door.state === 'unknown' ? 'no signal' : door.stale ? `last ${door.state}` : door.state
+  const cells: { label: string; value: string; href?: string; hot?: boolean }[] = [
+    { label: 'diyarbakır time', value: now ? clock(now) : '--:--:--' },
+    { label: 'door', value: doorText, hot: door?.state === 'open' && !door.stale },
+    current
+      ? { label: 'happening now', value: current.title, href: `/events/${current.slug}`, hot: true }
+      : { label: next ? next.title : 'next event', value: next && now ? countdown(next.start - now) : '...', href: next && `/events/${next.slug}` },
+    { label: 'stars, all repos', value: data ? String(data.stars) : '...', href: '/projects' }
+  ]
+  return (
+    <ul className="grid gap-px overflow-hidden rounded-xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
+      {cells.map(c => {
+        const body = (
+          <>
+            <span className="block truncate font-pixel text-[11px] text-ash">{c.label}</span>
+            <span className={`mt-3 block truncate font-dot text-[clamp(1.6rem,2.6vw,2.4rem)] font-black leading-none tabular-nums ${c.hot ? 'text-flag' : 'text-mortar'}`}>
+              {c.value}
+            </span>
+          </>
+        )
+        return (
+          <li key={c.label} className="bg-basalt">
+            {c.href ? (
+              <Link href={c.href} className="block p-6 hover:bg-white/[0.03]">
+                {body}
+              </Link>
+            ) : (
+              <div className="p-6">{body}</div>
+            )}
+          </li>
+        )
+      })}
+    </ul>
+  )
+}
