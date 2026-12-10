@@ -11,7 +11,7 @@ const SIGNATURE = String.raw`
    ooo      You opened the console. Good instinct.
 
    Flag 1 of 3: HHS{kn0w1ng_1s_0w1ng}
-   Press / and type \`ctf\` for the other two. Or try the Konami code.
+   Press / and type "ctf" for the other two. Or try the Konami code.
 `
 
 export function EasterEggs() {
