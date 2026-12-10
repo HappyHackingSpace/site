@@ -7,6 +7,7 @@ import { getOpenIssues, getOwnRepos } from '@/lib/github'
 import { links } from '@/lib/links'
 import { org } from '@/lib/organization'
 import { rules } from '@/lib/rules'
+import { fold } from '@/lib/text'
 import { getStream } from '@/lib/stream'
 
 const site = 'https://happyhacking.space'
@@ -29,9 +30,9 @@ function server() {
     'search_events',
     { description: 'Search every past and upcoming event by words in its title or description.', inputSchema: { query: z.string().min(2) } },
     async ({ query }) => {
-      const q = query.toLowerCase()
+      const q = fold(query)
       const all = [...(await getUpcoming()), ...(await getPast())]
-      return text(all.filter(e => `${e.title} ${plainText(e.body)}`.toLowerCase().includes(q)).slice(0, 15).map(event))
+      return text(all.filter(e => fold(`${e.title} ${plainText(e.body)}`).includes(q)).slice(0, 15).map(event))
     }
   )
   s.registerTool('list_projects', { description: 'Open-source repositories the community builds, with stars and descriptions.' }, async () =>

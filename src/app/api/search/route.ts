@@ -1,10 +1,8 @@
+import { fold } from '@/lib/text'
 import { getPosts } from '@/lib/content'
 import { formatDate, getEvents, plainText } from '@/lib/events'
 import { getOwnRepos } from '@/lib/github'
 import { members } from '@/lib/team'
-
-// Folds case and diacritics so "ingilizce" finds "İngilizce" and "sohbet" finds "SOHBET".
-const fold = (s: string) => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/ı/g, 'i')
 
 type Hit = { kind: string; title: string; detail: string; href: string; score: number }
 
