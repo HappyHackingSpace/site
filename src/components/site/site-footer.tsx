@@ -8,6 +8,7 @@ import { sitemap } from '@/lib/sitemap'
 const machines = [
   ['llms.txt', '/llms.txt'],
   ['events.ics', '/events.ics'],
+  ['feed.xml', '/feed.xml'],
   ['spaceapi.json', '/spaceapi.json']
 ]
 

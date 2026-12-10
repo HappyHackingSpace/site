@@ -39,6 +39,7 @@ Agent skills for these tools: \`${skillsInstall}\`
 - [People](${site}/team), [Support](${site}/support), [Contact](${site}/contact)
 - [About and legal](${site}/about), [Brand](${site}/brand)
 - Live state of the space (door, activity): ${site}/spaceapi.json
+- Blog feed: ${site}/feed.xml
 - [Join the community](${links.join})
 `
   return new Response(body, { headers: { 'content-type': 'text/plain; charset=utf-8' } })

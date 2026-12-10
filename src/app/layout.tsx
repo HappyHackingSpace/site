@@ -19,7 +19,10 @@ export const metadata: Metadata = {
     template: '%s | Happy Hacking Space'
   },
   description:
-    'A nonprofit hackerspace in Diyarbakır. Open-source security tools, events, hackathons and workshops, open to anyone who wants to learn.'
+    'A nonprofit hackerspace in Diyarbakır. Open-source security tools, events, hackathons and workshops, open to anyone who wants to learn.',
+  alternates: {
+    types: { 'application/rss+xml': '/feed.xml', 'text/calendar': '/events.ics' }
+  }
 }
 
 export default function RootLayout({
