@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { GeistSans } from 'geist/font/sans'
-import { GeistMono } from 'geist/font/mono'
 import { Doto } from 'next/font/google'
+import localFont from 'next/font/local'
 import { Suspense } from 'react'
 import { EasterEggs } from '@/components/easter-eggs'
 import { LiveProvider } from '@/components/live/live'
@@ -10,7 +10,15 @@ import './globals.css'
 
 
 // A dot-matrix face: display type made of the same cells as the Life grid.
-const doto = Doto({ subsets: ['latin', 'latin-ext'], weight: ['700', '900'], variable: '--font-doto' })
+const doto = Doto({ subsets: ['latin', 'latin-ext'], weight: '900', variable: '--font-doto' })
+// Only code blocks and key hints use the mono face, so it must not compete with the hero for bandwidth.
+const geistMono = localFont({
+  src: '../../node_modules/geist/dist/fonts/geist-mono/GeistMono-Variable.woff2',
+  variable: '--font-geist-mono',
+  weight: '100 900',
+  preload: false,
+  fallback: ['ui-monospace', 'monospace']
+})
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://happyhacking.space'),
@@ -29,7 +37,7 @@ export default function RootLayout({
   children
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable} ${doto.variable}`}>
+    <html lang="en" className={`${GeistSans.variable} ${geistMono.variable} ${doto.variable}`}>
       <body className="min-h-dvh">
         <LiveProvider>
           {children}
