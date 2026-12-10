@@ -20,6 +20,9 @@ const rand = (a: number, b: number) => a + Math.random() * (b - a)
 const clip = (s: string, n = 96) => (s.length > n ? `${s.slice(0, n - 1)}…` : s)
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
+/** Anything on the page can call the fox: the terminal's `fox` command does. */
+export const FOX_EVENT = 'hhs:fox'
+
 type Walk = { from: number; to: number; start: number }
 
 /**
@@ -222,6 +225,19 @@ export function NightScene() {
     speak(lines[line % lines.length])
     setLine(i => i + 1)
   }
+
+  const pokeRef = useRef(poke)
+  useEffect(() => {
+    pokeRef.current = poke
+  })
+  useEffect(() => {
+    const call = () => {
+      wrap.current?.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'end' })
+      setTimeout(() => pokeRef.current(), 600)
+    }
+    window.addEventListener(FOX_EVENT, call)
+    return () => window.removeEventListener(FOX_EVENT, call)
+  }, [])
 
   const pose = walk ? (stride ? 'walkB' : 'walkA') : asleep ? 'sleep' : 'sit'
   const flip = !!walk && walk.to < walk.from

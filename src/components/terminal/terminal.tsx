@@ -1,5 +1,6 @@
 'use client'
 
+import { FOX_EVENT } from '@/components/fox/night-scene'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { useLive } from '@/components/live/live'
@@ -54,7 +55,7 @@ const PAGES: Record<string, string> = {
   home: '/'
 }
 
-const COMMANDS = ['help', 'next', 'tools', 'man', 'rules', 'log', 'ls', 'join', 'open', 'whoami', 'finger', 'date', 'ctf', 'submit', 'mcp', 'grep', 'issues', 'fortune', 'glider', 'jazari', 'door', 'stats', 'clear', 'exit']
+const COMMANDS = ['help', 'next', 'tools', 'man', 'rules', 'log', 'ls', 'join', 'open', 'whoami', 'finger', 'date', 'ctf', 'submit', 'mcp', 'grep', 'issues', 'fortune', 'glider', 'jazari', 'door', 'fox', 'stats', 'clear', 'exit']
 
 export function Terminal({ data }: { data: TerminalData }) {
   const [open, setOpen] = useState(false)
@@ -96,6 +97,7 @@ export function Terminal({ data }: { data: TerminalData }) {
             out('ctf               three flags are hidden in this site'),
             out('mcp               connect your AI agent to this site'),
             out('finger <login>    light up one person\'s gliders in the tower'),
+            out('fox               find the fox at the gate'),
             out('date, door, whoami, clear, exit')
           )
         case 'next':
@@ -254,6 +256,11 @@ export function Terminal({ data }: { data: TerminalData }) {
               '/spaceapi.json'
             )
           )
+        case 'fox':
+          print(out('The fox lives at the gate of the old city, at the bottom of every page.'))
+          setOpen(false)
+          window.dispatchEvent(new Event(FOX_EVENT))
+          return
         case 'sudo':
           return print({ kind: 'err', text: 'Rule #2 says just do it. Not like that, though.' })
         case 'clear':
