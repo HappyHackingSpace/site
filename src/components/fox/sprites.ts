@@ -50,13 +50,15 @@ export const PALETTE: Record<string, string> = {
 
 export type Face = { look?: -1 | 0 | 1; blink?: boolean; ear?: boolean; swish?: boolean }
 
-/** One path per colour: the whole fox is four SVG elements. */
-export function paths(pose: Pose, face: Face = {}) {
+export type Cell = [x: number, y: number, colour: string]
+
+/** Every filled cell of the fox in a pose, with the face applied. */
+export function cells(pose: Pose, face: Face = {}): Cell[] {
   const look = face.look ?? 0
-  const d: Record<string, string> = {}
+  const out: Cell[] = []
   const put = (x: number, y: number, c: string) => {
     if (x < 0 || x >= COLS || y < 0 || y >= ROWS) return
-    d[c] = (d[c] ?? '') + `M${x} ${y}h1v1h-1z`
+    out.push([x, y, c])
   }
   POSES[pose].forEach((row, y) => {
     ;[...row].forEach((c, x) => {
@@ -76,7 +78,37 @@ export function paths(pose: Pose, face: Face = {}) {
       put(x, y, c)
     })
   })
+  return out
+}
+
+/** One path per colour: the whole fox is four SVG elements. */
+export function paths(pose: Pose, face: Face = {}) {
+  const d: Record<string, string> = {}
+  for (const [x, y, c] of cells(pose, face)) d[c] = (d[c] ?? '') + `M${x} ${y}h1v1h-1z`
   return d
+}
+
+const tick = (n: number) => {
+  const s = Math.sin(n * 12.9898) * 43758.5453
+  return s - Math.floor(s)
+}
+
+/**
+ * What a sitting fox does with itself, as a function of the clock: it breathes,
+ * blinks, glances about, twitches an ear and swishes its tail. Every fox on the
+ * site uses it, so they all feel like the same animal. `seed` keeps two foxes
+ * on one page from moving in step.
+ */
+export function idleFace(ms: number, seed = 0): Face & { bob: boolean } {
+  const t = ms + seed * 1777
+  const glance = tick(Math.floor(t / 2600) + seed)
+  return {
+    blink: t % 4300 < 130 || (t % 4300 > 300 && t % 4300 < 400 && glance > 0.8),
+    look: glance < 0.22 ? -1 : glance < 0.44 ? 1 : 0,
+    ear: t % 9100 < 220,
+    swish: Math.floor(t / 1100) % 2 === 0,
+    bob: Math.floor(t / 700) % 2 === 0
+  }
 }
 
 // The fox in a round helmet, for the sky over the walls. H is the helmet ring.

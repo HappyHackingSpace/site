@@ -1,12 +1,24 @@
 'use client'
 
-import { useMemo } from 'react'
-import { COLS, paths, PALETTE, ROWS, type Face, type Pose } from './sprites'
+import { useEffect, useMemo, useState } from 'react'
+import { COLS, idleFace, paths, PALETTE, ROWS, type Face, type Pose } from './sprites'
 
-type Props = Face & { pose: Pose; size?: number; flip?: boolean; className?: string; label?: string }
+type Props = Face & { pose: Pose; size?: number; flip?: boolean; className?: string; label?: string; alive?: boolean; seed?: number }
 
-export function Fox({ pose, size = 72, flip, className, label, ...face }: Props) {
-  const { look, blink, ear, swish } = face
+/** The fox. `alive` gives a sitting fox its idle life; face props passed in still win. */
+export function Fox({ pose, size = 72, flip, className, label, alive = false, seed = 0, ...face }: Props) {
+  const [now, setNow] = useState(0)
+  const idle = alive && pose === 'sit'
+  useEffect(() => {
+    if (!idle || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const id = setInterval(() => setNow(performance.now()), 100)
+    return () => clearInterval(id)
+  }, [idle])
+  const life = idle && now ? idleFace(now, seed) : null
+  const look = face.look ?? life?.look
+  const blink = face.blink || life?.blink
+  const ear = face.ear || life?.ear
+  const swish = face.swish ?? life?.swish
   const d = useMemo(() => paths(pose, { look, blink, ear, swish }), [pose, look, blink, ear, swish])
   return (
     <svg
@@ -15,7 +27,7 @@ export function Fox({ pose, size = 72, flip, className, label, ...face }: Props)
       height={(size * ROWS) / COLS}
       shapeRendering="crispEdges"
       className={className}
-      style={flip ? { transform: 'scaleX(-1)' } : undefined}
+      style={{ transform: `${flip ? 'scaleX(-1) ' : ''}translateY(${life?.bob ? -size / COLS / 2 : 0}px)` }}
       role={label ? 'img' : undefined}
       aria-label={label}
       aria-hidden={label ? undefined : true}

@@ -9,7 +9,7 @@ import { fmt, rich } from '@/i18n/rich'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
-import { COLS, PALETTE, POSES, ROWS, type Pose } from '@/components/fox/sprites'
+import { cells, COLS, idleFace, PALETTE, ROWS, type Face, type Pose } from '@/components/fox/sprites'
 import { useLive } from '@/components/live/live'
 import { growOak, type Part, type Ref } from '@/lib/oak'
 import { hash, isHappening, isMerge, type Week } from '@/lib/spacetime-sim'
@@ -54,15 +54,12 @@ type Api = { find: (key: string | null) => void; select: (week: number) => void;
 const FOX_PX = 0.4
 const FOX_R = 8
 
-function drawFox(ctx: CanvasRenderingContext2D, pose: Pose, blink: boolean, flip: boolean) {
+function drawFox(ctx: CanvasRenderingContext2D, pose: Pose, face: Face, flip: boolean) {
   ctx.clearRect(0, 0, COLS, ROWS)
-  POSES[pose].forEach((row, y) =>
-    [...row].forEach((ch, x) => {
-      if (ch === '.') return
-      ctx.fillStyle = ch === 'E' && blink ? PALETTE.Y : PALETTE[ch]
-      ctx.fillRect(flip ? COLS - 1 - x : x, y, 1, 1)
-    })
-  )
+  for (const [x, y, c] of cells(pose, face)) {
+    ctx.fillStyle = PALETTE[c]
+    ctx.fillRect(flip ? COLS - 1 - x : x, y, 1, 1)
+  }
 }
 
 const weekLabel = (at: number, lang: string) =>
@@ -383,11 +380,12 @@ export function Oak({ weeks }: { weeks: Week[] }) {
       ahead.set(Math.sin(walk.angle + walk.dir * 0.05) * FOX_R, -0.5, Math.cos(walk.angle + walk.dir * 0.05) * FOX_R).project(camera)
       const flip = ahead.x > here.clone().project(camera).x
       const pose: Pose = sleeping.current ? 'sleep' : hop > 0 ? 'jump' : walking ? (Math.floor(t / 160) % 2 ? 'walkA' : 'walkB') : 'sit'
-      const blink = pose === 'sit' && t % 4200 < 140
-      const frame = `${pose}${blink}${walking || hop ? flip : walk.frame.endsWith('true')}`
+      const face: Face = pose === 'sit' ? idleFace(t, 3) : {}
+      const facing = walking || hop ? flip : walk.frame.endsWith('true')
+      const frame = `${pose}${face.blink}${face.look}${face.ear}${face.swish}${facing}`
       if (frame !== walk.frame) {
         walk.frame = frame
-        drawFox(foxCtx, pose, blink, frame.endsWith('true'))
+        drawFox(foxCtx, pose, face, facing)
         foxTex.needsUpdate = true
       }
 

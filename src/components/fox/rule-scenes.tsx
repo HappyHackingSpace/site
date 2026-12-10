@@ -82,10 +82,10 @@ function Excellent() {
         return (
           <>
             <At x={-14 + walk * 56}>
-              <Fox pose={arrived ? 'sit' : stride(t)} size={64} look={arrived ? 1 : 0} blink={t > 0.62 && t < 0.64} />
+              <Fox alive seed={1} pose={arrived ? 'sit' : stride(t)} size={64} look={arrived ? 1 : 0} blink={t > 0.62 && t < 0.64} />
             </At>
             <At x={62} y={hopY(t, 0.44)}>
-              <Fox pose="sit" size={44} look={-1} blink={t > 0.2 && t < 0.22} />
+              <Fox alive seed={2} pose="sit" size={44} look={-1} blink={t > 0.2 && t < 0.22} />
             </At>
             {heart > 0 && heart < 1 && (
               <svg viewBox="0 0 7 6" width={21} height={18} className="absolute" style={{ left: '55%', bottom: 58 + heart * 26, opacity: 1 - heart }} shapeRendering="crispEdges" aria-hidden>
@@ -124,7 +124,7 @@ function DoOcracy() {
               ))}
             </div>
             <At x={-14 + walk * 46} y={hopY(t, 0.46)}>
-              <Fox pose={t < 0.42 ? stride(t) : 'sit'} size={64} look={t >= 0.42 ? 1 : 0} swish={fixed && Math.floor(t * 12) % 2 === 0} />
+              <Fox alive seed={3} pose={t < 0.42 ? stride(t) : 'sit'} size={64} look={t >= 0.42 ? 1 : 0} swish={fixed && Math.floor(t * 12) % 2 === 0} />
             </At>
           </>
         )
@@ -173,7 +173,7 @@ function Owing() {
         return (
           <>
             <At x={0}>
-              <Fox pose="sit" size={56} look={1} blink={t > 0.4 && t < 0.42} />
+              <Fox alive seed={4} pose="sit" size={56} look={1} blink={t > 0.4 && t < 0.42} />
             </At>
             <svg viewBox={`0 0 ${W} ${H}`} className="absolute bottom-3" style={{ left: '22%', width: '56%' }} shapeRendering="crispEdges" aria-hidden>
               <rect width={W} height={H} fill="rgba(255,255,255,0.03)" />
@@ -183,7 +183,7 @@ function Owing() {
               })}
             </svg>
             <At x={82} y={hopY(t, 0.76)}>
-              <Fox pose="sit" size={40} look={-1} ear={arrived && t < 0.8} swish={arrived && Math.floor(t * 12) % 2 === 0} />
+              <Fox alive seed={5} pose="sit" size={40} look={-1} ear={arrived && t < 0.8} swish={arrived && Math.floor(t * 12) % 2 === 0} />
             </At>
           </>
         )
