@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Countdown } from '@/components/live/live'
 import { Markdown } from '@/components/markdown'
-import { currentTime, formatDate, getEvent, getEvents, plainText } from '@/lib/events'
+import { currentTime, formatDate, getEvent, getEvents, langOf, plainText } from '@/lib/events'
 import { links } from '@/lib/links'
 
 type Props = { params: Promise<{ slug: string }> }
@@ -80,7 +80,7 @@ async function EventDetail({ params }: Props) {
           ) : (
             event.photo && <Image src={event.photo} alt="" width={1200} height={630} className="w-full rounded-xl border border-white/10" priority />
           )}
-          <div className="mt-10 text-lg">
+          <div className="mt-10 text-lg" lang={langOf(event.body)}>
             <Markdown>{event.body}</Markdown>
           </div>
         </div>

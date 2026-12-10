@@ -132,3 +132,7 @@ export const plainText = (html: string) =>
     .replace(/&amp;/g, '&')
     .replace(/\s+/g, ' ')
     .trim()
+
+// Many events and posts are written in Turkish. Marking them lets screen
+// readers and translators pick the right language.
+export const langOf = (text: string) => ((text.match(/[ğşıİĞŞ]/g)?.length ?? 0) > 3 ? 'tr' : undefined)

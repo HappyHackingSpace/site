@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import { Suspense } from 'react'
 import { Markdown } from '@/components/markdown'
 import { getPosts } from '@/lib/content'
+import { langOf } from '@/lib/events'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -30,7 +31,7 @@ async function Post({ params }: Props) {
   const post = (await getPosts()).find(p => p.slug === slug)
   if (!post) notFound()
   return (
-    <article className="mx-auto max-w-3xl px-5 pt-16">
+    <article className="mx-auto max-w-3xl px-5 pt-16" lang={langOf(post.body)}>
       <Link href="/blog" className="font-pixel text-[12px] text-ash hover:text-white">
         guest@hhs:<span className="text-flag">~/blog</span>$ cd ..
       </Link>
