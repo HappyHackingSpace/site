@@ -22,8 +22,9 @@ One Next.js app for everything HHS publishes. Content is plain files so a person
 
 Content
 - `content/events/` holds events as Markdown with flat frontmatter. One-off events go in `past/` or `upcoming/`; series definitions go in `recurring/` (`cadence`, `next`, `durationMinutes`). Times are local time in Amed (UTC+3), written without an offset. Hackathons, workshops and AMAs are filtered from these by title.
-- `content/blog/` holds posts; `content/pages/` holds long-form pages (philosophy).
-- `content/team.json` holds the team (`acknowledged: true` marks past members); photos live in `public/team/`.
+- `content/blog/` holds posts; `content/pages/` holds long-form pages (philosophy). A post's `icon:` names its animated 16x16 pixel icon from `src/lib/pixel-icons.ts` (draw a new one there if none fits; topic tags map to icons in `tagIcons`).
+- `content/team.json` holds the team (`acknowledged: true` marks past members); photos live in `public/team/`. Each member's `team` places them in the structure in `src/lib/team.ts` (`structure`): HQ teams, campus clubs (`dicle`, `sirnak`), high school. A club's people are the members whose `team` is the club id. The board is in `board` in the same file.
+- The shop catalog is `src/lib/shop.ts` (prices in kuruş, `null` until set). Checkout goes through `src/lib/payments.ts`; with no `PAYMENT_PROVIDER` it answers that payments are closed.
 - `src/lib/projects.ts`, `src/lib/rules.ts`, `src/lib/culture.ts`, `src/lib/sitemap.ts` and `src/lib/organization.ts` hold curated projects, the three rules, the hacker-culture lineage, the page map and the registered nonprofit identity. Keep the identity verbatim: reviewers match it against the registry.
 - Every public repository gets `/projects/<repo>` with its README; the code of conduct and security policy render from the org's `.github` repository.
 
