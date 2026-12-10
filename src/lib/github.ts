@@ -17,7 +17,9 @@ async function gh<T>(path: string): Promise<T | null> {
   // Optional: lifts the unauthenticated limit of 60 requests an hour.
   if (process.env.GITHUB_TOKEN) headers.authorization = `Bearer ${process.env.GITHUB_TOKEN}`
   const res = await fetch(`${API}${path}`, { headers }).catch(() => null)
-  return res?.ok ? ((await res.json()) as T) : null
+  // 204 (an empty repository, for one) is ok but has no body.
+  if (!res?.ok || res.status === 204) return null
+  return (await res.json().catch(() => null)) as T | null
 }
 
 type ApiRepo = {
@@ -89,23 +91,60 @@ export function relativeTime(iso: string, now: number) {
 }
 
 // Merged pull requests per day (Diyarbakır date) for the activity grid.
-export async function getMergeDays(since: string): Promise<Record<string, number>> {
+type Merged = { at: string; author: string }
+
+const DAY_MS = 24 * 3600_000
+const ymd = (t: number) => new Date(t).toISOString().slice(0, 10)
+
+// Every pull request merged by a person since `since`. Search returns at most
+// 1000 results per query, so the range is split into monthly windows.
+async function mergedSince(since: string): Promise<Merged[]> {
   'use cache'
   cacheLife('hours')
-  const q = `org:${ORG} is:pr is:merged merged:>=${since} -author:app/dependabot -author:app/github-actions`
-  const days: Record<string, number> = {}
-  // The search API caps at 1000 results, which is ten pages of 100.
-  for (let page = 1; page <= 10; page++) {
-    const data = await gh<SearchResult>(
-      `/search/issues?q=${encodeURIComponent(q)}&sort=created&order=desc&per_page=100&page=${page}`
-    )
-    for (const i of data?.items ?? []) {
-      const day = new Date(new Date(i.closed_at).getTime() + 3 * 3600_000).toISOString().slice(0, 10)
-      days[day] = (days[day] ?? 0) + 1
+  const out: Merged[] = []
+  const start = Date.parse(since)
+  const end = Date.now()
+  for (let from = start; from <= end; from += 31 * DAY_MS) {
+    const to = Math.min(from + 30 * DAY_MS, end)
+    const q = `org:${ORG} is:pr is:merged merged:${ymd(from)}..${ymd(to)} -author:app/dependabot -author:app/github-actions`
+    for (let page = 1; page <= 10; page++) {
+      const data = await gh<SearchResult>(`/search/issues?q=${encodeURIComponent(q)}&sort=created&order=desc&per_page=100&page=${page}`)
+      for (const i of data?.items ?? []) if (!i.user.login.endsWith('[bot]')) out.push({ at: i.closed_at, author: i.user.login })
+      if (!data || data.items.length < 100) break
     }
-    if (!data || data.items.length < 100) break
+  }
+  return out
+}
+
+export async function getMergeDays(since: string): Promise<Record<string, number>> {
+  const days: Record<string, number> = {}
+  for (const m of await mergedSince(since)) {
+    const day = new Date(new Date(m.at).getTime() + 3 * 3600_000).toISOString().slice(0, 10)
+    days[day] = (days[day] ?? 0) + 1
   }
   return days
+}
+
+export type Contributor = { login: string; commits: number; repos: number }
+
+// Everyone with a commit in any public repository, all time, bots excluded.
+export async function getContributors(): Promise<Contributor[]> {
+  'use cache'
+  cacheLife('hours')
+  const repos = await getRepos()
+  const lists = await Promise.all(
+    repos.map(r => gh<{ login: string; type: string; contributions: number }[]>(`/repos/${ORG}/${r.name}/contributors?per_page=100`))
+  )
+  const by = new Map<string, Contributor>()
+  for (const list of lists)
+    for (const c of Array.isArray(list) ? list : []) {
+      if (c.type !== 'User' || c.login.endsWith('[bot]')) continue
+      const cur = by.get(c.login) ?? { login: c.login, commits: 0, repos: 0 }
+      cur.commits += c.contributions
+      cur.repos += 1
+      by.set(c.login, cur)
+    }
+  return [...by.values()].sort((a, b) => b.commits - a.commits)
 }
 
 export type Activity = { id: string; who: string; avatar: string; what: string; repo: string; detail: string | null; at: string }

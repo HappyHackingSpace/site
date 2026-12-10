@@ -1,6 +1,6 @@
 import team from '../../content/team.json'
 
-export type Member = { name: string; role: string; department: string; avatar: string }
+export type Member = { name: string; role: string; department: string; avatar: string; acknowledged: boolean }
 
 export const departments: Record<string, string> = {
   HQ: 'Headquarters',
@@ -8,4 +8,7 @@ export const departments: Record<string, string> = {
   HHSCD: 'HHS Dicle'
 }
 
-export const members = team as Member[]
+const all = team as Member[]
+export const members = all.filter(m => !m.acknowledged)
+// Past members, thanked on the People page.
+export const alumni = all.filter(m => m.acknowledged)
