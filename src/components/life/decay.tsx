@@ -23,17 +23,17 @@ export function Decay({ text }: { text: string }) {
     canvas.height = h * CELL * devicePixelRatio
     ctx.scale(devicePixelRatio, devicePixelRatio)
 
-    const family = getComputedStyle(document.body).getPropertyValue('--font-doto').trim() || 'monospace'
+    const family = getComputedStyle(document.body).getPropertyValue('--font-geist-sans').trim() || 'monospace'
     let alive = true
     let timer = 0
     let cells = new Uint8Array(w * h)
     let g = 0
 
-    // The dot font has to be loaded before it can be drawn onto a canvas.
-    void document.fonts.load(`900 40px ${family}`).finally(() => {
-      if (!alive) return
-      start()
-    })
+    // A heavy sans rasterizes into clean cells; it has to be loaded before canvas can use it.
+    void document.fonts
+      .load(`800 40px ${family}`)
+      .catch(() => null)
+      .then(() => alive && start())
 
     function start() {
     // Rasterize the text at cell resolution.
@@ -42,7 +42,7 @@ export function Decay({ text }: { text: string }) {
     off.height = h
     const o = off.getContext('2d')!
     const size = Math.min(h * 0.8, (w * 1.6) / text.length)
-    o.font = `900 ${size}px ${family}, monospace`
+    o.font = `800 ${size}px ${family}, sans-serif`
     o.textAlign = 'center'
     o.textBaseline = 'middle'
     o.fillStyle = '#fff'
@@ -52,7 +52,7 @@ export function Decay({ text }: { text: string }) {
 
     draw()
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    timer = window.setTimeout(tick, 1400)
+    timer = window.setTimeout(tick, 2600)
     }
 
     function draw() {

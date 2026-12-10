@@ -30,7 +30,7 @@ export function SiteNav({ variant = 'bar' }: { variant?: 'overlay' | 'bar' }) {
         <Link href="/" aria-label="Happy Hacking Space home" className="shrink-0">
           <Image src="/flag.svg" alt="" width={variant === 'overlay' ? 56 : 40} height={variant === 'overlay' ? 47 : 33} priority />
         </Link>
-        <span className="hidden font-pixel text-[11px] text-[#7d7a74] xl:inline-flex">
+        <span className={`hidden font-pixel text-[11px] text-[#7d7a74] ${variant === 'bar' ? 'xl:inline-flex' : ''}`}>
           <DoorDot />
         </span>
         <ul className="ml-auto hidden items-center gap-6 text-[#a9a59d] lg:flex">
