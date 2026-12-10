@@ -2,6 +2,7 @@
 
 import { useI18n } from '@/i18n/client'
 import { fmt } from '@/i18n/rich'
+import { button } from '@/components/ui'
 import { MAX_QTY, type ProductId } from '@/lib/shop'
 import { count, setQty, useCart } from './cart-store'
 
@@ -18,7 +19,7 @@ export function AddToCart({ id, disabled }: { id: ProductId; disabled?: boolean 
         disabled={disabled || qty >= MAX_QTY}
         aria-label={fmt(tx.addNamed, { name })}
         onClick={() => setQty(id, qty + 1, next => fmt(tx.cart.added, { name, n: count(next) }))}
-        className="rounded-full bg-flag px-4 py-2 text-sm font-medium text-basalt hover:bg-white disabled:opacity-50 disabled:hover:bg-flag"
+        className={`${button.primary} text-sm disabled:opacity-50 disabled:hover:bg-flag`}
       >
         {tx.add}
       </button>

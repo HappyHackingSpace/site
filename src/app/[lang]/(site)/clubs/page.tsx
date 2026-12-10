@@ -5,6 +5,7 @@ import { fmt, rich } from '@/i18n/rich'
 import { getT } from '@/i18n/server'
 import { PageHeader } from '@/components/page-header'
 import { Photo } from '@/components/photo'
+import { Bullets, Label, Num, Panel, Section, button, text } from '@/components/ui'
 import { clubEvents, clubPeople, clubs, highSchoolLeads, type Club } from '@/lib/clubs'
 import { formatDate, getEvents, type HHSEvent } from '@/lib/events'
 import { org } from '@/lib/organization'
@@ -19,7 +20,7 @@ const steps = ['friends', 'write', 'first', 'weekly'] as const
 const offers = ['firstEvent', 'speakers', 'playbook', 'stickers'] as const
 
 const mail = (chunk: ReactNode) => (
-  <a href={`mailto:${org.email}`} className="text-white underline decoration-flag underline-offset-4">
+  <a href={`mailto:${org.email}`} className={text.link}>
     {chunk}
   </a>
 )
@@ -30,7 +31,7 @@ export default async function ClubsPage() {
   return (
     <>
       <PageHeader path="/clubs" title={c.title} lead={fmt(c.lead, { city })}>
-        <a href="#start" className="inline-block rounded-full bg-flag px-5 py-2.5 font-pixel text-[12px] text-basalt hover:bg-white">
+        <a href="#start" className={button.primary}>
           {c.startCta}
         </a>
       </PageHeader>
@@ -41,63 +42,48 @@ export default async function ClubsPage() {
 
       <HighSchools />
 
-      <section id="start" className="mx-auto max-w-7xl scroll-mt-24 px-5 pt-24">
-        <h2 className="text-2xl font-semibold tracking-tight">{c.start.title}</h2>
-        <p className="mt-2 max-w-xl text-dust">{c.start.lead}</p>
-        <ol className="mt-8 grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-white/10 bg-white/10 md:grid-cols-4">
+      <Section id="start" title={c.start.title} lead={c.start.lead}>
+        <ol className="grid grid-cols-1 gap-4 md:grid-cols-4">
           {steps.map((key, i) => (
-            <li key={key} className="bg-basalt p-6">
-              <span className="font-dot text-5xl font-black text-flag">{i + 1}</span>
-              <h3 className="mt-4 text-xl font-semibold tracking-tight">{c.start.steps[key].title}</h3>
-              <p className="mt-2 text-dust">{rich(c.start.steps[key].body, { a: mail }, { email: org.email })}</p>
+            <Panel key={key} as="li">
+              <Num>{i + 1}</Num>
+              <h3 className={`mt-4 ${text.h3}`}>{c.start.steps[key].title}</h3>
+              <p className={`mt-2 ${text.body}`}>{rich(c.start.steps[key].body, { a: mail }, { email: org.email })}</p>
+            </Panel>
+          ))}
+        </ol>
+      </Section>
+
+      <Section title={c.rules.title} lead={c.rules.lead}>
+        <ol className="space-y-4">
+          {localRules(t).map(r => (
+            <li key={r.number}>
+              <Link href={r.href} className="group flex items-baseline gap-4">
+                <Num className="text-3xl">{r.number}</Num>
+                <span className="text-lg font-medium group-hover:text-flag">{r.title}</span>
+              </Link>
             </li>
           ))}
         </ol>
-      </section>
+      </Section>
 
-      <section className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-5 pt-20 md:grid-cols-2">
-        <div>
-          <h2 className="text-2xl font-semibold tracking-tight">{c.rules.title}</h2>
-          <p className="mt-2 max-w-xl text-dust">{c.rules.lead}</p>
-          <ol className="mt-6 space-y-4">
-            {localRules(t).map(r => (
-              <li key={r.number}>
-                <Link href={r.href} className="group flex gap-4">
-                  <span className="font-dot text-3xl font-black leading-none text-flag">{r.number}</span>
-                  <span className="text-lg font-medium group-hover:text-flag">{r.title}</span>
+      <Section title={c.offer.title}>
+        <Bullets
+          className="max-w-2xl"
+          items={offers.map(key =>
+            rich(c.offer.items[key], {
+              a: chunk => (
+                <Link href="/stickers" className={text.link}>
+                  {chunk}
                 </Link>
-              </li>
-            ))}
-          </ol>
-        </div>
-        <div>
-          <h2 className="text-2xl font-semibold tracking-tight">{c.offer.title}</h2>
-          <ul className="mt-6 space-y-3 text-lg leading-snug">
-            {offers.map(key => (
-              <li key={key} className="flex gap-3">
-                <span className="font-pixel text-flag" aria-hidden>
-                  +
-                </span>
-                <span>
-                  {rich(c.offer.items[key], {
-                    a: chunk => (
-                      <Link href="/stickers" className="underline decoration-flag underline-offset-4 hover:text-flag">
-                        {chunk}
-                      </Link>
-                    )
-                  })}
-                </span>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-6 max-w-md text-sm text-ash">{c.offer.not}</p>
-        </div>
-      </section>
+              )
+            })
+          )}
+        />
+        <p className="mt-6 max-w-md text-sm text-ash">{c.offer.not}</p>
+      </Section>
 
-      <section className="mx-auto max-w-7xl px-5 pt-24">
-        <h2 className="font-dot text-4xl font-black text-flag">{c.close.title}</h2>
-        <p className="mt-3 max-w-xl text-lg text-dust">{rich(c.close.body, { a: mail }, { email: org.email })}</p>
-      </section>
+      <Section title={c.close.title} lead={rich(c.close.body, { a: mail }, { email: org.email })} />
     </>
   )
 }
@@ -112,25 +98,24 @@ async function ClubSection({ club, events }: { club: Club; events: HHSEvent[] })
     [c.labels.city, fmt(info.city, { city })]
   ] as const
   return (
-    <section id={club.id} className="mx-auto max-w-7xl scroll-mt-24 px-5 pt-20">
-      <div className="grid grid-cols-1 gap-10 border-t border-white/10 pt-10 md:grid-cols-[18rem_1fr]">
+    <Section id={club.id} title={club.name}>
+      <div className="grid grid-cols-1 gap-10 md:grid-cols-[18rem_1fr]">
         <div>
-          <p className="font-pixel text-[12px] text-ash">~/clubs/{club.id}</p>
-          <h2 className="mt-3 font-dot text-5xl font-black leading-none text-flag">{club.name}</h2>
-          <dl className="mt-6 space-y-2">
+          <Label>~/clubs/{club.id}</Label>
+          <dl className="mt-4 space-y-2">
             {meta.map(([label, value]) => (
               <div key={label} className="flex gap-3">
-                <dt className="w-24 shrink-0 font-pixel text-[11px] leading-6 text-ash">{label}</dt>
-                <dd>{value}</dd>
+                <dt className={`w-24 shrink-0 leading-6 ${text.label}`}>{label}</dt>
+                <dd className="min-w-0">{value}</dd>
               </div>
             ))}
           </dl>
         </div>
 
-        <div className="space-y-10">
+        <div className="min-w-0 space-y-10">
           {people.length > 0 ? (
             <div>
-              <h3 className="flex items-baseline gap-3 font-pixel text-[12px] text-ash">
+              <h3 className={`flex items-baseline gap-3 ${text.label}`}>
                 {c.labels.people}
                 <span className="text-flag">{people.length}</span>
               </h3>
@@ -139,28 +124,28 @@ async function ClubSection({ club, events }: { club: Club; events: HHSEvent[] })
                   <li key={m.name}>
                     <Photo src={m.avatar} alt={m.name} sizes="(min-width: 1024px) 18vw, (min-width: 640px) 30vw, 50vw" className="aspect-[4/5]" />
                     <p className="mt-3 font-medium leading-tight">{m.name}</p>
-                    <p className="mt-0.5 text-sm leading-snug text-flag/80">{m.role}</p>
+                    <p className="mt-0.5 text-sm leading-snug text-dust">{m.role}</p>
                   </li>
                 ))}
               </ul>
             </div>
           ) : (
-            <div className="flex items-center gap-5 rounded-xl border border-dashed border-white/15 p-6">
+            <Panel dashed className="flex items-center gap-5">
               {/* No leads yet: the same glider that marks an empty seat on the team page. */}
               <svg viewBox="0 0 3 3" className="size-16 shrink-0 rounded-full border border-dashed border-white/15 p-4 text-shade" aria-hidden>
                 {[[1, 0], [2, 1], [0, 2], [1, 2], [2, 2]].map(([x, y]) => (
                   <rect key={`${x}${y}`} x={x} y={y} width="0.86" height="0.86" fill="currentColor" />
                 ))}
               </svg>
-              <div>
-                <p className="text-lg font-medium">{c.soon.title}</p>
-                <p className="mt-1 text-dust">{rich(c.soon.body, { a: mail })}</p>
+              <div className="min-w-0">
+                <h3 className={text.h3}>{c.soon.title}</h3>
+                <p className={`mt-1 ${text.body}`}>{rich(c.soon.body, { a: mail })}</p>
               </div>
-            </div>
+            </Panel>
           )}
 
           <div>
-            <h3 className="flex items-baseline gap-3 font-pixel text-[12px] text-ash">
+            <h3 className={`flex items-baseline gap-3 ${text.label}`}>
               {c.labels.events}
               {events.length > 0 && <span className="text-flag">{events.length}</span>}
             </h3>
@@ -181,12 +166,12 @@ async function ClubSection({ club, events }: { club: Club; events: HHSEvent[] })
                 ))}
               </ul>
             ) : (
-              <p className="mt-4 text-dust">{c.noEvents}</p>
+              <p className={`mt-4 ${text.body}`}>{c.noEvents}</p>
             )}
           </div>
         </div>
       </div>
-    </section>
+    </Section>
   )
 }
 
@@ -195,16 +180,16 @@ async function HighSchools() {
   const c = t.clubs.highSchool
   const lead = highSchoolLeads[0]
   return (
-    <section className="mx-auto max-w-7xl px-5 pt-20">
-      <div className="flex flex-col gap-6 rounded-xl border border-white/10 p-6 sm:flex-row sm:items-center">
+    <Section>
+      <Panel className="flex flex-col gap-6 sm:flex-row sm:items-center">
         {lead && <Photo src={lead.avatar} alt={lead.name} sizes="96px" className="size-20 shrink-0 rounded-full" />}
-        <div>
-          <h2 className="text-xl font-semibold tracking-tight">{c.title}</h2>
-          <p className="mt-2 max-w-2xl text-dust">
+        <div className="min-w-0">
+          <h2 className={text.h3}>{c.title}</h2>
+          <p className={`mt-2 max-w-2xl ${text.body}`}>
             {c.body} {lead && fmt(c.ledBy, { name: lead.name })}
           </p>
         </div>
-      </div>
-    </section>
+      </Panel>
+    </Section>
   )
 }

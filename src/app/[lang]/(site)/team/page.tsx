@@ -6,6 +6,7 @@ import { getT } from '@/i18n/server'
 import { Suspense } from 'react'
 import { Photo } from '@/components/photo'
 import { PageHeader } from '@/components/page-header'
+import { Label, Panel, Section, text } from '@/components/ui'
 import { getContributors } from '@/lib/github'
 import { org } from '@/lib/organization'
 import { alumni, board, members, openAdvisorSeats, structure, teamOf, type Member, type Unit } from '@/lib/team'
@@ -22,90 +23,83 @@ export default async function TeamPage() {
     <>
       <PageHeader path="/team" title={c.title} lead={fmt(c.lead, { count: members.length })} image={{ src: '/team/hhsteam.jpg', alt: c.photo, position: 'object-[25%_65%]' }} />
 
-      <section className="mx-auto max-w-7xl px-5 pt-20">
-        <h2 className="text-2xl font-semibold tracking-tight">{c.board.title}</h2>
-        <ul className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
+      <Section title={c.board.title}>
+        <ul className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {board.map(b => (
-            <li key={b.name} className="flex items-center gap-5 rounded-xl border border-white/10 p-5">
+            <Panel key={b.name} as="li" className="flex items-center gap-5">
               <Photo src={b.avatar} alt={b.name} sizes="128px" className="size-28 shrink-0 rounded-full" />
               <div className="min-w-0">
-                <p className="text-xl font-semibold tracking-tight">{b.name}</p>
-                <p className="mt-1 text-flag">{c.board.roles[b.role]}</p>
-                <a href={`mailto:${b.email}`} className="mt-2 block truncate font-pixel text-[11px] text-ash hover:text-white">
+                <p className={text.h3}>{b.name}</p>
+                <p className="mt-1 text-dust">{c.board.roles[b.role]}</p>
+                <a href={`mailto:${b.email}`} className={`mt-2 block truncate ${text.label} hover:text-white`}>
                   {b.email}
                 </a>
               </div>
-            </li>
+            </Panel>
           ))}
         </ul>
         <ul className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
           {Array.from({ length: openAdvisorSeats }, (_, i) => (
-            <li key={i} className="flex items-center gap-4 rounded-xl border border-dashed border-white/15 p-5">
+            <Panel key={i} as="li" dashed className="flex items-center gap-4">
               {/* An empty seat is drawn as a glider waiting to move in. */}
               <svg viewBox="0 0 3 3" className="size-14 shrink-0 rounded-full border border-dashed border-white/15 p-4 text-shade" aria-hidden>
                 {[[1, 0], [2, 1], [0, 2], [1, 2], [2, 2]].map(([x, y]) => (
                   <rect key={`${x}${y}`} x={x} y={y} width="0.86" height="0.86" fill="currentColor" />
                 ))}
               </svg>
-              <div>
+              <div className="min-w-0">
                 <p className="font-medium text-dust">{c.board.seat}</p>
-                <p className="text-sm text-flag/80">{c.board.seatRole}</p>
+                <Label>{c.board.seatRole}</Label>
                 <p className="mt-1 text-sm text-ash">
                   {rich(c.board.seatAsk, {
                     a: chunk => (
-                      <a href={`mailto:${org.email}`} className="underline decoration-white/20 underline-offset-4 hover:text-white">
+                      <a href={`mailto:${org.email}`} className={text.link}>
                         {chunk}
                       </a>
                     )
                   })}
                 </p>
               </div>
-            </li>
+            </Panel>
           ))}
         </ul>
-      </section>
+      </Section>
 
       {(Object.keys(structure) as Unit[]).map(unit => (
-        <section key={unit} id={unit} className="mx-auto max-w-7xl px-5 pt-24">
-          <div className="grid grid-cols-1 gap-4 border-t border-white/10 pt-8 md:grid-cols-[16rem_1fr]">
-            <div>
-              <h2 className="text-3xl font-semibold tracking-tight">{c.units[unit].title}</h2>
-              <p className="mt-2 text-dust">{fmt(c.units[unit].lead, { city })}</p>
-            </div>
-            <div className="min-w-0 space-y-14">
-              {structure[unit].map(team => {
-                const people = teamOf(team)
-                const tc = c.teams[team]
-                return (
-                  <div key={team}>
-                    <h3 className="flex items-baseline gap-3 text-xl font-semibold tracking-tight">
-                      {tc.title}
-                      {people.length > 0 && <span className="font-pixel text-[12px] font-normal text-ash">{people.length}</span>}
-                    </h3>
-                    {tc.lead && <p className="mt-1 text-sm text-ash">{tc.lead}</p>}
-                    {people.length ? (
-                      <ul className="mt-6 grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-3 lg:grid-cols-4">
-                        {people.map(m => (
-                          <MemberCard key={m.name} m={m} more={c.more} />
-                        ))}
-                      </ul>
-                    ) : (
-                      <p className="mt-6 rounded-xl border border-dashed border-white/15 p-5 text-sm text-dust">
-                        {rich(c.leadsSoon, {
-                          a: chunk => (
-                            <Link href="/clubs" className="text-flag hover:underline">
-                              {chunk}
-                            </Link>
-                          )
-                        })}
-                      </p>
-                    )}
-                  </div>
-                )
-              })}
-            </div>
+        <Section key={unit} id={unit} title={c.units[unit].title} lead={fmt(c.units[unit].lead, { city })}>
+          <div className="space-y-14">
+            {structure[unit].map(team => {
+              const people = teamOf(team)
+              const tc = c.teams[team]
+              return (
+                <div key={team}>
+                  <h3 className={`flex items-baseline gap-3 ${text.h3}`}>
+                    {tc.title}
+                    {people.length > 0 && <span className={`${text.label} font-normal tracking-normal`}>{people.length}</span>}
+                  </h3>
+                  {tc.lead && <p className="mt-1 text-sm text-ash">{tc.lead}</p>}
+                  {people.length ? (
+                    <ul className="mt-6 grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-3 lg:grid-cols-4">
+                      {people.map(m => (
+                        <MemberCard key={m.name} m={m} more={c.more} />
+                      ))}
+                    </ul>
+                  ) : (
+                    <Panel dashed className="mt-6 text-sm text-dust">
+                      {rich(c.leadsSoon, {
+                        a: chunk => (
+                          <Link href="/clubs" className={text.link}>
+                            {chunk}
+                          </Link>
+                        )
+                      })}
+                    </Panel>
+                  )}
+                </div>
+              )
+            })}
           </div>
-        </section>
+        </Section>
       ))}
 
       <Suspense fallback={<div className="min-h-96" />}>
@@ -113,23 +107,21 @@ export default async function TeamPage() {
       </Suspense>
 
       {alumni.length > 0 && (
-        <section className="mx-auto max-w-7xl px-5 pt-24">
-          <h2 className="text-2xl font-semibold tracking-tight">{c.alumni.title}</h2>
-          <p className="mt-2 max-w-xl text-dust">{c.alumni.lead}</p>
-          <ul className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
+        <Section title={c.alumni.title} lead={c.alumni.lead}>
+          <ul className="flex flex-wrap gap-x-8 gap-y-3">
             {alumni.map(m => (
               <li key={m.name}>
                 <span className="font-medium">{m.name}</span>
-                <span className="ms-2 font-pixel text-[11px] text-ash">{m.role}</span>
+                <span className={`ms-2 ${text.label}`}>{m.role}</span>
               </li>
             ))}
           </ul>
-        </section>
+        </Section>
       )}
 
-      <section className="mx-auto max-w-7xl px-5 pt-24">
-        <p className="max-w-xl text-lg text-dust">{c.outro}</p>
-      </section>
+      <Section>
+        <p className={`max-w-xl ${text.lead}`}>{c.outro}</p>
+      </Section>
     </>
   )
 }
@@ -141,11 +133,11 @@ function MemberCard({ m, more }: { m: Member; more: string }) {
       <Photo src={m.avatar} alt={m.name} sizes="(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 50vw" className="aspect-[4/5]" />
       <p className="mt-3 font-medium leading-tight">
         {m.name}
-        {m.pronouns && <span className="ms-2 font-pixel text-[10px] font-normal text-ash">{m.pronouns}</span>}
+        {m.pronouns && <span className={`ms-2 ${text.label} font-normal`}>{m.pronouns}</span>}
       </p>
-      <p className="mt-0.5 text-sm leading-snug text-flag/80">{m.role}</p>
+      <p className="mt-0.5 text-sm leading-snug text-dust">{m.role}</p>
       {(email || m.website) && (
-        <p className="mt-1 flex flex-wrap gap-x-3 font-pixel text-[10px] text-ash">
+        <p className={`mt-1 flex min-w-0 flex-wrap gap-x-3 break-all ${text.label}`}>
           {email && (
             <a href={`mailto:${email}`} className="hover:text-white">
               {email}
@@ -160,7 +152,7 @@ function MemberCard({ m, more }: { m: Member; more: string }) {
       )}
       {m.bio && (
         <details className="mt-2 text-sm text-dust">
-          <summary className="cursor-pointer font-pixel text-[11px] text-ash hover:text-flag">{more}</summary>
+          <summary className={`cursor-pointer ${text.label} hover:text-flag`}>{more}</summary>
           <p className="mt-2 leading-relaxed">{m.bio}</p>
         </details>
       )}
@@ -174,14 +166,10 @@ async function Shippers() {
   const c = t.people.team.shippers
   const cm = t.people.team.community
   return (
-    <section id="community" className="mx-auto max-w-7xl px-5 pt-24">
-      <div className="border-t border-white/10 pt-8">
-        <h2 className="text-3xl font-semibold tracking-tight">{cm.title}</h2>
-        <p className="mt-2 text-dust">{cm.lead}</p>
-      </div>
-      <h3 className="mt-10 flex items-baseline gap-3 text-xl font-semibold tracking-tight">
+    <Section id="community" title={cm.title} lead={cm.lead}>
+      <h3 className={`flex items-baseline gap-3 ${text.h3}`}>
         {c.title}
-        <span className="font-pixel text-[12px] font-normal text-ash">{people.length}</span>
+        <span className={`${text.label} font-normal tracking-normal`}>{people.length}</span>
       </h3>
       <p className="mt-1 max-w-xl text-sm text-ash">{c.lead}</p>
       <ul className="mt-8 grid grid-cols-[repeat(auto-fill,minmax(4.5rem,1fr))] gap-3">
@@ -193,12 +181,12 @@ async function Shippers() {
               title={fmt(p.repos === 1 ? c.tipOne : c.tipOther, { login: p.login, commits: p.commits, repos: p.repos })}
             >
               <Image src={`https://github.com/${p.login}.png?size=96`} alt="" width={64} height={64} className="mx-auto size-14 rounded-full" />
-              <span className="mt-1.5 block truncate font-pixel text-[10px] text-ash group-hover:text-flag">{p.login}</span>
-              <span className="block font-pixel text-[10px] text-flag/80">{p.commits}</span>
+              <span className={`mt-1.5 block truncate ${text.label} group-hover:text-flag`}>{p.login}</span>
+              <span className="block font-pixel text-[12px] text-flag">{p.commits}</span>
             </Link>
           </li>
         ))}
       </ul>
-    </section>
+    </Section>
   )
 }

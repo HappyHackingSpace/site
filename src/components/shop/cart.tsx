@@ -5,6 +5,7 @@ import { useState } from 'react'
 import { useI18n } from '@/i18n/client'
 import Link from '@/i18n/link'
 import { fmt, rich } from '@/i18n/rich'
+import { button, text } from '@/components/ui'
 import { org } from '@/lib/organization'
 import { cartTotal, findProduct, formatPrice, MAX_QTY, type ProductId } from '@/lib/shop'
 import { clearCart, count, setQty, useCart } from './cart-store'
@@ -45,8 +46,8 @@ export function Cart() {
       ? rich(
           tx.checkout.paymentsClosed,
           {
-            meetup: c => <Link href="/events" className="text-white underline decoration-flag underline-offset-4">{c}</Link>,
-            mail: c => <a href={`mailto:${org.email}`} className="text-white underline decoration-flag underline-offset-4">{c}</a>
+            meetup: c => <Link href="/events" className={`text-white ${text.link}`}>{c}</Link>,
+            mail: c => <a href={`mailto:${org.email}`} className={`text-white ${text.link}`}>{c}</a>
           },
           { email: org.email }
         )
@@ -54,13 +55,14 @@ export function Cart() {
         ? fmt(tx.checkout[status], { email: org.email, max: MAX_QTY })
         : null
 
+  // Panel's look by hand: Panel cannot render a labelled <section>.
   return (
-    <section aria-labelledby="cart-title" className="rounded-2xl border border-white/10 bg-panel p-5">
+    <section aria-labelledby="cart-title" className="rounded-xl border border-white/10 p-6">
       <div className="flex items-baseline justify-between gap-3">
         <h2 id="cart-title" className="font-pixel text-[13px] text-ash">
           <bdi dir="ltr">guest@hhs:<span className="text-flag">~/{tx.cart.title}</span>$</bdi>
         </h2>
-        <span className="font-pixel text-[11px] text-dust">{fmt(tx.cart.count, { n })}</span>
+        <span className={text.label}>{fmt(tx.cart.count, { n })}</span>
       </div>
 
       <p role="status" aria-live="polite" className="sr-only">{note}</p>
@@ -74,7 +76,7 @@ export function Cart() {
               <Image src={product.image} alt="" width={48} height={48} className="size-12 shrink-0 object-contain" />
               <div className="min-w-0 flex-1">
                 <p className="truncate font-medium">{name}</p>
-                <p className="font-pixel text-[11px] text-ash">{product.price === null ? tx.priceSoon : formatPrice(product.price, lang)}</p>
+                <p className={text.label}>{product.price === null ? tx.priceSoon : formatPrice(product.price, lang)}</p>
               </div>
               <div className="flex items-center gap-2">
                 <button type="button" aria-label={fmt(tx.cart.less, { name })} onClick={() => change(id, name, qty - 1)} className={step}>
@@ -96,11 +98,11 @@ export function Cart() {
       {lines.length > 0 && (
         <>
           <div className="mt-4 flex items-baseline justify-between gap-3">
-            <span className="font-pixel text-[12px] text-ash">{tx.cart.total}</span>
+            <span className={text.label}>{tx.cart.total}</span>
             {total === null ? <span className="text-end text-sm text-dust">{tx.cart.totalLater}</span> : <span className="font-pixel text-lg text-flag">{formatPrice(total, lang)}</span>}
           </div>
           <div className="mt-5 flex flex-wrap items-center gap-3">
-            <button type="button" onClick={checkout} disabled={status === 'sending'} className="rounded-full bg-flag px-5 py-2.5 font-medium text-basalt hover:bg-white disabled:opacity-60">
+            <button type="button" onClick={checkout} disabled={status === 'sending'} className={`${button.primary} disabled:opacity-60`}>
               {status === 'sending' ? tx.checkout.sending : tx.checkout.button}
             </button>
             <button
@@ -109,7 +111,7 @@ export function Cart() {
                 setStatus('idle')
                 clearCart(tx.cart.cleared)
               }}
-              className="text-sm text-dust underline-offset-4 hover:text-white hover:underline"
+              className={`text-sm text-dust ${text.link}`}
             >
               {tx.cart.clear}
             </button>

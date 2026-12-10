@@ -3,6 +3,7 @@ import Link from '@/i18n/link'
 import type { Dict } from '@/i18n/dict/en'
 import { getT } from '@/i18n/server'
 import { PageHeader } from '@/components/page-header'
+import { Label, Panel, Section, text } from '@/components/ui'
 import { links } from '@/lib/links'
 import { org } from '@/lib/organization'
 
@@ -26,42 +27,48 @@ export default async function ContactPage() {
   return (
     <>
       <PageHeader path="/contact" title={c.title} lead={c.lead} />
-      <section className="mx-auto grid grid-cols-1 max-w-7xl gap-6 px-5 pt-16 md:grid-cols-2">
-        <a href={`mailto:${org.email}`} className="group rounded-xl border border-flag/50 bg-flag/[0.06] p-6">
-          <p className="font-pixel text-[12px] text-flag">{c.email.title}</p>
-          <p className="mt-4 break-all font-dot text-[clamp(1.25rem,3.4vw,2.8rem)] font-black leading-none text-flag">{org.email}</p>
-          <p className="mt-4 text-dust">{c.email.body}</p>
-        </a>
-        <div className="rounded-xl border border-white/10 p-6">
-          <p className="font-pixel text-[12px] text-flag">{c.post.title}</p>
-          <address className="mt-4 text-lg not-italic leading-snug">
-            {org.legalName}
-            {org.address.lines.map(l => (
-              <span key={l} className="block">{l}</span>
-            ))}
-          </address>
-          <Link href="/visit" className="mt-4 inline-block font-pixel text-[12px] text-dust underline decoration-white/20 underline-offset-4 hover:text-white">
-            {c.post.visit}
-          </Link>
-        </div>
-      </section>
-      <section className="mx-auto grid grid-cols-1 max-w-7xl gap-10 px-5 pt-20 sm:grid-cols-2 lg:grid-cols-4">
-        {channels(c.channels).map(([group, list]) => (
-          <div key={group}>
-            <h2 className="font-pixel text-[12px] text-ash">{c.groups[group]}</h2>
-            <ul className="mt-3 border-t border-white/[0.08]">
-              {list.map(([label, href]) => (
-                <li key={href}>
-                  <a href={href} className="flex justify-between border-b border-white/[0.08] py-3 hover:text-flag">
-                    {label}
-                    <span aria-hidden className="font-pixel text-[11px] text-ash">↗</span>
-                  </a>
-                </li>
+      <Section>
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+          <a href={`mailto:${org.email}`} className="group block">
+            <Panel className="h-full group-hover:border-white/30">
+              <Label>{c.email.title}</Label>
+              <p className={`mt-4 break-all ${text.h3} md:text-3xl group-hover:text-flag`}>{org.email}</p>
+              <p className={`mt-4 ${text.body}`}>{c.email.body}</p>
+            </Panel>
+          </a>
+          <Panel>
+            <Label>{c.post.title}</Label>
+            <address className="mt-4 text-lg not-italic leading-snug">
+              {org.legalName}
+              {org.address.lines.map(l => (
+                <span key={l} className="block">{l}</span>
               ))}
-            </ul>
-          </div>
-        ))}
-      </section>
+            </address>
+            <Link href="/visit" className={`mt-4 inline-block ${text.link}`}>
+              {c.post.visit}
+            </Link>
+          </Panel>
+        </div>
+      </Section>
+      <Section>
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
+          {channels(c.channels).map(([group, list]) => (
+            <div key={group}>
+              <h2 className={text.h3}>{c.groups[group]}</h2>
+              <ul className="mt-3 border-t border-white/[0.08]">
+                {list.map(([label, href]) => (
+                  <li key={href}>
+                    <a href={href} className="flex justify-between border-b border-white/[0.08] py-3 hover:text-flag">
+                      {label}
+                      <span aria-hidden className={text.label}>↗</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </Section>
     </>
   )
 }

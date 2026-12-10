@@ -7,6 +7,7 @@ import { Suspense } from 'react'
 import { ArchiveMap, type ArchiveEvent } from '@/components/events/archive-map'
 import { DepartureBoard } from '@/components/home/departure-board'
 import { PageHeader } from '@/components/page-header'
+import { button, Label, Num, Section, text } from '@/components/ui'
 import type { Dict } from '@/i18n/dict/en'
 import type { Locale } from '@/i18n/locales'
 import { currentTime, formatDate, getPast, getUpcoming, TIME_ZONE, type HHSEvent } from '@/lib/events'
@@ -65,37 +66,30 @@ async function Events() {
           city
         })}
       >
-        <a href="/events.ics" className="rounded-full border border-white/20 px-4 py-2 font-pixel text-[12px] hover:border-flag hover:text-flag">
+        <a href="/events.ics" className={button.secondary}>
           {tx.subscribe}
         </a>
       </PageHeader>
 
-      <section className="mx-auto max-w-7xl px-5 pt-16">
-        <h2 className="text-2xl font-semibold tracking-tight">{tx.departing}</h2>
-        <div className="mt-6">
-          <DepartureBoard
-            rows={upcoming.slice(0, 8).map(e => ({
-              day: formatDate(e.start, { weekday: 'short', day: '2-digit' }, lang),
-              time: formatDate(e.start, { hour: '2-digit', minute: '2-digit' }, lang),
-              title: e.title,
-              place: e.location,
-              status: status(e.start),
-              soon: Math.round((localDay(e.start.getTime()) - localDay(now)) / DAY) <= 1,
-              href: `/events/${e.slug}`
-            }))}
-          />
-        </div>
-      </section>
+      <Section title={tx.departing}>
+        <DepartureBoard
+          rows={upcoming.slice(0, 8).map(e => ({
+            day: formatDate(e.start, { weekday: 'short', day: '2-digit' }, lang),
+            time: formatDate(e.start, { hour: '2-digit', minute: '2-digit' }, lang),
+            title: e.title,
+            place: e.location,
+            status: status(e.start),
+            soon: Math.round((localDay(e.start.getTime()) - localDay(now)) / DAY) <= 1,
+            href: `/events/${e.slug}`
+          }))}
+        />
+      </Section>
 
-      <section className="mx-auto max-w-7xl px-5 pt-24">
-        <h2 className="text-2xl font-semibold tracking-tight">{tx.archiveTitle}</h2>
-        <p className="mt-2 max-w-xl text-dust">{tx.archiveLead}</p>
-        <div className="mt-8">
-          <ArchiveMap events={archive} />
-        </div>
-      </section>
+      <Section title={tx.archiveTitle} lead={tx.archiveLead}>
+        <ArchiveMap events={archive} />
+      </Section>
 
-      <section className="mx-auto max-w-7xl px-5 pt-24">
+      <Section>
         <EventSearch />
         <nav aria-label={tx.years} className="mt-10 flex flex-wrap gap-2 font-pixel text-[12px]">
           {years.map(y => (
@@ -107,7 +101,7 @@ async function Events() {
         {years.map(y => (
           <YearList key={y} year={y} events={past.filter(e => Number(formatDate(e.start, { year: 'numeric' })) === y)} t={tx.year} lang={lang} />
         ))}
-      </section>
+      </Section>
     </>
   )
 }
@@ -124,25 +118,27 @@ function YearList({ year, events, t, lang }: { year: number; events: HHSEvent[];
   return (
     <div id={`y${year}`} className="mt-14 scroll-mt-24">
       <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1">
-        <h3 className="font-dot text-5xl font-black text-flag">{year}</h3>
-        <p className="font-pixel text-[12px] text-ash">
+        <h3>
+          <Num>{year}</Num>
+        </h3>
+        <Label>
           {fmt(series.length > 0 ? t.summaryWithSeries : t.summary, {
             events: fmt(events.length === 1 ? t.eventsOne : t.eventsOther, { n: events.length }),
             oneOffs: fmt(t.oneOffs, { n: oneOffs.length }),
             series: fmt(t.series, { n: series.length })
           })}
-        </p>
+        </Label>
       </div>
       {series.length > 0 && (
         <ul className="mt-5 flex flex-wrap gap-2">
           {series.map(g => (
             <li key={g[0].slug}>
-              <details className="group rounded-lg border border-white/10 open:w-full open:border-flag/40">
+              <details className="group rounded-lg border border-white/10 open:w-full open:border-white/25">
                 <summary className="flex cursor-pointer list-none items-baseline gap-3 px-3 py-2 [&::-webkit-details-marker]:hidden">
-                  <span className="font-dot text-xl font-black text-flag">{g.length}×</span>
+                  <Num className="text-xl">{g.length}×</Num>
                   <span className="group-open:text-flag">{g[0].title.replace(/\s*[#№]\s*\d+\s*$/u, '')}</span>
                 </summary>
-                <ul className="flex flex-wrap gap-x-4 gap-y-1 px-3 pb-3 font-pixel text-[12px] text-ash">
+                <ul className={`flex flex-wrap gap-x-4 gap-y-1 px-3 pb-3 ${text.label}`}>
                   {g.map(e => (
                     <li key={e.slug}>
                       <Link href={`/events/${e.slug}`} className="hover:text-flag">
@@ -160,8 +156,8 @@ function YearList({ year, events, t, lang }: { year: number; events: HHSEvent[];
         {oneOffs.map(e => (
           <li key={e.slug} className="border-b border-white/[0.08]">
             <Link href={`/events/${e.slug}`} className="group grid grid-cols-[5.5rem_1fr] items-baseline gap-4 py-3">
-              <span className="font-pixel text-[12px] text-ash">{formatDate(e.start, { day: '2-digit', month: 'short' }, lang)}</span>
-              <span>
+              <span className={text.label}>{formatDate(e.start, { day: '2-digit', month: 'short' }, lang)}</span>
+              <span className="min-w-0">
                 <span className="group-hover:text-flag">{e.title}</span>
                 <span className="block text-sm text-ash">{e.location}</span>
               </span>

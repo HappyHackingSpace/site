@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from '@/i18n/link'
 import { Markdown } from '@/components/markdown'
 import { PageHeader } from '@/components/page-header'
+import { Label, Panel, Section, text } from '@/components/ui'
 import { getPage } from '@/lib/content'
 import { getT } from '@/i18n/server'
 
@@ -16,20 +17,22 @@ export default async function PhilosophyPage() {
   return (
     <>
       <PageHeader path="/philosophy" title={tx.title} lead={page.summary} />
-      <div className="mx-auto grid grid-cols-1 max-w-7xl gap-12 px-5 pt-16 lg:grid-cols-[1fr_18rem]">
-        <div className="text-lg">
-          <Markdown>{page.body}</Markdown>
+      <Section>
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1fr_18rem]">
+          <div className="min-w-0 text-lg">
+            <Markdown>{page.body}</Markdown>
+          </div>
+          <Panel as="aside" className="h-fit lg:sticky lg:top-24">
+            <blockquote className="text-lg leading-snug">
+              &ldquo;{tx.quote}&rdquo;
+            </blockquote>
+            <Label className="mt-3">Richard M. Stallman</Label>
+            <Link href="/culture" className={`mt-6 inline-block text-sm ${text.link}`}>
+              {tx.origin}
+            </Link>
+          </Panel>
         </div>
-        <aside className="h-fit rounded-xl border border-white/10 p-6 lg:sticky lg:top-24">
-          <blockquote className="text-lg leading-snug">
-            &ldquo;{tx.quote}&rdquo;
-          </blockquote>
-          <p className="mt-3 font-pixel text-[11px] text-ash">Richard M. Stallman</p>
-          <Link href="/culture" className="mt-6 block font-pixel text-[12px] text-flag hover:underline">
-            {tx.origin}
-          </Link>
-        </aside>
-      </div>
+      </Section>
     </>
   )
 }

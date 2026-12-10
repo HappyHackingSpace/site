@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from '@/i18n/link'
 import { PageHeader } from '@/components/page-header'
+import { Bullets, Section, text } from '@/components/ui'
 import { getT } from '@/i18n/server'
 import { fmt } from '@/i18n/rich'
 import { localRules } from '@/lib/rules'
@@ -57,30 +58,20 @@ export default async function RulesPage() {
         ))}
       </ol>
 
-      <section className="mx-auto max-w-7xl px-5 pt-28">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-[1fr_1.4fr]">
-          <div>
-            <h2 className="text-[clamp(2rem,4vw,3rem)] font-semibold leading-none tracking-[-0.04em]">{r.originTitle}</h2>
-            <p className="mt-5 text-[17px] leading-relaxed text-dust">
-              {r.origin}
-            </p>
-            <Link href="/culture#ethic" className="mt-5 inline-block font-pixel text-[12px] text-ash underline decoration-white/20 underline-offset-4 hover:text-white">
-              {r.originLink}
-            </Link>
-          </div>
-          <ol className="border-t border-white/[0.08]">
-            {ethic.map(([key, who], i) => (
-              <li key={key} className="grid grid-cols-[2.5rem_1fr] gap-4 border-b border-white/[0.08] py-4">
-                <span className="font-pixel text-[12px] text-flag">{String(i + 1).padStart(2, '0')}</span>
-                <span>
-                  <span className="text-lg leading-snug">{t.rules.ethic[key]}</span>
-                  <span className="block font-pixel text-[11px] text-ash">{who}</span>
-                </span>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
+      <Section title={r.originTitle} lead={r.origin}>
+        <Link href="/culture#ethic" className={text.link}>
+          {r.originLink}
+        </Link>
+        <Bullets
+          className="mt-10 max-w-3xl"
+          items={ethic.map(([key, who]) => (
+            <>
+              <span className="text-lg leading-snug text-chalk">{t.rules.ethic[key]}</span>
+              <span className={`block ${text.label}`}>{who}</span>
+            </>
+          ))}
+        />
+      </Section>
     </>
   )
 }

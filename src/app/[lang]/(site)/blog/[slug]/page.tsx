@@ -4,6 +4,7 @@ import { PixelIcon } from '@/components/pixel/pixel-icon'
 import { notFound } from 'next/navigation'
 import { Suspense } from 'react'
 import { Markdown } from '@/components/markdown'
+import { Label } from '@/components/ui'
 import { getPosts } from '@/lib/content'
 import { langOf } from '@/lib/events'
 import { getT } from '@/i18n/server'
@@ -44,9 +45,9 @@ async function Post({ params }: Props) {
       </span>
       <h1 className="mt-6 text-[clamp(2.25rem,5vw,3.75rem)] font-semibold leading-[1.02] tracking-[-0.04em]">{post.title}</h1>
       {post.subtitle && post.subtitle !== post.title && <p className="mt-3 text-xl text-chalk">{post.subtitle}</p>}
-      <p className="mt-6 font-pixel text-[12px] text-ash">
+      <Label className="mt-6">
         {post.author}, {new Intl.DateTimeFormat(intlOf(lang), { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(post.date))}
-      </p>
+      </Label>
       <div className="mt-12 text-lg">
         <Markdown>{post.body}</Markdown>
       </div>

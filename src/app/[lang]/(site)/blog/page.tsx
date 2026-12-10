@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { PostList } from '@/components/blog/post-list'
 import { NewsletterForm } from '@/components/newsletter-form'
 import { PageHeader } from '@/components/page-header'
+import { Section, text } from '@/components/ui'
 import { getPosts } from '@/lib/content'
 import { getT } from '@/i18n/server'
 import { intlOf } from '@/i18n/locales'
@@ -25,18 +26,16 @@ export default async function BlogPage() {
         topics={tx.topics}
       />
       {process.env.LOOPS_API_KEY && (
-        <section className="mx-auto max-w-7xl px-5 pt-20">
-          <h2 className="text-2xl font-semibold tracking-tight">{tx.newsletterTitle}</h2>
-          <p className="mt-2 max-w-xl text-dust">{tx.newsletterLead}</p>
-          <div className="mt-6 max-w-3xl">
+        <Section title={tx.newsletterTitle} lead={tx.newsletterLead}>
+          <div className="max-w-3xl">
             <NewsletterForm />
           </div>
-        </section>
+        </Section>
       )}
-      <p className="mx-auto max-w-7xl px-5 pt-10 font-pixel text-[12px] text-ash">
+      <p className={`mx-auto max-w-7xl px-5 pt-10 ${text.label}`}>
         {rich(tx.rss, {
           a: chunk => (
-            <a href="/feed.xml" className="text-flag hover:underline">
+            <a href="/feed.xml" className={text.link}>
               {chunk}
             </a>
           )

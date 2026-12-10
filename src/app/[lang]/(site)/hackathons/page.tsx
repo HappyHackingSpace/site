@@ -3,6 +3,7 @@ import Link from '@/i18n/link'
 import { Suspense } from 'react'
 import { EventCollection } from '@/components/events/event-collection'
 import { PageHeader } from '@/components/page-header'
+import { button } from '@/components/ui'
 import { eventKinds } from '@/lib/events'
 import { getT } from '@/i18n/server'
 import { fmt } from '@/i18n/rich'
@@ -22,7 +23,7 @@ export default async function HackathonsPage() {
         title={tx.title}
         lead={tx.lead}
       >
-        <Link href="/projects/awesome-hackathon" className="rounded-full border border-white/20 px-4 py-2 font-pixel text-[12px] hover:border-flag hover:text-flag">
+        <Link href="/projects/awesome-hackathon" className={button.secondary}>
           {tx.guide}
         </Link>
       </PageHeader>

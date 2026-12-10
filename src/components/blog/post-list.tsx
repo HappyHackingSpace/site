@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import Link from '@/i18n/link'
 import { PixelIcon } from '@/components/pixel/pixel-icon'
+import { Section, text } from '@/components/ui'
 import { tagIcons, type IconName } from '@/lib/pixel-icons'
 
 export type PostRow = { slug: string; title: string; subtitle: string; summary: string; date: string; author: string; tags: string[]; icon: IconName }
@@ -14,7 +15,7 @@ export function PostList({ posts, all, topics }: { posts: PostRow[]; all: string
   const shown = tag ? posts.filter(p => p.tags.includes(tag)) : posts
   const [lead, ...rest] = shown
   return (
-    <div className="mx-auto max-w-7xl px-5 pt-10">
+    <Section>
       <div role="group" aria-label={topics} className="flex flex-wrap gap-2 border-b border-white/[0.08] pb-4">
         {[null, ...tags].map(t => (
           <button
@@ -35,13 +36,13 @@ export function PostList({ posts, all, topics }: { posts: PostRow[]; all: string
             <PixelIcon name={lead.icon} className="size-24 md:size-32" />
           </span>
           <span className="min-w-0">
-            <span className="font-pixel text-[12px] text-ash">
+            <span className={`block ${text.label}`}>
               {lead.date}
               <span className="block">{lead.author}</span>
             </span>
-            <span dir="auto" className="mt-2 block text-[clamp(1.8rem,3.4vw,2.8rem)] font-semibold leading-tight tracking-[-0.03em] group-hover:text-flag">{lead.title}</span>
+            <span dir="auto" className={`mt-2 block ${text.h2} group-hover:text-flag`}>{lead.title}</span>
             {lead.subtitle && lead.subtitle !== lead.title && <span dir="auto" className="mt-1 block text-lg text-chalk">{lead.subtitle}</span>}
-            <span dir="auto" className="mt-3 line-clamp-3 block max-w-3xl text-dust">{lead.summary}</span>
+            <span dir="auto" className={`mt-3 line-clamp-3 block max-w-3xl ${text.body}`}>{lead.summary}</span>
             <Tags tags={lead.tags} />
           </span>
         </Link>
@@ -51,24 +52,24 @@ export function PostList({ posts, all, topics }: { posts: PostRow[]; all: string
           <li key={p.slug} className="border-b border-white/[0.08]">
             <Link href={`/blog/${p.slug}`} className="group grid grid-cols-[2.5rem_1fr] items-start gap-4 py-6 md:grid-cols-[2.5rem_10rem_1fr]">
               <PixelIcon name={p.icon} className="size-9 text-flag" />
-              <span className="hidden font-pixel text-[12px] leading-9 text-ash md:block">{p.date}</span>
+              <span className={`hidden leading-9 md:block ${text.label}`}>{p.date}</span>
               <span className="min-w-0">
-                <span dir="auto" className="block text-xl font-semibold leading-9 tracking-tight group-hover:text-flag">{p.title}</span>
-                <span className="font-pixel text-[11px] text-ash md:hidden">{p.date}</span>
-                <span dir="auto" className="mt-1 line-clamp-2 block max-w-3xl text-dust">{p.summary}</span>
+                <span dir="auto" className={`block leading-9 ${text.h3} group-hover:text-flag`}>{p.title}</span>
+                <span className={`md:hidden ${text.label}`}>{p.date}</span>
+                <span dir="auto" className={`mt-1 line-clamp-2 block max-w-3xl ${text.body}`}>{p.summary}</span>
                 <Tags tags={p.tags} />
               </span>
             </Link>
           </li>
         ))}
       </ol>
-    </div>
+    </Section>
   )
 }
 
 function Tags({ tags }: { tags: string[] }) {
   return (
-    <span className="mt-3 flex flex-wrap gap-2 font-pixel text-[11px] text-flag/80">
+    <span className={`mt-3 flex flex-wrap gap-2 ${text.label}`}>
       {tags.map(t => (
         <bdi key={t} dir="ltr">
           #{t}

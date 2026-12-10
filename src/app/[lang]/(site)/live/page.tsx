@@ -4,6 +4,7 @@ import { Suspense } from 'react'
 import { ClickToLoad } from '@/components/click-to-load'
 import { LiveFeed, NowBoard, OnAirStatus } from '@/components/live/live'
 import { PageHeader } from '@/components/page-header'
+import { button, Label, Section, text } from '@/components/ui'
 import { formatDate, getPast } from '@/lib/events'
 import { links } from '@/lib/links'
 import { getVideos } from '@/lib/youtube'
@@ -29,36 +30,34 @@ export default async function LivePage() {
         title={tx.title}
         lead={tx.lead}
       />
-      <section className="mx-auto max-w-7xl px-5 pt-16">
+      <Section>
         <NowBoard />
-      </section>
-      <section className="mx-auto grid grid-cols-1 max-w-7xl gap-10 px-5 pt-16 lg:grid-cols-[1.5fr_1fr]">
-        <div>
-          <div className="flex flex-wrap items-baseline justify-between gap-3">
-            <h2 className="text-2xl font-semibold tracking-tight">{tx.onAir}</h2>
-            <p className="font-pixel text-[11px]">
-              <OnAirStatus />
-            </p>
+        <div className="mt-16 grid grid-cols-1 gap-10 lg:grid-cols-[1.5fr_1fr]">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-baseline justify-between gap-3">
+              <h2 className={text.h3}>{tx.onAir}</h2>
+              <p className={text.label}>
+                <OnAirStatus />
+              </p>
+            </div>
+            <div className="mt-6 overflow-hidden rounded-xl border border-white/10 bg-black">
+              <ClickToLoad
+                src="https://player.kick.com/happyhackingspace?autoplay=true"
+                title={tx.stream.title}
+                label={tx.stream.label}
+                note={tx.stream.note}
+              />
+            </div>
+            <Label className="mt-3">{tx.statusNote}</Label>
           </div>
-          <div className="mt-6 overflow-hidden rounded-xl border border-white/10 bg-black">
-            <ClickToLoad
-              src="https://player.kick.com/happyhackingspace?autoplay=true"
-              title={tx.stream.title}
-              label={tx.stream.label}
-              note={tx.stream.note}
-            />
-          </div>
-          <p className="mt-3 font-pixel text-[11px] text-ash">
-            {tx.statusNote}
-          </p>
-        </div>
-        <div>
-          <h2 className="text-2xl font-semibold tracking-tight">{tx.onGithub}</h2>
-          <div className="mt-6">
-            <LiveFeed limit={10} />
+          <div className="min-w-0">
+            <h2 className={text.h3}>{tx.onGithub}</h2>
+            <div className="mt-6">
+              <LiveFeed limit={10} />
+            </div>
           </div>
         </div>
-      </section>
+      </Section>
       <Suspense fallback={null}>
         <Recordings />
       </Suspense>
@@ -73,28 +72,28 @@ async function Recordings() {
   // The channel feed carries the latest uploads; recordings linked from older events fill in the rest.
   const older = [...eventOf.entries()].filter(([id]) => !videos.some(v => v.id === id))
   return (
-    <section className="mx-auto max-w-7xl px-5 pt-20">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h2 className="text-2xl font-semibold tracking-tight">{tx.recordings}</h2>
-          <p className="mt-2 text-dust">{tx.recordingsLead}</p>
-        </div>
-        <a href={links.youtube} className="text-sm text-dust underline decoration-flag underline-offset-4 hover:text-white">
+    <Section
+      title={tx.recordings}
+      lead={tx.recordingsLead}
+      count={videos.length + older.length}
+      action={
+        <a href={links.youtube} className={button.secondary}>
           {tx.subscribe}
         </a>
-      </div>
-      <ul className="mt-8 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+      }
+    >
+      <ul className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
         {videos.map(v => {
           const e = eventOf.get(v.id)
           return (
             <li key={v.id}>
               <VideoTile id={v.id} title={v.title} />
               <p className="mt-3 font-medium leading-snug">{v.title}</p>
-              <p className="mt-1 font-pixel text-[11px] text-ash">
+              <Label className="mt-1">
                 {formatDate(new Date(v.published), { day: 'numeric', month: 'short', year: 'numeric' }, lang)}
                 {v.views > 0 && `, ${fmt(v.views === 1 ? tx.viewsOne : tx.viewsOther, { n: v.views.toLocaleString(intlOf(lang)) })}`}
                 {v.short && `, ${tx.short}`}
-              </p>
+              </Label>
               {e && (
                 <Link href={`/events/${e.slug}`} className="mt-1 inline-block text-sm text-dust hover:text-flag">
                   {fmt(tx.from, { title: e.title })}
@@ -109,10 +108,10 @@ async function Recordings() {
             <Link href={`/events/${e.slug}`} className="mt-3 block font-medium leading-snug hover:text-flag">
               {e.title}
             </Link>
-            <p className="mt-1 font-pixel text-[11px] text-ash">{formatDate(e.start, { day: 'numeric', month: 'short', year: 'numeric' }, lang)}</p>
+            <Label className="mt-1">{formatDate(e.start, { day: 'numeric', month: 'short', year: 'numeric' }, lang)}</Label>
           </li>
         ))}
       </ul>
-    </section>
+    </Section>
   )
 }

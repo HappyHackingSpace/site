@@ -1,11 +1,12 @@
 import type { Metadata } from 'next'
 import { Suspense } from 'react'
-import Image from 'next/image'
 import Link from '@/i18n/link'
 import { ClickToLoad } from '@/components/click-to-load'
 import { notFound } from 'next/navigation'
 import { Countdown } from '@/components/live/live'
 import { Markdown } from '@/components/markdown'
+import { Photo } from '@/components/photo'
+import { button, Label, Num, text } from '@/components/ui'
 import { currentTime, formatDate, getEvent, getEvents, getPast, langOf, plainText } from '@/lib/events'
 import { intlOf } from '@/i18n/locales'
 import { directionsUrl } from '@/lib/places'
@@ -60,32 +61,32 @@ async function EventDetail({ params }: Props) {
 
       <header className="mt-10 grid grid-cols-1 gap-10 border-b border-white/[0.08] pb-12 lg:grid-cols-[1fr_auto] lg:items-end">
         <div>
-          <p className="font-pixel text-[12px] text-flag">
+          <Label>
             {fmt(isPast ? tx.departed : event.isCanceled ? tx.canceled : tx.departing, {
               day: formatDate(event.start, { weekday: 'long' }, lang).toLocaleLowerCase(intlOf(lang))
             })}
-          </p>
+          </Label>
           <h1 className="mt-3 max-w-4xl text-[clamp(2.25rem,5.5vw,4.5rem)] font-semibold leading-[0.98] tracking-[-0.045em]">
             {event.title}
             {same > 1 && (
-              <span className="ms-3 align-top font-dot text-[0.45em] font-black text-flag" title={fmt(tx.seriesNumber, { n: same })}>
-                #{same}
-              </span>
+              <Num className="ms-3 align-top text-[0.45em]">
+                <span title={fmt(tx.seriesNumber, { n: same })}>#{same}</span>
+              </Num>
             )}
           </h1>
         </div>
         <div className="lg:text-end">
-          <p className="font-dot text-[clamp(3rem,8vw,6rem)] font-black leading-[0.85] text-flag">
+          <Num className="block text-[clamp(3rem,8vw,6rem)]">
             {formatDate(event.start, { day: '2-digit', month: '2-digit' }, lang).replace('/', '.')}
-          </p>
-          <p className="mt-2 font-pixel text-[13px] text-dust">
+          </Num>
+          <Label className="mt-2">
             {fmt(tx.time, {
               year: formatDate(event.start, { year: 'numeric' }, lang),
               start: formatDate(event.start, { hour: '2-digit', minute: '2-digit' }, lang),
               end: formatDate(event.end, { hour: '2-digit', minute: '2-digit' }, lang),
               city
             })}
-          </p>
+          </Label>
         </div>
       </header>
 
@@ -101,7 +102,7 @@ async function EventDetail({ params }: Props) {
               />
             </div>
           ) : (
-            event.photo && <Image src={event.photo} alt="" width={1200} height={630} className="w-full rounded-xl border border-white/10" priority />
+            event.photo && <Photo src={event.photo} alt="" className="aspect-[1200/630] w-full" sizes="(min-width: 1024px) 60vw, 100vw" priority />
           )}
           <div className="mt-10 text-lg" lang={langOf(event.body)}>
             <Markdown>{event.body}</Markdown>
@@ -115,7 +116,7 @@ async function EventDetail({ params }: Props) {
             <Row label={tx.where}>
               {event.location}
               {directionsUrl(event.location) && (
-                <a href={directionsUrl(event.location)!} className="ms-2 text-sm text-dust underline decoration-flag underline-offset-4 hover:text-white">
+                <a href={directionsUrl(event.location)!} className={`ms-2 text-sm text-dust ${text.link}`}>
                   {tx.directions}
                 </a>
               )}
@@ -125,19 +126,19 @@ async function EventDetail({ params }: Props) {
           </dl>
           {!isPast && !event.isCanceled && (
             <div className="space-y-3">
-              <a href={links.join} className="block rounded-full bg-flag px-4 py-3 text-center font-medium text-basalt hover:bg-white">
+              <a href={links.join} className={`${button.primary} w-full justify-center text-center`}>
                 {tx.attend}
               </a>
               <a
                 href={`/events.ics?event=${encodeURIComponent(event.slug)}`}
-                className="block rounded-full border border-white/20 px-4 py-3 text-center font-medium hover:border-flag hover:text-flag"
+                className={`${button.secondary} w-full justify-center text-center`}
               >
                 {tx.addToCalendar}
               </a>
             </div>
           )}
           {isPast && (
-            <Link href="/events" className="block rounded-full border border-white/20 px-4 py-3 text-center font-medium hover:border-flag hover:text-flag">
+            <Link href="/events" className={`${button.secondary} w-full justify-center text-center`}>
               {tx.next}
             </Link>
           )}
@@ -150,8 +151,8 @@ async function EventDetail({ params }: Props) {
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="grid grid-cols-[6rem_1fr] gap-3 py-3">
-      <dt className="font-pixel text-[12px] text-ash">{label}</dt>
-      <dd>{children}</dd>
+      <dt className={text.label}>{label}</dt>
+      <dd className="min-w-0">{children}</dd>
     </div>
   )
 }

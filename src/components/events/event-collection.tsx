@@ -1,5 +1,6 @@
-import Image from 'next/image'
 import Link from '@/i18n/link'
+import { Photo } from '@/components/photo'
+import { Label, Panel, Section, text } from '@/components/ui'
 import { formatDate, getPast, getUpcoming, type HHSEvent } from '@/lib/events'
 import { getT } from '@/i18n/server'
 import type { Locale } from '@/i18n/locales'
@@ -11,28 +12,26 @@ export async function EventCollection({ match, empty }: { match: RegExp; empty: 
   const done = past.filter(e => match.test(e.title))
   return (
     <>
-      <section className="mx-auto max-w-7xl px-5 pt-16">
-        <h2 className="text-2xl font-semibold tracking-tight">{t.events.collection.comingUp}</h2>
+      <Section title={t.events.collection.comingUp}>
         {next.length ? (
-          <ul className="mt-6 grid grid-cols-1 gap-3 md:grid-cols-2">
+          <ul className="grid grid-cols-1 gap-x-6 gap-y-10 md:grid-cols-2">
             {next.map(e => (
               <Card key={e.slug} e={e} lang={lang} />
             ))}
           </ul>
         ) : (
-          <p className="mt-4 max-w-xl text-dust">{empty}</p>
+          <Panel dashed>
+            <p className={`max-w-xl ${text.body}`}>{empty}</p>
+          </Panel>
         )}
-      </section>
-      <section className="mx-auto max-w-7xl px-5 pt-20">
-        <h2 className="text-2xl font-semibold tracking-tight">
-          {t.events.collection.past} <span className="font-pixel text-[12px] font-normal text-ash">{done.length}</span>
-        </h2>
-        <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      </Section>
+      <Section title={t.events.collection.past} count={done.length}>
+        <ul className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
           {done.map(e => (
             <Card key={e.slug} e={e} lang={lang} />
           ))}
         </ul>
-      </section>
+      </Section>
     </>
   )
 }
@@ -40,17 +39,15 @@ export async function EventCollection({ match, empty }: { match: RegExp; empty: 
 function Card({ e, lang }: { e: HHSEvent; lang: Locale }) {
   return (
     <li>
-      <Link href={`/events/${e.slug}`} className="group block overflow-hidden rounded-xl border border-white/10 hover:border-flag/60">
+      <Link href={`/events/${e.slug}`} className="group block">
         {e.photo ? (
-          <Image src={e.photo} alt="" width={640} height={360} className="aspect-video w-full object-cover opacity-90 transition group-hover:opacity-100" />
+          <Photo src={e.photo} alt="" className="aspect-video w-full" sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" />
         ) : (
-          <div className="aspect-video w-full bg-white/[0.03]" />
+          <div className="aspect-video w-full rounded-lg border border-dashed border-white/15" />
         )}
-        <div className="p-5">
-          <p className="font-pixel text-[11px] text-flag">{formatDate(e.start, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }, lang)}</p>
-          <p className="mt-1 text-lg font-medium leading-snug group-hover:text-flag">{e.title}</p>
-          <p className="text-sm text-ash">{e.location}</p>
-        </div>
+        <Label className="mt-3">{formatDate(e.start, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }, lang)}</Label>
+        <p className="mt-1 text-lg font-medium leading-snug group-hover:text-flag">{e.title}</p>
+        <p className="text-sm text-ash">{e.location}</p>
       </Link>
     </li>
   )

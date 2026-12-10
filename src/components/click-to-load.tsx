@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { text } from '@/components/ui'
 
 /**
  * Third-party players set cookies as soon as they load, so they wait for a
@@ -13,15 +14,15 @@ export function ClickToLoad({ src, title, label, note }: { src: string; title: s
     <button
       type="button"
       onClick={() => setOn(true)}
-      className="group flex aspect-video w-full flex-col items-center justify-center gap-3 bg-[radial-gradient(circle_at_center,rgb(255_216_43/0.08),transparent_60%)]"
+      className="group flex aspect-video w-full flex-col items-center justify-center gap-3"
     >
-      <span className="grid size-16 place-items-center rounded-full border border-flag/60 text-flag transition group-hover:scale-110 group-hover:bg-flag group-hover:text-basalt">
+      <span className="grid size-16 place-items-center rounded-full border border-white/20 text-flag transition group-hover:border-flag group-hover:scale-110 group-hover:bg-flag group-hover:text-basalt">
         <svg viewBox="0 0 10 10" className="ms-1 size-5 fill-current" aria-hidden>
           <path d="M1 0L10 5L1 10Z" />
         </svg>
       </span>
       <span className="font-medium">{label}</span>
-      <span className="font-pixel text-[11px] text-ash">{note}</span>
+      <span className={text.label}>{note}</span>
     </button>
   )
 }

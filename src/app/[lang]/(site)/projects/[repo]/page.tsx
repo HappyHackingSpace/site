@@ -8,6 +8,7 @@ import { Suspense } from 'react'
 import { CopyCommand } from '@/components/copy-command'
 import { Markdown } from '@/components/markdown'
 import { PageHeader } from '@/components/page-header'
+import { Panel, Section, button, text } from '@/components/ui'
 import { currentTime } from '@/lib/events'
 import { getCommitWeeks, getReadme, getRepoMerges, getRepos, relativeTime, repoUrl } from '@/lib/github'
 import { projects, projectSlug } from '@/lib/projects'
@@ -52,22 +53,29 @@ async function Repo({ params }: Props) {
           {r.language && <span>{r.language}</span>}
           <span>{fmt(c.pushed, { time: relativeTime(r.pushedAt, now, lang) })}</span>
           {copy?.meaning && <span>{fmt(c.kurdishFor, { meaning: copy.meaning })}</span>}
-          <Link href={`/?repo=${encodeURIComponent(r.name)}`} className="text-mortar underline decoration-white/20 underline-offset-4 hover:text-flag">
+          <Link href={`/?repo=${encodeURIComponent(r.name)}`} className={`text-mortar ${text.link}`}>
             {c.oak}
           </Link>
-          <a href={repoUrl(r.name)} className="rounded-full border border-white/20 px-4 py-2 text-mortar hover:border-flag hover:text-flag">
+          <a href={repoUrl(r.name)} className={`font-sans text-base text-mortar ${button.secondary}`}>
             {c.contribute}
           </a>
         </div>
       </PageHeader>
-      <div className="mx-auto grid grid-cols-1 max-w-7xl gap-12 px-5 pt-14 lg:grid-cols-[1fr_20rem]">
+      <Section>
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1fr_20rem]">
         <article className="min-w-0">
-          {readme ? <Markdown repo={r.name}>{readme}</Markdown> : <p className="text-dust">{c.noReadme}</p>}
+          {readme ? (
+            <Markdown repo={r.name}>{readme}</Markdown>
+          ) : (
+            <Panel dashed>
+              <p className={text.body}>{c.noReadme}</p>
+            </Panel>
+          )}
         </article>
-        <aside className="h-fit space-y-8 lg:sticky lg:top-24">
+        <aside className="h-fit min-w-0 space-y-8 lg:sticky lg:top-24">
           {curated?.install && (
             <div>
-              <h2 className="font-pixel text-[12px] text-ash">{c.install}</h2>
+              <h2 className={text.label}>{c.install}</h2>
               <div className="mt-3">
                 <CopyCommand command={curated.install} />
               </div>
@@ -75,13 +83,13 @@ async function Repo({ params }: Props) {
           )}
           {weeks && <CommitWeeks weeks={weeks} copy={c.commits} />}
           <div>
-            <h2 className="font-pixel text-[12px] text-ash">{c.merged}</h2>
+            <h2 className={text.label}>{c.merged}</h2>
             {merges.length ? (
               <ul className="mt-3 border-t border-white/[0.08] text-sm">
                 {merges.map(m => (
                   <li key={m.url} className="border-b border-white/[0.08] py-2.5">
                     <a href={m.url} className="hover:text-flag">{m.title}</a>
-                    <span className="block font-pixel text-[11px] text-ash">
+                    <span className={`block ${text.label}`}>
                       @{m.author}, {relativeTime(m.at, now, lang)}
                     </span>
                   </li>
@@ -91,11 +99,12 @@ async function Repo({ params }: Props) {
               <p className="mt-3 text-sm text-dust">{c.noMerges}</p>
             )}
           </div>
-          <Link href="/projects" className="block font-pixel text-[12px] text-ash hover:text-white">
+          <Link href="/projects" className={`block ${text.label} hover:text-white`}>
             {c.all}
           </Link>
         </aside>
-      </div>
+        </div>
+      </Section>
     </>
   )
 }
@@ -106,7 +115,7 @@ function CommitWeeks({ weeks, copy }: { weeks: number[]; copy: Dict['projects'][
   const total = weeks.reduce((a, b) => a + b, 0)
   return (
     <div>
-      <h2 className="font-pixel text-[12px] text-ash">{fmt(copy.title, { count: total })}</h2>
+      <h2 className={text.label}>{fmt(copy.title, { count: total })}</h2>
       <div className="mt-3 flex h-16 items-end gap-[2px]" role="img" aria-label={fmt(copy.label, { count: total })}>
         {weeks.map((n, i) => (
           <span
@@ -117,7 +126,7 @@ function CommitWeeks({ weeks, copy }: { weeks: number[]; copy: Dict['projects'][
           />
         ))}
       </div>
-      <div className="mt-1 flex justify-between font-pixel text-[10px] text-ash">
+      <div className={`mt-1 flex justify-between ${text.label}`}>
         <span>{copy.start}</span>
         <span>{copy.end}</span>
       </div>

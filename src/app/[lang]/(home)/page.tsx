@@ -3,6 +3,7 @@ import { Suspense } from 'react'
 import { ActivityGrid } from '@/components/home/activity-grid'
 import { DepartureBoard, type Departure } from '@/components/home/departure-board'
 import { Photo } from '@/components/photo'
+import { Label, Num, Panel, Section, Statement, text } from '@/components/ui'
 import { PixelIcon } from '@/components/pixel/pixel-icon'
 import { PegDrum } from '@/components/home/peg-drum'
 import { ToolCard } from '@/components/home/tool-card'
@@ -28,8 +29,6 @@ import { fmt, rich } from '@/i18n/rich'
 const DAY = 24 * 3600_000
 const WEEKS = 52
 
-const h2 = 'text-[clamp(2rem,4.2vw,3.5rem)] font-semibold leading-[1] tracking-[-0.04em] text-balance'
-const muted = 'text-dust'
 const localDay = (t: number) => Date.parse(new Intl.DateTimeFormat('en-CA', { timeZone: TIME_ZONE }).format(t))
 
 export default function Home() {
@@ -101,44 +100,31 @@ async function Page() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-5 pt-28 md:pt-40">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <h2 className={h2}>{t.departures.title}</h2>
-            <p className={`mt-4 max-w-xl ${muted}`}>
-              {fmt(t.departures.lede, { city })}
-            </p>
-          </div>
-          <Link href="/events" className={`text-sm ${muted} underline decoration-white/20 underline-offset-4 hover:text-white`}>
+      <Section
+        title={t.departures.title}
+        lead={fmt(t.departures.lede, { city })}
+        action={
+          <Link href="/events" className={`text-sm text-dust ${text.link}`}>
             {fmt(t.departures.all, { count: eventCount, year: firstYear })}
           </Link>
-        </div>
-        <div className="mt-10">
-          <DepartureBoard rows={departures} />
-        </div>
-      </section>
+        }
+      >
+        <DepartureBoard rows={departures} />
+      </Section>
 
-      <section className="mx-auto grid grid-cols-1 max-w-7xl gap-12 px-5 pt-32 md:grid-cols-[0.9fr_1.1fr] md:items-center md:pt-48">
-        <div>
-          <p className="font-pixel text-[12px] text-flag">{t.jazari.kicker}</p>
-          <h2 className={`mt-4 ${h2}`}>{t.jazari.title}</h2>
-          <div className={`mt-6 space-y-4 text-[17px] leading-relaxed ${muted}`}>
+      <Section title={t.jazari.title} action={<Label>{t.jazari.kicker}</Label>}>
+        <div className="grid grid-cols-1 gap-12 md:grid-cols-[0.9fr_1.1fr] md:items-center">
+          <div className={`min-w-0 space-y-4 ${text.body}`}>
             <p>{rich(t.jazari.p1, { em: chunk => <em>{chunk}</em> })}</p>
             <p>{t.jazari.p2}</p>
             <p className="text-mortar">{t.jazari.try}</p>
           </div>
+          <PegDrum />
         </div>
-        <PegDrum />
-      </section>
+      </Section>
 
-      <section className="mx-auto max-w-7xl px-5 pt-32 md:pt-48">
-        <h2 className={`max-w-3xl ${h2}`}>{t.tools.title}</h2>
-        <p className="mt-4 font-pixel text-[12px] text-ash">
-          {rich(t.tools.stars, { count: () => <StarCount /> })}
-        </p>
-        <div className="mt-10">
-          <ActivityGrid days={mergeDays} end={now} weeks={WEEKS} />
-        </div>
+      <Section title={t.tools.title} action={<Label>{rich(t.tools.stars, { count: () => <StarCount /> })}</Label>}>
+        <ActivityGrid days={mergeDays} end={now} weeks={WEEKS} />
         <div className="mt-12">
           <LiveFeed limit={8} />
         </div>
@@ -155,55 +141,51 @@ async function Page() {
             />
           ))}
         </ul>
-        <p className="mt-3 font-pixel text-[11px] text-ash">{t.tools.patternHint}</p>
+        <Label className="mt-3">{t.tools.patternHint}</Label>
 
-        <div className="mt-14 grid grid-cols-1 gap-6 rounded-xl border border-white/10 p-6 md:grid-cols-[1fr_1.2fr] md:items-center md:p-8">
+        <Panel className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-[1fr_1.2fr] md:items-center">
           <div className="min-w-0">
-            <h3 className="text-xl font-semibold tracking-tight">{t.tools.agentTitle}</h3>
-            <p className={`mt-2 ${muted}`}>
+            <h3 className={text.h3}>{t.tools.agentTitle}</h3>
+            <p className={`mt-2 ${text.body}`}>
               {rich(t.tools.agentBody, {
                 llms: () => (
-                  <a href="/llms.txt" className="underline decoration-white/20 underline-offset-4 hover:text-white">
+                  <a href="/llms.txt" className={text.link}>
                     llms.txt
                   </a>
                 ),
                 ics: () => (
-                  <a href="/events.ics" className="underline decoration-white/20 underline-offset-4 hover:text-white">
+                  <a href="/events.ics" className={text.link}>
                     events.ics
                   </a>
                 ),
                 spaceapi: () => (
-                  <a href="/spaceapi.json" className="underline decoration-white/20 underline-offset-4 hover:text-white">
+                  <a href="/spaceapi.json" className={text.link}>
                     spaceapi.json
                   </a>
                 )
               })}
             </p>
           </div>
-          <div className="space-y-3">
+          <div className="min-w-0 space-y-3">
             <CopyCommand command={skillsInstall} />
             <CopyCommand command={mcpInstall} />
             <p className="text-sm text-ash">{t.tools.mcpHint}</p>
-            <a
-              href={skillsRepo}
-              className={`inline-block text-sm ${muted} underline decoration-white/20 underline-offset-4 hover:text-white`}
-            >
+            <a href={skillsRepo} className={`inline-block text-sm text-dust ${text.link}`}>
               {t.tools.skills}
             </a>
           </div>
-        </div>
-      </section>
+        </Panel>
+      </Section>
 
-      <section className="mx-auto max-w-7xl px-5 pt-32 md:pt-48">
-        <h2 className={`max-w-3xl ${h2}`}>{t.rules.title}</h2>
-        <ol className="mt-12 grid grid-cols-1 gap-10 md:grid-cols-3">
+      <Section title={t.rules.title}>
+        <ol className="grid grid-cols-1 gap-10 md:grid-cols-3">
           {localRules(dict).map(r => (
             <li key={r.number}>
               <Link href={r.href} className="group block">
                 <RuleScene n={r.number} />
-                <span className="mt-6 block font-dot text-6xl font-black text-flag">{r.number}</span>
-                <h3 className="mt-3 text-2xl font-semibold tracking-tight group-hover:text-flag">{r.title}</h3>
-                <p className={`mt-2 text-[15px] leading-relaxed ${muted}`}>{r.body}</p>
+                <Num className="mt-6 block text-6xl">{r.number}</Num>
+                <h3 className={`mt-3 group-hover:text-flag ${text.h3}`}>{r.title}</h3>
+                <p className={`mt-2 text-[15px] ${text.body}`}>{r.body}</p>
               </Link>
             </li>
           ))}
@@ -220,18 +202,16 @@ async function Page() {
           <Photo src="/photos/hhs7.jpg" alt={t.photos.trophy} className="aspect-square" />
           <Photo src="/photos/hhs.jpg" alt={t.photos.stage} className="col-span-2 aspect-[16/8]" />
         </div>
-      </section>
+      </Section>
 
       <Suspense fallback={null}>
         <Kinds />
       </Suspense>
 
-      <section className="mx-auto max-w-7xl px-5 pt-32 md:pt-48">
-        <div className="rounded-2xl bg-flag p-8 text-basalt md:p-14">
-          <h2 className="font-dot text-[clamp(2.5rem,6vw,5.5rem)] font-black leading-[0.9]">{t.cta.title}</h2>
-          <p className="mt-5 max-w-xl text-lg">
-            {t.cta.body}
-          </p>
+      <Section>
+        <Statement title={t.cta.title}>
+          <p>{t.cta.body}</p>
+          {/* Inverted pills: button.primary is flag yellow and would vanish on the Statement. */}
           <div className="mt-8 flex flex-wrap gap-4">
             <a href={links.join} className="rounded-full bg-basalt px-5 py-2.5 font-medium text-white hover:bg-black/80">
               {t.cta.join}
@@ -240,8 +220,8 @@ async function Page() {
               {t.cta.github}
             </a>
           </div>
-        </div>
-      </section>
+        </Statement>
+      </Section>
     </>
   )
 }
@@ -256,23 +236,22 @@ async function Kinds() {
     { href: '/blog', n: posts.length, icon: 'glider', ...t.posts }
   ] as const
   return (
-    <section className="mx-auto max-w-7xl px-5 pt-32 md:pt-48">
-      <h2 className={`max-w-3xl ${h2}`}>{t.title}</h2>
-      <ul className="mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
+    <Section title={t.title}>
+      <ul className="grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
         {kinds.map(k => (
           <li key={k.href} className="bg-basalt">
             <Link href={k.href} className="group block h-full p-6">
               <span className="flex items-start justify-between">
-                <span className="font-dot text-6xl font-black leading-none text-flag">{k.n}</span>
+                <Num className="text-6xl">{k.n}</Num>
                 <PixelIcon name={k.icon} className="size-12 text-flag" />
               </span>
-              <span className="mt-3 block text-xl font-semibold tracking-tight group-hover:text-flag">{k.label}</span>
-              <span className={`mt-1 block text-[15px] ${muted}`}>{k.body}</span>
+              <span className={`mt-3 block group-hover:text-flag ${text.h3}`}>{k.label}</span>
+              <span className={`mt-1 block text-[15px] ${text.body}`}>{k.body}</span>
             </Link>
           </li>
         ))}
       </ul>
-    </section>
+    </Section>
   )
 }
 

@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react'
 import { TerminalButton } from '@/components/terminal/terminal'
 import { useI18n } from '@/i18n/client'
 import { fmt } from '@/i18n/rich'
+import { text } from '@/components/ui'
 
 const N = 9
 
@@ -70,7 +71,7 @@ export function ToolCard({
 
   return (
     <li
-      className="group relative flex flex-col rounded-xl border border-white/10 bg-white/[0.02] p-5 transition-colors hover:border-flag/50 hover:bg-white/[0.04]"
+      className="group relative flex flex-col rounded-xl border border-white/10 p-6 transition-colors hover:border-white/30"
       onPointerEnter={() => !matchMedia('(prefers-reduced-motion: reduce)').matches && setLive(true)}
       onPointerLeave={() => setLive(false)}
     >
@@ -80,11 +81,11 @@ export function ToolCard({
             <span key={i} className={`size-[7px] ${on ? 'bg-flag' : 'bg-white/[0.06]'}`} />
           ))}
         </div>
-        <span className="font-pixel text-[11px] text-ash">{stars}★</span>
+        <span className={text.label}>{stars}★</span>
       </div>
       <Link href={`/projects/${repo.split('/').pop()}`} className="mt-5 after:absolute after:inset-0">
-        <span className="text-lg font-semibold tracking-tight group-hover:text-flag">{name}</span>
-        {meaning && <span className="ms-2 font-pixel text-[11px] text-ash">{fmt(t.home.tool.kurdishFor, { meaning })}</span>}
+        <span className={`${text.h3} group-hover:text-flag`}>{name}</span>
+        {meaning && <span className={`ms-2 ${text.label}`}>{fmt(t.home.tool.kurdishFor, { meaning })}</span>}
       </Link>
       <p className="mt-2 flex-1 text-[15px] leading-snug text-dust">{summary}</p>
       <TerminalButton command={`man ${name}`} className="relative z-10 mt-4 self-start font-pixel text-[11px] text-ash hover:text-flag">

@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import { Suspense } from 'react'
 import { Glider } from '@/components/glider'
 import { PrintButton } from '@/components/print-button'
+import { Num, text } from '@/components/ui'
 import { getT } from '@/i18n/server'
 import { fmt, rich } from '@/i18n/rich'
 import { localRules, rules } from '@/lib/rules'
@@ -37,7 +38,7 @@ async function Rule({ params }: Props) {
   return (
     <div className="mx-auto max-w-7xl px-5 pt-12 print:p-0">
       <div className="flex flex-wrap items-center justify-between gap-4 print:hidden">
-        <Link href="/rules" dir="ltr" className="font-pixel text-[12px] text-ash hover:text-white">
+        <Link href="/rules" dir="ltr" className={`${text.label} hover:text-white`}>
           guest@hhs:<span className="text-flag">~/rules/{r.number}</span>$ cd ..
         </Link>
         <PrintButton label={t.rules.poster.print} />
@@ -58,8 +59,8 @@ async function Rule({ params }: Props) {
       </article>
       <nav className="mx-auto mt-10 flex max-w-2xl justify-between gap-6 print:hidden">
         {others.map(o => (
-          <Link key={o.number} href={`/rules/${o.number}`} className="group">
-            <span className="font-dot text-3xl font-black text-flag">{o.number}</span>
+          <Link key={o.number} href={`/rules/${o.number}`} className="group flex min-w-0 items-baseline">
+            <Num className="text-3xl">{o.number}</Num>
             <span className="ms-3 group-hover:text-flag">{o.title}</span>
           </Link>
         ))}
