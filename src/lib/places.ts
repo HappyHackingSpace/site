@@ -12,3 +12,6 @@ export function directionsUrl(location: string | null | undefined): string | nul
   const query = isHQ(location) ? org.address.lines.join(', ') : /diyarbak/i.test(location) ? location : `${location}, Diyarbakır`
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`
 }
+
+/** An event's place as a reader in this language names the city: Amed in English and Kurdish. */
+export const placeName = (location: string, city: string) => location.replace(/Diyarbak[ıi]r/gi, city)

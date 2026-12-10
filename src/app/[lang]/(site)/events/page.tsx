@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { placeName } from '@/lib/places'
 import Link from '@/i18n/link'
 import { getT } from '@/i18n/server'
 import { fmt } from '@/i18n/rich'
@@ -49,7 +50,7 @@ async function Events() {
     slug: e.slug,
     title: e.title,
     date: formatDate(e.start, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }, lang),
-    place: e.location,
+    place: placeName(e.location, city),
     // Parsed back into a number, so it stays in Latin digits whatever the language.
     year: Number(formatDate(e.start, { year: 'numeric' })),
     week: week(e.start),
@@ -81,7 +82,7 @@ async function Events() {
             day: formatDate(e.start, { weekday: 'short', day: '2-digit' }, lang),
             time: formatDate(e.start, { hour: '2-digit', minute: '2-digit' }, lang),
             title: e.title,
-            place: e.location,
+            place: placeName(e.location, city),
             status: status(e.start),
             soon: Math.round((localDay(e.start.getTime()) - localDay(now)) / DAY) <= 1,
             href: `/events/${e.slug}`
@@ -107,7 +108,7 @@ async function Events() {
           ))}
         </nav>
         {years.map(y => (
-          <YearList key={y} year={y} events={past.filter(e => Number(formatDate(e.start, { year: 'numeric' })) === y)} t={tx.year} lang={lang} />
+          <YearList key={y} year={y} events={past.filter(e => Number(formatDate(e.start, { year: 'numeric' })) === y)} t={tx.year} lang={lang} city={city} />
         ))}
       </Section>
     </>
@@ -117,7 +118,7 @@ async function Events() {
 // Series titles carry an issue number ("Kod Buluşması #12"); without it they group.
 const seriesKey = (title: string) => title.replace(/\s*[#№]\s*\d+\s*$/u, '').replace(/\s*\|\s*\d+\s*$/, '').trim().toLowerCase()
 
-function YearList({ year, events, t, lang }: { year: number; events: HHSEvent[]; t: Dict['events']['index']['year']; lang: Locale }) {
+function YearList({ year, events, t, lang, city }: { year: number; events: HHSEvent[]; t: Dict['events']['index']['year']; lang: Locale; city: string }) {
   const groups = new Map<string, HHSEvent[]>()
   for (const e of events) groups.set(seriesKey(e.title), [...(groups.get(seriesKey(e.title)) ?? []), e])
   const series = [...groups.values()].filter(g => g.length >= 3).sort((a, b) => b.length - a.length)
@@ -167,7 +168,7 @@ function YearList({ year, events, t, lang }: { year: number; events: HHSEvent[];
               <span className={text.label}>{formatDate(e.start, { day: '2-digit', month: 'short' }, lang)}</span>
               <span className="min-w-0">
                 <span className="group-hover:text-flag">{e.title}</span>
-                <span className="block text-sm text-ash">{e.location}</span>
+                <span className="block text-sm text-ash">{placeName(e.location, city)}</span>
               </span>
             </Link>
           </li>

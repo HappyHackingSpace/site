@@ -5,7 +5,7 @@ import { DoorDot } from '@/components/live/live'
 import { PageHeader } from '@/components/page-header'
 import { Bullets, Label, Num, Panel, Section, text } from '@/components/ui'
 import { formatDate, getUpcoming } from '@/lib/events'
-import { directionsUrl } from '@/lib/places'
+import { directionsUrl, placeName } from '@/lib/places'
 import { links } from '@/lib/links'
 import { org } from '@/lib/organization'
 import { getT } from '@/i18n/server'
@@ -89,7 +89,7 @@ export default async function VisitPage() {
 }
 
 async function NextOne() {
-  const [upcoming, { t, lang }] = await Promise.all([getUpcoming(), getT()])
+  const [upcoming, { t, lang, city }] = await Promise.all([getUpcoming(), getT()])
   const next = upcoming[0]
   return (
     <Panel>
@@ -99,13 +99,13 @@ async function NextOne() {
           <Num className="block text-4xl">{formatDate(next.start, { weekday: 'short', hour: '2-digit', minute: '2-digit' }, lang)}</Num>
           <span className="mt-3 block text-lg font-medium group-hover:text-flag">{next.title}</span>
           <span className="block text-sm text-dust">
-            {formatDate(next.start, { day: 'numeric', month: 'long' }, lang)}, {next.location}
+            {formatDate(next.start, { day: 'numeric', month: 'long' }, lang)}, {placeName(next.location, city)}
           </span>
         </Link>
       ) : null}
       {next && directionsUrl(next.location) ? (
         <a href={directionsUrl(next.location)!} className={`mt-3 inline-block text-sm ${text.link}`}>
-          {fmt(t.visit.directionsTo, { place: next.location })}
+          {fmt(t.visit.directionsTo, { place: placeName(next.location, city) })}
         </a>
       ) : null}
       {!next && <p className="mt-4 text-lg">{t.visit.fallback}</p>}

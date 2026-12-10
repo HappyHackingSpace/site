@@ -1,4 +1,5 @@
 import Link from '@/i18n/link'
+import { placeName } from '@/lib/places'
 import { Suspense } from 'react'
 import { ActivityGrid } from '@/components/home/activity-grid'
 import { DepartureBoard, type Departure } from '@/components/home/departure-board'
@@ -57,7 +58,7 @@ async function Page() {
       day: formatDate(e.start, { weekday: 'short', day: '2-digit' }, lang),
       time: formatDate(e.start, { hour: '2-digit', minute: '2-digit' }, lang),
       title: e.title,
-      place: e.location,
+      place: placeName(e.location, city),
       status: status(diff),
       soon: diff <= 1,
       href: `/events/${e.slug}`

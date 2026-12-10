@@ -9,7 +9,7 @@ import { Photo } from '@/components/photo'
 import { button, Label, Num, text } from '@/components/ui'
 import { currentTime, formatDate, getEvent, getEvents, getPast, langOf, plainText } from '@/lib/events'
 import { intlOf } from '@/i18n/locales'
-import { directionsUrl } from '@/lib/places'
+import { directionsUrl, placeName } from '@/lib/places'
 import { links } from '@/lib/links'
 import { getT, prebuild } from '@/i18n/server'
 import { fmt } from '@/i18n/rich'
@@ -105,7 +105,7 @@ async function EventDetail({ params }: Props) {
             event.photo && <Photo src={event.photo} alt="" className="aspect-[1200/630] w-full" sizes="(min-width: 1024px) 60vw, 100vw" priority />
           )}
           <div className="mt-10 text-lg" lang={langOf(event.body)}>
-            <Markdown>{event.body}</Markdown>
+            <Markdown>{placeName(event.body, city)}</Markdown>
           </div>
         </div>
 
@@ -114,7 +114,7 @@ async function EventDetail({ params }: Props) {
           {event.isCanceled && <p className="font-medium text-flag">{tx.canceledNote}</p>}
           <dl className="divide-y divide-white/[0.08] border-y border-white/[0.08] text-[15px]">
             <Row label={tx.where}>
-              {event.location}
+              {placeName(event.location, city)}
               {directionsUrl(event.location) && (
                 <a href={directionsUrl(event.location)!} className={`ms-2 text-sm text-dust ${text.link}`}>
                   {tx.directions}

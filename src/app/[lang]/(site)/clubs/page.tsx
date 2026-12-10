@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { placeName } from '@/lib/places'
 import type { ReactNode } from 'react'
 import Link from '@/i18n/link'
 import { fmt, rich } from '@/i18n/rich'
@@ -155,7 +156,7 @@ async function ClubSection({ club, events }: { club: Club; events: HHSEvent[] })
                       </time>
                       <span className="min-w-0">
                         <span className="block font-medium group-hover:text-flag">{e.title}</span>
-                        <span className="block text-sm text-ash">{e.location}</span>
+                        <span className="block text-sm text-ash">{placeName(e.location, city)}</span>
                       </span>
                     </Link>
                   </li>
