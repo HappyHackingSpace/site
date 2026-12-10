@@ -13,9 +13,6 @@ export async function generateMetadata(): Promise<Metadata> {
   return t.care.safety.meta
 }
 
-// Not in lib/links yet; the contact page links the same address.
-const discord = 'https://discord.happyhacking.space'
-
 const label = 'font-pixel text-[12px] text-flag'
 const h2 = 'mt-4 text-[clamp(1.75rem,3vw,2.5rem)] font-semibold leading-none tracking-[-0.03em]'
 
@@ -95,7 +92,7 @@ export default async function SafetyPage() {
             <p className="mb-6 text-[17px] leading-relaxed text-dust">
               {rich(s.online.body, {
                 whatsapp: c => <a href={links.join} className={linkClass}>{c}</a>,
-                discord: c => <a href={discord} className={linkClass}>{c}</a>
+                discord: c => <a href={links.discord} className={linkClass}>{c}</a>
               })}
             </p>
             <Points items={Object.values(s.online.items)} />

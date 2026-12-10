@@ -1,5 +1,6 @@
 export const links = {
   join: 'https://join.happyhacking.space',
+  discord: 'https://discord.happyhacking.space',
   github: 'https://github.com/happyhackingspace',
   x: 'https://twitter.com/happyhackings',
   youtube: 'https://www.youtube.com/@HappyHackingSpace',

@@ -3,6 +3,7 @@ import Link from '@/i18n/link'
 import type { Dict } from '@/i18n/dict/en'
 import { getT } from '@/i18n/server'
 import { PageHeader } from '@/components/page-header'
+import { links } from '@/lib/links'
 import { org } from '@/lib/organization'
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -13,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
 // The channels themselves live elsewhere; this is the one place that lists them all.
 // Brand names stay as they are; only the descriptive labels are translated.
 const channels = (l: Dict['people']['contact']['channels']): ['talk' | 'watch' | 'follow' | 'build', [string, string][]][] => [
-  ['talk', [[l.whatsapp, 'https://join.happyhacking.space'], ['Discord', 'https://discord.happyhacking.space']]],
+  ['talk', [[l.whatsapp, links.join], ['Discord', links.discord]]],
   ['watch', [['YouTube', 'https://www.youtube.com/@HappyHackingSpace'], ['Kick', 'https://kick.com/happyhackingspace'], ['Twitch', 'https://www.twitch.tv/happyhackingspace'], [l.podcast, 'https://open.spotify.com/show/1E5mumdvCogGGVoibPkytq']]],
   ['follow', [['X', 'https://x.com/happyhackings'], ['Bluesky', 'https://bsky.app/profile/happyhackingspace.bsky.social'], ['Mastodon', 'https://mastodon.social/@happyhackingspace'], ['Instagram', 'https://www.instagram.com/happyhackingspace'], ['LinkedIn', 'https://www.linkedin.com/company/happyhackingspace'], ['TikTok', 'https://www.tiktok.com/@happyhackingspace'], ['Reddit', 'https://www.reddit.com/r/HappyHackingSpace/']]],
   ['build', [['GitHub', 'https://github.com/happyhackingspace'], ['Hugging Face', 'https://huggingface.co/happyhackingspace'], ['GIPHY', 'https://giphy.com/channel/happyhackingspace']]]
