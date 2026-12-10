@@ -23,8 +23,10 @@ function Flap({ text, delay, run }: { text: string; delay: number; run: boolean 
     return () => clearInterval(id)
   }, [text, delay, run])
   return (
-    <span aria-hidden="true" className="tabular-nums">
-      {shown}
+    // Screen readers get the settled text; the scramble is for eyes only.
+    <span className="tabular-nums">
+      <span aria-hidden="true">{shown}</span>
+      <span className="sr-only">{text}</span>
     </span>
   )
 }
@@ -53,7 +55,6 @@ export function DepartureBoard({ rows }: { rows: Departure[] }) {
           <li key={r.href + i}>
             <Link
               href={r.href}
-              aria-label={`${r.day} ${r.time}, ${r.title}, ${r.place}, ${r.status}`}
               className="group grid grid-cols-[4.5rem_4rem_1fr] items-baseline gap-4 border-b border-white/[0.06] px-5 py-3.5 font-pixel text-[14px] uppercase text-mortar last:border-0 hover:bg-white/[0.03] md:grid-cols-[5rem_4.5rem_1fr_16rem_8rem]"
             >
               <span className="text-dust"><Flap text={r.day} delay={i * 120} run={run} /></span>
