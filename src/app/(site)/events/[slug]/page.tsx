@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Countdown } from '@/components/live/live'
 import { Markdown } from '@/components/markdown'
-import { currentTime, formatDate, getEvent, getEvents, langOf, plainText } from '@/lib/events'
+import { currentTime, formatDate, getEvent, getEvents, getPast, langOf, plainText } from '@/lib/events'
 import { links } from '@/lib/links'
 
 type Props = { params: Promise<{ slug: string }> }
@@ -43,6 +43,8 @@ async function EventDetail({ params }: Props) {
   const now = await currentTime()
   const isPast = event.end.getTime() < now
   const video = event.youtube ? youtubeId(event.youtube) : undefined
+  // Which time this series has met: counted from the archive, this one included.
+  const same = (await getPast()).filter(e => e.title === event.title && e.start <= event.start).length + (isPast ? 0 : 1)
 
   return (
     <article className="mx-auto max-w-7xl px-5 pt-12">
@@ -55,7 +57,14 @@ async function EventDetail({ params }: Props) {
           <p className="font-pixel text-[12px] text-flag">
             {isPast ? 'departed' : event.isCanceled ? 'canceled' : 'departing'} {formatDate(event.start, { weekday: 'long' }).toLowerCase()}
           </p>
-          <h1 className="mt-3 max-w-4xl text-[clamp(2.25rem,5.5vw,4.5rem)] font-semibold leading-[0.98] tracking-[-0.045em]">{event.title}</h1>
+          <h1 className="mt-3 max-w-4xl text-[clamp(2.25rem,5.5vw,4.5rem)] font-semibold leading-[0.98] tracking-[-0.045em]">
+            {event.title}
+            {same > 1 && (
+              <span className="ml-3 align-top font-dot text-[0.45em] font-black text-flag" title={`Number ${same} of this event in the archive`}>
+                #{same}
+              </span>
+            )}
+          </h1>
         </div>
         <div className="lg:text-right">
           <p className="font-dot text-[clamp(3rem,8vw,6rem)] font-black leading-[0.85] text-flag">
