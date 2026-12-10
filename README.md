@@ -10,7 +10,7 @@ npm install
 GITHUB_TOKEN=... npm run dev
 ```
 
-`GITHUB_TOKEN` is optional but the anonymous GitHub API limit runs out quickly. For the live door state, also set `SEAM_API_KEY` and `LOCK_DEVICE_ID`; for the newsletter signup, `LOOPS_API_KEY`.
+`GITHUB_TOKEN` is optional but the anonymous GitHub API limit runs out quickly. Use a fine-grained token limited to public repositories; the code also filters out anything private. For the live door state, also set `SEAM_API_KEY` and `LOCK_DEVICE_ID`; for the newsletter signup, `LOOPS_API_KEY`.
 
 ## Adding content
 

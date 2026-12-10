@@ -1,6 +1,6 @@
 import { getDoor } from '@/lib/door'
 import { getUpcoming } from '@/lib/events'
-import { getActivity, getRepos } from '@/lib/github'
+import { getActivity, getOwnRepos } from '@/lib/github'
 
 export type LiveSnapshot = {
   door: Awaited<ReturnType<typeof getDoor>>
@@ -12,7 +12,7 @@ export type LiveSnapshot = {
 // Polled by the page every 30 seconds. Each source has its own short cache,
 // so visitors never hit GitHub or the lock directly.
 export async function GET() {
-  const [door, activity, repos, upcoming] = await Promise.all([getDoor(), getActivity(20), getRepos(), getUpcoming()])
+  const [door, activity, repos, upcoming] = await Promise.all([getDoor(), getActivity(20), getOwnRepos(), getUpcoming()])
   const body: LiveSnapshot = {
     door,
     activity,

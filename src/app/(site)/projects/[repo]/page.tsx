@@ -42,6 +42,7 @@ async function Repo({ params }: Props) {
     <>
       <PageHeader path={`/projects/${r.name}`} title={curated?.name ?? r.name} lead={curated?.summary ?? r.description ?? undefined}>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3 font-pixel text-[12px] text-dust">
+          {r.archived && <span className="rounded-full border border-white/20 px-2.5 py-0.5 text-dust">archived</span>}
           <span>{r.stars}★</span>
           {r.language && <span>{r.language}</span>}
           <span>pushed {relativeTime(r.pushedAt, now)}</span>

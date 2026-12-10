@@ -1,4 +1,5 @@
 import { cacheLife } from 'next/cache'
+import { projects } from './projects'
 
 const ORG = 'HappyHackingSpace'
 const API = 'https://api.github.com'
@@ -10,6 +11,8 @@ export type Repo = {
   pushedAt: string
   url: string
   language: string | null
+  fork: boolean
+  archived: boolean
 }
 
 async function gh<T>(path: string): Promise<T | null> {
@@ -31,21 +34,40 @@ type ApiRepo = {
   language: string | null
   archived: boolean
   fork: boolean
+  private: boolean
+}
+
+// Most forks in the org are templates the site was built from. Featured tools
+// that happen to be forks are the exception.
+const featured = new Set(projects.map(p => p.repo.split('/').pop()!.toLowerCase()))
+
+/** Repositories the community actually builds: not template forks. Archived ones included. */
+export async function getOwnRepos(): Promise<Repo[]> {
+  return (await getRepos()).filter(r => !r.fork || featured.has(r.name.toLowerCase()))
 }
 
 export async function getRepos(): Promise<Repo[]> {
   'use cache'
   cacheLife('hours')
-  const data = await gh<ApiRepo[]>(`/orgs/${ORG}/repos?per_page=100&sort=pushed`)
-  return (data ?? [])
-    .filter(r => !r.archived && !r.fork)
+  const all: ApiRepo[] = []
+  for (let page = 1; page <= 5; page++) {
+    const data = await gh<ApiRepo[]>(`/orgs/${ORG}/repos?type=public&per_page=100&sort=pushed&page=${page}`)
+    all.push(...(data ?? []))
+    if (!data || data.length < 100) break
+  }
+  // A token can see private repositories; the site must never list them.
+  // Forks and archived repositories still get pages; lists decide what to show.
+  return all
+    .filter(r => !r.private)
     .map(r => ({
       name: r.name,
       description: r.description,
       stars: r.stargazers_count,
       pushedAt: r.pushed_at,
       url: r.html_url,
-      language: r.language
+      language: r.language,
+      fork: r.fork,
+      archived: r.archived
     }))
 }
 
@@ -66,7 +88,7 @@ export type Merge = { repo: string; title: string; author: string; at: string; u
 export async function getRecentMerges(limit = 8): Promise<{ total: number; items: Merge[] }> {
   'use cache'
   cacheLife('hours')
-  const q = `org:${ORG} is:pr is:merged -author:app/dependabot -author:app/github-actions`
+  const q = `org:${ORG} is:public is:pr is:merged -author:app/dependabot -author:app/github-actions`
   const data = await gh<SearchResult>(
     `/search/issues?q=${encodeURIComponent(q)}&sort=updated&order=desc&per_page=${limit}`
   )
@@ -106,7 +128,7 @@ async function mergedSince(since: string): Promise<Merged[]> {
   const end = Date.now()
   for (let from = start; from <= end; from += 31 * DAY_MS) {
     const to = Math.min(from + 30 * DAY_MS, end)
-    const q = `org:${ORG} is:pr is:merged merged:${ymd(from)}..${ymd(to)} -author:app/dependabot -author:app/github-actions`
+    const q = `org:${ORG} is:public is:pr is:merged merged:${ymd(from)}..${ymd(to)} -author:app/dependabot -author:app/github-actions`
     for (let page = 1; page <= 10; page++) {
       const data = await gh<SearchResult>(`/search/issues?q=${encodeURIComponent(q)}&sort=created&order=desc&per_page=100&page=${page}`)
       for (const i of data?.items ?? []) if (!i.user.login.endsWith('[bot]')) out.push({ at: i.closed_at, author: i.user.login })
@@ -134,7 +156,7 @@ export type Contributor = { login: string; commits: number; repos: number }
 export async function getContributors(): Promise<Contributor[]> {
   'use cache'
   cacheLife('hours')
-  const repos = await getRepos()
+  const repos = await getOwnRepos()
   const lists = await Promise.all(
     repos.map(r => gh<{ login: string; type: string; contributions: number }[]>(`/repos/${ORG}/${r.name}/contributors?per_page=100`))
   )
@@ -225,7 +247,7 @@ export async function getReadme(repo: string): Promise<string | null> {
 export async function getRepoMerges(repo: string, limit = 8): Promise<Merge[]> {
   'use cache'
   cacheLife('hours')
-  const q = `repo:${ORG}/${repo} is:pr is:merged -author:app/dependabot -author:app/github-actions`
+  const q = `repo:${ORG}/${repo} is:public is:pr is:merged -author:app/dependabot -author:app/github-actions`
   const data = await gh<SearchResult>(`/search/issues?q=${encodeURIComponent(q)}&sort=updated&order=desc&per_page=${limit}`)
   return (data?.items ?? []).map(i => ({ repo, title: i.title, author: i.user.login, at: i.closed_at, url: i.html_url }))
 }

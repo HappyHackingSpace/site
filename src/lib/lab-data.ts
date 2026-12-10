@@ -1,5 +1,5 @@
 import { currentTime, getPast, getUpcoming, formatDate, plainText } from './events'
-import { getRecentMerges, getRepos } from './github'
+import { getRecentMerges, getOwnRepos } from './github'
 import { projects } from './projects'
 import { members } from './team'
 import { rules } from './rules'
@@ -23,7 +23,7 @@ export async function getLabData() {
     getUpcoming(),
     getPast(),
     getRecentMerges(8),
-    getRepos(),
+    getOwnRepos(),
     currentTime()
   ])
   const stars = new Map(repos.map(r => [r.name.toLowerCase(), r.stars]))

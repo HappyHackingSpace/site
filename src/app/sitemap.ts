@@ -1,14 +1,14 @@
 import type { MetadataRoute } from 'next'
 import { getPosts } from '@/lib/content'
 import { getEvents } from '@/lib/events'
-import { getRepos } from '@/lib/github'
+import { getOwnRepos } from '@/lib/github'
 import { rules } from '@/lib/rules'
 import { sitemap as groups } from '@/lib/sitemap'
 
 const site = 'https://happyhacking.space'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [events, posts, repos] = await Promise.all([getEvents(), getPosts(), getRepos()])
+  const [events, posts, repos] = await Promise.all([getEvents(), getPosts(), getOwnRepos()])
   return [
     { url: site, changeFrequency: 'daily', priority: 1 },
     ...groups.flatMap(([, list]) => list.map(([, href]) => ({ url: `${site}${href}`, changeFrequency: 'weekly' as const, priority: 0.8 }))),

@@ -7,7 +7,7 @@ import { ToolCard } from '@/components/home/tool-card'
 import { PageHeader } from '@/components/page-header'
 import { LiveFeed } from '@/components/live/live'
 import { currentTime } from '@/lib/events'
-import { getMergeDays, getRecentMerges, getRepos, relativeTime } from '@/lib/github'
+import { getMergeDays, getOwnRepos, getRecentMerges, relativeTime } from '@/lib/github'
 import { links } from '@/lib/links'
 import { mcpInstall } from '@/lib/links'
 import { projects, skillsInstall, skillsRepo } from '@/lib/projects'
@@ -36,12 +36,14 @@ export default function ProjectsPage() {
 
 async function Projects() {
   const now = await currentTime()
-  const [repos, merges, days] = await Promise.all([
-    getRepos(),
+  const [own, merges, days] = await Promise.all([
+    getOwnRepos(),
     getRecentMerges(12),
     getMergeDays(new Date(now - WEEKS * 7 * 24 * 3600_000).toISOString().slice(0, 10))
   ])
-  const stars = new Map(repos.map(r => [r.name.toLowerCase(), r.stars]))
+  const repos = own.filter(r => !r.archived)
+  const archived = own.filter(r => r.archived)
+  const stars = new Map(own.map(r => [r.name.toLowerCase(), r.stars]))
   const authors = new Set(merges.items.map(m => m.author))
 
   return (
@@ -64,7 +66,7 @@ async function Projects() {
 
       <section className="mx-auto max-w-7xl px-5 pt-24">
         <h2 className="text-2xl font-semibold tracking-tight">Every repository</h2>
-        <p className="mt-2 text-dust">{repos.length} public, newest push first. Each one has a page here with its README.</p>
+        <p className="mt-2 text-dust">{repos.length} active, newest push first. Each one has a page here with its README.</p>
         <ul className="mt-6 grid border-t border-white/[0.08] md:grid-cols-2 md:gap-x-10 lg:grid-cols-3">
           {repos.map(r => (
             <li key={r.name} className="border-b border-white/[0.08]">
@@ -80,6 +82,22 @@ async function Projects() {
           ))}
         </ul>
       </section>
+
+      {archived.length > 0 && (
+        <section className="mx-auto max-w-7xl px-5 pt-16">
+          <h2 className="text-xl font-semibold tracking-tight">Archived</h2>
+          <p className="mt-2 text-dust">Finished or set aside. Still readable, still forkable.</p>
+          <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+            {archived.map(r => (
+              <li key={r.name}>
+                <Link href={`/projects/${r.name}`} className="text-dust hover:text-flag">
+                  {r.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <section className="mx-auto max-w-7xl px-5 pt-24">
         <h2 className="text-2xl font-semibold tracking-tight">A year of merges</h2>
