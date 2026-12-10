@@ -820,11 +820,6 @@ const dict: PartialDict = {
       },
       title: '成员',
       lead: '{count} 位志愿者带领俱乐部、运营空间，让每周二的活动持续下去。指向一张脸，好好认识一下他们。',
-      departments: {
-        HQ: '总部',
-        HHSHD: '高中分部',
-        HHSCD: 'HHS Dicle'
-      },
       shippers: {
         title: '所有在这里交付过代码的人',
         lead: '任何在我们的开源项目里有过提交的人。头衔可有可无，提交不可或缺。点一张脸，在橡树上点亮他们的叶子。',

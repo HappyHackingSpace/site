@@ -14,12 +14,23 @@ export const people = {
       seatRole: 'Board advisor',
       seatAsk: 'Interested in advising? <a>Write to us.</a>'
     },
-    // Keyed by the department codes in content/team.json
-    departments: {
-      HQ: 'Hacker Resources Team',
-      HHSHD: 'HHS High School Division',
-      HHSCD: 'HHS Campus Division'
+    units: {
+      hq: { title: 'Headquarters', lead: 'Runs the space in {city}: the tools, the clubs, the garage and the weekly meetups.' },
+      campus: { title: 'Campus Division', lead: 'Clubs run by students at their own universities.' },
+      school: { title: 'High School Division', lead: 'For high school students who want to start early.' }
     },
+    teams: {
+      openSource: { title: 'Open source', lead: 'Maintains the tools and reviews what people send.' },
+      academy: { title: 'Academy and clubs', lead: 'Book, writing, language and game clubs, and the people who keep them meeting.' },
+      garage: { title: 'Garage', lead: 'Hardware, soldering and things that need a workbench.' },
+      career: { title: 'Career', lead: 'CVs, interviews and first jobs.' },
+      interns: { title: 'Interns', lead: 'Learning by running real parts of HHS.' },
+      dicle: { title: 'HHS Dicle', lead: 'Dicle University.' },
+      sirnak: { title: 'HHS Şırnak', lead: 'Şırnak University.' },
+      highschool: { title: 'Leads', lead: '' }
+    },
+    leadsSoon: 'Leads announced soon. <a>About the clubs</a>',
+    community: { title: 'Community', lead: 'Titles are optional. Everyone below shipped something.' },
     more: 'Read more',
     less: 'Show less',
     shippers: {

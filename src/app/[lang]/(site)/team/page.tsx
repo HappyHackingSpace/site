@@ -7,7 +7,7 @@ import { Suspense } from 'react'
 import { Photo } from '@/components/photo'
 import { getContributors } from '@/lib/github'
 import { org } from '@/lib/organization'
-import { alumni, board, departments, members, openAdvisorSeats, type Department, type Member } from '@/lib/team'
+import { alumni, board, members, openAdvisorSeats, structure, teamOf, type Member, type Unit } from '@/lib/team'
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getT()
@@ -15,11 +15,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function TeamPage() {
-  const { t } = await getT()
+  const { t, city } = await getT()
   const c = t.people.team
-  const groups = (Object.keys(departments) as Department[])
-    .map(key => ({ key, label: c.departments[key], people: members.filter(m => m.department === key) }))
-    .filter(g => g.people.length)
   return (
     <>
       <header className="relative isolate overflow-hidden border-b border-white/[0.08]">
@@ -77,17 +74,46 @@ export default async function TeamPage() {
         </ul>
       </section>
 
-      {groups.map(g => (
-        <section key={g.key} className="mx-auto max-w-7xl px-5 pt-20">
-          <h2 className="flex items-baseline gap-3 text-2xl font-semibold tracking-tight">
-            {g.label}
-            <span className="font-pixel text-[12px] font-normal text-ash">{g.people.length}</span>
-          </h2>
-          <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-3 lg:grid-cols-5">
-            {g.people.map(m => (
-              <MemberCard key={m.name} m={m} more={c.more} />
-            ))}
-          </ul>
+      {(Object.keys(structure) as Unit[]).map(unit => (
+        <section key={unit} id={unit} className="mx-auto max-w-7xl px-5 pt-24">
+          <div className="grid grid-cols-1 gap-4 border-t border-white/10 pt-8 md:grid-cols-[16rem_1fr]">
+            <div>
+              <h2 className="text-3xl font-semibold tracking-tight">{c.units[unit].title}</h2>
+              <p className="mt-2 text-dust">{fmt(c.units[unit].lead, { city })}</p>
+            </div>
+            <div className="min-w-0 space-y-14">
+              {structure[unit].map(team => {
+                const people = teamOf(team)
+                const tc = c.teams[team]
+                return (
+                  <div key={team}>
+                    <h3 className="flex items-baseline gap-3 text-xl font-semibold tracking-tight">
+                      {tc.title}
+                      {people.length > 0 && <span className="font-pixel text-[12px] font-normal text-ash">{people.length}</span>}
+                    </h3>
+                    {tc.lead && <p className="mt-1 text-sm text-ash">{tc.lead}</p>}
+                    {people.length ? (
+                      <ul className="mt-6 grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-3 lg:grid-cols-4">
+                        {people.map(m => (
+                          <MemberCard key={m.name} m={m} more={c.more} />
+                        ))}
+                      </ul>
+                    ) : (
+                      <p className="mt-6 rounded-xl border border-dashed border-white/15 p-5 text-sm text-dust">
+                        {rich(c.leadsSoon, {
+                          a: chunk => (
+                            <Link href="/clubs" className="text-flag hover:underline">
+                              {chunk}
+                            </Link>
+                          )
+                        })}
+                      </p>
+                    )}
+                  </div>
+                )
+              })}
+            </div>
+          </div>
         </section>
       ))}
 
@@ -155,13 +181,18 @@ async function Shippers() {
   const [people, { t }] = await Promise.all([getContributors(), getT()])
   if (!people.length) return null
   const c = t.people.team.shippers
+  const cm = t.people.team.community
   return (
-    <section className="mx-auto max-w-7xl px-5 pt-24">
-      <h2 className="flex items-baseline gap-3 text-2xl font-semibold tracking-tight">
+    <section id="community" className="mx-auto max-w-7xl px-5 pt-24">
+      <div className="border-t border-white/10 pt-8">
+        <h2 className="text-3xl font-semibold tracking-tight">{cm.title}</h2>
+        <p className="mt-2 text-dust">{cm.lead}</p>
+      </div>
+      <h3 className="mt-10 flex items-baseline gap-3 text-xl font-semibold tracking-tight">
         {c.title}
         <span className="font-pixel text-[12px] font-normal text-ash">{people.length}</span>
-      </h2>
-      <p className="mt-2 max-w-xl text-dust">{c.lead}</p>
+      </h3>
+      <p className="mt-1 max-w-xl text-sm text-ash">{c.lead}</p>
       <ul className="mt-8 grid grid-cols-[repeat(auto-fill,minmax(4.5rem,1fr))] gap-3">
         {people.map(p => (
           <li key={p.login}>

@@ -3,6 +3,7 @@ import { Suspense } from 'react'
 import { ActivityGrid } from '@/components/home/activity-grid'
 import { DepartureBoard, type Departure } from '@/components/home/departure-board'
 import { Photo } from '@/components/photo'
+import { PixelIcon } from '@/components/pixel/pixel-icon'
 import { PegDrum } from '@/components/home/peg-drum'
 import { ToolCard } from '@/components/home/tool-card'
 import { RuleScene } from '@/components/fox/rule-scenes'
@@ -249,11 +250,11 @@ async function Kinds() {
   const [past, posts, { t: { home: { kinds: t } } }] = await Promise.all([getPast(), getPosts(), getT()])
   const count = (re: RegExp) => past.filter(e => re.test(e.title)).length
   const kinds = [
-    { href: '/hackathons', n: count(eventKinds.hackathons), ...t.hackathons },
-    { href: '/workshops', n: count(eventKinds.workshops), ...t.workshops },
-    { href: '/amas', n: count(eventKinds.amas), ...t.amas },
-    { href: '/blog', n: posts.length, ...t.posts }
-  ]
+    { href: '/hackathons', n: count(eventKinds.hackathons), icon: 'rpentomino', ...t.hackathons },
+    { href: '/workshops', n: count(eventKinds.workshops), icon: 'spaceship', ...t.workshops },
+    { href: '/amas', n: count(eventKinds.amas), icon: 'piheptomino', ...t.amas },
+    { href: '/blog', n: posts.length, icon: 'glider', ...t.posts }
+  ] as const
   return (
     <section className="mx-auto max-w-7xl px-5 pt-32 md:pt-48">
       <h2 className={`max-w-3xl ${h2}`}>{t.title}</h2>
@@ -261,7 +262,10 @@ async function Kinds() {
         {kinds.map(k => (
           <li key={k.href} className="bg-basalt">
             <Link href={k.href} className="group block h-full p-6">
-              <span className="font-dot text-6xl font-black leading-none text-flag">{k.n}</span>
+              <span className="flex items-start justify-between">
+                <span className="font-dot text-6xl font-black leading-none text-flag">{k.n}</span>
+                <PixelIcon name={k.icon} className="size-12 text-flag" />
+              </span>
               <span className="mt-3 block text-xl font-semibold tracking-tight group-hover:text-flag">{k.label}</span>
               <span className={`mt-1 block text-[15px] ${muted}`}>{k.body}</span>
             </Link>

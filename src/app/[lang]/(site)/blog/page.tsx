@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Link from '@/i18n/link'
+import { PostList } from '@/components/blog/post-list'
 import { NewsletterForm } from '@/components/newsletter-form'
 import { PageHeader } from '@/components/page-header'
 import { getPosts } from '@/lib/content'
@@ -19,28 +19,11 @@ export default async function BlogPage() {
   return (
     <>
       <PageHeader path="/blog" title={tx.title} lead={tx.lead} />
-      <ol className="mx-auto max-w-7xl px-5 pt-10">
-        {posts.map(p => (
-          <li key={p.slug} className="border-b border-white/[0.08]">
-            <Link href={`/blog/${p.slug}`} className="group grid grid-cols-1 gap-4 py-10 md:grid-cols-[12rem_1fr]">
-              <span className="font-pixel text-[12px] text-ash">
-                {date(p.date)}
-                <span className="block">{p.author}</span>
-              </span>
-              <span>
-                <span className="block text-[clamp(1.6rem,3vw,2.4rem)] font-semibold leading-tight tracking-[-0.03em] group-hover:text-flag">{p.title}</span>
-                {p.subtitle && p.subtitle !== p.title && <span className="mt-1 block text-lg text-chalk">{p.subtitle}</span>}
-                <span className="mt-3 line-clamp-3 block max-w-3xl text-dust">{p.summary}</span>
-                <span className="mt-3 flex gap-2 font-pixel text-[11px] text-flag/80">
-                  {p.tags.map(t => (
-                    <span key={t}>#{t}</span>
-                  ))}
-                </span>
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ol>
+      <PostList
+        posts={posts.map(p => ({ slug: p.slug, title: p.title, subtitle: p.subtitle, summary: p.summary, author: p.author, tags: p.tags, icon: p.icon, date: date(p.date) }))}
+        all={tx.all}
+        topics={tx.topics}
+      />
       {process.env.LOOPS_API_KEY && (
         <section className="mx-auto max-w-7xl px-5 pt-20">
           <h2 className="text-2xl font-semibold tracking-tight">{tx.newsletterTitle}</h2>

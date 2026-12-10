@@ -4,6 +4,7 @@ subtitle: "Where It All Began (Sort Of)"
 summary: "Nestled between the historic Tigris and Euphrates rivers, Happy Hacking Space carries on the legacy of the world’s first hackers—those ancient innovators who turned clay into cuneiform, invented math, algorithms, and even the wheel. Inspired by their playful genius, we’re building a new community of modern hackers, crafters, and explorers. Whether you’re coding, tinkering, or dreaming up wild inventions, this is the place to ask, “What else can we do with this stuff?” Let’s tinker, laugh, and make history—again!"
 publishedAt: "2025-01-19"
 author: "Dogan Can Bakir"
+icon: "sprout"
 tags: ["happyhackingspace"]
 ---
 

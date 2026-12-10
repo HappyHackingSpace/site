@@ -4,6 +4,7 @@ subtitle: " Görüntü İşleme ile Kemik Kırıklarının Hızlı ve Doğru Tan
 summary: "Bu çalışma, 4900 kemik kırığı röntgen görüntüsü üzerinde gerçekleştirilen derin öğrenme tabanlı sınıflandırma modelinin eğitimini ve performans analizini inceler. Model, evrişimli sinir ağı (CNN) mimarisi kullanılarak geliştirilmiş ve transfer öğrenme prensipleriyle desteklenmiştir. Eğitim sürecinde doğruluk, hassasiyet, geri çağırma ve F1 skoru gibi metrikler kullanılmıştır. Veri seti, 4900 kemik kırığı röntgen görüntüsünden oluşmakta ve eğitim, test ve doğrulama alt kümelerine ayrılmıştır. Modelin başarı oranı %94'tür. Ayrıca, eğitim sürecindeki metriklerin kemik kırığı sınıflarına özgü performansları detaylı bir şekilde incelenmiştir. Sonuçlar, modelin kemik kırıklarını yüksek doğruluk oranıyla başarılı bir şekilde sınıflandırdığını ve genelleme yeteneğini gösterdiğini ortaya koymaktadır. Alan altı eğri (AUC) değerleri, modelin sınıflandırma yeteneğini güvenilir bir şekilde değerlendirmiştir. Geliştirilen modelin, tıbbi görüntüleme alanında etkili bir kullanım potansiyeline sahip olduğu görülmüştür."
 publishedAt: "2025-03-01"
 author: "Muhammed ŞEN"
+icon: "bone"
 tags: ["machinelearning","deeplearning"]
 ---
 

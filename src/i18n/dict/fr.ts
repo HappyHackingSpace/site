@@ -820,11 +820,6 @@ const dict: PartialDict = {
       },
       title: 'Personnes',
       lead: '{count} bénévoles animent les clubs, font tourner l’espace et font vivre les mardis. Pointe un visage pour faire vraiment connaissance.',
-      departments: {
-        HQ: 'Siège',
-        HHSHD: 'Division lycée',
-        HHSCD: 'HHS Dicle'
-      },
       shippers: {
         title: 'Tous ceux qui ont livré du code ici',
         lead: 'Toute personne avec un commit dans l’un de nos projets open source. Les titres sont facultatifs ; les commits, non. Choisis un visage pour allumer ses feuilles dans le chêne.',

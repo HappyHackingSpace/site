@@ -820,11 +820,6 @@ const dict: PartialDict = {
       },
       title: 'İnsanlar',
       lead: '{count} gönüllü kulüplere öncülük ediyor, mekânı yürütüyor ve salıları sürdürüyor. Onlarla doğru düzgün tanışmak için bir yüzün üstüne gel.',
-      departments: {
-        HQ: 'Merkez',
-        HHSHD: 'Lise Bölümü',
-        HHSCD: 'HHS Dicle'
-      },
       shippers: {
         title: 'Burada kod yayına çıkaran herkes',
         lead: 'Açık kaynak projelerimizden birinde commit’i olan herkes. Unvan isteğe bağlı, commit değil. Meşedeki yapraklarını yakmak için bir yüz seç.',

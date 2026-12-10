@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from '@/i18n/link'
+import { PixelIcon } from '@/components/pixel/pixel-icon'
 import { notFound } from 'next/navigation'
 import { Suspense } from 'react'
 import { Markdown } from '@/components/markdown'
@@ -38,7 +39,10 @@ async function Post({ params }: Props) {
       <Link href="/blog" className="font-pixel text-[12px] text-ash hover:text-white">
         guest@hhs:<span className="text-flag">~/blog</span>$ cd ..
       </Link>
-      <h1 className="mt-8 text-[clamp(2.25rem,5vw,3.75rem)] font-semibold leading-[1.02] tracking-[-0.04em]">{post.title}</h1>
+      <span className="mt-10 grid size-20 place-items-center rounded-lg bg-flag text-basalt" data-pixel-host>
+        <PixelIcon name={post.icon} className="size-14" />
+      </span>
+      <h1 className="mt-6 text-[clamp(2.25rem,5vw,3.75rem)] font-semibold leading-[1.02] tracking-[-0.04em]">{post.title}</h1>
       {post.subtitle && post.subtitle !== post.title && <p className="mt-3 text-xl text-chalk">{post.subtitle}</p>}
       <p className="mt-6 font-pixel text-[12px] text-ash">
         {post.author}, {new Intl.DateTimeFormat(intlOf(lang), { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(post.date))}

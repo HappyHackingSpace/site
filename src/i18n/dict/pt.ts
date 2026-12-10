@@ -820,11 +820,6 @@ const dict: PartialDict = {
       },
       title: 'Pessoas',
       lead: '{count} voluntários lideram os clubes, tocam o espaço e mantêm as terças rolando. Aponte para um rosto para conhecer a pessoa de verdade.',
-      departments: {
-        HQ: 'Sede',
-        HHSHD: 'Divisão do Ensino Médio',
-        HHSCD: 'HHS Dicle'
-      },
       shippers: {
         title: 'Todo mundo que já entregou código aqui',
         lead: 'Qualquer pessoa com um commit em um dos nossos projetos open source. Cargos são opcionais; commits, não. Escolha um rosto para acender as folhas da pessoa no carvalho.',

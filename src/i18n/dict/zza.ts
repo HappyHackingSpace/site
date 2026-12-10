@@ -820,11 +820,6 @@ const dict: PartialDict = {
       },
       title: 'Merdimî',
       lead: '{count} dilxwazî ver bi klubanê ra şonê, cayî îdare kenê û Sêşemeyan dewam kenê. Seba ke înan rind nas bikerê, yew rîyî ser o vinde.',
-      departments: {
-        HQ: 'Merkez',
-        HHSHD: 'Beşê Lîse',
-        HHSCD: 'HHS Dicle'
-      },
       shippers: {
         title: 'Her kesê ke tîya kod vet',
         lead: 'Her kesê ke projeyêkê ma yê çimeyê akerdeyî de commitê ey esto. Unwanî îxtîyarî yê; commitî nê. Seba roşnkerdişê velganê ey dara berûye de, yew rî weçîne.',

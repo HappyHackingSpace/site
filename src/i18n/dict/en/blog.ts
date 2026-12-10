@@ -5,7 +5,9 @@ export const blog = {
     lead: 'Members write up what they built and learned. Knowing is owing.',
     newsletterTitle: 'The newsletter',
     newsletterLead: 'New posts, upcoming events and what shipped, about once a month.',
-    rss: 'Or follow along with <a>RSS</a>.'
+    rss: 'Or follow along with <a>RSS</a>.',
+    all: 'All',
+    topics: 'Topics'
   },
   philosophy: {
     metaTitle: 'Philosophy',

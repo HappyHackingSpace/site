@@ -2,10 +2,11 @@ import { readdir, readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { cacheLife } from 'next/cache'
 import { parseFrontmatter } from './event-schema.mjs'
+import { isIcon, tagIcons, type IconName } from './pixel-icons'
 
 const DIR = join(process.cwd(), 'content')
 
-export type Post = { slug: string; title: string; subtitle: string; summary: string; date: string; author: string; tags: string[]; body: string }
+export type Post = { slug: string; title: string; subtitle: string; summary: string; date: string; author: string; tags: string[]; icon: IconName; body: string }
 
 const str = (v: unknown) => (typeof v === 'string' ? v : '')
 const tags = (v: unknown) => {
@@ -31,6 +32,8 @@ export async function getPosts(): Promise<Post[]> {
         date: str(data.publishedAt),
         author: str(data.author),
         tags: tags(data.tags),
+        // A post's own icon, else its first topic's, else the glider.
+        icon: isIcon(data.icon) ? data.icon : (tagIcons[tags(data.tags)[0]] ?? 'glider'),
         body
       }
     })

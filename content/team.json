@@ -9,7 +9,8 @@
     "slackId": "",
     "email": "",
     "website": "",
-    "avatar": "/team/hazar.jpg"
+    "avatar": "/team/hazar.jpg",
+    "team": "academy"
   },
   {
     "name": "Rohat Filitoğlu",
@@ -21,9 +22,10 @@
     "slackId": "",
     "email": "",
     "website": "",
-    "avatar": "/team/rohat.jpg"
+    "avatar": "/team/rohat.jpg",
+    "team": "academy"
   },
-   {
+  {
     "name": "Ozan Tekin",
     "department": "HQ",
     "role": "Book Club Lead",
@@ -33,7 +35,8 @@
     "slackId": "",
     "email": "",
     "website": "",
-    "avatar": "/team/ozan-tekin.jpeg"
+    "avatar": "/team/ozan-tekin.jpeg",
+    "team": "academy"
   },
   {
     "name": "Arjin Albay",
@@ -45,7 +48,8 @@
     "slackId": "",
     "email": "",
     "website": "",
-    "avatar": "/team/arjin.jpg"
+    "avatar": "/team/arjin.jpg",
+    "team": "openSource"
   },
   {
     "name": "Recep Güneş",
@@ -57,7 +61,8 @@
     "slackId": "",
     "email": "",
     "website": "",
-    "avatar": "/team/recep.jpg"
+    "avatar": "/team/recep.jpg",
+    "team": "openSource"
   },
   {
     "name": "Baran Yalçın",
@@ -69,7 +74,8 @@
     "slackId": "",
     "email": "",
     "website": "",
-    "avatar": "/team/baran.jpg"
+    "avatar": "/team/baran.jpg",
+    "team": "garage"
   },
   {
     "name": "Muhammed Şen",
@@ -81,7 +87,8 @@
     "slackId": "",
     "email": "",
     "website": "",
-    "avatar": "/team/muhammed.jpg"
+    "avatar": "/team/muhammed.jpg",
+    "team": "garage"
   },
   {
     "name": "Şuayb Savcı",
@@ -93,7 +100,8 @@
     "slackId": "",
     "email": "",
     "website": "",
-    "avatar": "/team/suayb.jpg"
+    "avatar": "/team/suayb.jpg",
+    "team": "highschool"
   },
   {
     "name": "Meltem Bakır",
@@ -105,9 +113,9 @@
     "slackId": "",
     "email": "",
     "website": "",
-    "avatar": "/team/meltem.jpg"
+    "avatar": "/team/meltem.jpg",
+    "team": "academy"
   },
-  
   {
     "name": "Mahsum Akbaş",
     "department": "HQ",
@@ -118,9 +126,9 @@
     "slackId": "",
     "email": "",
     "website": "",
-    "avatar": "/team/mahsum.jpg"
-  }
- ,
+    "avatar": "/team/mahsum.jpg",
+    "team": "career"
+  },
   {
     "name": "Müslime Kayar",
     "department": "HQ",
@@ -131,9 +139,9 @@
     "slackId": "",
     "email": "",
     "website": "",
-    "avatar": "/team/muslime.jpeg"
-  }
- ,
+    "avatar": "/team/muslime.jpeg",
+    "team": "interns"
+  },
   {
     "name": "Miwa",
     "department": "HQ",
@@ -144,7 +152,8 @@
     "slackId": "",
     "email": "",
     "website": "",
-    "avatar": "/team/miwa.jpeg"
+    "avatar": "/team/miwa.jpeg",
+    "team": "interns"
   },
   {
     "name": "Ahsen T.",
@@ -156,7 +165,8 @@
     "slackId": "",
     "email": "",
     "website": "",
-    "avatar": "/team/ahsen.jpg"
+    "avatar": "/team/ahsen.jpg",
+    "team": "openSource"
   },
   {
     "name": "Nuhat Örgel",
@@ -168,7 +178,8 @@
     "slackId": "",
     "email": "",
     "website": "",
-    "avatar": "/team/nuhat-orgel.jpeg"
+    "avatar": "/team/nuhat-orgel.jpeg",
+    "team": "academy"
   },
   {
     "name": "Ela Yalavuz",
@@ -180,7 +191,8 @@
     "slackId": "",
     "email": "",
     "website": "",
-    "avatar": "/team/ela-yalavuz.jpeg"
+    "avatar": "/team/ela-yalavuz.jpeg",
+    "team": "dicle"
   },
   {
     "name": "Ümmügülsüm Yavuz",
@@ -192,8 +204,10 @@
     "slackId": "",
     "email": "",
     "website": "",
-    "avatar": "/team/gulsum.jpeg"
-  }, {
+    "avatar": "/team/gulsum.jpeg",
+    "team": "dicle"
+  },
+  {
     "name": "İbrahim Sahin",
     "department": "HHSCD",
     "role": "HHS Dicle - Bookkeeper",
@@ -203,7 +217,8 @@
     "slackId": "",
     "email": "",
     "website": "",
-    "avatar": "/team/ibrahim-sahin.jpeg"
+    "avatar": "/team/ibrahim-sahin.jpeg",
+    "team": "dicle"
   },
   {
     "name": "Esma Cam",
@@ -215,6 +230,7 @@
     "slackId": "",
     "email": "",
     "website": "",
-    "avatar": "/team/esma-cam.jpeg"
+    "avatar": "/team/esma-cam.jpeg",
+    "team": "dicle"
   }
 ]

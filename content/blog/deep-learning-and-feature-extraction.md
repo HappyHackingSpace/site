@@ -4,6 +4,7 @@ subtitle: "Makine Öğrenmesinden Derin Öğrenmeye Geçiş: Otomatik Özellik �
 summary: "Derin öğrenmede otomatik özellik çıkarma yaklaşımı, temel ilkeleri ve avantajlarıyla ele alınmıştır. Yapay zekâ, makine öğrenmesi ve derin öğrenme arasındaki ilişkiler açıklanmış, ardından yapay sinir ağlarının yapısı ve işlevleri incelenmiştir. Derin öğrenmede kullanılan sinir ağı mimarilerinin, geleneksel makine öğrenmesindeki manuel özellik çıkarımına kıyasla nasıl daha otomatik ve etkili çalıştığı vurgulanmıştır. Otomatik özellik çıkarımının, görüntü, metin ve zaman serisi gibi karmaşık veri türlerindeki üstün performansı üzerinde durulmuştur. Son olarak, derin öğrenme modellerinin esnekliği ve özelleştirilebilir mimarilerinin karmaşık problemlerin çözümüne sunduğu katkılar değerlendirilmiştir. Metin, derin öğrenmenin modern yapay zekâ uygulamalarındaki önemini ve özellik çıkarımındaki dönüştürücü etkisini ortaya koymayı hedeflemektedir."
 publishedAt: "2025-02-13"
 author: "Muhammed ŞEN"
+icon: "features"
 tags: ["machinelearning","deeplearning"]
 ---
 # Makine Öğrenmesinden Derin Öğrenmeye Geçiş: Otomatik Özellik Çıkarma Avantajları ve Etkisi

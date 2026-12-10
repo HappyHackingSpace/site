@@ -56,6 +56,9 @@ export default async function SupportPage() {
               }
             )}
           </p>
+          <p className="mt-3">
+            {rich(t.give.supportLink, { a: chunk => <Link href="/philanthropy" className="text-white hover:text-flag">{chunk}</Link> })}
+          </p>
         </div>
       </section>
     </>

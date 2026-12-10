@@ -820,11 +820,6 @@ const dict: PartialDict = {
       },
       title: 'Mirov',
       lead: '{count} dilxwaz klûban birêve dibin, cih dimeşînin û Sêşeman didomînin. Nîşanî rûyekî bide da ku wan baş nas bikî.',
-      departments: {
-        HQ: 'Navend',
-        HHSHD: 'Beşa Lîseyê',
-        HHSCD: 'HHS Dicle'
-      },
       shippers: {
         title: 'Her kesê ku li vir kod derxistiye',
         lead: 'Her kesê ku di yek ji projeyên me yên çavkaniya vekirî de commiteke wî heye. Sernav ne şert in; commit şert in. Rûyekî hilbijêre da ku pelên wî di dara berûyê de geş bibin.',

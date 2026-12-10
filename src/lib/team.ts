@@ -1,16 +1,23 @@
 import team from '../../content/team.json'
-import { people } from '@/i18n/dict/en/people'
 
-export type Member = { name: string; role: string; department: string; avatar: string; acknowledged: boolean; bio?: string; pronouns?: string; email?: string; website?: string }
+export type Member = { name: string; role: string; department: string; avatar: string; acknowledged: boolean; bio?: string; pronouns?: string; email?: string; website?: string; team: string }
 
-// English labels for English-only callers; pages read the translated ones by the same key.
-export const departments = people.team.departments
-export type Department = keyof typeof departments
 
 const all = team as Member[]
 export const members = all.filter(m => !m.acknowledged)
 // Past members, thanked on the People page.
 export const alumni = all.filter(m => m.acknowledged)
+
+// How the volunteers are organised, in the order the People page shows it.
+// Each member's `team` in content/team.json places them; labels are translated by key.
+export const structure = {
+  hq: ['openSource', 'academy', 'garage', 'career', 'interns'],
+  campus: ['dicle', 'sirnak'],
+  school: ['highschool']
+} as const
+export type Unit = keyof typeof structure
+export type Team = (typeof structure)[Unit][number]
+export const teamOf = (team: Team) => members.filter(m => m.team === team)
 
 // The board, as the old site listed it. Roles are translated by key.
 export const board = [
