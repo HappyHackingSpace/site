@@ -119,22 +119,27 @@ const DAY_MS = 24 * 3600_000
 const ymd = (t: number) => new Date(t).toISOString().slice(0, 10)
 
 // Every pull request merged by a person since `since`. Search returns at most
-// 1000 results per query, so the range is split into monthly windows.
+// 1000 results per query, so the range is split into yearly windows; search
+// also allows only 30 requests a minute, so fewer windows matter more.
 export async function mergedSince(since: string): Promise<Merged[]> {
   'use cache'
-  cacheLife('hours')
   const out: Merged[] = []
-  const start = Date.parse(since)
+  let complete = true
   const end = Date.now()
-  for (let from = start; from <= end; from += 31 * DAY_MS) {
-    const to = Math.min(from + 30 * DAY_MS, end)
+  for (let from = Date.parse(since); from <= end; from += 365 * DAY_MS) {
+    const to = Math.min(from + 364 * DAY_MS, end)
     const q = `org:${ORG} is:public is:pr is:merged merged:${ymd(from)}..${ymd(to)} -author:app/dependabot -author:app/github-actions`
     for (let page = 1; page <= 10; page++) {
       const data = await gh<SearchResult>(`/search/issues?q=${encodeURIComponent(q)}&sort=created&order=desc&per_page=100&page=${page}`)
-      for (const i of data?.items ?? []) if (!i.user.login.endsWith('[bot]')) out.push({ at: i.closed_at, author: i.user.login, repo: i.repository_url.split('/').pop()! })
+      if (!data) complete = false
+      for (const i of data?.items ?? [])
+        if (!i.user.login.endsWith('[bot]')) out.push({ at: i.closed_at, author: i.user.login, repo: i.repository_url.split('/').pop()! })
       if (!data || data.items.length < 100) break
     }
   }
+  // A rate-limited answer is partial: keep it only briefly so the next visit retries.
+  if (complete) cacheLife('hours')
+  else cacheLife('minutes')
   return out
 }
 

@@ -69,7 +69,7 @@ async function Page() {
           <div className="pointer-events-auto min-h-5">
             <LiveLine />
           </div>
-          <h1 className="mt-5 font-dot text-[clamp(4rem,13vw,11.5rem)] font-black leading-[0.82] tracking-[-0.02em] text-flag">
+          <h1 className="mt-5 font-dot text-[clamp(4rem,min(13vw,15svh),11.5rem)] font-black leading-[0.82] tracking-[-0.02em] text-flag">
             happy
             <br />
             hacking.
@@ -88,22 +88,13 @@ async function Page() {
               $ open the terminal <kbd className="ml-1 opacity-60">/</kbd>
             </TerminalButton>
           </div>
-          <p className="mt-8 max-w-md text-[13px] leading-relaxed text-ash">
-            The tower is {weeks.length} weeks of HHS. Each of {eventCount} events and {mergeTotal} merged pull requests dropped a
-            pattern into Conway&rsquo;s Game of Life, and the universe ran on. Hover a layer to see that week. New work lands on top
-            while you watch.
+          <p className="mt-8 max-w-lg text-[13px] leading-relaxed text-ash">
+            The tower is {weeks.length} weeks of HHS, one layer a week. Each of {mergeTotal} merged pull requests dropped a{' '}
+            <Pattern p="merge" /> into Conway&rsquo;s Game of Life, each weekly meetup a <Pattern p="meetup" />, each workshop a{' '}
+            <Pattern p="workshop" />, each hackathon an <Pattern p="hackathon" /> and each talk a <Pattern p="event" />, and the
+            universe ran on. Hover a week to see what happened. New work lands on top while you watch.
           </p>
-          <dl className="mt-5 hidden max-w-md grid-cols-2 gap-x-6 gap-y-2 text-[12px] md:grid">
-            {Object.values(PATTERNS).map(p => (
-              <div key={p.name} className="flex items-start gap-2">
-                <Pattern cells={p.cells} />
-                <div>
-                  <dt className="font-pixel text-[11px] text-mortar">{p.name}</dt>
-                  <dd className="text-ash">{p.meaning.split('.')[0]}</dd>
-                </div>
-              </div>
-            ))}
-          </dl>
+
         </div>
       </section>
 
@@ -287,14 +278,19 @@ async function Kinds() {
   )
 }
 
-function Pattern({ cells }: { cells: [number, number][] }) {
+// A pattern drawn inline, named for screen readers and on hover.
+function Pattern({ p }: { p: keyof typeof PATTERNS }) {
+  const { name, meaning, cells } = PATTERNS[p]
   const w = Math.max(...cells.map(c => c[0])) + 1
   const h = Math.max(...cells.map(c => c[1])) + 1
   return (
-    <svg viewBox={`0 0 ${w} ${h}`} className="mt-0.5 h-4 shrink-0 fill-flag" style={{ width: `${w * 4}px` }} aria-hidden>
-      {cells.map(([x, y]) => (
-        <rect key={`${x}-${y}`} x={x + 0.08} y={y + 0.08} width={0.84} height={0.84} />
-      ))}
-    </svg>
+    <span className="whitespace-nowrap text-mortar" title={`${name}: ${meaning}`}>
+      {name.toLowerCase()}{' '}
+      <svg viewBox={`0 0 ${w} ${h}`} className="inline-block h-[0.9em] fill-flag align-[-0.08em]" style={{ width: `${(w / h) * 0.9}em` }} aria-hidden>
+        {cells.map(([x, y]) => (
+          <rect key={`${x}-${y}`} x={x + 0.08} y={y + 0.08} width={0.84} height={0.84} />
+        ))}
+      </svg>
+    </span>
   )
 }

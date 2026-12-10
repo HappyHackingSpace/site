@@ -14,9 +14,10 @@ const SPARE = 4000
 
 const BG = new THREE.Color('#0a0a0b')
 const FLAG = new THREE.Color('#ffd82b')
+const SEED = new THREE.Color('#c79f0c')
 const HOT = new THREE.Color('#fff4c2')
-const OLD = new THREE.Color('#2b2a28')
-const RECENT = new THREE.Color('#9b968c')
+const OLD = new THREE.Color('#0b0a0a')
+const RECENT = new THREE.Color('#24221f')
 
 
 export function Spacetime({ weeks }: { weeks: Week[] }) {
@@ -52,23 +53,19 @@ export function Spacetime({ weeks }: { weeks: Week[] }) {
     const height = layers.length * LAYER_H
 
     const scene = new THREE.Scene()
-    scene.fog = new THREE.Fog(BG, height * 1.2, height * 3.2)
-    scene.add(new THREE.HemisphereLight('#fff8e1', '#1a1917', 1.6))
-    const sun = new THREE.DirectionalLight('#ffffff', 1.4)
-    sun.position.set(40, 90, 30)
-    scene.add(sun)
 
     const camera = new THREE.PerspectiveCamera(28, 1, 1, 2000)
     const target = new THREE.Vector3(0, height * 0.5, 0)
-    const dist = height * 2.25
-    camera.position.set(dist * 0.72, height * 0.85, dist * 0.7)
+    const dist = height * 2.9
+    camera.position.set(dist * 0.72, height * 0.75, dist * 0.7)
     camera.lookAt(target)
 
     // One instance per live cell, ordered by week so growth is just a count.
     let total = layers.reduce((a, l) => a + l.cells.reduce((s, c) => s + c, 0), 0)
     const mesh = new THREE.InstancedMesh(
-      new THREE.BoxGeometry(0.92, LAYER_H * 0.78, 0.92),
-      new THREE.MeshLambertMaterial(),
+      new THREE.BoxGeometry(0.66, LAYER_H * 0.7, 0.66),
+      // Additive light instead of solid blocks: dense, busy weeks glow, quiet ones fade.
+      new THREE.MeshBasicMaterial({ blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }),
       total + SPARE
     )
     const weekOf = new Uint16Array(total + SPARE)
@@ -84,8 +81,8 @@ export function Spacetime({ weeks }: { weeks: Week[] }) {
         m.makeTranslation((k % SIZE) - SIZE / 2 + 0.5, w * LAYER_H, Math.floor(k / SIZE) - SIZE / 2 + 0.5)
         mesh.setMatrixAt(i, m)
         if (live) c.copy(HOT)
-        else if (layer.seeded[k]) c.copy(FLAG)
-        else c.copy(OLD).lerp(RECENT, age ** 3)
+        else if (layer.seeded[k]) c.copy(SEED)
+        else c.copy(OLD).lerp(RECENT, age ** 2)
         mesh.setColorAt(i, c)
         weekOf[i++] = w
       }
@@ -93,6 +90,8 @@ export function Spacetime({ weeks }: { weeks: Week[] }) {
     layers.forEach((l, w) => paint(l, w, layers.length))
     firstOf[layers.length] = i
     mesh.count = still ? i : 0
+    // The bounds would be computed once while the tower is still empty.
+    mesh.frustumCulled = false
     scene.add(mesh)
 
     // The week under the pointer, outlined.
@@ -102,6 +101,11 @@ export function Spacetime({ weeks }: { weeks: Week[] }) {
     )
     ring.visible = false
     scene.add(ring)
+    // Where the universe is now: the plane new work lands on.
+    const top = new THREE.LineSegments(ring.geometry, new THREE.LineBasicMaterial({ color: FLAG, transparent: true, opacity: 0.35 }))
+    top.position.y = (layers.length - 1) * LAYER_H
+    top.visible = still
+    scene.add(top)
     const frame = new THREE.LineSegments(
       new THREE.EdgesGeometry(new THREE.BoxGeometry(SIZE + 1, 0.01, SIZE + 1)),
       new THREE.LineBasicMaterial({ color: '#3a3936' })
@@ -137,6 +141,7 @@ export function Spacetime({ weeks }: { weeks: Week[] }) {
       years.push({ y: k * LAYER_H, el: span })
     })
     const corner = new THREE.Vector3()
+    const right = new THREE.Vector3()
 
     const size = () => {
       const { clientWidth: w, clientHeight: h } = el
@@ -152,6 +157,8 @@ export function Spacetime({ weeks }: { weeks: Week[] }) {
     ro.observe(el)
 
     const ray = new THREE.Raycaster()
+    const bounds = new THREE.Box3(new THREE.Vector3(-SIZE / 2, -LAYER_H / 2, -SIZE / 2), new THREE.Vector3(SIZE / 2, height, SIZE / 2))
+    const probe = new THREE.Vector3()
     const ndc = new THREE.Vector2()
     let pointer: { x: number; y: number } | null = null
     let hovered = -1
@@ -193,6 +200,7 @@ export function Spacetime({ weeks }: { weeks: Week[] }) {
         const seeded = new Uint8Array(SIZE * SIZE)
         stamp(grid, seed, liveWeeks, seeded)
         paint({ cells: grid, seeded }, liveWeeks, liveWeeks + 1, true)
+        top.position.y = liveWeeks * LAYER_H
         liveWeeks++
         firstOf[liveWeeks] = i
         mesh.count = i
@@ -213,7 +221,7 @@ export function Spacetime({ weeks }: { weeks: Week[] }) {
       raf = requestAnimationFrame(loop)
       if (!visible || document.hidden) return
       if (!still && mesh.count < firstOf[layers.length]) {
-        const t = Math.min(1, (now - born) / GROW_MS)
+        const t = Math.min(1, Math.max(0, (now - born) / GROW_MS))
         const w = Math.floor((1 - (1 - t) ** 3) * layers.length)
         mesh.count = firstOf[w]
         if (counter.current && w !== shown) {
@@ -222,19 +230,23 @@ export function Spacetime({ weeks }: { weeks: Week[] }) {
         }
       } else if (counter.current && shown !== -2) {
         shown = -2
+        top.visible = true
         counter.current.textContent = 'now'
       }
       controls?.update()
       if (!controls && !still) {
         const a = now * 0.00006
-        camera.position.set(Math.sin(a) * dist, height * 0.85, Math.cos(a) * dist)
+        camera.position.set(Math.sin(a) * dist, height * 0.75, Math.cos(a) * dist)
         camera.lookAt(target)
       }
 
       if (pointer && mesh.count) {
+        // The tower's outer box is enough to pick a week, and far cheaper than
+        // testing tens of thousands of instances every frame.
         ray.setFromCamera(ndc, camera)
-        const hit = ray.intersectObject(mesh, false)[0]
-        const w = hit?.instanceId != null ? weekOf[hit.instanceId] : -1
+        bounds.max.y = (weekOf[mesh.count - 1] + 0.5) * LAYER_H
+        const hit = ray.ray.intersectBox(bounds, probe)
+        const w = hit ? Math.max(0, Math.round(hit.y / LAYER_H)) : -1
         if (w !== hovered) {
           hovered = w
           ring.visible = w >= 0
@@ -246,10 +258,12 @@ export function Spacetime({ weeks }: { weeks: Week[] }) {
 
       const { clientWidth: W, clientHeight: H } = el
       for (const yr of years) {
-        corner.set(-SIZE / 2 - 1.5, yr.y, SIZE / 2 + 1.5).project(camera)
+        // Just right of the tower, whichever way it is turned.
+        right.setFromMatrixColumn(camera.matrixWorld, 0).multiplyScalar(SIZE * 0.78)
+        corner.set(right.x, yr.y, right.z).project(camera)
         const show = yr.y <= (mesh.count ? weekOf[Math.max(0, mesh.count - 1)] : 0) * LAYER_H && corner.z < 1
         yr.el.style.opacity = show ? '1' : '0'
-        yr.el.style.transform = `translate(${((corner.x + 1) / 2) * W - 40}px, ${((1 - corner.y) / 2) * H - 8}px)`
+        yr.el.style.transform = `translate(${((corner.x + 1) / 2) * W + 10}px, ${((1 - corner.y) / 2) * H - 8}px)`
       }
       renderer.render(scene, camera)
     }
