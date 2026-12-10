@@ -6,7 +6,7 @@ import { Markdown } from '@/components/markdown'
 import { PageHeader } from '@/components/page-header'
 import { getRepoFile } from '@/lib/github'
 import { org } from '@/lib/organization'
-import { rules } from '@/lib/rules'
+import { localRules } from '@/lib/rules'
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getT()
@@ -32,7 +32,7 @@ export default async function ConductPage() {
             </p>
           </div>
           <ol className="space-y-3">
-            {rules.map(r => (
+            {localRules(t).map(r => (
               <li key={r.number} className="flex gap-3">
                 <span className="font-dot text-2xl font-black leading-none text-flag">{r.number}</span>
                 <span className="font-medium">{r.title}</span>

@@ -4,7 +4,7 @@ import Link from '@/i18n/link'
 import { useEffect, useRef, useState } from 'react'
 import { useI18n } from '@/i18n/client'
 
-export type Departure = { day: string; time: string; title: string; place: string; status: string; soon?: boolean; href: string }
+export type Departure = { day: string; time: string; title: string; place: string; status: string; soon: boolean; href: string }
 
 const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:./'
 
@@ -63,7 +63,7 @@ export function DepartureBoard({ rows }: { rows: Departure[] }) {
               <span className="text-flag"><Flap text={r.time} delay={i * 120 + 60} run={run} /></span>
               <span className="truncate group-hover:text-flag"><Flap text={r.title} delay={i * 120 + 120} run={run} /></span>
               <span className="hidden truncate text-dust md:block"><Flap text={r.place} delay={i * 120 + 180} run={run} /></span>
-              <span className={`hidden md:block ${(r.soon ?? (r.status === 'today' || r.status === 'tomorrow')) ? 'text-flag' : 'text-ash'}`}>
+              <span className={`hidden md:block ${r.soon ? 'text-flag' : 'text-ash'}`}>
                 <Flap text={r.status} delay={i * 120 + 240} run={run} />
               </span>
             </Link>

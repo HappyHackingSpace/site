@@ -17,7 +17,7 @@ export function NewsletterForm() {
       body: JSON.stringify({ name: form.get('name'), email: form.get('email'), website: form.get('website'), ts: opened.current })
     }).catch(() => null)
     const body = res ? await res.json().catch(() => ({})) : {}
-    setState(res?.ok ? 'done' : (body.error ?? tx.failed))
+    setState(res?.ok ? 'done' : (tx[body.error as 'failed' | 'unavailable' | 'rateLimited' | 'badEmail' | 'noName'] ?? tx.failed))
   }
 
   if (state === 'done') return <p className="font-pixel text-[13px] text-flag">{tx.done}</p>

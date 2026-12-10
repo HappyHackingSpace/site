@@ -60,5 +60,13 @@ export const home = {
     // {date} is a day like 2026-03-14.
     day: '{date}: {count} merged',
     caption: '{total} pull requests merged by people in {weeks} weeks. One square, one day.'
+  },
+  // Game of Life patterns, named the way the Life community names them.
+  patterns: {
+    merge: { name: 'glider', meaning: 'a merged pull request. The hacker emblem: small, and it keeps moving.' },
+    meetup: { name: 'blinker', meaning: 'a weekly meetup. Period two: it keeps coming back, always in the same place.' },
+    workshop: { name: 'spaceship', meaning: 'a workshop. It carries something to the other side of the universe.' },
+    hackathon: { name: 'R-pentomino', meaning: 'a hackathon. Five cells that stay chaotic for 1,103 generations.' },
+    event: { name: 'pi-heptomino', meaning: 'a talk, AMA or one-off event. It grows into something bigger than it started.' }
   }
 }

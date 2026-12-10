@@ -47,6 +47,10 @@ type T = Dict['client']['oak']
 const plural = (forms: { one: string; other: string }, n: number) => fmt(n === 1 ? forms.one : forms.other, { n })
 type Api = { find: (key: string | null) => void; select: (week: number) => void; sprout: (repo: string, who: string) => void }
 
+
+const weekLabel = (at: number, lang: string) =>
+  new Intl.DateTimeFormat(intlOf(lang), { timeZone: 'Europe/Istanbul', day: 'numeric', month: 'short', year: 'numeric' }).format(at)
+
 export function Oak({ weeks }: { weeks: Week[] }) {
   const mount = useRef<HTMLDivElement>(null)
   const counter = useRef<HTMLSpanElement>(null)
@@ -56,7 +60,7 @@ export function Oak({ weeks }: { weeks: Week[] }) {
   const [hover, setHover] = useState<Hover>(null)
   const [dropped, setDropped] = useState<{ text: string; key: string } | null>(null)
   const router = useRouter()
-  const { t: { oak: t }, lang } = useI18n()
+  const { t: { oak: t, live }, lang } = useI18n()
   const nowLabel = t.now
   const { data, now } = useLive()
   const seen = useRef<Set<string> | null>(null)
@@ -262,7 +266,7 @@ export function Oak({ weeks }: { weeks: Week[] }) {
       select: week => {
         if (!grown) return
         mesh.count = week >= 0 ? firstOf[week + 1] : count
-        if (counter.current) counter.current.textContent = week >= 0 ? weeks[week].label : nowLabel
+        if (counter.current) counter.current.textContent = week >= 0 ? weekLabel(weeks[week].start, lang) : nowLabel
       },
       sprout: (repoName, login) => {
         const s = oak.sprout(repoName, login)
@@ -293,7 +297,7 @@ export function Oak({ weeks }: { weeks: Week[] }) {
         mesh.count = firstOf[wk + 1]
         if (counter.current && wk !== shown) {
           shown = wk
-          counter.current.textContent = weeks[wk].label
+          counter.current.textContent = weekLabel(weeks[wk].start, lang)
         }
         if (p >= 1) {
           grown = true
@@ -360,7 +364,7 @@ export function Oak({ weeks }: { weeks: Week[] }) {
     for (const a of fresh) {
       seen.current.add(a.id)
       api.current?.sprout(a.repo, a.who)
-      setDropped({ text: fmt(t.sprouted, { who: a.who, what: a.what, repo: a.repo }), key: a.id })
+      setDropped({ text: fmt(t.sprouted, { who: a.who, what: live.activity[a.what], repo: a.repo }), key: a.id })
     }
   }, [data, t])
 
@@ -388,7 +392,7 @@ export function Oak({ weeks }: { weeks: Week[] }) {
 
   const door = data?.door
   const asleep = !!door && door.state === 'closed' && !door.stale
-  const label = (w: number) => weeks[Math.min(w, weeks.length - 1)]?.label
+  const label = (w: number) => { const wk = weeks[Math.min(w, weeks.length - 1)]; return wk && weekLabel(wk.start, lang) }
   const monthOf = (at: number) => new Date(at).toLocaleDateString(intlOf(lang), { month: 'short', year: 'numeric' })
   const month = (w: number) => monthOf(weeks[Math.min(w, weeks.length - 1)].start)
   const pinnedWeek = pinned >= 0 ? weeks[pinned] : null
@@ -411,7 +415,7 @@ export function Oak({ weeks }: { weeks: Week[] }) {
         <label className="block">
           <span className="flex justify-between font-pixel text-[11px] text-ash">
             <span>{t.replay}</span>
-            <span className="text-mortar">{pinnedWeek ? pinnedWeek.label : t.arrowKeys}</span>
+            <span className="text-mortar">{pinnedWeek ? weekLabel(pinnedWeek.start, lang) : t.arrowKeys}</span>
           </span>
           <input
             type="range"
@@ -424,7 +428,7 @@ export function Oak({ weeks }: { weeks: Week[] }) {
               const ev = e.key === 'Enter' ? pinnedWeek?.seeds.find(isHappening) : null
               if (ev) router.push(`/events/${ev.slug}`)
             }}
-            aria-valuetext={pinnedWeek ? fmt(t.weekAria, { week: pinnedWeek.label }) : t.nowAria}
+            aria-valuetext={pinnedWeek ? fmt(t.weekAria, { week: weekLabel(pinnedWeek.start, lang) }) : t.nowAria}
             className="mt-2 w-full accent-flag"
           />
           {pinnedWeek && (

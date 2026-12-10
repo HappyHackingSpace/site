@@ -7,7 +7,7 @@ const KONAMI = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'Ar
 // For the people who open devtools: the first of the site's three flags.
 const SIGNATURE = String.raw`
    .o.      Happy Hacking Space
-   ..o      Amid, since 2022
+   ..o      Amed, since 2022
    ooo      You opened the console. Good instinct.
 
    Flag 1 of 3: HHS{kn0w1ng_1s_0w1ng}

@@ -1,6 +1,7 @@
 // The English copy lives in the projects dictionary, so this list stays the
 // single source for English-only callers (llms.txt, MCP) and pages can look up
 // a translation by slug.
+import type { Dict } from '@/i18n/dict/en'
 import { projects as en } from '@/i18n/dict/en/projects'
 
 export type Project = {
@@ -83,6 +84,13 @@ export const projects: Project[] = [
     ...en.tools['awesome-hackathon']
   }
 ]
+
+/** The tools with their summaries and glosses in the reader's language. */
+export const localProjects = (t: Dict): Project[] =>
+  projects.map(p => {
+    const copy: { summary: string; meaning?: string } = t.projects.tools[projectSlug(p)]
+    return { ...p, summary: copy.summary, meaning: copy.meaning }
+  })
 
 export const skillsInstall = '/plugin marketplace add happyhackingspace/skills'
 // The skills repository's page on this site.

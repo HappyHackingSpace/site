@@ -80,6 +80,7 @@ async function Events() {
               title: e.title,
               place: e.location,
               status: status(e.start),
+              soon: Math.round((localDay(e.start.getTime()) - localDay(now)) / DAY) <= 1,
               href: `/events/${e.slug}`
             }))}
           />

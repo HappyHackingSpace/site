@@ -34,7 +34,7 @@ type Walk = { from: number; to: number; start: number }
  */
 export function NightScene() {
   const { data, now } = useLive()
-  const { t: { fox: t }, lang, city } = useI18n()
+  const { t: { fox: t, live }, lang, city } = useI18n()
   const wrap = useRef<HTMLDivElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const [L, setL] = useState<Layout | null>(null)
@@ -67,7 +67,7 @@ export function NightScene() {
     else out.push(t.says.unknown)
     const next = data?.events[0]
     if (next) out.push(fmt(t.says.next, { title: next.title, when: when(lang, next.start) }))
-    const merge = data?.activity.find(a => a.what.startsWith('merged'))
+    const merge = data?.activity.find(a => a.what === 'mergedPr')
     if (merge) out.push(clip(fmt(merge.detail ? t.says.mergedDetail : t.says.merged, { who: merge.who, repo: merge.repo, detail: merge.detail ?? '' })))
     out.push(fmt(t.says.moon, { moon, lit: Math.round(moonLit(phase) * 100) }))
     return out
@@ -232,7 +232,7 @@ export function NightScene() {
     const timer = setTimeout(() => {
       setAwakeUntil(Date.now() + AWAKE_MS)
       setHop(h => h + 1)
-      speak(clip(fmt(a.detail ? t.says.activityDetail : t.says.activity, { who: a.who, what: a.what, repo: a.repo, detail: a.detail ?? '' })))
+      speak(clip(fmt(a.detail ? t.says.activityDetail : t.says.activity, { who: a.who, what: live.activity[a.what], repo: a.repo, detail: a.detail ?? '' })))
     }, 0)
     return () => clearTimeout(timer)
   }, [data, t])

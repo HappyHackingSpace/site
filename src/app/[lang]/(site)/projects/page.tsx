@@ -90,7 +90,7 @@ async function Projects() {
                         ))}
                     </span>
                   </span>
-                  <span className="font-pixel text-[11px] text-ash">{relativeTime(i.at, now)}</span>
+                  <span className="font-pixel text-[11px] text-ash">{relativeTime(i.at, now, lang)}</span>
                 </a>
               </li>
             ))}
@@ -108,7 +108,7 @@ async function Projects() {
                 <span className="truncate font-medium group-hover:text-flag">{r.name}</span>
                 <span className="font-pixel text-[11px] text-ash">{r.stars}★</span>
                 <span className="col-span-2 truncate text-sm text-ash">
-                  {r.language ? `${r.language}, ` : ''}{fmt(c.repos.pushed, { time: relativeTime(r.pushedAt, now) })}
+                  {r.language ? `${r.language}, ` : ''}{fmt(c.repos.pushed, { time: relativeTime(r.pushedAt, now, lang) })}
                   {r.description ? `. ${r.description}` : ''}
                 </span>
               </Link>
@@ -148,7 +148,7 @@ async function Projects() {
                 <li key={m.url}>
                   <a href={m.url} className="group grid grid-cols-[1fr_auto] gap-x-4 border-b border-white/[0.08] py-3">
                     <span className="truncate group-hover:text-flag">{m.title}</span>
-                    <span className="font-pixel text-[11px] text-ash">{relativeTime(m.at, now)}</span>
+                    <span className="font-pixel text-[11px] text-ash">{relativeTime(m.at, now, lang)}</span>
                     <span className="font-pixel text-[11px] text-ash">
                       {fmt(c.merges.byline, { repo: m.repo, author: m.author })}
                     </span>
@@ -169,7 +169,7 @@ async function Projects() {
               </div>
             </div>
             <div className="mt-4 flex gap-5 text-sm text-dust">
-              <a href={skillsRepo} className="underline decoration-white/20 underline-offset-4 hover:text-white">{c.agents.skills}</a>
+              <Link href={skillsRepo} className="underline decoration-white/20 underline-offset-4 hover:text-white">{c.agents.skills}</Link>
               <a href={links.github} className="underline decoration-white/20 underline-offset-4 hover:text-white">{c.agents.all}</a>
             </div>
           </aside>

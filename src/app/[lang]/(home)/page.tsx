@@ -19,8 +19,8 @@ import { eventKinds, formatDate, getPast, TIME_ZONE } from '@/lib/events'
 import { getMergeDays } from '@/lib/github'
 import { getLabData } from '@/lib/lab-data'
 import { links, mcpInstall } from '@/lib/links'
-import { projects, skillsInstall, skillsRepo } from '@/lib/projects'
-import { rules } from '@/lib/rules'
+import { localProjects, skillsInstall, skillsRepo } from '@/lib/projects'
+import { localRules } from '@/lib/rules'
 import { getT } from '@/i18n/server'
 import { fmt, rich } from '@/i18n/rich'
 
@@ -45,7 +45,7 @@ export default function Home() {
 }
 
 async function Page() {
-  const { t: { home: t, client }, lang, city } = await getT()
+  const { t: { home: t, client }, t: dict, lang, city } = await getT()
   const [{ upcoming, now, eventCount, firstYear, stars }, weeks] = await Promise.all([getLabData(), getSpacetime()])
   const mergeTotal = weeks.reduce((a, w) => a + w.seeds.filter(s => s.kind === 'merge').length, 0)
   const mergeDays = await getMergeDays(new Date(now - WEEKS * 7 * DAY).toISOString().slice(0, 10))
@@ -94,7 +94,7 @@ async function Page() {
             </TerminalButton>
           </div>
           <p className="mt-8 max-w-lg text-[13px] leading-relaxed text-ash">
-            {rich(t.hero.oak, { pattern: () => <Pattern p="merge" /> }, { weeks: weeks.length, merges: mergeTotal })}
+            {rich(t.hero.oak, { pattern: () => <Pattern p="merge" copy={t.patterns.merge} /> }, { weeks: weeks.length, merges: mergeTotal })}
           </p>
 
         </div>
@@ -143,7 +143,7 @@ async function Page() {
         </div>
 
         <ul className="mt-16 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {projects.map(p => (
+          {localProjects(dict).map(p => (
             <ToolCard
               key={p.name}
               name={p.name}
@@ -196,7 +196,7 @@ async function Page() {
       <section className="mx-auto max-w-7xl px-5 pt-32 md:pt-48">
         <h2 className={`max-w-3xl ${h2}`}>{t.rules.title}</h2>
         <ol className="mt-12 grid gap-10 md:grid-cols-3">
-          {rules.map(r => (
+          {localRules(dict).map(r => (
             <li key={r.number}>
               <Link href={r.href} className="group block">
                 <RuleScene n={r.number} />
@@ -274,13 +274,13 @@ async function Kinds() {
 }
 
 // A pattern drawn inline, named for screen readers and on hover.
-function Pattern({ p }: { p: keyof typeof PATTERNS }) {
-  const { name, meaning, cells } = PATTERNS[p]
+function Pattern({ p, copy: { name, meaning } }: { p: keyof typeof PATTERNS; copy: { name: string; meaning: string } }) {
+  const { cells } = PATTERNS[p]
   const w = Math.max(...cells.map(c => c[0])) + 1
   const h = Math.max(...cells.map(c => c[1])) + 1
   return (
     <span className="whitespace-nowrap text-mortar" title={`${name}: ${meaning}`}>
-      {name.toLowerCase()}{' '}
+      {name}{' '}
       <svg viewBox={`0 0 ${w} ${h}`} className="inline-block h-[0.9em] fill-flag align-[-0.08em]" style={{ width: `${(w / h) * 0.9}em` }} aria-hidden>
         {cells.map(([x, y]) => (
           <rect key={`${x}-${y}`} x={x + 0.08} y={y + 0.08} width={0.84} height={0.84} />

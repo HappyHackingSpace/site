@@ -4,7 +4,7 @@ import { fmt, rich } from '@/i18n/rich'
 import { getT } from '@/i18n/server'
 import { Suspense } from 'react'
 import { PageHeader } from '@/components/page-header'
-import { lineage } from '@/lib/culture'
+import { localLineage } from '@/lib/culture'
 import { eventKinds, formatDate, getPast, type HHSEvent } from '@/lib/events'
 import { links } from '@/lib/links'
 import { org, registry } from '@/lib/organization'
@@ -47,7 +47,7 @@ export default async function AboutPage() {
           <p className="mt-3 max-w-xl text-dust">{a.lineage.hint}</p>
         </div>
         <ol className="mt-10 flex snap-x gap-px overflow-x-auto border-y border-white/[0.08] bg-white/[0.08] [scrollbar-width:thin] md:px-[max(1.25rem,calc((100vw_-_80rem)/2_+_1.25rem))]">
-          {lineage.map(l => (
+          {localLineage(t).map(l => (
             <li key={l.when} className="w-72 shrink-0 snap-start bg-basalt md:w-80">
               <Link href={`/culture#${l.id}`} className="group block h-full p-6">
                 <span className="font-dot text-5xl font-black text-flag">{l.when}</span>

@@ -1,3 +1,4 @@
+import { intlOf } from '@/i18n/locales'
 import { cacheLife } from 'next/cache'
 import { projects } from './projects'
 
@@ -104,12 +105,14 @@ export async function getRecentMerges(limit = 8): Promise<{ total: number; items
   }
 }
 
-export function relativeTime(iso: string, now: number) {
+// Intl knows how every language says "3 days ago", so no dictionary entry is needed.
+export function relativeTime(iso: string, now: number, lang = 'en') {
+  const f = new Intl.RelativeTimeFormat(intlOf(lang), { style: 'narrow' })
   const mins = Math.round((now - new Date(iso).getTime()) / 60_000)
-  if (mins < 60) return `${Math.max(mins, 1)}m ago`
+  if (mins < 60) return f.format(-Math.max(mins, 1), 'minute')
   const hours = Math.round(mins / 60)
-  if (hours < 24) return `${hours}h ago`
-  return `${Math.round(hours / 24)}d ago`
+  if (hours < 24) return f.format(-hours, 'hour')
+  return f.format(-Math.round(hours / 24), 'day')
 }
 
 // Merged pull requests per day (Diyarbakır date) for the activity grid.
@@ -177,7 +180,8 @@ export async function getContributors(): Promise<Contributor[]> {
   return [...by.values()].sort((a, b) => b.commits - a.commits)
 }
 
-export type Activity = { id: string; who: string; avatar: string; what: string; repo: string; detail: string | null; at: string }
+export type ActivityKind = 'pushed' | 'mergedPr' | 'openedPr' | 'reviewedPr' | 'openedIssue' | 'closedIssue' | 'commented' | 'starred' | 'forked' | 'released' | 'created'
+export type Activity = { id: string; who: string; avatar: string; what: ActivityKind; repo: string; detail: string | null; at: string }
 
 type OrgEvent = {
   id: string
@@ -199,17 +203,17 @@ function describe(e: OrgEvent): Pick<Activity, 'what' | 'detail'> | null {
   const p = e.payload
   switch (e.type) {
     case 'PushEvent':
-      return { what: 'pushed to', detail: null }
+      return { what: 'pushed', detail: null }
     case 'PullRequestEvent':
-      if (p.action === 'closed' && p.pull_request?.merged) return { what: 'merged a pull request in', detail: p.pull_request.title ?? null }
-      if (p.action === 'opened') return { what: 'opened a pull request in', detail: p.pull_request?.title ?? null }
+      if (p.action === 'closed' && p.pull_request?.merged) return { what: 'mergedPr', detail: p.pull_request.title ?? null }
+      if (p.action === 'opened') return { what: 'openedPr', detail: p.pull_request?.title ?? null }
       return null
     case 'PullRequestReviewEvent':
-      return { what: 'reviewed a pull request in', detail: p.pull_request?.title ?? null }
+      return { what: 'reviewedPr', detail: p.pull_request?.title ?? null }
     case 'IssuesEvent':
-      return p.action === 'opened' || p.action === 'closed' ? { what: `${p.action} an issue in`, detail: p.issue?.title ?? null } : null
+      return p.action === 'opened' || p.action === 'closed' ? { what: p.action === 'opened' ? 'openedIssue' : 'closedIssue', detail: p.issue?.title ?? null } : null
     case 'IssueCommentEvent':
-      return { what: 'commented in', detail: p.issue?.title ?? null }
+      return { what: 'commented', detail: p.issue?.title ?? null }
     case 'WatchEvent':
       return { what: 'starred', detail: null }
     case 'ForkEvent':

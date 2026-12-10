@@ -1,4 +1,18 @@
 export const live = {
+  // What someone did on GitHub, read as "{who} {verb} {repo}".
+  activity: {
+    pushed: 'pushed to',
+    mergedPr: 'merged a pull request in',
+    openedPr: 'opened a pull request in',
+    reviewedPr: 'reviewed a pull request in',
+    openedIssue: 'opened an issue in',
+    closedIssue: 'closed an issue in',
+    commented: 'commented in',
+    starred: 'starred',
+    forked: 'forked',
+    released: 'released',
+    created: 'created'
+  },
   ago: { s: '{n}s ago', m: '{n}m ago', h: '{n}h ago', d: '{n}d ago' },
   // The same spans without "ago", as in "door open, 5m".
   span: { s: '{n}s', m: '{n}m', h: '{n}h', d: '{n}d' },

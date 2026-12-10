@@ -76,7 +76,7 @@ export function Terminal({ data }: { data: TerminalData }) {
   const input = useRef<HTMLInputElement>(null)
   const scroller = useRef<HTMLDivElement>(null)
   const router = useRouter()
-  const { t: { terminal: tt }, lang, city } = useI18n()
+  const { t: { terminal: tt, live: lt }, lang, city } = useI18n()
   const live = useLive().data
   const door = live?.door
 
@@ -109,7 +109,7 @@ export function Terminal({ data }: { data: TerminalData }) {
         case 'log':
           if (!live?.activity.length) return print(out(tt.log.empty))
           return print(
-            ...live.activity.slice(0, 10).map(a => out(`${a.who.padEnd(18)}${a.what} ${a.repo}${a.detail ? `: ${a.detail}` : ''}`, `/projects/${a.repo}`))
+            ...live.activity.slice(0, 10).map(a => out(`${a.who.padEnd(18)}${lt.activity[a.what]} ${a.repo}${a.detail ? `: ${a.detail}` : ''}`, `/projects/${a.repo}`))
           )
         case 'man': {
           const t = data.tools.find(t => t.name.toLowerCase() === arg || t.repo.toLowerCase().endsWith(`/${arg}`))
@@ -153,7 +153,7 @@ export function Terminal({ data }: { data: TerminalData }) {
         case 'grep':
         case 'search': {
           if (arg.length < 2) return print({ kind: 'err', text: tt.grep.usage })
-          void fetch(`/api/search?q=${encodeURIComponent(arg)}`)
+          void fetch(`/api/search?lang=${lang}&q=${encodeURIComponent(arg)}`)
             .then(r => r.json())
             .then(({ hits }: { hits: { kind: string; title: string; detail: string; href: string }[] }) =>
               hits.length

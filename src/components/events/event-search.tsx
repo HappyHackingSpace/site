@@ -9,14 +9,14 @@ type Hit = { title: string; detail: string; href: string }
 
 /** Searches titles and descriptions of every event, past and upcoming. */
 export function EventSearch() {
-  const { t } = useI18n()
+  const { t, lang } = useI18n()
   const [q, setQ] = useState('')
   const [hits, setHits] = useState<Hit[] | null>(null)
   useEffect(() => {
     if (q.trim().length < 2) return
     const ctl = new AbortController()
     const t = setTimeout(() => {
-      fetch(`/api/search?kind=event&q=${encodeURIComponent(q)}`, { signal: ctl.signal })
+      fetch(`/api/search?kind=event&lang=${lang}&q=${encodeURIComponent(q)}`, { signal: ctl.signal })
         .then(r => r.json())
         .then((d: { hits: Hit[] }) => setHits(d.hits))
         .catch(() => {})

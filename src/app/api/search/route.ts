@@ -11,6 +11,7 @@ export async function GET(req: Request) {
   const params = new URL(req.url).searchParams
   const q = fold((params.get('q') ?? '').trim().slice(0, 80))
   const kind = params.get('kind')
+  const lang = params.get('lang') ?? 'en'
   if (q.length < 2) return Response.json({ hits: [] })
   const words = q.split(/\s+/)
   const score = (title: string, body = '') => {
@@ -24,7 +25,7 @@ export async function GET(req: Request) {
     ...events.map(e => ({
       kind: 'event',
       title: e.title,
-      detail: formatDate(e.start, { day: 'numeric', month: 'short', year: 'numeric' }),
+      detail: formatDate(e.start, { day: 'numeric', month: 'short', year: 'numeric' }, lang),
       href: `/events/${e.slug}`,
       score: score(e.title, plainText(e.body))
     })),

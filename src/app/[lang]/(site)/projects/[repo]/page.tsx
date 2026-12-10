@@ -38,7 +38,7 @@ async function Repo({ params }: Props) {
   const { repo } = await params
   const r = (await getRepos()).find(x => x.name.toLowerCase() === repo.toLowerCase())
   if (!r) notFound()
-  const [readme, merges, weeks, now, { t }] = await Promise.all([getReadme(r.name), getRepoMerges(r.name), getCommitWeeks(r.name), currentTime(), getT()])
+  const [readme, merges, weeks, now, { t, lang }] = await Promise.all([getReadme(r.name), getRepoMerges(r.name), getCommitWeeks(r.name), currentTime(), getT()])
   const curated = projects.find(p => projectSlug(p).toLowerCase() === r.name.toLowerCase())
   const copy: { summary: string; meaning?: string } | undefined = curated && t.projects.tools[projectSlug(curated)]
   const c = t.projects.repo
@@ -50,7 +50,7 @@ async function Repo({ params }: Props) {
           {r.archived && <span className="rounded-full border border-white/20 px-2.5 py-0.5 text-dust">{c.archived}</span>}
           <span>{r.stars}★</span>
           {r.language && <span>{r.language}</span>}
-          <span>{fmt(c.pushed, { time: relativeTime(r.pushedAt, now) })}</span>
+          <span>{fmt(c.pushed, { time: relativeTime(r.pushedAt, now, lang) })}</span>
           {copy?.meaning && <span>{fmt(c.kurdishFor, { meaning: copy.meaning })}</span>}
           <Link href={`/?repo=${encodeURIComponent(r.name)}`} className="text-mortar underline decoration-white/20 underline-offset-4 hover:text-flag">
             {c.oak}
@@ -82,7 +82,7 @@ async function Repo({ params }: Props) {
                   <li key={m.url} className="border-b border-white/[0.08] py-2.5">
                     <a href={m.url} className="hover:text-flag">{m.title}</a>
                     <span className="block font-pixel text-[11px] text-ash">
-                      @{m.author}, {relativeTime(m.at, now)}
+                      @{m.author}, {relativeTime(m.at, now, lang)}
                     </span>
                   </li>
                 ))}
