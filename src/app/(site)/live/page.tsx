@@ -6,6 +6,8 @@ import { LiveFeed, NowBoard } from '@/components/live/live'
 import { PageHeader } from '@/components/page-header'
 import { formatDate, getPast } from '@/lib/events'
 import { links } from '@/lib/links'
+import { getVideos } from '@/lib/youtube'
+import { VideoTile } from '@/components/video-tile'
 
 export const metadata: Metadata = {
   title: 'Live',
@@ -55,40 +57,51 @@ export default function LivePage() {
 }
 
 async function Recordings() {
-  const recorded = (await getPast()).filter(e => e.youtube && youtubeId(e.youtube))
+  const [videos, past] = await Promise.all([getVideos(), getPast()])
+  const eventOf = new Map(past.flatMap(e => (e.youtube && youtubeId(e.youtube) ? [[youtubeId(e.youtube)!, e] as const] : [])))
+  // The channel feed carries the latest uploads; recordings linked from older events fill in the rest.
+  const older = [...eventOf.entries()].filter(([id]) => !videos.some(v => v.id === id))
   return (
     <section className="mx-auto max-w-7xl px-5 pt-20">
-      <h2 className="text-2xl font-semibold tracking-tight">Recordings</h2>
-      <ul className="mt-6 grid gap-6 md:grid-cols-2">
-        {recorded.map(e => (
-          <li key={e.slug}>
-            <iframe
-              src={`https://www.youtube-nocookie.com/embed/${youtubeId(e.youtube!)}`}
-              title={e.title}
-              allowFullScreen
-              loading="lazy"
-              className="aspect-video w-full rounded-xl border border-white/10"
-            />
-            <Link href={`/events/${e.slug}`} className="mt-3 block font-medium hover:text-flag">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h2 className="text-2xl font-semibold tracking-tight">Recordings</h2>
+          <p className="mt-2 text-dust">The newest uploads from the community&rsquo;s channel, straight from its feed.</p>
+        </div>
+        <a href={links.youtube} className="text-sm text-dust underline decoration-flag underline-offset-4 hover:text-white">
+          Subscribe on YouTube
+        </a>
+      </div>
+      <ul className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+        {videos.map(v => {
+          const e = eventOf.get(v.id)
+          return (
+            <li key={v.id}>
+              <VideoTile id={v.id} title={v.title} />
+              <p className="mt-3 font-medium leading-snug">{v.title}</p>
+              <p className="mt-1 font-pixel text-[11px] text-ash">
+                {formatDate(new Date(v.published), { day: 'numeric', month: 'short', year: 'numeric' })}
+                {v.views > 0 && `, ${v.views} views`}
+                {v.short && ', short'}
+              </p>
+              {e && (
+                <Link href={`/events/${e.slug}`} className="mt-1 inline-block text-sm text-dust hover:text-flag">
+                  From {e.title}
+                </Link>
+              )}
+            </li>
+          )
+        })}
+        {older.map(([id, e]) => (
+          <li key={id}>
+            <VideoTile id={id} title={e.title} />
+            <Link href={`/events/${e.slug}`} className="mt-3 block font-medium leading-snug hover:text-flag">
               {e.title}
             </Link>
-            <p className="font-pixel text-[11px] text-ash">
-              {formatDate(e.start, {
-                day: 'numeric',
-                month: 'long',
-                year: 'numeric'
-              })}
-            </p>
+            <p className="mt-1 font-pixel text-[11px] text-ash">{formatDate(e.start, { day: 'numeric', month: 'short', year: 'numeric' })}</p>
           </li>
         ))}
       </ul>
-      <p className="mt-8 max-w-xl text-dust">
-        More talks are on the community&rsquo;s channel.{' '}
-        <a href={links.youtube} className="text-white underline decoration-flag underline-offset-4">
-          Subscribe on YouTube
-        </a>{' '}
-        to hear when the next one goes up.
-      </p>
     </section>
   )
 }

@@ -160,8 +160,9 @@ export function NowBoard() {
   const current = data && now ? data.events.find(e => e.start <= now && e.end > now) : undefined
   const next = data && now ? data.events.find(e => e.start > now) : undefined
   const door = data?.door
-  const doorText = !door || door.state === 'unknown' ? 'no signal' : door.state
-  const doorLabel = door?.stale && door.since ? `door, last report ${day(door.since)}` : 'door'
+  // An old report is history, not state: say so in the big number, keep the detail in the label.
+  const doorText = !door || door.state === 'unknown' || door.stale ? 'no signal' : door.state
+  const doorLabel = door?.stale && door.since ? `door, last seen ${door.state} ${day(door.since)}` : 'door'
   const cells: { label: string; value: string; href?: string; hot?: boolean }[] = [
     { label: 'diyarbakır time', value: now ? clock(now) : '--:--:--' },
     { label: doorLabel, value: doorText, hot: door?.state === 'open' && !door.stale },
