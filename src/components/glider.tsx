@@ -1,8 +1,8 @@
 /** The hacker emblem: the Game of Life glider on its 3x3 grid. */
-export function Glider({ size = 36, on = 'fill-flag' }: { size?: number; on?: string }) {
+export function Glider({ size = 36, on = 'fill-flag', className }: { size?: number; on?: string; className?: string }) {
   const live = [[1, 0], [2, 1], [0, 2], [1, 2], [2, 2]]
   return (
-    <svg width={size} height={size} viewBox="0 0 30 30" aria-label="The hacker emblem, a glider" role="img">
+    <svg width={size} height={size} className={className} viewBox="0 0 30 30" aria-label="The hacker emblem, a glider" role="img">
       {Array.from({ length: 9 }, (_, i) => {
         const x = i % 3, y = Math.floor(i / 3)
         return (

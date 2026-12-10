@@ -40,20 +40,20 @@ async function Rule({ params }: Props) {
         <PrintButton />
       </div>
       {/* 50 x 70 cm, the size the posters are printed at in the space. */}
-      <article className="poster relative mx-auto mt-8 flex aspect-[5/7] w-full max-w-2xl flex-col overflow-hidden bg-flag p-[7%] text-basalt print:mt-0 print:max-w-none">
-        <p className="font-pixel text-[clamp(0.6rem,1.6vw,0.9rem)]">Happy Hacking Space, rule</p>
-        <p className="font-dot text-[clamp(9rem,42vw,24rem)] font-black leading-[0.8]">{r.number}</p>
-        <h1 className="mt-auto text-[clamp(2.4rem,9vw,5.5rem)] font-semibold leading-[0.92] tracking-[-0.05em]">{r.title}</h1>
-        <p className="mt-6 max-w-[30ch] text-[clamp(1rem,2.4vw,1.35rem)] leading-snug">{r.body}</p>
-        <div className="mt-[8%] flex items-end justify-between border-t-2 border-basalt pt-4 font-pixel text-[clamp(0.6rem,1.5vw,0.85rem)]">
+      <article className="poster relative mx-auto mt-8 flex aspect-[5/7] w-full max-w-2xl flex-col overflow-hidden bg-flag p-[7%] text-basalt [container-type:inline-size] print:mt-0 print:max-w-none">
+        <p className="font-pixel text-[2.2cqw]">Happy Hacking Space, rule</p>
+        <p className="font-dot text-[48cqw] font-black leading-[0.8]">{r.number}</p>
+        <h1 className="mt-auto text-[13cqw] font-semibold leading-[0.92] tracking-[-0.05em]">{r.title}</h1>
+        <p className="mt-[3.5cqw] max-w-[30ch] text-[3.4cqw] leading-snug">{r.body}</p>
+        <div className="mt-[8cqw] flex items-end justify-between border-t-[0.35cqw] border-basalt pt-[2.4cqw] font-pixel text-[2cqw]">
           <span>
             A community space for
             <br />
             hackers, crafters, explorers
           </span>
-          <span className="flex items-center gap-3">
+          <span className="flex items-center gap-[1.8cqw]">
             happyhacking.space
-            <Glider size={22} on="fill-basalt" />
+            <Glider size={22} on="fill-basalt" className="size-[3.6cqw]" />
           </span>
         </div>
       </article>
