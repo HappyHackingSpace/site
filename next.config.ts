@@ -7,6 +7,27 @@ const nextConfig: NextConfig = {
   allowedDevOrigins: ['host.docker.internal'],
   // Old addresses from the previous site and the satellite sites, so links in
   // the wild keep working.
+  poweredByHeader: false,
+  async headers() {
+    return [
+      {
+        source: '/:path*',
+        headers: [
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), interest-cohort=()' },
+          { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains' },
+          // Scripts are left to Next's defaults; these cover framing, plugins and form hijacking.
+          { key: 'Content-Security-Policy', value: "frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'" }
+        ]
+      },
+      {
+        // SpaceAPI directories and dashboards read these from the browser.
+        source: '/:file(spaceapi.json|events.ics|feed.xml|llms.txt)',
+        headers: [{ key: 'Access-Control-Allow-Origin', value: '*' }]
+      }
+    ]
+  },
   async redirects() {
     return [
       ['/philanthropy', '/support'],
