@@ -6,6 +6,7 @@ import { notFound } from 'next/navigation'
 import { Countdown } from '@/components/live/live'
 import { Markdown } from '@/components/markdown'
 import { currentTime, formatDate, getEvent, getEvents, getPast, langOf, plainText } from '@/lib/events'
+import { directionsUrl } from '@/lib/places'
 import { links } from '@/lib/links'
 
 type Props = { params: Promise<{ slug: string }> }
@@ -98,7 +99,14 @@ async function EventDetail({ params }: Props) {
           {!isPast && !event.isCanceled && <Countdown start={event.start.getTime()} end={event.end.getTime()} />}
           {event.isCanceled && <p className="font-medium text-flag">This event was canceled.</p>}
           <dl className="divide-y divide-white/[0.08] border-y border-white/[0.08] text-[15px]">
-            <Row label="where">{event.location}</Row>
+            <Row label="where">
+              {event.location}
+              {directionsUrl(event.location) && (
+                <a href={directionsUrl(event.location)!} className="ml-2 text-sm text-dust underline decoration-flag underline-offset-4 hover:text-white">
+                  directions
+                </a>
+              )}
+            </Row>
             {event.cadence && <Row label="repeats">{event.cadence}</Row>}
             {event.leader && <Row label="hosted by">{event.leader}</Row>}
           </dl>

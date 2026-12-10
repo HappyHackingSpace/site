@@ -4,6 +4,7 @@ import { Suspense } from 'react'
 import { DoorDot } from '@/components/live/live'
 import { PageHeader } from '@/components/page-header'
 import { formatDate, getUpcoming } from '@/lib/events'
+import { directionsUrl } from '@/lib/places'
 import { links } from '@/lib/links'
 import { org } from '@/lib/organization'
 
@@ -38,6 +39,9 @@ export default function VisitPage() {
               <span key={l} className="block">{l}</span>
             ))}
           </address>
+          <a href={directionsUrl('HQ')!} className="mt-4 inline-block text-sm text-white underline decoration-flag underline-offset-4">
+            Get directions
+          </a>
           <p className="mt-4 text-sm text-ash">Some events happen in cafés or online. Each event page says where.</p>
           <p className="mt-4 font-pixel text-[11px] text-dust">
             <DoorDot />
@@ -91,9 +95,13 @@ async function NextOne() {
             {formatDate(next.start, { day: 'numeric', month: 'long' })}, {next.location}
           </span>
         </Link>
-      ) : (
-        <p className="mt-4 text-lg">HHS Weekly, every Tuesday at 19:00.</p>
-      )}
+      ) : null}
+      {next && directionsUrl(next.location) ? (
+        <a href={directionsUrl(next.location)!} className="mt-3 inline-block text-sm text-white underline decoration-flag underline-offset-4">
+          Directions to {next.location}
+        </a>
+      ) : null}
+      {!next && <p className="mt-4 text-lg">HHS Weekly, every Tuesday at 19:00.</p>}
     </div>
   )
 }
