@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { Suspense } from 'react'
 import Image from 'next/image'
 import Link from '@/i18n/link'
+import { ClickToLoad } from '@/components/click-to-load'
 import { notFound } from 'next/navigation'
 import { Countdown } from '@/components/live/live'
 import { Markdown } from '@/components/markdown'
@@ -91,12 +92,14 @@ async function EventDetail({ params }: Props) {
       <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-[1fr_20rem]">
         <div className="min-w-0">
           {video ? (
-            <iframe
-              src={`https://www.youtube-nocookie.com/embed/${video}`}
-              title={event.title}
-              allowFullScreen
-              className="aspect-video w-full rounded-xl border border-white/10"
-            />
+            <div className="overflow-hidden rounded-xl border border-white/10">
+              <ClickToLoad
+                src={`https://www.youtube-nocookie.com/embed/${video}?autoplay=1`}
+                title={event.title}
+                label={tx.recording.label}
+                note={tx.recording.note}
+              />
+            </div>
           ) : (
             event.photo && <Image src={event.photo} alt="" width={1200} height={630} className="w-full rounded-xl border border-white/10" priority />
           )}

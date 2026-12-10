@@ -126,7 +126,7 @@ export function LiveFeed({ limit = 8 }: { limit?: number }) {
       <ul className="mt-3 border-t border-white/[0.08]" aria-live="polite">
         {items.map(a => (
           <li key={a.id} className={`grid grid-cols-[28px_1fr_auto] items-center gap-3 border-b border-white/[0.08] py-2.5 ${fresh.has(a.id) ? 'animate-[flash_2s_ease-out]' : ''}`}>
-            <Image src={a.avatar} alt="" width={28} height={28} className="rounded-full" unoptimized />
+            <Image src={a.avatar} alt="" width={28} height={28} className="rounded-full" />
             <p className="min-w-0 truncate text-[15px]">
               {rich(t.line, {
                 who: () => <span className="font-medium">{a.who}</span>,

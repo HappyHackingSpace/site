@@ -34,7 +34,8 @@ export const events = {
     hostedBy: 'hosted by',
     attend: 'Join the community to attend',
     addToCalendar: 'Add to calendar',
-    next: 'See what leaves next'
+    next: 'See what leaves next',
+    recording: { label: 'Play the recording', note: 'loads the YouTube player' }
   },
   collection: {
     comingUp: 'Coming up',

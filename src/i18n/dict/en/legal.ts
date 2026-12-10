@@ -62,10 +62,10 @@ export const legal = {
             '<b>Loops</b> stores newsletter subscribers and sends the newsletter. It is based outside Türkiye, so signing up transfers your name and email address abroad.',
           hosting: '<b>Our hosting provider</b> serves the site and keeps the request logs described above.',
           youtube:
-            '<b>YouTube.</b> Recordings on the live page load only after you press play; until then, thumbnails come through our own server. On an event page that has a recording, the player is embedded directly in YouTube’s privacy-enhanced mode (youtube-nocookie.com), so it loads with the page.',
+            '<b>YouTube.</b> Recordings on the live page and on event pages load the player, in YouTube’s privacy-enhanced mode (youtube-nocookie.com), only after you press play. Until then, thumbnails come through our own server and your browser does not contact YouTube.',
           kick: '<b>Kick.</b> The live stream player loads only after you press play.',
           github:
-            '<b>GitHub.</b> The activity feed on the home, projects and live pages shows contributors’ profile pictures, which your browser loads directly from GitHub. Everything else from GitHub, other pictures included, is fetched by our server, so your browser does not contact GitHub for it.',
+            '<b>GitHub.</b> Everything we show from GitHub, profile pictures included, is fetched by our server, so your browser does not contact GitHub while you read the site.',
           links: '<b>Links</b> to other sites, such as GitHub, WhatsApp or social networks, connect you to them only when you follow them.'
         }
       },
