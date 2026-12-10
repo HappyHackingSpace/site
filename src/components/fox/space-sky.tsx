@@ -180,7 +180,12 @@ export function SpaceSky({ asleep, onPoke, label, children }: { asleep: boolean;
           hit.current.style.width = `${rr.w}px`
           hit.current.style.height = `${rr.h}px`
         }
-        if (follow.current) follow.current.style.transform = `translate(${x * w}px, ${rr.top + bob}px)`
+        if (follow.current) {
+          follow.current.style.transform = `translate(${x * w}px, ${rr.top + bob}px)`
+          // Keep the speech bubble on screen when the fox drifts near an edge.
+          const half = Math.min(170, 0.42 * w)
+          follow.current.style.setProperty('--edge', `${Math.max(half, Math.min(w - half, x * w)) - x * w}px`)
+        }
       }
     }
     const loop = (now: number) => {

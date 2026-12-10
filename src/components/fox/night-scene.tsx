@@ -168,7 +168,7 @@ export function NightScene() {
         {say && (
           <p
             key={say.key}
-            className="fox-say absolute bottom-3 left-0 w-max max-w-[min(20rem,80vw)] -translate-x-1/2 border border-flag/50 bg-basalt px-3 py-2 font-pixel text-[12px] leading-snug text-mortar"
+            className="fox-say absolute bottom-3 left-[var(--edge,0px)] w-max max-w-[min(20rem,80vw)] -translate-x-1/2 border border-flag/50 bg-basalt px-3 py-2 font-pixel text-[12px] leading-snug text-mortar"
           >
             {say.text}
           </p>
