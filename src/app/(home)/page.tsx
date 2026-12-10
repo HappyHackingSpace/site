@@ -13,7 +13,7 @@ import { SiteFooter } from '@/components/site/site-footer'
 import { SiteNav } from '@/components/site/site-nav'
 import { getPosts } from '@/lib/content'
 import { eventKinds, formatDate, getPast, TIME_ZONE } from '@/lib/events'
-import { getMergeDays, relativeTime } from '@/lib/github'
+import { getMergeDays } from '@/lib/github'
 import { getLabData } from '@/lib/lab-data'
 import { links, mcpInstall } from '@/lib/links'
 import { projects, skillsInstall, skillsRepo } from '@/lib/projects'
@@ -40,7 +40,7 @@ export default function Home() {
 }
 
 async function Page() {
-  const { upcoming, now, eventCount, firstYear, merges, stars } = await getLabData()
+  const { upcoming, now, eventCount, firstYear, stars } = await getLabData()
   const mergeDays = await getMergeDays(new Date(now - WEEKS * 7 * DAY).toISOString().slice(0, 10))
 
   const status = (d: Date) => {
