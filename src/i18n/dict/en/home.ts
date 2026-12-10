@@ -34,7 +34,6 @@ export const home = {
     title: 'Three rules. Everything else is up to whoever shows up.'
   },
   photos: {
-    hint: 'Hover a photo to see it as it was.',
     group: 'The community in a group photo after an event',
     laptop: 'Two hackers working at a sticker-covered laptop',
     talk: 'A speaker pointing at a slide during a talk',

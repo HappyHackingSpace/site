@@ -396,7 +396,6 @@ const dict: PartialDict = {
       title: 'Sê qayde. Yên mayî hemû li ser wan e ku tên.'
     },
     photos: {
-      hint: 'Mişkê bibe ser wêneyekê da ku wekî wê demê bibînî.',
       group: 'Civak di wêneyeke komî de piştî çalakiyekê',
       laptop: 'Du hacker li ser laptopeke bi stîkeran nixumandî dixebitin',
       talk: 'Axaftvanek di dema axaftinê de slaytekê nîşan dide',

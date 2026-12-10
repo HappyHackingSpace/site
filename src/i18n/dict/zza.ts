@@ -396,7 +396,6 @@ const dict: PartialDict = {
       title: 'Hîrê qaîdeyî. Çîyê bînî ê kesê ke yeno rê manenê.'
     },
     photos: {
-      hint: 'Seba ke bivînê senî bî, yew foto ser o vinde.',
       group: 'Komel, dima yew aktîvîte, fotoyêkê grubî de',
       laptop: 'Di hackerî yew laptopo ke bi etîketan pinêyayo ser o xebitîyenê',
       talk: 'Yew qiseykerdox qiseykerdişî de yew slayt nîşan dano',

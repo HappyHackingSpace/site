@@ -4,14 +4,24 @@ export const people = {
       title: 'People',
       description: 'The volunteers who run Happy Hacking Space, and everyone who ships with them.'
     },
-    title: 'People',
-    lead: '{count} volunteers lead the clubs, run the space and keep the Tuesdays going. Point at a face to meet them properly.',
+    title: 'By the hackers, for the hackers.',
+    lead: 'We believe in a world where every person is empowered to be the change they want to see around them. {count} volunteers lead the clubs, run the space and keep the Tuesdays going.',
+    photo: 'The Happy Hacking Space team together',
+    board: {
+      title: 'Board and advisors',
+      roles: { founder: 'Founder and Chief Hacking Officer', cofounder: 'Co-founder and Ninja' },
+      seat: 'Your name here',
+      seatRole: 'Board advisor',
+      seatAsk: 'Interested in advising? <a>Write to us.</a>'
+    },
     // Keyed by the department codes in content/team.json
     departments: {
-      HQ: 'Headquarters',
-      HHSHD: 'High School Division',
-      HHSCD: 'HHS Dicle'
+      HQ: 'Hacker Resources Team',
+      HHSHD: 'HHS High School Division',
+      HHSCD: 'HHS Campus Division'
     },
+    more: 'Read more',
+    less: 'Show less',
     shippers: {
       title: 'Everyone who has shipped code here',
       lead: 'Anyone with a commit in one of our open source projects. Titles are optional; commits are not. Pick a face to light up their leaves in the oak.',

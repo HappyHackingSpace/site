@@ -396,7 +396,6 @@ const dict: PartialDict = {
       title: 'Drei Regeln. Alles andere entscheiden die, die auftauchen.'
     },
     photos: {
-      hint: 'Fahr über ein Foto, um es so zu sehen, wie es war.',
       group: 'Die Community auf einem Gruppenfoto nach einem Event',
       laptop: 'Zwei Hacker an einem Laptop voller Sticker',
       talk: 'Eine Vortragende zeigt bei einem Vortrag auf eine Folie',

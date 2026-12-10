@@ -396,7 +396,6 @@ const dict: PartialDict = {
       title: 'Três regras. O resto depende de quem aparecer.'
     },
     photos: {
-      hint: 'Passe o mouse sobre uma foto para vê-la como era.',
       group: 'A comunidade numa foto de grupo depois de um evento',
       laptop: 'Dois hackers trabalhando num notebook coberto de adesivos',
       talk: 'Uma pessoa apontando para um slide durante uma palestra',

@@ -396,7 +396,6 @@ const dict: PartialDict = {
       title: 'Üç kural. Gerisi kim gelirse ona kalmış.'
     },
     photos: {
-      hint: 'Bir fotoğrafın o anki halini görmek için üstüne gel.',
       group: 'Bir etkinlik sonrası toplu fotoğrafta topluluk',
       laptop: 'Çıkartmalarla kaplı bir laptopta çalışan iki hacker',
       talk: 'Bir konuşma sırasında slayta işaret eden bir konuşmacı',

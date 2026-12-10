@@ -2,7 +2,7 @@ import Link from '@/i18n/link'
 import { Suspense } from 'react'
 import { ActivityGrid } from '@/components/home/activity-grid'
 import { DepartureBoard, type Departure } from '@/components/home/departure-board'
-import { DitherPhoto } from '@/components/home/dither-photo'
+import { Photo } from '@/components/photo'
 import { PegDrum } from '@/components/home/peg-drum'
 import { ToolCard } from '@/components/home/tool-card'
 import { RuleScene } from '@/components/fox/rule-scenes'
@@ -208,18 +208,17 @@ async function Page() {
           ))}
         </ol>
         <div className="mt-16 grid grid-cols-2 gap-3 md:grid-cols-4">
-          <DitherPhoto src="/photos/hhs16.jpg" alt={t.photos.group} className="col-span-2 aspect-[16/10]" />
-          <DitherPhoto
+          <Photo src="/photos/hhs16.jpg" alt={t.photos.group} className="col-span-2 aspect-[16/10]" />
+          <Photo
             src="/photos/hhs8.jpg"
             alt={t.photos.laptop}
             className="aspect-square md:aspect-auto"
           />
-          <DitherPhoto src="/photos/hhs10.jpg" alt={t.photos.talk} className="aspect-square md:aspect-auto" />
-          <DitherPhoto src="/photos/hhs9.jpg" alt={t.photos.table} className="aspect-square" />
-          <DitherPhoto src="/photos/hhs7.jpg" alt={t.photos.trophy} className="aspect-square" />
-          <DitherPhoto src="/photos/hhs.jpg" alt={t.photos.stage} className="col-span-2 aspect-[16/8]" />
+          <Photo src="/photos/hhs10.jpg" alt={t.photos.talk} className="aspect-square md:aspect-auto" />
+          <Photo src="/photos/hhs9.jpg" alt={t.photos.table} className="aspect-square" />
+          <Photo src="/photos/hhs7.jpg" alt={t.photos.trophy} className="aspect-square" />
+          <Photo src="/photos/hhs.jpg" alt={t.photos.stage} className="col-span-2 aspect-[16/8]" />
         </div>
-        <p className="mt-3 font-pixel text-[11px] text-ash">{t.photos.hint}</p>
       </section>
 
       <Suspense fallback={null}>
