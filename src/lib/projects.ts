@@ -44,12 +44,6 @@ export const projects: Project[] = [
     skill: true
   },
   {
-    name: 'durbin',
-    repo: gh('durbin'),
-    meaning: 'far-seeing',
-    summary: 'An OSINT platform in Go for identity resolution, infrastructure mapping and link analysis.'
-  },
-  {
     name: 'pîrebok',
     repo: gh('pirebok'),
     meaning: 'witch',

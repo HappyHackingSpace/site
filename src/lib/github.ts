@@ -185,6 +185,7 @@ type OrgEvent = {
   actor: { login: string; avatar_url: string }
   repo: { name: string }
   created_at: string
+  public?: boolean
   payload: {
     action?: string
     ref_type?: string
@@ -228,7 +229,8 @@ export async function getActivity(limit = 20): Promise<Activity[]> {
   cacheLife({ stale: 30, revalidate: 60, expire: 600 })
   const events = (await gh<OrgEvent[]>(`/orgs/${ORG}/events?per_page=100`)) ?? []
   return events
-    .filter(e => !e.actor.login.endsWith('[bot]'))
+    // A member's token can be shown private activity; only public work belongs on the site.
+    .filter(e => e.public !== false && !e.actor.login.endsWith('[bot]'))
     .flatMap(e => {
       const d = describe(e)
       return d
