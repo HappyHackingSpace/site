@@ -13,3 +13,7 @@ export const socials = [
   { href: links.youtube, label: 'YouTube' },
   { href: links.instagram, label: 'Instagram' }
 ] as const
+
+// The site's MCP server, and the one-liner to add it to Claude Code.
+export const mcpUrl = 'https://happyhacking.space/mcp'
+export const mcpInstall = `claude mcp add --transport http hhs ${mcpUrl}`

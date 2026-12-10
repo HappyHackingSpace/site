@@ -15,7 +15,7 @@ import { getPosts } from '@/lib/content'
 import { eventKinds, formatDate, getPast, TIME_ZONE } from '@/lib/events'
 import { getMergeDays, relativeTime } from '@/lib/github'
 import { getLabData } from '@/lib/lab-data'
-import { links } from '@/lib/links'
+import { links, mcpInstall } from '@/lib/links'
 import { projects, skillsInstall, skillsRepo } from '@/lib/projects'
 import { rules } from '@/lib/rules'
 
@@ -173,11 +173,13 @@ async function Page() {
               .
             </p>
           </div>
-          <div>
+          <div className="space-y-3">
             <CopyCommand command={skillsInstall} />
+            <CopyCommand command={mcpInstall} />
+            <p className="text-sm text-ash">The second line connects your agent to this site: ask it what is on this week, or whether the space is open.</p>
             <a
               href={skillsRepo}
-              className={`mt-3 inline-block text-sm ${muted} underline decoration-white/20 underline-offset-4 hover:text-white`}
+              className={`inline-block text-sm ${muted} underline decoration-white/20 underline-offset-4 hover:text-white`}
             >
               How the skills work
             </a>

@@ -37,6 +37,6 @@ Design
 - Type: Doto (`font-dot`) for display, Departure Mono (`font-pixel`) for labels and the terminal, Geist for reading.
 - Motion comes from the Game of Life (`src/components/life/`). Respect `prefers-reduced-motion`.
 
-Machine-readable: `/llms.txt`, `/events.ics`, `/spaceapi.json` and `/.well-known/security.txt` are generated from the same data. Update the data, not those routes.
+Machine-readable: `/mcp` (a stateless MCP server, `src/app/mcp/route.ts`), `/llms.txt`, `/feed.xml`, `/events.ics`, `/spaceapi.json` and `/.well-known/security.txt` are generated from the same data. Update the data, not those routes.
 
 Commands: `npm run dev`, `npm run build`, `npm run lint`.

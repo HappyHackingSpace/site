@@ -54,7 +54,7 @@ const PAGES: Record<string, string> = {
   home: '/'
 }
 
-const COMMANDS = ['help', 'next', 'tools', 'man', 'rules', 'log', 'ls', 'join', 'open', 'whoami', 'date', 'ctf', 'submit', 'fortune', 'glider', 'jazari', 'door', 'stats', 'clear', 'exit']
+const COMMANDS = ['help', 'next', 'tools', 'man', 'rules', 'log', 'ls', 'join', 'open', 'whoami', 'date', 'ctf', 'submit', 'mcp', 'fortune', 'glider', 'jazari', 'door', 'stats', 'clear', 'exit']
 
 export function Terminal({ data }: { data: TerminalData }) {
   const [open, setOpen] = useState(false)
@@ -92,6 +92,7 @@ export function Terminal({ data }: { data: TerminalData }) {
             out('glider            the hacker emblem'),
             out('jazari            who programmed machines here first'),
             out('ctf               three flags are hidden in this site'),
+            out('mcp               connect your AI agent to this site'),
             out('date, door, whoami, clear, exit')
           )
         case 'next':
@@ -147,6 +148,8 @@ export function Terminal({ data }: { data: TerminalData }) {
             .split(':')
           return print(out(`${t}, Diyarbakır`), out(`${h};${m};${sec} in base 60, as written in Babylon. See it in clay:`, '/culture#procedure'))
         }
+        case 'mcp':
+          return print(out('Connect your agent to this site:'), out(`  claude mcp add --transport http hhs ${location.origin}/mcp`), out('Then ask it what is on this week.'))
         case 'ctf': {
           const done = solved()
           return print(

@@ -9,6 +9,7 @@ import { LiveFeed } from '@/components/live/live'
 import { currentTime } from '@/lib/events'
 import { getMergeDays, getRecentMerges, getRepos, relativeTime } from '@/lib/github'
 import { links } from '@/lib/links'
+import { mcpInstall } from '@/lib/links'
 import { projects, skillsInstall, skillsRepo } from '@/lib/projects'
 
 export const metadata: Metadata = {
@@ -110,6 +111,10 @@ async function Projects() {
             <p className="mt-2 text-dust">Every tool ships as a skill for Claude Code, Codex and Gemini CLI.</p>
             <div className="mt-5">
               <CopyCommand command={skillsInstall} />
+              <p className="mt-4 text-sm text-ash">Or connect your agent to this site:</p>
+              <div className="mt-2">
+                <CopyCommand command={mcpInstall} />
+              </div>
             </div>
             <div className="mt-4 flex gap-5 text-sm text-dust">
               <a href={skillsRepo} className="underline decoration-white/20 underline-offset-4 hover:text-white">How the skills work</a>
