@@ -109,7 +109,7 @@ export function Terminal({ data }: { data: TerminalData }) {
         case 'log':
           if (!live?.activity.length) return print(out(tt.log.empty))
           return print(
-            ...live.activity.slice(0, 10).map(a => out(`${a.who.padEnd(18)}${lt.activity[a.what]} ${a.repo}${a.detail ? `: ${a.detail}` : ''}`, `/projects/${a.repo}`))
+            ...live.activity.slice(0, 10).map(a => out(`${lt.line.replace('<who/>', a.who.padEnd(18)).replace('<what/>', lt.activity[a.what]).replace('<repo/>', a.repo)}${a.detail ? `: ${a.detail}` : ''}`, `/projects/${a.repo}`))
           )
         case 'man': {
           const t = data.tools.find(t => t.name.toLowerCase() === arg || t.repo.toLowerCase().endsWith(`/${arg}`))

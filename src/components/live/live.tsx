@@ -128,8 +128,11 @@ export function LiveFeed({ limit = 8 }: { limit?: number }) {
           <li key={a.id} className={`grid grid-cols-[28px_1fr_auto] items-center gap-3 border-b border-white/[0.08] py-2.5 ${fresh.has(a.id) ? 'animate-[flash_2s_ease-out]' : ''}`}>
             <Image src={a.avatar} alt="" width={28} height={28} className="rounded-full" unoptimized />
             <p className="min-w-0 truncate text-[15px]">
-              <span className="font-medium">{a.who}</span> <span className="text-dust">{t.activity[a.what]}</span>{' '}
-              <Link href={`/projects/${a.repo}`} className="hover:text-flag">{a.repo}</Link>
+              {rich(t.line, {
+                who: () => <span className="font-medium">{a.who}</span>,
+                what: () => <span className="text-dust">{t.activity[a.what]}</span>,
+                repo: () => <Link href={`/projects/${a.repo}`} className="hover:text-flag">{a.repo}</Link>
+              })}
               {a.detail && <span className="text-ash">: {a.detail}</span>}
             </p>
             <span className="font-pixel text-[11px] tabular-nums text-ash">{now ? ago(t, a.at, now) : ''}</span>

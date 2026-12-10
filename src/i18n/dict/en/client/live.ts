@@ -1,5 +1,7 @@
 export const live = {
-  // What someone did on GitHub, read as "{who} {verb} {repo}".
+  // One line of GitHub activity. Reorder the three parts to fit the language's word order.
+  line: '<who/> <what/> <repo/>',
+  // What someone did on GitHub; goes into <what/> above.
   activity: {
     pushed: 'pushed to',
     mergedPr: 'merged a pull request in',

@@ -214,6 +214,7 @@ const dict: PartialDict = {
       }
     },
     live: {
+      line: '<who/>, <repo/>: <what/>',
       activity: {
         pushed: 'push etti',
         mergedPr: 'pull request merge etti',
