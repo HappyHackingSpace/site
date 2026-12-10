@@ -4,14 +4,14 @@ import { useEffect } from 'react'
 
 const KONAMI = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a']
 
-// For the people who open devtools. Bring the flag to a meetup.
+// For the people who open devtools: the first of the site's three flags.
 const SIGNATURE = String.raw`
    .o.      Happy Hacking Space
    ..o      Amid, since 2022
    ooo      You opened the console. Good instinct.
 
-   Flag: HHS{kn0w1ng_1s_0w1ng}
-   Show it at the next meetup. Then try the Konami code, or press /.
+   Flag 1 of 3: HHS{kn0w1ng_1s_0w1ng}
+   Press / and type \`ctf\` for the other two. Or try the Konami code.
 `
 
 export function EasterEggs() {
