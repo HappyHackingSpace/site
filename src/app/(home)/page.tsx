@@ -5,6 +5,7 @@ import { DepartureBoard, type Departure } from '@/components/home/departure-boar
 import { DitherPhoto } from '@/components/home/dither-photo'
 import { PegDrum } from '@/components/home/peg-drum'
 import { ToolCard } from '@/components/home/tool-card'
+import { RuleScene } from '@/components/fox/rule-scenes'
 import { CopyCommand } from '@/components/copy-command'
 import { Spacetime } from '@/components/spacetime/spacetime-lazy'
 import { PATTERNS } from '@/lib/spacetime-sim'
@@ -199,7 +200,8 @@ async function Page() {
           {rules.map(r => (
             <li key={r.number}>
               <Link href={r.href} className="group block">
-                <span className="font-dot text-6xl font-black text-flag">{r.number}</span>
+                <RuleScene n={r.number} />
+                <span className="mt-6 block font-dot text-6xl font-black text-flag">{r.number}</span>
                 <h3 className="mt-3 text-2xl font-semibold tracking-tight group-hover:text-flag">{r.title}</h3>
                 <p className={`mt-2 text-[15px] leading-relaxed ${muted}`}>{r.body}</p>
               </Link>
