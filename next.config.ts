@@ -31,8 +31,7 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      ['/philanthropy', '/support'],
-      ['/donate', '/support'],
+      ['/donate', '/philanthropy'],
       ['/jobs', '/support#volunteer'],
       ['/legal', '/about#legal'],
       ['/acknowledged', '/team'],

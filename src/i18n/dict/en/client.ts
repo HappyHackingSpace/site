@@ -8,6 +8,7 @@ import { live } from './client/live'
 import { misc } from './client/misc'
 import { nav } from './client/nav'
 import { oak } from './client/oak'
+import { shop } from './client/shop'
 import { terminal } from './client/terminal'
 
-export const client = { nav, terminal, oak, fox, live, home, life, events, misc }
+export const client = { nav, terminal, oak, fox, live, home, life, events, misc, shop }
