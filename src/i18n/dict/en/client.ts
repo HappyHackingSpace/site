@@ -1,33 +1,13 @@
 // Strings client components need. This whole namespace ships to the browser,
 // so page copy that only server components render belongs elsewhere.
-export const client = {
-  nav: {
-    events: 'Events',
-    hackathons: 'Hackathons',
-    workshops: 'Workshops',
-    amas: 'AMAs',
-    live: 'Live',
-    visit: 'Visit',
-    projects: 'Projects',
-    blog: 'Blog',
-    philosophy: 'Philosophy',
-    culture: 'Culture',
-    stickers: 'Stickers',
-    team: 'People',
-    rules: 'Rules',
-    conduct: 'Code of conduct',
-    support: 'Support',
-    contact: 'Contact',
-    about: 'About',
-    aboutLegal: 'About and legal',
-    brand: 'Brand',
-    security: 'Security',
-    join: 'Join',
-    home: 'Happy Hacking Space home',
-    openMenu: 'Open menu',
-    closeMenu: 'Close menu',
-    openTerminal: '$ open the terminal',
-    language: 'Language',
-    groups: { happen: 'happen', make: 'make', belong: 'belong', org: 'org' }
-  }
-}
+import { events } from './client/events'
+import { fox } from './client/fox'
+import { home } from './client/home'
+import { life } from './client/life'
+import { live } from './client/live'
+import { misc } from './client/misc'
+import { nav } from './client/nav'
+import { oak } from './client/oak'
+import { terminal } from './client/terminal'
+
+export const client = { nav, terminal, oak, fox, live, home, life, events, misc }
