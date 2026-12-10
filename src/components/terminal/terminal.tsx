@@ -53,7 +53,7 @@ const PAGES: Record<string, string> = {
   home: '/'
 }
 
-const COMMANDS = ['help', 'next', 'tools', 'man', 'rules', 'log', 'ls', 'join', 'open', 'whoami', 'fortune', 'glider', 'jazari', 'door', 'stats', 'clear', 'exit']
+const COMMANDS = ['help', 'next', 'tools', 'man', 'rules', 'log', 'ls', 'join', 'open', 'whoami', 'date', 'fortune', 'glider', 'jazari', 'door', 'stats', 'clear', 'exit']
 
 export function Terminal({ data }: { data: TerminalData }) {
   const [open, setOpen] = useState(false)
@@ -90,7 +90,7 @@ export function Terminal({ data }: { data: TerminalData }) {
             out('fortune           a line from the people who came before'),
             out('glider            the hacker emblem'),
             out('jazari            who programmed machines here first'),
-            out('door, whoami, clear, exit')
+            out('date, door, whoami, clear, exit')
           )
         case 'next':
         case 'events':
@@ -137,6 +137,13 @@ export function Terminal({ data }: { data: TerminalData }) {
           setOpen(false)
           router.push(href)
           return
+        }
+        case 'date': {
+          const t = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Istanbul', dateStyle: 'full', timeStyle: 'medium' }).format(Date.now())
+          const [h, m, sec] = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Istanbul', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false })
+            .format(Date.now())
+            .split(':')
+          return print(out(`${t}, Diyarbakır`), out(`${h};${m};${sec} in base 60, as written in Babylon. See it in clay:`, '/culture#procedure'))
         }
         case 'whoami':
           return print(out('guest. Run `join` to change that.'))

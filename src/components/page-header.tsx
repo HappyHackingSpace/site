@@ -8,7 +8,7 @@ export function PageHeader({ path, title, lead, children }: { path: string; titl
   return (
     <header className="relative overflow-hidden border-b border-white/[0.08]">
       <LifeField flagSrc={null} />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-basalt via-basalt/85 to-basalt/10" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-basalt/40 via-basalt/90 to-basalt md:bg-gradient-to-r md:from-basalt md:via-basalt/85 md:to-basalt/10" />
       <div className="pointer-events-none relative mx-auto max-w-7xl px-5 pb-14 pt-16 md:pb-20 md:pt-24">
         <p className="font-pixel text-[12px] text-ash">
           guest@hhs:<span className="text-flag">~{path}</span>$
