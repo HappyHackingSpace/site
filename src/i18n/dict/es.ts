@@ -583,7 +583,7 @@ const dict: PartialDict = {
     index: {
       metaDescription: 'Meetups, talleres y charlas de Happy Hacking Space en {city} y en línea.',
       title: 'Eventos',
-      lead: '{count} eventos desde {since}. Todos gratis, todos abiertos. Las horas son de {city}, UTC+3.',
+      lead: '{count} eventos desde {since}. Abiertos a todo el mundo. Las horas son de {city}, UTC+3.',
       subscribe: '+ suscríbete en tu calendario',
       departing: 'Próximas salidas',
       status: { today: 'hoy', tomorrow: 'mañana', inDays: 'en {n} días' },
@@ -1092,7 +1092,7 @@ const dict: PartialDict = {
     parents: {
       meta: {
         title: 'Para madres y padres',
-        description: 'Qué es Happy Hacking Space, qué hacen allí los jóvenes, cuánto cuesta (nada) y cómo contactar con quienes lo llevan.'
+        description: 'Qué es Happy Hacking Space, qué hacen allí los jóvenes, cuánto cuesta y cómo contactar con quienes lo llevan.'
       },
       title: 'Para madres y padres',
       lead: 'Tu hijo o tu hija mencionó un hackerspace. Aquí explicamos qué significa eso en HHS, quién lo lleva y cómo escribirnos con cualquier pregunta.',
@@ -1118,8 +1118,8 @@ const dict: PartialDict = {
       facts: {
         cost: {
           label: 'costo',
-          value: 'Gratis',
-          body: 'Los eventos, meetups y talleres son gratuitos. Nadie paga por asistir, y no aceptamos donaciones en dinero.'
+          value: 'Unirse es gratis',
+          body: 'Unirse y la mayoría de los eventos son gratis. Algunos talleres especiales pueden pedirte que cubras el costo de los materiales. No aceptamos donaciones en dinero.'
         },
         where: {
           label: 'dónde',
@@ -1153,7 +1153,7 @@ const dict: PartialDict = {
       faq: {
         title: 'Preguntas',
         items: {
-          cost: { q: '¿Cuesta algo?', a: 'No. Todos los eventos son gratuitos y a nadie se le pide dinero. No aceptamos donaciones en dinero.' },
+          cost: { q: '¿Cuesta algo?', a: 'Unirse y la mayoría de los eventos son gratis. Algunos talleres especiales pueden pedirte que cubras el costo de los materiales. No aceptamos donaciones en dinero.' },
           experience: {
             q: '¿Mi hijo o mi hija necesita saber programar?',
             a: 'No. Los principiantes son bienvenidos y la mayoría empezó sin saber nada. Basta con la curiosidad.'

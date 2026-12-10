@@ -583,7 +583,7 @@ const dict: PartialDict = {
     index: {
       metaDescription: 'Meetups, oficinas e palestras do Happy Hacking Space em {city} e online.',
       title: 'Eventos',
-      lead: '{count} eventos desde {since}. Todos gratuitos, todos abertos. Os horários são de {city}, UTC+3.',
+      lead: '{count} eventos desde {since}. Abertos a todos. Os horários são de {city}, UTC+3.',
       subscribe: '+ assine no seu calendário',
       departing: 'Próximas partidas',
       status: { today: 'hoje', tomorrow: 'amanhã', inDays: 'em {n} dias' },
@@ -1095,7 +1095,7 @@ const dict: PartialDict = {
     parents: {
       meta: {
         title: 'Para pais e mães',
-        description: 'O que é o Happy Hacking Space, o que os jovens fazem lá, quanto custa (nada) e como falar com as pessoas que tocam o espaço.'
+        description: 'O que é o Happy Hacking Space, o que os jovens fazem lá, quanto custa e como falar com as pessoas que tocam o espaço.'
       },
       title: 'Para pais e mães',
       lead:
@@ -1122,8 +1122,8 @@ const dict: PartialDict = {
       facts: {
         cost: {
           label: 'custo',
-          value: 'Gratuito',
-          body: 'Eventos, meetups e oficinas são gratuitos. Ninguém paga para participar, e não aceitamos doações em dinheiro.'
+          value: 'Participação gratuita',
+          body: 'Participar e a maioria dos eventos são de graça. Algumas oficinas especiais podem pedir que você cubra o custo do material. Não aceitamos doações em dinheiro.'
         },
         where: {
           label: 'onde',
@@ -1157,7 +1157,7 @@ const dict: PartialDict = {
       faq: {
         title: 'Perguntas',
         items: {
-          cost: { q: 'Custa alguma coisa?', a: 'Não. Todo evento é gratuito e ninguém é cobrado. Não aceitamos doações em dinheiro.' },
+          cost: { q: 'Custa alguma coisa?', a: 'Participar e a maioria dos eventos são de graça. Algumas oficinas especiais podem pedir que você cubra o custo do material. Não aceitamos doações em dinheiro.' },
           experience: {
             q: 'Meu filho ou minha filha precisa saber programar?',
             a: 'Não. Iniciantes são bem-vindos, e a maioria começou sem saber nada. Curiosidade basta.'

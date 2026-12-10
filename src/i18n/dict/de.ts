@@ -583,7 +583,7 @@ const dict: PartialDict = {
     index: {
       metaDescription: 'Treffen, Workshops und Vorträge von Happy Hacking Space in {city} und online.',
       title: 'Events',
-      lead: '{count} Events seit {since}. Alle kostenlos, alle offen. Zeiten in Ortszeit {city}, UTC+3.',
+      lead: '{count} Events seit {since}. Offen für alle. Zeiten in Ortszeit {city}, UTC+3.',
       subscribe: '+ im Kalender abonnieren',
       departing: 'Bald geht’s los',
       status: { today: 'heute', tomorrow: 'morgen', inDays: 'in {n} Tagen' },
@@ -1101,7 +1101,7 @@ const dict: PartialDict = {
     parents: {
       meta: {
         title: 'Für Eltern',
-        description: 'Was Happy Hacking Space ist, was junge Leute dort machen, was es kostet (nichts) und wie du die Leute erreichst, die es betreiben.'
+        description: 'Was Happy Hacking Space ist, was junge Leute dort machen, was es kostet und wie du die Leute erreichst, die es betreiben.'
       },
       title: 'Für Eltern',
       lead: 'Dein Kind hat von einem Hackerspace erzählt. Hier steht, was das bei HHS bedeutet, wer es betreibt und wie du uns mit jeder Frage erreichst.',
@@ -1127,8 +1127,8 @@ const dict: PartialDict = {
       facts: {
         cost: {
           label: 'Kosten',
-          value: 'Kostenlos',
-          body: 'Events, Treffen und Workshops sind kostenlos. Niemand zahlt für die Teilnahme, und wir nehmen keine Geldspenden an.'
+          value: 'Mitmachen kostenlos',
+          body: 'Mitmachen und die meisten Events sind kostenlos. Bei manchen besonderen Workshops wird eventuell ein Beitrag zu den Materialkosten erbeten. Wir nehmen keine Geldspenden an.'
         },
         where: {
           label: 'wo',
@@ -1162,7 +1162,7 @@ const dict: PartialDict = {
       faq: {
         title: 'Fragen',
         items: {
-          cost: { q: 'Kostet das etwas?', a: 'Nein. Jedes Event ist kostenlos, und niemand wird um Geld gebeten. Wir nehmen keine Geldspenden an.' },
+          cost: { q: 'Kostet das etwas?', a: 'Mitmachen und die meisten Events sind kostenlos. Bei manchen besonderen Workshops wird eventuell ein Beitrag zu den Materialkosten erbeten. Wir nehmen keine Geldspenden an.' },
           experience: {
             q: 'Muss mein Kind programmieren können?',
             a: 'Nein. Anfänger sind willkommen, und die meisten haben ohne jedes Vorwissen angefangen. Neugier reicht.'

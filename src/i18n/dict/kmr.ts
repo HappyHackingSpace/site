@@ -582,7 +582,7 @@ const dict: PartialDict = {
     index: {
       metaDescription: 'Hevdîtin, kargeh û axaftinên Happy Hacking Space li {city} û li ser înternetê.',
       title: 'Çalakî',
-      lead: 'Ji {since} vir ve {count} çalakî. Hemû belaş, hemû vekirî. Dem bi saeta {city} ne, UTC+3.',
+      lead: 'Ji {since} vir ve {count} çalakî. Ji her kesî re vekirî ye. Dem bi saeta {city} ne, UTC+3.',
       subscribe: '+ di salnameya xwe de bibe abone',
       departing: 'Di demeke nêzîk de bi rê dikevin',
       status: { today: 'îro', tomorrow: 'sibê', inDays: 'piştî {n} rojan' },
@@ -1152,7 +1152,7 @@ const dict: PartialDict = {
     parents: {
       meta: {
         title: 'Ji bo dêûbavan',
-        description: 'Happy Hacking Space çi ye, ciwan li wir çi dikin, bihayê wê çi ye (tiştek) û meriv çawa digihîje kesên ku wê birêve dibin.'
+        description: 'Happy Hacking Space çi ye, ciwan li wir çi dikin, bihayê wê çi ye û meriv çawa digihîje kesên ku wê birêve dibin.'
       },
       title: 'Ji bo dêûbavan',
       lead: 'Zarokê te behsa hackerspaceekê kir. Li vir e ka ev li HHSê tê çi wateyê, kî wê birêve dibe, û tu çawa dikarî bi her pirsê bigihîjî me.',
@@ -1176,8 +1176,8 @@ const dict: PartialDict = {
       facts: {
         cost: {
           label: 'biha',
-          value: 'Belaş',
-          body: 'Çalakî, hevdîtin û kargeh belaş in. Kes ji bo beşdarbûnê pere nade, û em bexşînên diravî qebûl nakin.'
+          value: 'Tevlîbûn belaş e',
+          body: 'Tevlîbûn û piraniya çalakiyan belaş in. Dibe ku hin kargehên taybet ji te bixwazin ku lêçûna materyalan bidî. Em bexşînên diravî qebûl nakin.'
         },
         where: {
           label: 'li ku',
@@ -1211,7 +1211,7 @@ const dict: PartialDict = {
         items: {
           cost: {
             q: 'Pere dixwaze?',
-            a: 'Na. Her çalakî belaş e û ji kesî pere nayê xwestin. Em bexşînên diravî qebûl nakin.'
+            a: 'Tevlîbûn û piraniya çalakiyan belaş in. Dibe ku hin kargehên taybet ji te bixwazin ku lêçûna materyalan bidî. Em bexşînên diravî qebûl nakin.'
           },
           experience: {
             q: 'Ma divê zarokê min kodkirinê bizane?',

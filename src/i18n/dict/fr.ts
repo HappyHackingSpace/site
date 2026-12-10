@@ -583,7 +583,7 @@ const dict: PartialDict = {
     index: {
       metaDescription: 'Meetups, ateliers et conférences de Happy Hacking Space à {city} et en ligne.',
       title: 'Événements',
-      lead: '{count} événements depuis {since}. Tous gratuits, tous ouverts. Les horaires sont à l’heure de {city}, UTC+3.',
+      lead: '{count} événements depuis {since}. Ouverts à tous. Les horaires sont à l’heure de {city}, UTC+3.',
       subscribe: '+ s’abonner dans ton agenda',
       departing: 'Départs imminents',
       status: { today: 'aujourd’hui', tomorrow: 'demain', inDays: 'dans {n} jours' },
@@ -1092,7 +1092,7 @@ const dict: PartialDict = {
     parents: {
       meta: {
         title: 'Pour les parents',
-        description: 'Ce qu’est Happy Hacking Space, ce que les jeunes y font, ce que ça coûte (rien) et comment joindre les personnes qui le font tourner.'
+        description: 'Ce qu’est Happy Hacking Space, ce que les jeunes y font, ce que ça coûte et comment joindre les personnes qui le font tourner.'
       },
       title: 'Pour les parents',
       lead: 'Votre enfant vous a parlé d’un hackerspace. Voici ce que ça veut dire chez HHS, qui le fait tourner, et comment nous joindre pour toute question.',
@@ -1118,8 +1118,8 @@ const dict: PartialDict = {
       facts: {
         cost: {
           label: 'coût',
-          value: 'Gratuit',
-          body: 'Les événements, meetups et ateliers sont gratuits. Personne ne paie pour venir, et nous n’acceptons pas de dons en argent.'
+          value: 'Adhésion gratuite',
+          body: 'L’adhésion et la plupart des événements sont gratuits. Certains ateliers spéciaux peuvent vous demander de couvrir le coût du matériel. Nous n’acceptons pas de dons en argent.'
         },
         where: {
           label: 'où',
@@ -1155,7 +1155,7 @@ const dict: PartialDict = {
         items: {
           cost: {
             q: 'Est-ce que c’est payant ?',
-            a: 'Non. Tous les événements sont gratuits et on ne demande d’argent à personne. Nous n’acceptons pas de dons en argent.'
+            a: 'L’adhésion et la plupart des événements sont gratuits. Certains ateliers spéciaux peuvent vous demander de couvrir le coût du matériel. Nous n’acceptons pas de dons en argent.'
           },
           experience: {
             q: 'Mon enfant doit-il savoir programmer ?',

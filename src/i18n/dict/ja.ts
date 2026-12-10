@@ -583,7 +583,7 @@ const dict: PartialDict = {
     index: {
       metaDescription: 'Happy Hacking Space が{city}とオンラインで開くミートアップ、ワークショップ、トーク。',
       title: 'イベント',
-      lead: '{since} 年から {count} 件のイベント。すべて無料、すべてオープン。時刻は{city}時間（UTC+3）です。',
+      lead: '{since} 年から {count} 件のイベント。誰でも参加できます。時刻は{city}時間（UTC+3）です。',
       subscribe: '+ カレンダーで購読',
       departing: 'まもなく出発',
       status: { today: '今日', tomorrow: '明日', inDays: '{n} 日後' },
@@ -1106,7 +1106,7 @@ const dict: PartialDict = {
     parents: {
       meta: {
         title: '保護者の方へ',
-        description: 'Happy Hacking Space とは何か、若い人たちがそこで何をしているか、費用（かかりません）、そして運営している人たちへの連絡方法。'
+        description: 'Happy Hacking Space とは何か、若い人たちがそこで何をしているか、費用はどのくらいか、そして運営している人たちへの連絡方法。'
       },
       title: '保護者の方へ',
       lead: 'お子さんがハッカースペースの話をしていましたか。HHS でそれが何を意味するのか、誰が運営しているのか、そしてご質問の際の連絡方法をご説明します。',
@@ -1132,8 +1132,8 @@ const dict: PartialDict = {
       facts: {
         cost: {
           label: '費用',
-          value: '無料',
-          body: 'イベント、ミートアップ、ワークショップは無料です。参加にお金はかからず、金銭による寄付も受け付けていません。'
+          value: '参加無料',
+          body: '参加もほとんどのイベントも無料です。特別なワークショップでは材料費をお願いすることがあります。金銭による寄付は受け付けていません。'
         },
         where: {
           label: '場所',
@@ -1167,7 +1167,7 @@ const dict: PartialDict = {
         items: {
           cost: {
             q: '費用はかかりますか？',
-            a: 'いいえ。イベントはすべて無料で、誰にもお金を求めません。金銭による寄付も受け付けていません。'
+            a: '参加もほとんどのイベントも無料です。特別なワークショップでは材料費をお願いすることがあります。金銭による寄付は受け付けていません。'
           },
           experience: {
             q: '子どもはプログラミングができないといけませんか？',

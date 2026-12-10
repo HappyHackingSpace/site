@@ -582,7 +582,7 @@ const dict: PartialDict = {
     index: {
       metaDescription: '{city} de û onlîne, Happy Hacking Space de kombîyayîşî, atolyeyî û qiseykerdişî.',
       title: 'Aktîvîteyî',
-      lead: '{since} ra nat {count} aktîvîteyî. Hemîne bêpere, hemîne akerde. Saetî saeta {city} yê, UTC+3.',
+      lead: '{since} ra nat {count} aktîvîteyî. Her kesî rê akerde yo. Saetî saeta {city} yê, UTC+3.',
       subscribe: '+ teqwîmê xo de abone be',
       departing: 'Nêzde şonê',
       status: { today: 'ewro', tomorrow: 'meşte', inDays: '{n} rojan de' },
@@ -1152,7 +1152,7 @@ const dict: PartialDict = {
     parents: {
       meta: {
         title: 'Seba maye û pîyan',
-        description: 'Happy Hacking Space çi yo, ciwanî uca çi kenê, fîyatê ey çend o (çin o) û merdimanê ke ey îdare kenê rê senî resenê.'
+        description: 'Happy Hacking Space çi yo, ciwanî uca çi kenê, fîyatê ey çend o û merdimanê ke ey îdare kenê rê senî resenê.'
       },
       title: 'Seba maye û pîyan',
       lead: 'Domanê to behsê yew hackerspace kerd. Tîya de vajîyeno ke no HHS de çi yo, kam îdare keno, û ti senî eşkena persanê xo ma rê biresnê.',
@@ -1176,8 +1176,8 @@ const dict: PartialDict = {
       facts: {
         cost: {
           label: 'fîyat',
-          value: 'Bêpere',
-          body: 'Aktîvîteyî, kombîyayîşî û atolyeyî bêpere yê. Kes seba beşdarbîyayîşî pere nêdano, û ma bexşîşê pereyî qebul nêkenê.'
+          value: 'Beşdarbîyayîş bêpere yo',
+          body: 'Beşdarbîyayîş û zafê aktîvîteyan bêpere yê. Tayê atolyeyê xasî şenê to ra bipersê ke ti xercê materyalî bidê. Ma bexşîşê pereyî qebul nêkenê.'
         },
         where: {
           label: 'koti',
@@ -1211,7 +1211,7 @@ const dict: PartialDict = {
         items: {
           cost: {
             q: 'Pere wazeno?',
-            a: 'Nê. Her aktîvîte bêpere ya û kesî ra pere nêwazîyeno. Ma bexşîşê pereyî qebul nêkenê.'
+            a: 'Beşdarbîyayîş û zafê aktîvîteyan bêpere yê. Tayê atolyeyê xasî şenê to ra bipersê ke ti xercê materyalî bidê. Ma bexşîşê pereyî qebul nêkenê.'
           },
           experience: {
             q: 'Ganî domanê mi kodkerdiş bizano?',

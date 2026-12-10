@@ -583,7 +583,7 @@ const dict: PartialDict = {
     index: {
       metaDescription: 'Happy Hacking Space 在{city}和线上举办的聚会、工作坊和讲座。',
       title: '活动',
-      lead: '自 {since} 年以来 {count} 场活动。全部免费，全部开放。时间为{city}时间，UTC+3。',
+      lead: '自 {since} 年以来 {count} 场活动。向所有人开放。时间为{city}时间，UTC+3。',
       subscribe: '+ 在你的日历中订阅',
       departing: '即将出发',
       status: { today: '今天', tomorrow: '明天', inDays: '{n} 天后' },
@@ -1106,7 +1106,7 @@ const dict: PartialDict = {
     parents: {
       meta: {
         title: '给家长',
-        description: 'Happy Hacking Space 是什么，年轻人在这里做什么，要花多少钱（不花钱），以及如何联系运营它的人。'
+        description: 'Happy Hacking Space 是什么，年轻人在这里做什么，要花多少钱，以及如何联系运营它的人。'
       },
       title: '给家长',
       lead: '你的孩子提到了一个黑客空间。这里说明它在 HHS 意味着什么，由谁运营，以及有任何问题时如何联系我们。',
@@ -1132,8 +1132,8 @@ const dict: PartialDict = {
       facts: {
         cost: {
           label: '费用',
-          value: '免费',
-          body: '活动、聚会和工作坊都免费。参加不需要付钱，我们也不接受金钱捐赠。'
+          value: '免费加入',
+          body: '加入和大部分活动都是免费的。一些特别的工作坊可能需要承担材料费。我们不接受金钱捐赠。'
         },
         where: {
           label: '地点',
@@ -1167,7 +1167,7 @@ const dict: PartialDict = {
         items: {
           cost: {
             q: '需要花钱吗？',
-            a: '不需要。每场活动都免费，没有人会被要求付钱。我们不接受金钱捐赠。'
+            a: '加入和大部分活动都是免费的。一些特别的工作坊可能需要承担材料费。我们不接受金钱捐赠。'
           },
           experience: {
             q: '我的孩子需要会编程吗？',

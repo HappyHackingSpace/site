@@ -582,7 +582,7 @@ const dict: PartialDict = {
     index: {
       metaDescription: 'Happy Hacking Space’te, {city} şehrinde ve çevrimiçi buluşmalar, atölyeler ve konuşmalar.',
       title: 'Etkinlikler',
-      lead: '{since} tarihinden beri {count} etkinlik. Hepsi ücretsiz, hepsi açık. Saatler {city} saatiyle, UTC+3.',
+      lead: '{since} tarihinden beri {count} etkinlik. Herkese açık. Saatler {city} saatiyle, UTC+3.',
       subscribe: '+ takvimine abone ol',
       departing: 'Yakında kalkıyor',
       status: { today: 'bugün', tomorrow: 'yarın', inDays: '{n} gün sonra' },
@@ -1152,7 +1152,7 @@ const dict: PartialDict = {
     parents: {
       meta: {
         title: 'Veliler için',
-        description: 'Happy Hacking Space nedir, gençler orada ne yapar, ücreti nedir (yok) ve yürütenlere nasıl ulaşılır.'
+        description: 'Happy Hacking Space nedir, gençler orada ne yapar, ücreti nedir ve yürütenlere nasıl ulaşılır.'
       },
       title: 'Veliler için',
       lead: 'Çocuğunuz bir hackerspace’ten bahsetti. HHS’te bunun ne anlama geldiği, burayı kimin yürüttüğü ve her türlü sorunuz için bize nasıl ulaşacağınız burada.',
@@ -1176,8 +1176,8 @@ const dict: PartialDict = {
       facts: {
         cost: {
           label: 'ücret',
-          value: 'Ücretsiz',
-          body: 'Etkinlikler, buluşmalar ve atölyeler ücretsiz. Katılmak için kimse para ödemez, biz de para bağışı kabul etmiyoruz.'
+          value: 'Katılım ücretsiz',
+          body: 'Katılmak ve çoğu etkinlik ücretsiz. Bazı özel atölyeler malzeme masrafını karşılamanızı isteyebilir. Para bağışı kabul etmiyoruz.'
         },
         where: {
           label: 'nerede',
@@ -1211,7 +1211,7 @@ const dict: PartialDict = {
         items: {
           cost: {
             q: 'Bir ücreti var mı?',
-            a: 'Hayır. Her etkinlik ücretsiz ve kimseden para istenmez. Para bağışı da kabul etmiyoruz.'
+            a: 'Katılmak ve çoğu etkinlik ücretsiz. Bazı özel atölyeler malzeme masrafını karşılamanızı isteyebilir. Para bağışı kabul etmiyoruz.'
           },
           experience: {
             q: 'Çocuğumun kod yazmayı bilmesi gerekiyor mu?',
