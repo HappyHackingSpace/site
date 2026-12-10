@@ -173,8 +173,8 @@ export function Oak({ weeks }: { weeks: Week[] }) {
       const { clientWidth: W, clientHeight: H } = el
       renderer.setSize(W, H)
       camera.aspect = W / H
-      // Push the oak right on wide screens so the headline keeps the left.
-      if (W > 900) camera.setViewOffset(W, H, -W * 0.25, 0, W, H)
+      // Push the oak away from the headline on wide screens: right, or left in right-to-left languages.
+      if (W > 900) camera.setViewOffset(W, H, (document.documentElement.dir === 'rtl' ? 1 : -1) * W * 0.25, 0, W, H)
       // On a phone it takes the space above the headline instead.
       else camera.setViewOffset(W, H, 0, H * 0.3, W, H)
       dist = Math.max(height, reach * 1.7) * (W > 900 ? 3.1 : 7)
@@ -405,13 +405,13 @@ export function Oak({ weeks }: { weeks: Week[] }) {
           <Fox pose={asleep ? 'sleep' : 'sit'} size={40} blink={!asleep && now % 4000 < 1000} />
         </div>
       )}
-      <p className="pointer-events-none absolute right-5 top-24 font-pixel text-[11px] text-ash md:right-8" aria-hidden>
+      <p className="pointer-events-none absolute end-5 top-24 font-pixel text-[11px] text-ash md:end-8" aria-hidden>
         <span ref={counter}>&nbsp;</span>
       </p>
       <div ref={tip} className={`pointer-events-none absolute z-10 w-72 rounded-md border border-seam bg-void/90 p-3 text-[13px] shadow-2xl backdrop-blur ${hover ? '' : 'hidden'}`}>
         {hover && <HoverText t={t} hover={hover} weeks={weeks} label={label} month={month} />}
       </div>
-      <div className="absolute bottom-12 right-6 z-10 hidden w-72 space-y-4 md:bottom-16 md:block">
+      <div className="absolute bottom-12 end-6 z-10 hidden w-72 space-y-4 md:bottom-16 md:block">
         <label className="block">
           <span className="flex justify-between font-pixel text-[11px] text-ash">
             <span>{t.replay}</span>
@@ -504,7 +504,7 @@ export function Oak({ weeks }: { weeks: Week[] }) {
         </form>
       </div>
       {dropped && (
-        <p key={dropped.key} className="pointer-events-none absolute right-5 top-32 max-w-xs text-right font-pixel text-[11px] text-flag md:right-8" role="status">
+        <p key={dropped.key} className="pointer-events-none absolute end-5 top-32 max-w-xs text-end font-pixel text-[11px] text-flag md:end-8" role="status">
           {dropped.text}
         </p>
       )}

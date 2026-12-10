@@ -34,7 +34,7 @@ export function OakFlat({ weeks }: { weeks: Week[] }) {
       ref={ref}
       role="img"
       aria-label={fmt(t.flatAria, { weeks: weeks.length })}
-      className="absolute left-1/2 top-[6%] w-[min(86vw,28rem)] -translate-x-1/2 [image-rendering:pixelated] md:left-auto md:right-[5%] md:top-1/2 md:w-[min(44vw,40rem)] md:-translate-x-0 md:-translate-y-1/2"
+      className="absolute left-1/2 top-[6%] w-[min(86vw,28rem)] -translate-x-1/2 [image-rendering:pixelated] md:left-auto md:right-[5%] rtl:md:left-[5%] rtl:md:right-auto md:top-1/2 md:w-[min(44vw,40rem)] md:-translate-x-0 md:-translate-y-1/2"
     />
   )
 }

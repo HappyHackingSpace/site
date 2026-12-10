@@ -74,7 +74,7 @@ async function Page() {
           <div className="pointer-events-auto min-h-5">
             <LiveLine />
           </div>
-          <h1 className="mt-5 font-dot text-[clamp(4rem,min(13vw,15svh),11.5rem)] font-black leading-[0.82] tracking-[-0.02em] text-flag">
+          <h1 dir="ltr" className="mt-5 rtl:text-right font-dot text-[clamp(4rem,min(13vw,15svh),11.5rem)] font-black leading-[0.82] tracking-[-0.02em] text-flag">
             happy
             <br />
             hacking.
