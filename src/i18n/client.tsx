@@ -1,7 +1,7 @@
 'use client'
 
 import { useRouter as useNextRouter } from 'next/navigation'
-import { createContext, useContext } from 'react'
+import { createContext, useContext, useMemo } from 'react'
 import type { Dict } from './dict/en'
 import { localeInfo, localize, type Locale } from './locales'
 
@@ -22,6 +22,11 @@ export function useI18n() {
 /** next/navigation's router, keeping the reader in their language. */
 export function useRouter() {
   const router = useNextRouter()
-  const { href } = useI18n()
-  return { ...router, push: (p: string) => router.push(href(p)), replace: (p: string) => router.replace(href(p)) }
+  const { lang } = useI18n()
+  // Stable across renders: effects list the router as a dependency, and a new
+  // object every second (the live clock re-renders) would restart them.
+  return useMemo(
+    () => ({ ...router, push: (p: string) => router.push(localize(lang, p)), replace: (p: string) => router.replace(localize(lang, p)) }),
+    [router, lang]
+  )
 }
