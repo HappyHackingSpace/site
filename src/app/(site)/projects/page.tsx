@@ -112,7 +112,7 @@ async function Projects() {
               <CopyCommand command={skillsInstall} />
             </div>
             <div className="mt-4 flex gap-5 text-sm text-dust">
-              <a href={skillsRepo} className="underline decoration-white/20 underline-offset-4 hover:text-white">Skills on GitHub</a>
+              <a href={skillsRepo} className="underline decoration-white/20 underline-offset-4 hover:text-white">How the skills work</a>
               <a href={links.github} className="underline decoration-white/20 underline-offset-4 hover:text-white">All repositories</a>
             </div>
           </aside>
