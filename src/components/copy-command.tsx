@@ -17,7 +17,8 @@ export function CopyCommand({ command }: { command: string }) {
       <span aria-hidden className="select-none text-flag">
         &gt;
       </span>
-      <code className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap">{command}</code>
+      {/* Focusable so keyboard users can scroll a long command. */}
+      <code tabIndex={0} className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap">{command}</code>
       <button
         type="button"
         onClick={copy}

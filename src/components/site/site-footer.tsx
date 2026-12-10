@@ -19,8 +19,8 @@ const machines = [
 export async function SiteFooter() {
   const { t } = await getT();
   return (
-    <>
-      <footer className="mx-auto mt-32 max-w-7xl border-t border-white/[0.08] px-5 pb-12 pt-12 text-sm text-ash">
+    <footer>
+      <div className="mx-auto mt-32 max-w-7xl border-t border-white/[0.08] px-5 pb-12 pt-12 text-sm text-ash">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1.2fr_0.9fr_2.6fr_0.8fr_auto]">
           <div>
             <Image
@@ -105,8 +105,8 @@ export async function SiteFooter() {
             <span className="font-pixel text-[11px]">{t.common.footer.signoff}</span>
           </Link>
         </div>
-      </footer>
+      </div>
       <NightScene />
-    </>
+    </footer>
   );
 }
