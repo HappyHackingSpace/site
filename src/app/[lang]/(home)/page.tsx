@@ -90,7 +90,7 @@ async function Page() {
               className="rounded-full border border-white/20 px-5 py-2.5 font-pixel text-[13px] hover:border-flag hover:text-flag"
               command="help"
             >
-              {client.nav.openTerminal} <kbd className="ml-1 opacity-60">/</kbd>
+              {client.nav.openTerminal} <kbd className="ms-1 opacity-60">/</kbd>
             </TerminalButton>
           </div>
           <p className="mt-8 max-w-lg text-[13px] leading-relaxed text-ash">

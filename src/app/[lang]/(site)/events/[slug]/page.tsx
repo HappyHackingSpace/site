@@ -67,13 +67,13 @@ async function EventDetail({ params }: Props) {
           <h1 className="mt-3 max-w-4xl text-[clamp(2.25rem,5.5vw,4.5rem)] font-semibold leading-[0.98] tracking-[-0.045em]">
             {event.title}
             {same > 1 && (
-              <span className="ml-3 align-top font-dot text-[0.45em] font-black text-flag" title={fmt(tx.seriesNumber, { n: same })}>
+              <span className="ms-3 align-top font-dot text-[0.45em] font-black text-flag" title={fmt(tx.seriesNumber, { n: same })}>
                 #{same}
               </span>
             )}
           </h1>
         </div>
-        <div className="lg:text-right">
+        <div className="lg:text-end">
           <p className="font-dot text-[clamp(3rem,8vw,6rem)] font-black leading-[0.85] text-flag">
             {formatDate(event.start, { day: '2-digit', month: '2-digit' }, lang).replace('/', '.')}
           </p>
@@ -112,7 +112,7 @@ async function EventDetail({ params }: Props) {
             <Row label={tx.where}>
               {event.location}
               {directionsUrl(event.location) && (
-                <a href={directionsUrl(event.location)!} className="ml-2 text-sm text-dust underline decoration-flag underline-offset-4 hover:text-white">
+                <a href={directionsUrl(event.location)!} className="ms-2 text-sm text-dust underline decoration-flag underline-offset-4 hover:text-white">
                   {tx.directions}
                 </a>
               )}

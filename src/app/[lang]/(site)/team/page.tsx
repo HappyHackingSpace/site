@@ -53,7 +53,7 @@ export default async function TeamPage() {
             {alumni.map(m => (
               <li key={m.name}>
                 <span className="font-medium">{m.name}</span>
-                <span className="ml-2 font-pixel text-[11px] text-ash">{m.role}</span>
+                <span className="ms-2 font-pixel text-[11px] text-ash">{m.role}</span>
               </li>
             ))}
           </ul>

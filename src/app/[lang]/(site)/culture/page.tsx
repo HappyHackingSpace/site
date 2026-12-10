@@ -41,7 +41,7 @@ export default async function CulturePage() {
       <nav aria-label={c.chapters} className="mx-auto max-w-7xl overflow-x-auto px-5 pt-10">
         <ol className="flex gap-px rounded-xl border border-white/10 bg-white/10">
           {localLineage(t).map((l, i) => (
-            <li key={l.when} className="min-w-44 flex-1 bg-basalt first:rounded-l-xl last:rounded-r-xl">
+            <li key={l.when} className="min-w-44 flex-1 bg-basalt first:rounded-s-xl last:rounded-e-xl">
               <a href={`#${l.id}`} className="group block h-full p-4">
                 <span className="font-dot text-2xl font-black text-flag">{l.when}</span>
                 <span className="mt-2 block text-sm leading-snug text-dust group-hover:text-white">{l.what}</span>

@@ -39,7 +39,7 @@ export async function SiteNav({ variant = 'bar' }: { variant?: 'overlay' | 'bar'
         <span className={`hidden font-pixel text-[11px] text-ash ${variant === 'bar' ? 'xl:inline-flex' : ''}`}>
           <DoorDot />
         </span>
-        <ul className="ml-auto hidden items-center gap-6 text-dust lg:flex">
+        <ul className="ms-auto hidden items-center gap-6 text-dust lg:flex">
           {items.map(i => (
             <li key={i.href}>
               <Link href={i.href} className="hover:text-white">
@@ -50,11 +50,11 @@ export async function SiteNav({ variant = 'bar' }: { variant?: 'overlay' | 'bar'
             </li>
           ))}
         </ul>
-        <LanguagePicker className="ml-auto lg:ml-0" />
+        <LanguagePicker className="ms-auto lg:ms-0" />
         <TerminalButton className="hidden font-pixel text-[12px] text-dust hover:text-flag sm:block">
           $_ <Key>/</Key>
         </TerminalButton>
-        <a href={links.join} className="rounded-full border border-white/20 px-4 py-2 font-medium hover:border-flag hover:text-flag max-sm:ml-auto">
+        <a href={links.join} className="rounded-full border border-white/20 px-4 py-2 font-medium hover:border-flag hover:text-flag max-sm:ms-auto">
           {nav.join}
           <Key>J</Key>
         </a>

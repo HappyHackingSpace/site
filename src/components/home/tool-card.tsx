@@ -84,7 +84,7 @@ export function ToolCard({
       </div>
       <Link href={`/projects/${repo.split('/').pop()}`} className="mt-5 after:absolute after:inset-0">
         <span className="text-lg font-semibold tracking-tight group-hover:text-flag">{name}</span>
-        {meaning && <span className="ml-2 font-pixel text-[11px] text-ash">{fmt(t.home.tool.kurdishFor, { meaning })}</span>}
+        {meaning && <span className="ms-2 font-pixel text-[11px] text-ash">{fmt(t.home.tool.kurdishFor, { meaning })}</span>}
       </Link>
       <p className="mt-2 flex-1 text-[15px] leading-snug text-dust">{summary}</p>
       <TerminalButton command={`man ${name}`} className="relative z-10 mt-4 self-start font-pixel text-[11px] text-ash hover:text-flag">

@@ -218,7 +218,7 @@ export function OnAirDot() {
   const live = useLive().data?.stream?.live
   const t = useI18n().t.live
   if (!live) return null
-  return <span className="ml-1.5 inline-block size-1.5 animate-pulse rounded-full bg-stop align-middle motion-reduce:animate-none" aria-label={t.stream.streaming} />
+  return <span className="ms-1.5 inline-block size-1.5 animate-pulse rounded-full bg-stop align-middle motion-reduce:animate-none" aria-label={t.stream.streaming} />
 }
 
 /** The stream's state in words, for the Live page. */

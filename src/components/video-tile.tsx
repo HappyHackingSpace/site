@@ -38,7 +38,7 @@ export function VideoTile({ id, title }: { id: string; title: string }) {
       />
       <span className="absolute inset-0 grid place-items-center">
         <span className="grid size-12 place-items-center rounded-full border border-flag/70 bg-basalt/70 text-flag backdrop-blur transition group-hover:scale-110 group-hover:bg-flag group-hover:text-basalt">
-          <svg viewBox="0 0 10 10" className="ml-0.5 size-4 fill-current" aria-hidden>
+          <svg viewBox="0 0 10 10" className="ms-0.5 size-4 fill-current" aria-hidden>
             <path d="M1 0L10 5L1 10Z" />
           </svg>
         </span>

@@ -60,7 +60,7 @@ async function Rule({ params }: Props) {
         {others.map(o => (
           <Link key={o.number} href={`/rules/${o.number}`} className="group">
             <span className="font-dot text-3xl font-black text-flag">{o.number}</span>
-            <span className="ml-3 group-hover:text-flag">{o.title}</span>
+            <span className="ms-3 group-hover:text-flag">{o.title}</span>
           </Link>
         ))}
       </nav>

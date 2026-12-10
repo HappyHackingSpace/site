@@ -84,7 +84,7 @@ async function Projects() {
                       {i.labels
                         .filter(l => /good first|help wanted/i.test(l))
                         .map(l => (
-                          <span key={l} className="ml-2 text-flag">
+                          <span key={l} className="ms-2 text-flag">
                             {l}
                           </span>
                         ))}

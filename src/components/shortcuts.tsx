@@ -19,7 +19,7 @@ export function Shortcuts({ map }: { map: Record<string, string> }) {
 
 export function Key({ children }: { children: React.ReactNode }) {
   return (
-    <kbd className="ml-1.5 rounded border border-current/25 px-1 font-mono text-[0.7em] opacity-70">
+    <kbd className="ms-1.5 rounded border border-current/25 px-1 font-mono text-[0.7em] opacity-70">
       {children}
     </kbd>
   )
