@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { useLive } from '@/components/live/live'
+import { flags, markSolved, sha256, solved } from '@/lib/ctf'
 
 export type TerminalData = {
   events: { title: string; when: string; place: string; href: string }[]
@@ -53,7 +54,7 @@ const PAGES: Record<string, string> = {
   home: '/'
 }
 
-const COMMANDS = ['help', 'next', 'tools', 'man', 'rules', 'log', 'ls', 'join', 'open', 'whoami', 'date', 'fortune', 'glider', 'jazari', 'door', 'stats', 'clear', 'exit']
+const COMMANDS = ['help', 'next', 'tools', 'man', 'rules', 'log', 'ls', 'join', 'open', 'whoami', 'date', 'ctf', 'submit', 'fortune', 'glider', 'jazari', 'door', 'stats', 'clear', 'exit']
 
 export function Terminal({ data }: { data: TerminalData }) {
   const [open, setOpen] = useState(false)
@@ -90,6 +91,7 @@ export function Terminal({ data }: { data: TerminalData }) {
             out('fortune           a line from the people who came before'),
             out('glider            the hacker emblem'),
             out('jazari            who programmed machines here first'),
+            out('ctf               three flags are hidden in this site'),
             out('date, door, whoami, clear, exit')
           )
         case 'next':
@@ -144,6 +146,27 @@ export function Terminal({ data }: { data: TerminalData }) {
             .format(Date.now())
             .split(':')
           return print(out(`${t}, Diyarbakır`), out(`${h};${m};${sec} in base 60, as written in Babylon. See it in clay:`, '/culture#procedure'))
+        }
+        case 'ctf': {
+          const done = solved()
+          return print(
+            out(`Three flags are hidden in this website. Format: HHS{...}. Found ${done.length} of ${flags.length}.`),
+            ...flags.map((f, i) => out(`${done.includes(i) ? '[x]' : '[ ]'} ${f.hint}`)),
+            out('Submit one with `submit HHS{...}`. Found all three? Show this at a meetup.')
+          )
+        }
+        case 'submit': {
+          const flag = args.join(' ').trim()
+          if (!flag) return print({ kind: 'err', text: 'Usage: submit HHS{...}' })
+          if (!globalThis.crypto?.subtle) return print({ kind: 'err', text: 'Flags can only be checked over HTTPS.' })
+          void sha256(flag).then(h => {
+            const i = flags.findIndex(f => f.hash === h)
+            if (i < 0) return print({ kind: 'err', text: 'Not a flag. Keep hacking.' })
+            markSolved(i)
+            const n = solved().length
+            print(out(n === flags.length ? `Correct. That is all ${n}. Come show us at a meetup: you have earned a sticker.` : `Correct. ${n} of ${flags.length} found.`))
+          })
+          return
         }
         case 'whoami':
           return print(out('guest. Run `join` to change that.'))

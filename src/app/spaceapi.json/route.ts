@@ -36,6 +36,7 @@ export async function GET() {
         { name: 'Join', url: links.join }
       ]
     },
-    { headers: { 'access-control-allow-origin': '*' } }
+    // x-hhs-flag is part of the site's capture-the-flag.
+    { headers: { 'access-control-allow-origin': '*', 'x-hhs-flag': 'HHS{h34d3rs_t3ll_st0r13s}' } }
   )
 }
