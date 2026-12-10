@@ -5,6 +5,7 @@ import { fmt, rich } from '@/i18n/rich'
 import { getT } from '@/i18n/server'
 import { Suspense } from 'react'
 import { Photo } from '@/components/photo'
+import { PageHeader } from '@/components/page-header'
 import { getContributors } from '@/lib/github'
 import { org } from '@/lib/organization'
 import { alumni, board, members, openAdvisorSeats, structure, teamOf, type Member, type Unit } from '@/lib/team'
@@ -19,17 +20,7 @@ export default async function TeamPage() {
   const c = t.people.team
   return (
     <>
-      <header className="relative isolate overflow-hidden border-b border-white/[0.08]">
-        <Image src="/team/hhsteam.jpg" alt={c.photo} fill priority sizes="100vw" quality={70} className="-z-10 object-cover object-[25%_65%]" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-basalt via-basalt/70 to-basalt/20" />
-        <div className="mx-auto max-w-7xl px-5 pb-16 pt-48 md:pt-72">
-          <p className="font-pixel text-[12px] text-ash">
-            <bdi dir="ltr">guest@hhs:~<span className="text-flag">/team</span>$</bdi>
-          </p>
-          <h1 className="mt-4 max-w-4xl text-[clamp(2.6rem,7vw,6rem)] font-semibold leading-[0.95] tracking-[-0.04em]">{c.title}</h1>
-          <p className="mt-6 max-w-2xl text-lg text-chalk">{fmt(c.lead, { count: members.length })}</p>
-        </div>
-      </header>
+      <PageHeader path="/team" title={c.title} lead={fmt(c.lead, { count: members.length })} image={{ src: '/team/hhsteam.jpg', alt: c.photo, position: 'object-[25%_65%]' }} />
 
       <section className="mx-auto max-w-7xl px-5 pt-20">
         <h2 className="text-2xl font-semibold tracking-tight">{c.board.title}</h2>

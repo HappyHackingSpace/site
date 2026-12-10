@@ -2,7 +2,7 @@ export const care = {
   parents: {
     meta: {
       title: 'For parents',
-      description: 'What Happy Hacking Space is, what young people do there, what it costs (nothing) and how to reach the people who run it.'
+      description: 'What Happy Hacking Space is, what young people do there, what it costs and how to reach the people who run it.'
     },
     title: 'For parents',
     lead: 'Your child mentioned a hackerspace. Here is what that means at HHS, who runs it, and how to reach us with any question.',
@@ -28,8 +28,8 @@ export const care = {
     facts: {
       cost: {
         label: 'cost',
-        value: 'Free',
-        body: 'Events, meetups and workshops are free. Nobody pays to attend, and we do not accept money donations.'
+        value: 'Free to join',
+        body: 'Joining and most events are free. Some special workshops may ask you to cover material costs. We do not accept money donations.'
       },
       where: {
         label: 'where',
@@ -63,7 +63,7 @@ export const care = {
       items: {
         cost: {
           q: 'Does it cost anything?',
-          a: 'No. Every event is free and nobody is asked for money. We do not accept monetary donations.'
+          a: 'Joining and most events are free. Some special workshops may ask you to cover material costs. We do not accept monetary donations.'
         },
         experience: {
           q: 'Does my child need to know how to code?',

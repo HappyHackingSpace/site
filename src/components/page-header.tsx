@@ -1,15 +1,39 @@
+import Image from 'next/image'
 import { LifeField } from '@/components/life/life-field'
 
 /**
  * Inner-page header: the page's path as a shell prompt, a dot-matrix title,
- * and a band of the same Game of Life that runs on the home page.
+ * and a band of the same Game of Life that runs on the home page. A page about
+ * people can put a photo there instead, on the same dot screen photos use.
  */
-export function PageHeader({ path, title, lead, children }: { path: string; title: string; lead?: React.ReactNode; children?: React.ReactNode }) {
+export function PageHeader({
+  path,
+  title,
+  lead,
+  image,
+  children
+}: {
+  path: string
+  title: string
+  lead?: React.ReactNode
+  image?: { src: string; alt: string; position?: string }
+  children?: React.ReactNode
+}) {
   return (
     <header className="relative overflow-hidden border-b border-white/[0.08]">
-      <LifeField flagSrc={null} />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-basalt/40 via-basalt/90 to-basalt md:bg-gradient-to-r md:from-basalt md:via-basalt/85 md:to-basalt/10" />
-      <div className="pointer-events-none relative mx-auto max-w-7xl px-5 pb-14 pt-16 md:pb-20 md:pt-24">
+      {image ? (
+        <>
+          <Image src={image.src} alt={image.alt} fill priority sizes="100vw" quality={70} className={`object-cover grayscale-[0.85] brightness-75 ${image.position ?? ''}`} />
+          <span aria-hidden className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_1.1px,rgb(10_10_11/0.9)_1.7px)] bg-[length:4px_4px]" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-basalt via-basalt/70 to-basalt/10" />
+        </>
+      ) : (
+        <>
+          <LifeField flagSrc={null} />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-basalt/40 via-basalt/90 to-basalt md:bg-gradient-to-r md:from-basalt md:via-basalt/85 md:to-basalt/10" />
+        </>
+      )}
+      <div className={`pointer-events-none relative mx-auto max-w-7xl px-5 pb-14 md:pb-20 ${image ? 'pt-48 md:pt-72' : 'pt-16 md:pt-24'}`}>
         <p className="font-pixel text-[12px] text-ash">
           <bdi dir="ltr">guest@hhs:<span className="text-flag">~{path}</span>$</bdi>
         </p>

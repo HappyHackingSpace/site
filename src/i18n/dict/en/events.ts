@@ -2,7 +2,7 @@ export const events = {
   index: {
     metaDescription: 'Meetups, workshops and talks at Happy Hacking Space in {city} and online.',
     title: 'Events',
-    lead: '{count} events since {since}. All free, all open. Times are {city} time, UTC+3.',
+    lead: '{count} events since {since}. Open to anyone. Times are {city} time, UTC+3.',
     subscribe: '+ subscribe in your calendar',
     departing: 'Departing soon',
     // Shown on the departure board next to each upcoming event.
