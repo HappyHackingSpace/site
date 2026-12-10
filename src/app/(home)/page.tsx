@@ -63,7 +63,7 @@ async function Page() {
     <>
       <section className="relative h-[100svh] min-h-[680px] overflow-hidden">
         <Spacetime weeks={weeks} />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-basalt via-basalt/70 to-transparent md:via-basalt/10" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-basalt from-45% via-basalt/50 to-transparent md:bg-gradient-to-r md:from-basalt md:from-0% md:via-basalt/10 md:to-transparent" />
         <SiteNav variant="overlay" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 mx-auto max-w-7xl px-5 pb-12 md:pb-16">
           <div className="pointer-events-auto min-h-5">

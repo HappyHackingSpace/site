@@ -56,7 +56,7 @@ export function Spacetime({ weeks }: { weeks: Week[] }) {
 
     const camera = new THREE.PerspectiveCamera(28, 1, 1, 2000)
     const target = new THREE.Vector3(0, height * 0.5, 0)
-    const dist = height * 2.9
+    let dist = height * 2.9
     camera.position.set(dist * 0.72, height * 0.75, dist * 0.7)
     camera.lookAt(target)
 
@@ -149,7 +149,9 @@ export function Spacetime({ weeks }: { weeks: Week[] }) {
       camera.aspect = w / h
       // Push the tower right on wide screens so the headline keeps the left.
       if (w > 900) camera.setViewOffset(w, h, -w * 0.18, 0, w, h)
-      else camera.clearViewOffset()
+      // On a phone it takes the empty space above the headline instead.
+      else camera.setViewOffset(w, h, 0, h * 0.27, w, h)
+      dist = height * (w > 900 ? 2.9 : 6.5)
       camera.updateProjectionMatrix()
     }
     size()
@@ -331,7 +333,9 @@ export function Spacetime({ weeks }: { weeks: Week[] }) {
               {repos.length > 3 ? ` and ${repos.length - 3} more` : ''}
             </p>
           )}
-          <p className="mt-2 font-pixel text-[10px] text-ash">click to open</p>
+          {events.length + merges.length > 0 && (
+            <p className="mt-2 font-pixel text-[10px] text-ash">click to open {events.length ? 'the event' : 'the project'}</p>
+          )}
           </>
         )}
       </div>
