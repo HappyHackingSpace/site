@@ -9,7 +9,7 @@ import { fmt, rich } from '@/i18n/rich'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
-import { Fox } from '@/components/fox/fox'
+import { PALETTE, POSES } from '@/components/fox/sprites'
 import { useLive } from '@/components/live/live'
 import { growOak, type Part, type Ref } from '@/lib/oak'
 import { hash, isHappening, isMerge, type Week } from '@/lib/spacetime-sim'
@@ -48,13 +48,43 @@ const plural = (forms: { one: string; other: string }, n: number) => fmt(n === 1
 type Api = { find: (key: string | null) => void; select: (week: number) => void; sprout: (repo: string, who: string) => void }
 
 
+const FOX_VOXEL = 0.55
+// How many voxels deep each part of the sprite is: a chunky body, thin ears.
+const foxDepth = (x: number, y: number, rows: string[]) => {
+  const tail = x >= 13
+  const ears = y < 4 && rows.length - y > 10
+  return ears ? 2 : tail ? 3 : 6
+}
+
+function voxelFox(pose: 'sit' | 'sleep', geo: THREE.BoxGeometry, mat: THREE.Material) {
+  const rows = POSES[pose]
+  const cells: [number, number, number, string][] = []
+  rows.forEach((row, y) =>
+    [...row].forEach((ch, x) => {
+      if (ch === '.') return
+      const d = foxDepth(x, y, rows)
+      for (let z = 0; z < d; z++) cells.push([x, rows.length - 1 - y, z - (d - 1) / 2, PALETTE[ch]])
+    })
+  )
+  const mesh = new THREE.InstancedMesh(geo, mat, cells.length)
+  const m = new THREE.Matrix4()
+  const c = new THREE.Color()
+  cells.forEach(([x, y, z, col], i) => {
+    m.makeTranslation((x - 8) * FOX_VOXEL, (y + 0.5) * FOX_VOXEL, z * FOX_VOXEL)
+    mesh.setMatrixAt(i, m)
+    mesh.setColorAt(i, c.set(col))
+  })
+  mesh.visible = pose === 'sit'
+  return mesh
+}
+
 const weekLabel = (at: number, lang: string) =>
   new Intl.DateTimeFormat(intlOf(lang), { timeZone: 'Europe/Istanbul', day: 'numeric', month: 'short', year: 'numeric' }).format(at)
 
 export function Oak({ weeks }: { weeks: Week[] }) {
   const mount = useRef<HTMLDivElement>(null)
   const counter = useRef<HTMLSpanElement>(null)
-  const foxAt = useRef<HTMLDivElement>(null)
+  const foxes = useRef<Record<'sit' | 'sleep', THREE.Object3D> | null>(null)
   const tip = useRef<HTMLDivElement>(null)
   const api = useRef<Api | null>(null)
   const [hover, setHover] = useState<Hover>(null)
@@ -155,6 +185,18 @@ export function Oak({ weeks }: { weeks: Week[] }) {
     ground.rotation.x = -Math.PI / 2
     ground.position.y = -0.5
     scene.add(ground)
+
+    // The fox is built from the same voxels as the oak, so it shares the
+    // tree's light and turns with it instead of floating over the canvas.
+    const foxGeo = new THREE.BoxGeometry(FOX_VOXEL * 0.96, FOX_VOXEL * 0.96, FOX_VOXEL * 0.96)
+    const foxMat = new THREE.MeshLambertMaterial()
+    const made = { sit: voxelFox('sit', foxGeo, foxMat), sleep: voxelFox('sleep', foxGeo, foxMat) }
+    for (const f of Object.values(made)) {
+      f.position.set(reach * 0.3 + 4, -0.5, reach * 0.18 + 3)
+      f.rotation.y = -0.5
+      scene.add(f)
+    }
+    foxes.current = made
 
     let controls: OrbitControls | null = null
     if (!coarse) {
@@ -285,8 +327,6 @@ export function Oak({ weeks }: { weeks: Week[] }) {
     const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting))
     io.observe(el)
     let shown = -1
-    const foot = new THREE.Vector3()
-    const toCam = new THREE.Vector3()
 
     const loop = (t: number) => {
       raf = requestAnimationFrame(loop)
@@ -327,13 +367,6 @@ export function Oak({ weeks }: { weeks: Week[] }) {
         }
       }
 
-      // The fox sits at the foot of the trunk, on whichever side faces you.
-      if (foxAt.current) {
-        toCam.set(camera.position.x, 0, camera.position.z).normalize()
-        foot.set(toCam.x * 7 + toCam.z * 4, 0, toCam.z * 7 - toCam.x * 4).project(camera)
-        const { clientWidth: W, clientHeight: H } = el
-        foxAt.current.style.transform = `translate(${((foot.x + 1) / 2) * W - 20}px, ${((1 - foot.y) / 2) * H - 33}px)`
-      }
       renderer.render(scene, camera)
     }
     raf = requestAnimationFrame(loop)
@@ -346,6 +379,9 @@ export function Oak({ weeks }: { weeks: Week[] }) {
       mesh.geometry.dispose()
       ;(mesh.material as THREE.Material).dispose()
       ground.geometry.dispose()
+      foxGeo.dispose()
+      foxMat.dispose()
+      foxes.current = null
       renderer.dispose()
       renderer.domElement.remove()
       api.current = null
@@ -392,6 +428,11 @@ export function Oak({ weeks }: { weeks: Week[] }) {
 
   const door = data?.door
   const asleep = !!door && door.state === 'closed' && !door.stale
+  useEffect(() => {
+    if (!foxes.current) return
+    foxes.current.sleep.visible = asleep
+    foxes.current.sit.visible = !asleep
+  }, [asleep, gl, oak])
   const label = (w: number) => { const wk = weeks[Math.min(w, weeks.length - 1)]; return wk && weekLabel(wk.start, lang) }
   const monthOf = (at: number) => new Date(at).toLocaleDateString(intlOf(lang), { month: 'short', year: 'numeric' })
   const month = (w: number) => monthOf(weeks[Math.min(w, weeks.length - 1)].start)
@@ -400,11 +441,6 @@ export function Oak({ weeks }: { weeks: Week[] }) {
   return (
     <div className="absolute inset-0">
       {gl ? <div ref={mount} className="absolute inset-0 cursor-grab active:cursor-grabbing" aria-hidden /> : <OakFlat weeks={weeks} />}
-      {gl && (
-        <div ref={foxAt} className="pointer-events-none absolute left-0 top-0" aria-hidden>
-          <Fox pose={asleep ? 'sleep' : 'sit'} size={40} blink={!asleep && now % 4000 < 1000} />
-        </div>
-      )}
       <p className="pointer-events-none absolute end-5 top-24 font-pixel text-[11px] text-ash md:end-8" aria-hidden>
         <span ref={counter}>&nbsp;</span>
       </p>
