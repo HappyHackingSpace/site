@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { EventSearch } from '@/components/events/event-search'
 import { Suspense } from 'react'
 import { ArchiveMap, type ArchiveEvent } from '@/components/events/archive-map'
 import { DepartureBoard } from '@/components/home/departure-board'
@@ -84,7 +85,8 @@ async function Events() {
       </section>
 
       <section className="mx-auto max-w-7xl px-5 pt-24">
-        <nav aria-label="Years" className="flex flex-wrap gap-2 font-pixel text-[12px]">
+        <EventSearch />
+        <nav aria-label="Years" className="mt-10 flex flex-wrap gap-2 font-pixel text-[12px]">
           {years.map(y => (
             <a key={y} href={`#y${y}`} className="rounded-full border border-white/15 px-3 py-1 hover:border-flag hover:text-flag">
               {y}
