@@ -1,3 +1,4 @@
+import { CuneiformClock } from '@/components/culture/cuneiform-clock'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { PegDrum } from '@/components/home/peg-drum'
@@ -78,7 +79,7 @@ export default function CulturePage() {
         </p>
       </Chapter>
 
-      <Chapter id="procedure" kicker="~1800 BC" title="&ldquo;This is the procedure.&rdquo;">
+      <Chapter id="procedure" kicker="~1800 BC" title="&ldquo;This is the procedure.&rdquo;" aside={<CuneiformClock />}>
         <p>
           Downriver on the Tigris and Euphrates, Babylonian scribes worked out problems on clay tablets, step by step, in base 60. Many end
           with the same line: &ldquo;This is the procedure.&rdquo; In 1972 Donald Knuth read them as algorithms, general methods written for
