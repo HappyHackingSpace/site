@@ -54,7 +54,7 @@ const PAGES: Record<string, string> = {
   home: '/'
 }
 
-const COMMANDS = ['help', 'next', 'tools', 'man', 'rules', 'log', 'ls', 'join', 'open', 'whoami', 'date', 'ctf', 'submit', 'mcp', 'fortune', 'glider', 'jazari', 'door', 'stats', 'clear', 'exit']
+const COMMANDS = ['help', 'next', 'tools', 'man', 'rules', 'log', 'ls', 'join', 'open', 'whoami', 'date', 'ctf', 'submit', 'mcp', 'grep', 'fortune', 'glider', 'jazari', 'door', 'stats', 'clear', 'exit']
 
 export function Terminal({ data }: { data: TerminalData }) {
   const [open, setOpen] = useState(false)
@@ -86,6 +86,7 @@ export function Terminal({ data }: { data: TerminalData }) {
             out('rules [n]         the three rules, or open poster n'),
             out('log               what people are doing on GitHub, live'),
             out('ls /              every page; `open <page>` to go'),
+            out('grep <words>      search events, posts, projects and people'),
             out('join              get in'),
             out('stats             numbers, live'),
             out('fortune           a line from the people who came before'),
@@ -147,6 +148,19 @@ export function Terminal({ data }: { data: TerminalData }) {
             .format(Date.now())
             .split(':')
           return print(out(`${t}, Diyarbakır`), out(`${h};${m};${sec} in base 60, as written in Babylon. See it in clay:`, '/culture#procedure'))
+        }
+        case 'grep':
+        case 'search': {
+          if (arg.length < 2) return print({ kind: 'err', text: 'Usage: grep <words>, for example `grep git workshop`.' })
+          void fetch(`/api/search?q=${encodeURIComponent(arg)}`)
+            .then(r => r.json())
+            .then(({ hits }: { hits: { kind: string; title: string; detail: string; href: string }[] }) =>
+              hits.length
+                ? print(...hits.map(h => out(`${h.kind.padEnd(9)}${h.title}${h.detail ? `, ${h.detail}` : ''}`, h.href)))
+                : print(out(`Nothing matches "${arg}".`))
+            )
+            .catch(() => print({ kind: 'err', text: 'Search is unavailable right now.' }))
+          return
         }
         case 'mcp':
           return print(out('Connect your agent to this site:'), out(`  claude mcp add --transport http hhs ${location.origin}/mcp`), out('Then ask it what is on this week.'))
