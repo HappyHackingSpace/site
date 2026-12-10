@@ -188,7 +188,7 @@ export function Oak({ weeks }: { weeks: Week[] }) {
     shadow.rotation.x = -Math.PI / 2
     scene.add(shadow)
     // What the fox is doing: sit for a while, wander round the trunk, now and then hop.
-    const walk = { angle: 0.7, mode: 'sit' as 'sit' | 'walk', until: 0, dir: 1, hopAt: -1, frame: '' }
+    const walk = { angle: 0.7, mode: 'sit' as 'sit' | 'walk', until: 0, dir: 1, hopAt: -1, frame: '', at: 0 }
     const here = new THREE.Vector3()
     const ahead = new THREE.Vector3()
 
@@ -369,7 +369,9 @@ export function Oak({ weeks }: { weeks: Week[] }) {
         else if (Math.random() < 0.4) walk.hopAt = t
       }
       const walking = walk.mode === 'walk' && !still && !sleeping.current
-      if (walking) walk.angle += walk.dir * 0.00035 * 16
+      // Per millisecond, so the fox walks at one pace on 60 and 120 Hz screens alike.
+      if (walking) walk.angle += walk.dir * 0.00035 * Math.min(50, t - walk.at)
+      walk.at = t
       here.set(Math.sin(walk.angle) * FOX_R, -0.5, Math.cos(walk.angle) * FOX_R)
       const hop = walk.hopAt >= 0 && t - walk.hopAt < 420 ? Math.sin(((t - walk.hopAt) / 420) * Math.PI) : 0
       if (walk.hopAt >= 0 && t - walk.hopAt >= 420) walk.hopAt = -1
