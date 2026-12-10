@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { Suspense } from 'react'
 import { PageHeader } from '@/components/page-header'
 import { lineage } from '@/lib/culture'
-import { formatDate, getPast } from '@/lib/events'
+import { eventKinds, formatDate, getPast, type HHSEvent } from '@/lib/events'
 import { links } from '@/lib/links'
 import { org, registry, identityStatement } from '@/lib/organization'
 
@@ -67,11 +67,9 @@ export default function AboutPage() {
               </Link>
             </li>
           ))}
-          <li className="w-72 shrink-0 snap-start bg-flag text-basalt md:w-80">
-            <Suspense fallback={<div className="p-6" />}>
-              <Founded />
-            </Suspense>
-          </li>
+          <Suspense fallback={null}>
+            <Milestones />
+          </Suspense>
         </ol>
       </section>
 
@@ -127,14 +125,41 @@ export default function AboutPage() {
   )
 }
 
-async function Founded() {
-  const first = (await getPast()).at(-1)
+// Our own part of the line, read from the event archive rather than written by hand.
+async function Milestones() {
+  const past = [...(await getPast())].reverse()
+  const first = (re: RegExp) => past.find(e => re.test(e.title))
+  const picks: [HHSEvent | undefined, string][] = [
+    [past[0], 'Happy Hacking Space holds its first event.'],
+    [first(eventKinds.workshops), 'The first workshop: a member teaches what they know.'],
+    [first(eventKinds.amas), 'The first AMA: someone we wanted to ask, answering live.'],
+    [first(eventKinds.hackathons), 'The first hackathon: a weekend and a problem from this city.'],
+    [past[99], 'The 100th event.'],
+    [past[199], 'The 200th event.'],
+    [past[299], 'The 300th event.']
+  ]
+  const items = picks
+    .filter((p): p is [HHSEvent, string] => Boolean(p[0]))
+    .sort((a, b) => a[0].start.getTime() - b[0].start.getTime())
   return (
-    <Link href={first ? `/events/${first.slug}` : '/events'} className="block h-full p-6">
-      <span className="font-dot text-5xl font-black">{first ? formatDate(first.start, { year: 'numeric' }) : '2022'}</span>
-      <p className="mt-4 leading-relaxed">
-        Happy Hacking Space holds its first event in Diyarbakır{first ? `: ${first.title}` : ''}. The line continues with you.
-      </p>
-    </Link>
+    <>
+      {items.map(([e, what], i) => (
+        <li key={`${e.slug}${i}`} className={`w-72 shrink-0 snap-start md:w-80 ${i === 0 ? 'bg-flag text-basalt' : 'bg-basalt'}`}>
+          <Link href={`/events/${e.slug}`} className="group block h-full p-6">
+            <span className={`font-dot text-5xl font-black ${i === 0 ? '' : 'text-flag'}`}>{formatDate(e.start, { year: 'numeric' })}</span>
+            <p className={`mt-4 leading-relaxed ${i === 0 ? '' : 'text-chalk group-hover:text-white'}`}>{what}</p>
+            <p className={`mt-3 font-pixel text-[11px] ${i === 0 ? 'text-basalt/70' : 'text-ash'}`}>
+              {formatDate(e.start, { day: 'numeric', month: 'short' })}, {e.title}
+            </p>
+          </Link>
+        </li>
+      ))}
+      <li className="w-72 shrink-0 snap-start bg-basalt md:w-80">
+        <Link href="/visit" className="group block h-full p-6">
+          <span className="font-dot text-5xl font-black text-flag">next</span>
+          <p className="mt-4 leading-relaxed text-chalk group-hover:text-white">The line continues with you.</p>
+        </Link>
+      </li>
+    </>
   )
 }
