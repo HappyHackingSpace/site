@@ -11,4 +11,16 @@ describe('postersOf', () => {
       { photo: 'b.jpg', slug: 'workshop', title: 'workshop', date: '2', uses: 1 }
     ])
   })
+
+  it('groups a weekly series even when each week has its own image', () => {
+    const wall = postersOf(
+      [
+        { slug: 'cp-2', title: 'Competitive Programming Club - Weekly Challenge #2', start: new Date(2026, 0, 9), photo: 'two.jpg' },
+        { slug: 'cp-1', title: 'Competitive Programming Club - Weekly Challenge #1', start: new Date(2026, 0, 2), photo: 'one.jpg' }
+      ],
+      () => ''
+    )
+    expect(wall).toHaveLength(1)
+    expect(wall[0]).toMatchObject({ slug: 'cp-2', photo: 'two.jpg', uses: 2 })
+  })
 })

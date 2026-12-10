@@ -6,16 +6,16 @@ import type { Poster } from '@/lib/posters'
 
 /**
  * Every poster HHS has made, once each, as pixel tiles that resolve when you
- * point at them. A weekly series reuses one poster, so the count says how many
- * events it announced; the tile opens the latest of them.
+ * point at them. A series shows once, so the count says how many events it
+ * announced; the tile opens the latest of them.
  */
 export function PosterWall({ posters }: { posters: Poster[] }) {
   return (
-    <ul className="grid grid-cols-3 gap-2 sm:grid-cols-5 lg:grid-cols-8">
+    <ul className="grid grid-cols-4 gap-1.5 sm:grid-cols-6 lg:grid-cols-10">
       {posters.map(p => (
         <li key={p.photo}>
           <Link href={`/events/${p.slug}`} className="group relative block focus-visible:outline-offset-2" aria-label={`${p.title}, ${p.date}`}>
-            <Photo src={p.photo} alt="" className="aspect-[4/5] w-full" sizes="(min-width: 1024px) 12vw, (min-width: 640px) 20vw, 33vw" />
+            <Photo src={p.photo} alt="" className="aspect-[4/5] w-full" sizes="(min-width: 1024px) 10vw, (min-width: 640px) 17vw, 25vw" />
             {p.uses > 1 && (
               <span className={`absolute end-1.5 top-1.5 rounded bg-basalt/85 px-1.5 py-0.5 ${text.label} tabular-nums text-flag`}>×{p.uses}</span>
             )}
