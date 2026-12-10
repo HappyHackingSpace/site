@@ -24,7 +24,7 @@ export default async function TeamPage() {
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-basalt via-basalt/70 to-basalt/20" />
         <div className="mx-auto max-w-7xl px-5 pb-16 pt-48 md:pt-72">
           <p className="font-pixel text-[12px] text-ash">
-            guest@hhs:~<span className="text-flag">/team</span>$
+            <bdi dir="ltr">guest@hhs:~<span className="text-flag">/team</span>$</bdi>
           </p>
           <h1 className="mt-4 max-w-4xl text-[clamp(2.6rem,7vw,6rem)] font-semibold leading-[0.95] tracking-[-0.04em]">{c.title}</h1>
           <p className="mt-6 max-w-2xl text-lg text-chalk">{fmt(c.lead, { count: members.length })}</p>

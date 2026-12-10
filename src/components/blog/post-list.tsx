@@ -25,7 +25,7 @@ export function PostList({ posts, all, topics }: { posts: PostRow[]; all: string
             className={`flex items-center gap-2 rounded-md px-3 py-1.5 font-pixel text-[12px] transition-colors ${tag === t ? 'bg-flag text-basalt' : 'text-ash hover:text-white'}`}
           >
             <PixelIcon name={t ? (tagIcons[t] ?? 'glider') : 'blinker'} className="size-4" playing={tag === t ? true : undefined} fps={6} />
-            {t ? `#${t}` : all}
+            {t ? <bdi dir="ltr">#{t}</bdi> : all}
           </button>
         ))}
       </div>
@@ -39,9 +39,9 @@ export function PostList({ posts, all, topics }: { posts: PostRow[]; all: string
               {lead.date}
               <span className="block">{lead.author}</span>
             </span>
-            <span className="mt-2 block text-[clamp(1.8rem,3.4vw,2.8rem)] font-semibold leading-tight tracking-[-0.03em] group-hover:text-flag">{lead.title}</span>
-            {lead.subtitle && lead.subtitle !== lead.title && <span className="mt-1 block text-lg text-chalk">{lead.subtitle}</span>}
-            <span className="mt-3 line-clamp-3 block max-w-3xl text-dust">{lead.summary}</span>
+            <span dir="auto" className="mt-2 block text-[clamp(1.8rem,3.4vw,2.8rem)] font-semibold leading-tight tracking-[-0.03em] group-hover:text-flag">{lead.title}</span>
+            {lead.subtitle && lead.subtitle !== lead.title && <span dir="auto" className="mt-1 block text-lg text-chalk">{lead.subtitle}</span>}
+            <span dir="auto" className="mt-3 line-clamp-3 block max-w-3xl text-dust">{lead.summary}</span>
             <Tags tags={lead.tags} />
           </span>
         </Link>
@@ -53,9 +53,9 @@ export function PostList({ posts, all, topics }: { posts: PostRow[]; all: string
               <PixelIcon name={p.icon} className="size-9 text-flag" />
               <span className="hidden font-pixel text-[12px] leading-9 text-ash md:block">{p.date}</span>
               <span className="min-w-0">
-                <span className="block text-xl font-semibold leading-9 tracking-tight group-hover:text-flag">{p.title}</span>
+                <span dir="auto" className="block text-xl font-semibold leading-9 tracking-tight group-hover:text-flag">{p.title}</span>
                 <span className="font-pixel text-[11px] text-ash md:hidden">{p.date}</span>
-                <span className="mt-1 line-clamp-2 block max-w-3xl text-dust">{p.summary}</span>
+                <span dir="auto" className="mt-1 line-clamp-2 block max-w-3xl text-dust">{p.summary}</span>
                 <Tags tags={p.tags} />
               </span>
             </Link>
@@ -70,7 +70,9 @@ function Tags({ tags }: { tags: string[] }) {
   return (
     <span className="mt-3 flex flex-wrap gap-2 font-pixel text-[11px] text-flag/80">
       {tags.map(t => (
-        <span key={t}>#{t}</span>
+        <bdi key={t} dir="ltr">
+          #{t}
+        </bdi>
       ))}
     </span>
   )

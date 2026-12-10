@@ -54,7 +54,7 @@ async function EventDetail({ params }: Props) {
 
   return (
     <article className="mx-auto max-w-7xl px-5 pt-12">
-      <Link href="/events" className="font-pixel text-[12px] text-ash hover:text-white">
+      <Link href="/events" dir="ltr" className="font-pixel text-[12px] text-ash hover:text-white">
         guest@hhs:<span className="text-flag">~/events/{event.slug.slice(0, 32)}</span>$ cd ..
       </Link>
 

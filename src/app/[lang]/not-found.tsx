@@ -13,7 +13,7 @@ export default async function NotFound() {
       <SiteNav />
       <main id="main" className="mx-auto max-w-7xl px-5 pt-12">
         <p className="font-pixel text-[12px] text-ash">
-          guest@hhs:~$ <span className="text-mortar">cd</span> <span className="text-flag">this-page</span>
+          <bdi dir="ltr">guest@hhs:~$ <span className="text-mortar">cd</span> <span className="text-flag">this-page</span></bdi>
           <span className="block text-stop">{nf.error}</span>
         </p>
         <div className="mt-6">

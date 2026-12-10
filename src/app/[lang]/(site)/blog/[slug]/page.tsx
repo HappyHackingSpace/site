@@ -36,7 +36,7 @@ async function Post({ params }: Props) {
   const { lang } = await getT()
   return (
     <article className="mx-auto max-w-3xl px-5 pt-16" lang={langOf(post.body)}>
-      <Link href="/blog" className="font-pixel text-[12px] text-ash hover:text-white">
+      <Link href="/blog" dir="ltr" className="font-pixel text-[12px] text-ash hover:text-white">
         guest@hhs:<span className="text-flag">~/blog</span>$ cd ..
       </Link>
       <span className="mt-10 grid size-20 place-items-center rounded-lg bg-flag text-basalt" data-pixel-host>

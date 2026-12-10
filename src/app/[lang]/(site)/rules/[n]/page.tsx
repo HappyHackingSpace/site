@@ -37,7 +37,7 @@ async function Rule({ params }: Props) {
   return (
     <div className="mx-auto max-w-7xl px-5 pt-12 print:p-0">
       <div className="flex flex-wrap items-center justify-between gap-4 print:hidden">
-        <Link href="/rules" className="font-pixel text-[12px] text-ash hover:text-white">
+        <Link href="/rules" dir="ltr" className="font-pixel text-[12px] text-ash hover:text-white">
           guest@hhs:<span className="text-flag">~/rules/{r.number}</span>$ cd ..
         </Link>
         <PrintButton label={t.rules.poster.print} />

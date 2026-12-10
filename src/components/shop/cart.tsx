@@ -58,7 +58,7 @@ export function Cart() {
     <section aria-labelledby="cart-title" className="rounded-2xl border border-white/10 bg-panel p-5">
       <div className="flex items-baseline justify-between gap-3">
         <h2 id="cart-title" className="font-pixel text-[13px] text-ash">
-          guest@hhs:<span className="text-flag">~/{tx.cart.title}</span>$
+          <bdi dir="ltr">guest@hhs:<span className="text-flag">~/{tx.cart.title}</span>$</bdi>
         </h2>
         <span className="font-pixel text-[11px] text-dust">{fmt(tx.cart.count, { n })}</span>
       </div>
