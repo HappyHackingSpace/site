@@ -42,7 +42,8 @@ async function Events() {
     date: formatDate(e.start, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }),
     place: e.location,
     year: Number(formatDate(e.start, { year: 'numeric' })),
-    week: week(e.start)
+    week: week(e.start),
+    photo: e.photo
   }))
   const years = [...new Set(archive.map(e => e.year))]
 

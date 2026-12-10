@@ -1,9 +1,10 @@
 'use client'
 
+import Image from 'next/image'
 import Link from 'next/link'
 import { useState } from 'react'
 
-export type ArchiveEvent = { slug: string; title: string; date: string; place: string; year: number; week: number }
+export type ArchiveEvent = { slug: string; title: string; date: string; place: string; year: number; week: number; photo: string | null }
 
 /**
  * Every past event as a lit cell: one row per year, one column per week.
@@ -62,7 +63,11 @@ export function ArchiveMap({ events }: { events: ArchiveEvent[] }) {
           </div>
         </div>
       </div>
-      <div className="min-h-40 rounded-xl border border-white/10 bg-[#050506] p-5" aria-live="polite">
+      <div className="h-fit min-h-40 overflow-hidden rounded-xl border border-white/10 bg-[#050506] p-5" aria-live="polite">
+        {shown[0]?.photo && (
+          // The week's poster or photo, so scrubbing the map feels like flipping through the archive.
+          <Image key={shown[0].photo} src={shown[0].photo} alt="" width={640} height={360} className="-mx-5 -mt-5 mb-5 aspect-video w-[calc(100%+2.5rem)] max-w-none rounded-t-xl object-cover" />
+        )}
         {shown.length ? (
           <ul className="space-y-4">
             {shown.map(e => (

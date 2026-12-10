@@ -125,6 +125,9 @@ export async function getMergeDays(since: string): Promise<Record<string, number
   return days
 }
 
+// Automation accounts that GitHub reports as ordinary users.
+const AUTOMATION = new Set(['actions-user', 'claude', 'copilot', 'gitbutler-client', 'web-flow', 'dependabot', 'renovate'])
+
 export type Contributor = { login: string; commits: number; repos: number }
 
 // Everyone with a commit in any public repository, all time, bots excluded.
@@ -138,7 +141,7 @@ export async function getContributors(): Promise<Contributor[]> {
   const by = new Map<string, Contributor>()
   for (const list of lists)
     for (const c of Array.isArray(list) ? list : []) {
-      if (c.type !== 'User' || c.login.endsWith('[bot]')) continue
+      if (c.type !== 'User' || c.login.endsWith('[bot]') || AUTOMATION.has(c.login.toLowerCase())) continue
       const cur = by.get(c.login) ?? { login: c.login, commits: 0, repos: 0 }
       cur.commits += c.contributions
       cur.repos += 1
