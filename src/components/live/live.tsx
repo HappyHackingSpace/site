@@ -1,7 +1,7 @@
 'use client'
 
 import Image from 'next/image'
-import Link from 'next/link'
+import Link from '@/i18n/link'
 import { createContext, useContext, useEffect, useRef, useState } from 'react'
 import type { LiveSnapshot } from '@/app/api/live/route'
 

@@ -1,7 +1,12 @@
+import type { Dict } from '@/i18n/dict/en'
+
+type NavKey = Exclude<keyof Dict['client']['nav'], 'groups'>
+type Group = keyof Dict['client']['nav']['groups']
+
 // Every page, grouped. The footer and the mobile menu both render this.
-export const sitemap: [string, [string, string][]][] = [
-  ['happen', [['Events', '/events'], ['Hackathons', '/hackathons'], ['Workshops', '/workshops'], ['AMAs', '/amas'], ['Live', '/live'], ['Visit', '/visit']]],
-  ['make', [['Projects', '/projects'], ['Blog', '/blog'], ['Philosophy', '/philosophy'], ['Culture', '/culture'], ['Stickers', '/stickers']]],
-  ['belong', [['People', '/team'], ['Rules', '/rules'], ['Code of conduct', '/conduct'], ['Support', '/support'], ['Contact', '/contact']]],
-  ['org', [['About and legal', '/about'], ['Brand', '/brand'], ['Security', '/security']]]
+export const sitemap: [Group, [NavKey, string][]][] = [
+  ['happen', [['events', '/events'], ['hackathons', '/hackathons'], ['workshops', '/workshops'], ['amas', '/amas'], ['live', '/live'], ['visit', '/visit']]],
+  ['make', [['projects', '/projects'], ['blog', '/blog'], ['philosophy', '/philosophy'], ['culture', '/culture'], ['stickers', '/stickers']]],
+  ['belong', [['team', '/team'], ['rules', '/rules'], ['conduct', '/conduct'], ['support', '/support'], ['contact', '/contact']]],
+  ['org', [['aboutLegal', '/about'], ['brand', '/brand'], ['security', '/security']]]
 ]

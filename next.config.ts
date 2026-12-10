@@ -3,6 +3,7 @@ import type { NextConfig } from 'next'
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  experimental: { globalNotFound: true },
   // Lets the headless browser in Docker load dev assets for screenshots.
   allowedDevOrigins: ['host.docker.internal'],
   // Old addresses from the previous site and the satellite sites, so links in

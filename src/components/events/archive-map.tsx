@@ -1,7 +1,7 @@
 'use client'
 
 import Image from 'next/image'
-import Link from 'next/link'
+import Link from '@/i18n/link'
 import { useState } from 'react'
 
 export type ArchiveEvent = { slug: string; title: string; date: string; place: string; year: number; week: number; photo: string | null }

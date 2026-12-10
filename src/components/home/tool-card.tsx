@@ -1,6 +1,6 @@
 'use client'
 
-import Link from 'next/link'
+import Link from '@/i18n/link'
 import { useEffect, useState } from 'react'
 import { TerminalButton } from '@/components/terminal/terminal'
 

@@ -20,10 +20,10 @@
   --color-go: #46e08a;
   --color-stop: #ff6b5b;
 
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-  --font-dot: var(--font-doto), var(--font-geist-mono), monospace;
-  --font-pixel: "Departure Mono", var(--font-geist-mono), monospace;
+  --font-sans: var(--font-geist-sans), var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), var(--font-arabic), ui-monospace, monospace;
+  --font-dot: var(--font-doto), var(--font-geist-mono), var(--font-arabic), monospace;
+  --font-pixel: "Departure Mono", var(--font-geist-mono), var(--font-arabic), monospace;
 }
 
 @font-face {

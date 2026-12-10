@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import Link from 'next/link'
+import Link from '@/i18n/link'
 import { formatDate, getPast, getUpcoming, type HHSEvent } from '@/lib/events'
 
 /** A filtered view of the events archive: upcoming first, then the past ones with their photos. */

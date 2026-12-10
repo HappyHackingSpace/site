@@ -1,14 +1,16 @@
 'use client'
 
-import Link from 'next/link'
+import Link from '@/i18n/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { DoorDot } from '@/components/live/live'
 import { TerminalButton } from '@/components/terminal/terminal'
 import { sitemap } from '@/lib/sitemap'
+import { useI18n } from '@/i18n/client'
 
 export function MobileMenu() {
+  const { t, href: localize } = useI18n()
   const [open, setOpen] = useState(false)
   const path = usePathname()
   const [seen, setSeen] = useState(path)
@@ -33,7 +35,7 @@ export function MobileMenu() {
         onClick={() => setOpen(o => !o)}
         className="grid size-10 place-items-center rounded-full border border-white/20 lg:hidden"
       >
-        <span className="sr-only">{open ? 'Close menu' : 'Open menu'}</span>
+        <span className="sr-only">{open ? t.nav.closeMenu : t.nav.openMenu}</span>
         {/* A glider: the menu icon is the emblem. */}
         <svg viewBox="0 0 3 3" className="size-3.5" aria-hidden>
           {[[1, 0], [2, 1], [0, 2], [1, 2], [2, 2]].map(([x, y]) => (
@@ -46,17 +48,17 @@ export function MobileMenu() {
         <div id="mobile-menu" className="fixed inset-x-0 bottom-0 top-16 z-50 overflow-y-auto bg-basalt px-5 pb-10 pt-6 lg:hidden">
           <div className="flex items-center justify-between font-pixel text-[12px] text-ash">
             <DoorDot />
-            <TerminalButton className="text-flag">$ open the terminal</TerminalButton>
+            <TerminalButton className="text-flag">{t.nav.openTerminal}</TerminalButton>
           </div>
           <div className="mt-8 grid grid-cols-2 gap-x-6 gap-y-10">
             {sitemap.map(([group, list]) => (
               <div key={group}>
-                <p className="font-pixel text-[11px] text-flag/70">{group}</p>
+                <p className="font-pixel text-[11px] text-flag/70">{t.nav.groups[group]}</p>
                 <ul className="mt-3 space-y-2.5">
                   {list.map(([label, href]) => (
                     <li key={href}>
-                      <Link href={href} className={`text-xl font-semibold tracking-tight ${path === href ? 'text-flag' : ''}`}>
-                        {label}
+                      <Link href={href} className={`text-xl font-semibold tracking-tight ${path === localize(href) ? 'text-flag' : ''}`}>
+                        {t.nav[label]}
                       </Link>
                     </li>
                   ))}

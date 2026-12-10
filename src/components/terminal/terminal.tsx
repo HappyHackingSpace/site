@@ -2,7 +2,7 @@
 
 import { FOX_EVENT } from '@/components/fox/night-scene'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { useRouter } from 'next/navigation'
+import { useRouter } from '@/i18n/client'
 import { useLive } from '@/components/live/live'
 import { flags, markSolved, sha256, solved } from '@/lib/ctf'
 

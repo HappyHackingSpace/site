@@ -1,6 +1,6 @@
 'use client'
 
-import Link from 'next/link'
+import Link from '@/i18n/link'
 import { useEffect, useRef, useState } from 'react'
 
 export type Departure = { day: string; time: string; title: string; place: string; status: string; href: string }
