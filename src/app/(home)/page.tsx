@@ -28,11 +28,14 @@ const localDay = (t: number) => Date.parse(new Intl.DateTimeFormat('en-CA', { ti
 
 export default function Home() {
   return (
-    <div className="bg-basalt text-mortar">
-      <Suspense fallback={<section className="h-[100svh] min-h-[680px]" />}>
-        <Page />
-      </Suspense>
-    </div>
+    <>
+      <main id="main" className="bg-basalt text-mortar">
+        <Suspense fallback={<section className="h-[100svh] min-h-[680px]" />}>
+          <Page />
+        </Suspense>
+      </main>
+      <SiteFooter />
+    </>
   )
 }
 
@@ -55,7 +58,6 @@ async function Page() {
 
   return (
     <>
-
       <section className="relative h-[100svh] min-h-[680px] overflow-hidden">
         <LifeField />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-basalt via-basalt/60 to-transparent md:via-basalt/20" />
@@ -76,12 +78,16 @@ async function Page() {
             <a href={links.join} className="rounded-full bg-flag px-5 py-2.5 font-medium text-basalt hover:bg-white">
               Join us
             </a>
-            <TerminalButton className="rounded-full border border-white/20 px-5 py-2.5 font-pixel text-[13px] hover:border-flag hover:text-flag" command="help">
+            <TerminalButton
+              className="rounded-full border border-white/20 px-5 py-2.5 font-pixel text-[13px] hover:border-flag hover:text-flag"
+              command="help"
+            >
               $ open the terminal <kbd className="ml-1 opacity-60">/</kbd>
             </TerminalButton>
           </div>
           <p className="mt-8 max-w-xl font-pixel text-[11px] leading-relaxed text-ash">
-            The grid is Conway&rsquo;s Game of Life. Move across it to seed cells. The shapes flying off the flag are gliders, the hacker emblem.
+            The grid is Conway&rsquo;s Game of Life. Move across it to seed cells. The shapes flying off the flag are gliders, the hacker
+            emblem.
           </p>
         </div>
       </section>
@@ -109,12 +115,12 @@ async function Page() {
           <h2 className={`mt-4 ${h2}`}>Someone in this city programmed a machine 820 years ago.</h2>
           <div className={`mt-6 space-y-4 text-[17px] leading-relaxed ${muted}`}>
             <p>
-              Ismail al-Jazari served the Artuqid court of Diyar Bakr. In 1206, in Amid, the city now called Diyarbakır, he finished
-              the <em>Book of Knowledge of Ingenious Mechanical Devices</em>: fifty machines, each with instructions to build it.
+              Ismail al-Jazari served the Artuqid court of Diyar Bakr. In 1206, in Amid, the city now called Diyarbakır, he finished the{' '}
+              <em>Book of Knowledge of Ingenious Mechanical Devices</em>: fifty machines, each with instructions to build it.
             </p>
             <p>
-              One was a band of automaton musicians. Pegs on a turning drum lifted levers that played them, so moving the pegs changed
-              the music. It is arguably one of the first programmable machines, and he wrote down how it worked for anyone to build.
+              One was a band of automaton musicians. Pegs on a turning drum lifted levers that played them, so moving the pegs changed the
+              music. It is arguably one of the first programmable machines, and he wrote down how it worked for anyone to build.
             </p>
             <p className="text-mortar">Move the pegs and turn the drum.</p>
           </div>
@@ -153,14 +159,26 @@ async function Page() {
             <h3 className="text-xl font-semibold tracking-tight">Your agent can use them too.</h3>
             <p className={`mt-2 ${muted}`}>
               Every tool ships as a skill for Claude Code, Codex and Gemini CLI. Machines also get{' '}
-              <a href="/llms.txt" className="underline decoration-white/20 underline-offset-4 hover:text-white">llms.txt</a>,{' '}
-              <a href="/events.ics" className="underline decoration-white/20 underline-offset-4 hover:text-white">events.ics</a> and{' '}
-              <a href="/spaceapi.json" className="underline decoration-white/20 underline-offset-4 hover:text-white">spaceapi.json</a>.
+              <a href="/llms.txt" className="underline decoration-white/20 underline-offset-4 hover:text-white">
+                llms.txt
+              </a>
+              ,{' '}
+              <a href="/events.ics" className="underline decoration-white/20 underline-offset-4 hover:text-white">
+                events.ics
+              </a>{' '}
+              and{' '}
+              <a href="/spaceapi.json" className="underline decoration-white/20 underline-offset-4 hover:text-white">
+                spaceapi.json
+              </a>
+              .
             </p>
           </div>
           <div>
             <CopyCommand command={skillsInstall} />
-            <a href={skillsRepo} className={`mt-3 inline-block text-sm ${muted} underline decoration-white/20 underline-offset-4 hover:text-white`}>
+            <a
+              href={skillsRepo}
+              className={`mt-3 inline-block text-sm ${muted} underline decoration-white/20 underline-offset-4 hover:text-white`}
+            >
               How the skills work
             </a>
           </div>
@@ -182,7 +200,11 @@ async function Page() {
         </ol>
         <div className="mt-16 grid grid-cols-2 gap-3 md:grid-cols-4">
           <DitherPhoto src="/photos/hhs16.jpg" alt="The community in a group photo after an event" className="col-span-2 aspect-[16/10]" />
-          <DitherPhoto src="/photos/hhs8.jpg" alt="Two hackers working at a sticker-covered laptop" className="aspect-square md:aspect-auto" />
+          <DitherPhoto
+            src="/photos/hhs8.jpg"
+            alt="Two hackers working at a sticker-covered laptop"
+            className="aspect-square md:aspect-auto"
+          />
           <DitherPhoto src="/photos/hhs10.jpg" alt="A speaker pointing at a slide during a talk" className="aspect-square md:aspect-auto" />
           <DitherPhoto src="/photos/hhs9.jpg" alt="Hackers gathered around laptops at a long table" className="aspect-square" />
           <DitherPhoto src="/photos/hhs7.jpg" alt="A smiling participant holding a trophy" className="aspect-square" />
@@ -199,8 +221,8 @@ async function Page() {
         <div className="rounded-2xl bg-flag p-8 text-basalt md:p-14">
           <h2 className="font-dot text-[clamp(2.5rem,6vw,5.5rem)] font-black leading-[0.9]">Show up once.</h2>
           <p className="mt-5 max-w-xl text-lg">
-            That is the whole application. Join the community on WhatsApp to hear about the next meetup, then come say hi. Beginners are
-            the point.
+            That is the whole application. Join the community on WhatsApp to hear about the next meetup, then come say hi. Beginners are the
+            point.
           </p>
           <div className="mt-8 flex flex-wrap gap-4">
             <a href={links.join} className="rounded-full bg-basalt px-5 py-2.5 font-medium text-white hover:bg-black/80">
@@ -211,9 +233,7 @@ async function Page() {
             </a>
           </div>
         </div>
-
       </section>
-      <SiteFooter />
     </>
   )
 }
@@ -223,7 +243,12 @@ async function Kinds() {
   const count = (re: RegExp) => past.filter(e => re.test(e.title)).length
   const kinds = [
     { href: '/hackathons', n: count(eventKinds.hackathons), label: 'hackathons', body: 'A weekend and a problem from this city.' },
-    { href: '/workshops', n: count(eventKinds.workshops), label: 'workshops', body: 'AI, Git, 3D printing, electronics, taught by members.' },
+    {
+      href: '/workshops',
+      n: count(eventKinds.workshops),
+      label: 'workshops',
+      body: 'AI, Git, 3D printing, electronics, taught by members.'
+    },
     { href: '/amas', n: count(eventKinds.amas), label: 'AMAs', body: 'People we wanted to ask, answering live.' },
     { href: '/blog', n: posts.length, label: 'posts', body: 'What members built and learned, written up.' }
   ]

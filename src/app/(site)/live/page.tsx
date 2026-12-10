@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Suspense } from 'react'
+import { ClickToLoad } from '@/components/click-to-load'
 import { LiveFeed, NowBoard } from '@/components/live/live'
 import { PageHeader } from '@/components/page-header'
 import { formatDate, getPast } from '@/lib/events'
@@ -28,11 +29,11 @@ export default function LivePage() {
         <div>
           <h2 className="text-2xl font-semibold tracking-tight">On air</h2>
           <div className="mt-6 overflow-hidden rounded-xl border border-white/10 bg-black">
-            <iframe
-              src="https://player.kick.com/happyhackingspace?muted=true"
+            <ClickToLoad
+              src="https://player.kick.com/happyhackingspace?autoplay=true"
               title="Happy Hacking Space live stream"
-              allowFullScreen
-              className="aspect-video w-full"
+              label="Load the stream"
+              note="loads the Kick player, which sets its own cookies"
             />
           </div>
           <p className="mt-3 font-pixel text-[11px] text-ash">

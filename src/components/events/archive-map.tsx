@@ -55,7 +55,7 @@ export function ArchiveMap({ events }: { events: ArchiveEvent[] }) {
           })}
           <div className="mt-2 flex gap-3">
             <span className="w-24 shrink-0" />
-            <div className="flex flex-1 justify-between font-pixel text-[10px] text-shade">
+            <div className="flex flex-1 justify-between font-pixel text-[10px] text-ash">
               {['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'].map(m => (
                 <span key={m}>{m}</span>
               ))}

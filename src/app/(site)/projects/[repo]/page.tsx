@@ -110,7 +110,7 @@ function CommitWeeks({ weeks }: { weeks: number[] }) {
           />
         ))}
       </div>
-      <div className="mt-1 flex justify-between font-pixel text-[10px] text-shade">
+      <div className="mt-1 flex justify-between font-pixel text-[10px] text-ash">
         <span>a year ago</span>
         <span>this week</span>
       </div>

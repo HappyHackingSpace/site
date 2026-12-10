@@ -1,5 +1,6 @@
 'use client'
 
+import { getImageProps } from 'next/image'
 import { useEffect, useRef, useState } from 'react'
 
 // 4x4 Bayer matrix for ordered dithering.
@@ -13,15 +14,33 @@ export function DitherPhoto({ src, alt, className = '' }: { src: string; alt: st
   const canvas = useRef<HTMLCanvasElement>(null)
   const [lens, setLens] = useState<{ x: number; y: number } | null>(null)
 
+  // A resized copy from the image optimizer: the originals are camera-sized.
+  const { props: small } = getImageProps({ src, alt, width: 640, height: 640, quality: 70 })
+
   useEffect(() => {
-    const img = new Image()
-    img.src = src
-    img.onload = () => {
+    const c = canvas.current
+    if (!c) return
+    let img: HTMLImageElement | null = null
+    // Dither only once the photo is about to scroll into view.
+    const io = new IntersectionObserver(
+      entries => {
+        if (!entries.some(e => e.isIntersecting) || img) return
+        io.disconnect()
+        img = new Image()
+        img.src = small.src
+        img.onload = () => draw(img!)
+      },
+      { rootMargin: '400px' }
+    )
+    io.observe(c)
+    return () => io.disconnect()
+
+    function draw(img: HTMLImageElement) {
       const c = canvas.current
       if (!c) return
-      // Dither at a coarse resolution so the dots read as dots.
-      const scale = 2
-      const w = Math.round(img.naturalWidth / scale / 2), h = Math.round(img.naturalHeight / scale / 2)
+      // Dither at about half the displayed size so the dots read as dots.
+      const k = Math.min(1, Math.max(c.clientWidth, 120) / 2 / img.naturalWidth)
+      const w = Math.round(img.naturalWidth * k), h = Math.round(img.naturalHeight * k)
       c.width = w
       c.height = h
       const ctx = c.getContext('2d', { willReadFrequently: true })!
@@ -38,7 +57,7 @@ export function DitherPhoto({ src, alt, className = '' }: { src: string; alt: st
         }
       ctx.putImageData(d, 0, 0)
     }
-  }, [src])
+  }, [small.src])
 
   return (
     <figure
@@ -52,7 +71,10 @@ export function DitherPhoto({ src, alt, className = '' }: { src: string; alt: st
       <canvas ref={canvas} aria-hidden="true" className="size-full object-cover [image-rendering:pixelated]" />
       {/* eslint-disable-next-line @next/next/no-img-element -- revealed through a CSS mask that follows the cursor */}
       <img
-        src={src}
+        src={small.src}
+        srcSet={small.srcSet}
+        sizes="(min-width: 1024px) 25vw, 50vw"
+        loading="lazy"
         alt={alt}
         className="absolute inset-0 size-full object-cover transition-opacity duration-300"
         style={{
