@@ -67,32 +67,24 @@ function city(L: Layout, x: number, y: number): number {
   return 0
 }
 
-export function drawStatic(ctx: CanvasRenderingContext2D, L: Layout, phase: number) {
+export function drawStatic(ctx: CanvasRenderingContext2D, L: Layout, phase: number, moon = true) {
   ctx.clearRect(0, 0, L.w, L.h)
-  const narrow = L.w < 700
-  const mx = L.w * (narrow ? 0.2 : 0.13)
-  const my = narrow ? 70 : 120
-  const mr = narrow ? 34 : 58
+  const mx = L.w * (L.w < 700 ? 0.82 : 0.86)
+  const my = 48
+  const mr = 22
   for (let gy = 0; gy * STEP < L.h; gy++) {
     for (let gx = 0; gx * STEP < L.w; gx++) {
       const x = gx * STEP + STEP / 2
       const y = gy * STEP + STEP / 2
       const d = Math.hypot(x - mx, y - my)
-      if (d < mr) {
+      if (moon && d < mr) {
         const nx = (x - mx) / mr
         const ny = (y - my) / mr
         const edge = Math.sqrt(Math.max(0, 1 - ny * ny))
         const xt = edge * Math.cos(2 * Math.PI * phase)
         const lit = phase < 0.5 ? nx > xt : nx < -xt
-        // Lit dots thin out toward the limb, like the dithered moons in old pixel art.
-        if (lit && on(gx, gy, 0.35 + 0.65 * Math.sqrt(Math.max(0, 1 - (d / mr) ** 2)))) {
-          ctx.fillStyle = 'rgba(239,233,220,0.85)'
-          ctx.fillRect(x - 1.5, y - 1.5, 3, 3)
-        } else if (!lit && on(gx, gy, 0.3)) {
-          // Earthshine: the dark side stays faintly visible, even at new moon.
-          ctx.fillStyle = 'rgba(239,233,220,0.16)'
-          ctx.fillRect(x - 1, y - 1, 2, 2)
-        }
+        ctx.fillStyle = lit ? 'rgba(239,233,220,0.9)' : 'rgba(239,233,220,0.1)'
+        ctx.fillRect(x - 1.5, y - 1.5, 3, 3)
         continue
       }
       const c = city(L, x, y)
@@ -104,96 +96,11 @@ export function drawStatic(ctx: CanvasRenderingContext2D, L: Layout, phase: numb
   }
 }
 
-type Cell = [number, number]
-const GLIDER: Cell[] = [[1, 0], [2, 1], [0, 2], [1, 2], [2, 2]]
-
-function lifeStep(cells: Cell[]): Cell[] {
-  const key = (x: number, y: number) => `${x},${y}`
-  const alive = new Set(cells.map(([x, y]) => key(x, y)))
-  const counts = new Map<string, number>()
-  for (const [x, y] of cells)
-    for (let dx = -1; dx <= 1; dx++)
-      for (let dy = -1; dy <= 1; dy++) if (dx || dy) counts.set(key(x + dx, y + dy), (counts.get(key(x + dx, y + dy)) ?? 0) + 1)
-  return [...counts].filter(([k, n]) => n === 3 || (n === 2 && alive.has(k))).map(([k]) => k.split(',').map(Number) as Cell)
-}
-
-// The hacker emblem as a constellation: five brighter stars that really run
-// Life, so the glider crawls across the sky one generation at a time.
-function drawGlider(ctx: CanvasRenderingContext2D, L: Layout, t: number) {
-  const cell = 13
-  const top = 6
-  const cols = Math.floor((L.w * 0.5) / cell)
-  // The glider wraps inside the sky above the towers.
-  const rows = Math.floor((L.ground - 130 - top) / cell)
-  if (rows < 5) return
-  const gen = Math.floor(t / 1.1)
-  let cells = GLIDER
-  for (let i = 0; i < gen % 4; i++) cells = lifeStep(cells)
-  const shift = Math.floor(gen / 4)
-  const left = L.w * 0.42
-  for (const [x, y] of cells) {
-    const gx = (((x + shift) % cols) + cols) % cols
-    const gy = (((y + shift) % rows) + rows) % rows
-    ctx.fillStyle = 'rgba(255,216,43,0.9)'
-    ctx.fillRect(left + gx * cell, top + gy * cell, 4, 4)
-  }
-}
-
-// Ursa Major's seven bright stars, which stand over Amed's northern sky all year.
-const DIPPER: Cell[] = [[0, 0], [12, 3], [21, 6], [30, 9], [33, 19], [47, 21], [50, 9]]
-
-function drawDipper(ctx: CanvasRenderingContext2D, L: Layout, t: number) {
-  const narrow = L.w < 700
-  const scale = narrow ? 2.2 : 3.4
-  const left = L.w * (narrow ? 0.48 : 0.66)
-  const top = narrow ? 40 : 70
-  const at = ([x, y]: Cell) => [Math.round((left + x * scale) / STEP) * STEP, Math.round((top + y * scale) / STEP) * STEP]
-  // The figure's lines, drawn as faint dots like a star chart.
-  const lines: [number, number][] = [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 3]]
-  ctx.fillStyle = 'rgba(239,233,220,0.18)'
-  for (const [a, b] of lines) {
-    const [x0, y0] = at(DIPPER[a])
-    const [x1, y1] = at(DIPPER[b])
-    const n = Math.max(1, Math.round(Math.hypot(x1 - x0, y1 - y0) / (STEP * 1.6)))
-    for (let k = 1; k < n; k++) ctx.fillRect(Math.round(x0 + ((x1 - x0) * k) / n) + 1, Math.round(y0 + ((y1 - y0) * k) / n) + 1, 1.5, 1.5)
-  }
-  DIPPER.forEach(([x, y], i) => {
-    const a = 0.75 + 0.25 * Math.sin(t * 0.8 + i * 1.7)
-    ctx.fillStyle = `rgba(239,233,220,${a})`
-    const px = Math.round((left + x * scale) / STEP) * STEP
-    const py = Math.round((top + y * scale) / STEP) * STEP
-    ctx.fillRect(px - 0.5, py - 0.5, 4, 4)
-    ctx.fillStyle = `rgba(239,233,220,${a * 0.35})`
-    ctx.fillRect(px - STEP + 1, py + 1, 1, 1)
-    ctx.fillRect(px + STEP + 1, py + 1, 1, 1)
-    ctx.fillRect(px + 1, py - STEP + 1, 1, 1)
-    ctx.fillRect(px + 1, py + STEP + 1, 1, 1)
-  })
-}
-
-function drawShootingStar(ctx: CanvasRenderingContext2D, L: Layout, t: number) {
-  const every = 13
-  const k = Math.floor(t / every)
-  const p = (t - k * every) / 0.9
-  if (p > 1) return
-  const x0 = L.w * (0.25 + noise(k, 1) * 0.6)
-  const y0 = 8 + noise(k, 2) * (L.ground - 160)
-  for (let i = 0; i < 9; i++) {
-    const q = p - i * 0.04
-    if (q < 0) continue
-    ctx.fillStyle = `rgba(239,233,220,${(1 - i / 9) * (1 - p) * 0.9})`
-    ctx.fillRect(Math.round((x0 - q * 140) / STEP) * STEP, Math.round((y0 + q * 50) / STEP) * STEP, 2, 2)
-  }
-}
-
 export function drawLive(ctx: CanvasRenderingContext2D, L: Layout, t: number, open: boolean) {
-  drawGlider(ctx, L, t)
-  drawDipper(ctx, L, t)
-  drawShootingStar(ctx, L, t)
   for (let gy = 0; gy * STEP < L.ground - 120; gy++) {
     for (let gx = 0; gx * STEP < L.w; gx++) {
       const n = noise(gx, gy)
-      if (n > 0.007) continue
+      if (n > 0.012) continue
       const a = 0.25 + 0.6 * Math.abs(Math.sin(t * (0.4 + n * 40) + gx))
       ctx.fillStyle = `rgba(239,233,220,${a})`
       ctx.fillRect(gx * STEP + 2, gy * STEP + 2, 2, 2)
