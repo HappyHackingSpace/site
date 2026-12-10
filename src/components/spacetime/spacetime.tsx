@@ -1,0 +1,331 @@
+'use client'
+
+import { useRouter } from 'next/navigation'
+import { useEffect, useRef, useState } from 'react'
+import * as THREE from 'three'
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
+import { useLive } from '@/components/live/live'
+import { isHappening, isMerge, SIZE, simulate, stamp, type Layer, type Seed, type Week } from '@/lib/spacetime-sim'
+
+const LAYER_H = 0.42
+const GROW_MS = 4200
+// Room for layers that arrive live while the page is open.
+const SPARE = 4000
+
+const BG = new THREE.Color('#0a0a0b')
+const FLAG = new THREE.Color('#ffd82b')
+const HOT = new THREE.Color('#fff4c2')
+const OLD = new THREE.Color('#2b2a28')
+const RECENT = new THREE.Color('#9b968c')
+
+
+export function Spacetime({ weeks }: { weeks: Week[] }) {
+  const mount = useRef<HTMLDivElement>(null)
+  const labels = useRef<HTMLDivElement>(null)
+  const counter = useRef<HTMLSpanElement>(null)
+  const api = useRef<{ drop: (seed: Seed) => void } | null>(null)
+  const tip = useRef<HTMLDivElement>(null)
+  const [hover, setHover] = useState(-1)
+  const [dropped, setDropped] = useState<{ text: string; key: string } | null>(null)
+  const router = useRouter()
+  const { data } = useLive()
+  const seen = useRef<Set<string> | null>(null)
+
+  useEffect(() => {
+    const el = mount.current
+    if (!el) return
+    let renderer: THREE.WebGLRenderer
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' })
+    } catch {
+      return
+    }
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+    const coarse = matchMedia('(pointer: coarse)').matches
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2))
+    renderer.setClearColor(BG)
+    el.appendChild(renderer.domElement)
+    renderer.domElement.style.touchAction = 'pan-y'
+
+    const { layers, grid: finalGrid } = simulate(weeks)
+    const grid = finalGrid
+    const height = layers.length * LAYER_H
+
+    const scene = new THREE.Scene()
+    scene.fog = new THREE.Fog(BG, height * 1.2, height * 3.2)
+    scene.add(new THREE.HemisphereLight('#fff8e1', '#1a1917', 1.6))
+    const sun = new THREE.DirectionalLight('#ffffff', 1.4)
+    sun.position.set(40, 90, 30)
+    scene.add(sun)
+
+    const camera = new THREE.PerspectiveCamera(28, 1, 1, 2000)
+    const target = new THREE.Vector3(0, height * 0.5, 0)
+    const dist = height * 2.25
+    camera.position.set(dist * 0.72, height * 0.85, dist * 0.7)
+    camera.lookAt(target)
+
+    // One instance per live cell, ordered by week so growth is just a count.
+    let total = layers.reduce((a, l) => a + l.cells.reduce((s, c) => s + c, 0), 0)
+    const mesh = new THREE.InstancedMesh(
+      new THREE.BoxGeometry(0.92, LAYER_H * 0.78, 0.92),
+      new THREE.MeshLambertMaterial(),
+      total + SPARE
+    )
+    const weekOf = new Uint16Array(total + SPARE)
+    const firstOf: number[] = []
+    const m = new THREE.Matrix4()
+    const c = new THREE.Color()
+    let i = 0
+    const paint = (layer: Layer, w: number, n: number, live = false) => {
+      firstOf[w] = i
+      const age = w / Math.max(1, n - 1)
+      for (let k = 0; k < SIZE * SIZE; k++) {
+        if (!layer.cells[k]) continue
+        m.makeTranslation((k % SIZE) - SIZE / 2 + 0.5, w * LAYER_H, Math.floor(k / SIZE) - SIZE / 2 + 0.5)
+        mesh.setMatrixAt(i, m)
+        if (live) c.copy(HOT)
+        else if (layer.seeded[k]) c.copy(FLAG)
+        else c.copy(OLD).lerp(RECENT, age ** 3)
+        mesh.setColorAt(i, c)
+        weekOf[i++] = w
+      }
+    }
+    layers.forEach((l, w) => paint(l, w, layers.length))
+    firstOf[layers.length] = i
+    mesh.count = still ? i : 0
+    scene.add(mesh)
+
+    // The week under the pointer, outlined.
+    const ring = new THREE.LineSegments(
+      new THREE.EdgesGeometry(new THREE.BoxGeometry(SIZE + 1, LAYER_H, SIZE + 1)),
+      new THREE.LineBasicMaterial({ color: FLAG, transparent: true, opacity: 0.9 })
+    )
+    ring.visible = false
+    scene.add(ring)
+    const frame = new THREE.LineSegments(
+      new THREE.EdgesGeometry(new THREE.BoxGeometry(SIZE + 1, 0.01, SIZE + 1)),
+      new THREE.LineBasicMaterial({ color: '#3a3936' })
+    )
+    frame.position.y = -LAYER_H
+    scene.add(frame)
+
+    let controls: OrbitControls | null = null
+    if (!coarse) {
+      controls = new OrbitControls(camera, renderer.domElement)
+      controls.target.copy(target)
+      controls.enableZoom = false
+      controls.enablePan = false
+      controls.enableDamping = true
+      controls.minPolarAngle = 0.35
+      controls.maxPolarAngle = 1.55
+      controls.autoRotate = !still
+      controls.autoRotateSpeed = 0.45
+      renderer.domElement.style.touchAction = 'pan-y'
+    }
+
+    // Year marks sit on one corner of the tower and are projected to HTML each frame.
+    const years: { y: number; el: HTMLSpanElement }[] = []
+    let lastYear = -1
+    weeks.forEach((w, k) => {
+      const yr = new Date(w.start).getUTCFullYear()
+      if (yr === lastYear) return
+      lastYear = yr
+      const span = document.createElement('span')
+      span.textContent = String(yr)
+      span.className = 'absolute left-0 top-0 font-pixel text-[11px] text-ash transition-opacity'
+      labels.current?.appendChild(span)
+      years.push({ y: k * LAYER_H, el: span })
+    })
+    const corner = new THREE.Vector3()
+
+    const size = () => {
+      const { clientWidth: w, clientHeight: h } = el
+      renderer.setSize(w, h)
+      camera.aspect = w / h
+      // Push the tower right on wide screens so the headline keeps the left.
+      if (w > 900) camera.setViewOffset(w, h, -w * 0.18, 0, w, h)
+      else camera.clearViewOffset()
+      camera.updateProjectionMatrix()
+    }
+    size()
+    const ro = new ResizeObserver(size)
+    ro.observe(el)
+
+    const ray = new THREE.Raycaster()
+    const ndc = new THREE.Vector2()
+    let pointer: { x: number; y: number } | null = null
+    let hovered = -1
+    const onMove = (e: PointerEvent) => {
+      const r = renderer.domElement.getBoundingClientRect()
+      pointer = { x: e.clientX - r.left, y: e.clientY - r.top }
+      ndc.set((pointer.x / r.width) * 2 - 1, -(pointer.y / r.height) * 2 + 1)
+      if (tip.current) {
+        tip.current.style.left = `${Math.min(pointer.x + 18, r.width - 300)}px`
+        tip.current.style.top = `${Math.min(pointer.y + 18, r.height - 160)}px`
+      }
+    }
+    const onLeave = () => {
+      pointer = null
+      hovered = -1
+      ring.visible = false
+      setHover(-1)
+    }
+    let downAt = { x: 0, y: 0 }
+    const onDown = (e: PointerEvent) => (downAt = { x: e.clientX, y: e.clientY })
+    const onUp = (e: PointerEvent) => {
+      // A drag rotates; only a still click opens the week.
+      if (hovered < 0 || Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y) > 4) return
+      const w = weeks[hovered]
+      const ev = w?.seeds.find(isHappening)
+      const mg = w?.seeds.find(isMerge)
+      if (ev) router.push(`/events/${ev.slug}`)
+      else if (mg) router.push(`/projects/${mg.repo}`)
+    }
+    renderer.domElement.addEventListener('pointermove', onMove)
+    renderer.domElement.addEventListener('pointerleave', onLeave)
+    renderer.domElement.addEventListener('pointerdown', onDown)
+    renderer.domElement.addEventListener('pointerup', onUp)
+
+    let liveWeeks = layers.length
+    api.current = {
+      drop: seed => {
+        if (i + SIZE * SIZE > total + SPARE) return
+        const seeded = new Uint8Array(SIZE * SIZE)
+        stamp(grid, seed, liveWeeks, seeded)
+        paint({ cells: grid, seeded }, liveWeeks, liveWeeks + 1, true)
+        liveWeeks++
+        firstOf[liveWeeks] = i
+        mesh.count = i
+        mesh.instanceMatrix.needsUpdate = true
+        if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true
+        total = i
+      }
+    }
+
+    let raf = 0
+    let visible = true
+    const born = performance.now()
+    const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting))
+    io.observe(el)
+    let shown = -1
+
+    const loop = (now: number) => {
+      raf = requestAnimationFrame(loop)
+      if (!visible || document.hidden) return
+      if (!still && mesh.count < firstOf[layers.length]) {
+        const t = Math.min(1, (now - born) / GROW_MS)
+        const w = Math.floor((1 - (1 - t) ** 3) * layers.length)
+        mesh.count = firstOf[w]
+        if (counter.current && w !== shown) {
+          shown = w
+          counter.current.textContent = weeks[Math.min(w, weeks.length - 1)].label
+        }
+      } else if (counter.current && shown !== -2) {
+        shown = -2
+        counter.current.textContent = 'now'
+      }
+      controls?.update()
+      if (!controls && !still) {
+        const a = now * 0.00006
+        camera.position.set(Math.sin(a) * dist, height * 0.85, Math.cos(a) * dist)
+        camera.lookAt(target)
+      }
+
+      if (pointer && mesh.count) {
+        ray.setFromCamera(ndc, camera)
+        const hit = ray.intersectObject(mesh, false)[0]
+        const w = hit?.instanceId != null ? weekOf[hit.instanceId] : -1
+        if (w !== hovered) {
+          hovered = w
+          ring.visible = w >= 0
+          ring.position.y = w * LAYER_H
+          renderer.domElement.style.cursor = w >= 0 && w < weeks.length ? 'pointer' : 'grab'
+          setHover(w < weeks.length ? w : -1)
+        }
+      }
+
+      const { clientWidth: W, clientHeight: H } = el
+      for (const yr of years) {
+        corner.set(-SIZE / 2 - 1.5, yr.y, SIZE / 2 + 1.5).project(camera)
+        const show = yr.y <= (mesh.count ? weekOf[Math.max(0, mesh.count - 1)] : 0) * LAYER_H && corner.z < 1
+        yr.el.style.opacity = show ? '1' : '0'
+        yr.el.style.transform = `translate(${((corner.x + 1) / 2) * W - 40}px, ${((1 - corner.y) / 2) * H - 8}px)`
+      }
+      renderer.render(scene, camera)
+    }
+    raf = requestAnimationFrame(loop)
+
+    return () => {
+      cancelAnimationFrame(raf)
+      ro.disconnect()
+      io.disconnect()
+      controls?.dispose()
+      mesh.geometry.dispose()
+      ;(mesh.material as THREE.Material).dispose()
+      renderer.dispose()
+      renderer.domElement.remove()
+      years.forEach(y => y.el.remove())
+      api.current = null
+    }
+  }, [weeks, router])
+
+  // Anything that happens on GitHub while the page is open lands on top.
+  useEffect(() => {
+    const items = data?.activity
+    if (!items) return
+    if (!seen.current) {
+      seen.current = new Set(items.map(a => a.id))
+      return
+    }
+    const fresh = items.filter(a => !seen.current!.has(a.id)).reverse()
+    for (const a of fresh) {
+      seen.current.add(a.id)
+      api.current?.drop({ kind: 'merge', repo: a.repo, who: a.who })
+      setDropped({ text: `${a.who} ${a.what} ${a.repo}`, key: a.id })
+    }
+  }, [data])
+
+  const w = hover >= 0 ? weeks[hover] : null
+  const events = w?.seeds.filter(isHappening) ?? []
+  const merges = w?.seeds.filter(isMerge) ?? []
+  const repos = [...new Set(merges.map(s => s.repo))]
+
+  return (
+    <div className="absolute inset-0">
+      <div ref={mount} className="absolute inset-0 cursor-grab active:cursor-grabbing" aria-hidden />
+      <div ref={labels} className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden />
+      <p className="pointer-events-none absolute right-5 top-24 font-pixel text-[11px] text-ash md:right-8" aria-hidden>
+        <span ref={counter}>&nbsp;</span>
+      </p>
+      <div
+        ref={tip}
+        className={`pointer-events-none absolute z-10 w-72 rounded-md border border-seam bg-void/90 p-3 text-[13px] shadow-2xl backdrop-blur ${w ? '' : 'hidden'}`}
+      >
+        {w && (
+          <>
+          <p className="font-pixel text-[11px] text-flag">Week of {w.label}</p>
+          {events.length + merges.length === 0 && <p className="mt-2 text-dust">A quiet week. The universe kept running anyway.</p>}
+          {events.slice(0, 4).map(s => (
+            <p key={s.slug} className="mt-2 leading-snug text-mortar">
+              {s.title}
+            </p>
+          ))}
+          {events.length > 4 && <p className="mt-1 text-ash">and {events.length - 4} more events</p>}
+          {merges.length > 0 && (
+            <p className="mt-2 text-dust">
+              {merges.length} pull request{merges.length > 1 ? 's' : ''} merged in {repos.slice(0, 3).join(', ')}
+              {repos.length > 3 ? ` and ${repos.length - 3} more` : ''}
+            </p>
+          )}
+          <p className="mt-2 font-pixel text-[10px] text-ash">click to open</p>
+          </>
+        )}
+      </div>
+      {dropped && (
+        <p key={dropped.key} className="pointer-events-none absolute right-5 top-32 max-w-xs text-right font-pixel text-[11px] text-flag md:right-8" role="status">
+          just landed: {dropped.text}
+        </p>
+      )}
+    </div>
+  )
+}

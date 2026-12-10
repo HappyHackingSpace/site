@@ -113,14 +113,14 @@ export function relativeTime(iso: string, now: number) {
 }
 
 // Merged pull requests per day (Diyarbakır date) for the activity grid.
-type Merged = { at: string; author: string }
+type Merged = { at: string; author: string; repo: string }
 
 const DAY_MS = 24 * 3600_000
 const ymd = (t: number) => new Date(t).toISOString().slice(0, 10)
 
 // Every pull request merged by a person since `since`. Search returns at most
 // 1000 results per query, so the range is split into monthly windows.
-async function mergedSince(since: string): Promise<Merged[]> {
+export async function mergedSince(since: string): Promise<Merged[]> {
   'use cache'
   cacheLife('hours')
   const out: Merged[] = []
@@ -131,7 +131,7 @@ async function mergedSince(since: string): Promise<Merged[]> {
     const q = `org:${ORG} is:public is:pr is:merged merged:${ymd(from)}..${ymd(to)} -author:app/dependabot -author:app/github-actions`
     for (let page = 1; page <= 10; page++) {
       const data = await gh<SearchResult>(`/search/issues?q=${encodeURIComponent(q)}&sort=created&order=desc&per_page=100&page=${page}`)
-      for (const i of data?.items ?? []) if (!i.user.login.endsWith('[bot]')) out.push({ at: i.closed_at, author: i.user.login })
+      for (const i of data?.items ?? []) if (!i.user.login.endsWith('[bot]')) out.push({ at: i.closed_at, author: i.user.login, repo: i.repository_url.split('/').pop()! })
       if (!data || data.items.length < 100) break
     }
   }

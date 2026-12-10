@@ -6,7 +6,9 @@ import { DitherPhoto } from '@/components/home/dither-photo'
 import { PegDrum } from '@/components/home/peg-drum'
 import { ToolCard } from '@/components/home/tool-card'
 import { CopyCommand } from '@/components/copy-command'
-import { LifeField } from '@/components/life/life-field'
+import { Spacetime } from '@/components/spacetime/spacetime'
+import { PATTERNS } from '@/lib/spacetime-sim'
+import { getSpacetime } from '@/lib/spacetime'
 import { LiveFeed, LiveLine, StarCount } from '@/components/live/live'
 import { TerminalButton } from '@/components/terminal/terminal'
 import { SiteFooter } from '@/components/site/site-footer'
@@ -40,7 +42,8 @@ export default function Home() {
 }
 
 async function Page() {
-  const { upcoming, now, eventCount, firstYear, stars } = await getLabData()
+  const [{ upcoming, now, eventCount, firstYear, stars }, weeks] = await Promise.all([getLabData(), getSpacetime()])
+  const mergeTotal = weeks.reduce((a, w) => a + w.seeds.filter(s => s.kind === 'merge').length, 0)
   const mergeDays = await getMergeDays(new Date(now - WEEKS * 7 * DAY).toISOString().slice(0, 10))
 
   const status = (d: Date) => {
@@ -59,8 +62,8 @@ async function Page() {
   return (
     <>
       <section className="relative h-[100svh] min-h-[680px] overflow-hidden">
-        <LifeField />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-basalt via-basalt/60 to-transparent md:via-basalt/20" />
+        <Spacetime weeks={weeks} />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-basalt via-basalt/70 to-transparent md:via-basalt/10" />
         <SiteNav variant="overlay" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 mx-auto max-w-7xl px-5 pb-12 md:pb-16">
           <div className="pointer-events-auto min-h-5">
@@ -85,10 +88,22 @@ async function Page() {
               $ open the terminal <kbd className="ml-1 opacity-60">/</kbd>
             </TerminalButton>
           </div>
-          <p className="mt-8 max-w-xl font-pixel text-[11px] leading-relaxed text-ash">
-            The grid is Conway&rsquo;s Game of Life. Move across it to seed cells. The shapes flying off the flag are gliders, the hacker
-            emblem.
+          <p className="mt-8 max-w-md text-[13px] leading-relaxed text-ash">
+            The tower is {weeks.length} weeks of HHS. Each of {eventCount} events and {mergeTotal} merged pull requests dropped a
+            pattern into Conway&rsquo;s Game of Life, and the universe ran on. Hover a layer to see that week. New work lands on top
+            while you watch.
           </p>
+          <dl className="mt-5 hidden max-w-md grid-cols-2 gap-x-6 gap-y-2 text-[12px] md:grid">
+            {Object.values(PATTERNS).map(p => (
+              <div key={p.name} className="flex items-start gap-2">
+                <Pattern cells={p.cells} />
+                <div>
+                  <dt className="font-pixel text-[11px] text-mortar">{p.name}</dt>
+                  <dd className="text-ash">{p.meaning.split('.')[0]}</dd>
+                </div>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
@@ -269,5 +284,17 @@ async function Kinds() {
         ))}
       </ul>
     </section>
+  )
+}
+
+function Pattern({ cells }: { cells: [number, number][] }) {
+  const w = Math.max(...cells.map(c => c[0])) + 1
+  const h = Math.max(...cells.map(c => c[1])) + 1
+  return (
+    <svg viewBox={`0 0 ${w} ${h}`} className="mt-0.5 h-4 shrink-0 fill-flag" style={{ width: `${w * 4}px` }} aria-hidden>
+      {cells.map(([x, y]) => (
+        <rect key={`${x}-${y}`} x={x + 0.08} y={y + 0.08} width={0.84} height={0.84} />
+      ))}
+    </svg>
   )
 }
