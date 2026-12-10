@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Suspense } from 'react'
 import { ClickToLoad } from '@/components/click-to-load'
-import { LiveFeed, NowBoard } from '@/components/live/live'
+import { LiveFeed, NowBoard, OnAirStatus } from '@/components/live/live'
 import { PageHeader } from '@/components/page-header'
 import { formatDate, getPast } from '@/lib/events'
 import { links } from '@/lib/links'
@@ -29,7 +29,12 @@ export default function LivePage() {
       </section>
       <section className="mx-auto grid max-w-7xl gap-10 px-5 pt-16 lg:grid-cols-[1.5fr_1fr]">
         <div>
-          <h2 className="text-2xl font-semibold tracking-tight">On air</h2>
+          <div className="flex flex-wrap items-baseline justify-between gap-3">
+            <h2 className="text-2xl font-semibold tracking-tight">On air</h2>
+            <p className="font-pixel text-[11px]">
+              <OnAirStatus />
+            </p>
+          </div>
           <div className="mt-6 overflow-hidden rounded-xl border border-white/10 bg-black">
             <ClickToLoad
               src="https://player.kick.com/happyhackingspace?autoplay=true"
@@ -39,7 +44,7 @@ export default function LivePage() {
             />
           </div>
           <p className="mt-3 font-pixel text-[11px] text-ash">
-            If the player is dark, we are not streaming. The countdown above says when the next event starts.
+            The status above is checked against Kick every 30 seconds. Off air, the countdown says when the next event starts.
           </p>
         </div>
         <div>

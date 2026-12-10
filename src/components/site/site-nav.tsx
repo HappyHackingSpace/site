@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { links } from '@/lib/links'
 import { Key, Shortcuts } from '@/components/shortcuts'
 import { TerminalButton } from '@/components/terminal/terminal'
-import { DoorDot } from '@/components/live/live'
+import { DoorDot, OnAirDot } from '@/components/live/live'
 import { MobileMenu } from '@/components/site/mobile-menu'
 
 const items = [
@@ -39,6 +39,7 @@ export function SiteNav({ variant = 'bar' }: { variant?: 'overlay' | 'bar' }) {
             <li key={i.href}>
               <Link href={i.href} className="hover:text-white">
                 {i.label}
+                {i.href === '/live' && <OnAirDot />}
                 {i.key && <Key>{i.key}</Key>}
               </Link>
             </li>

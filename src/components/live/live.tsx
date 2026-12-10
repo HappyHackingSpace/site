@@ -197,3 +197,25 @@ export function NowBoard() {
     </ul>
   )
 }
+
+/** A red dot beside "Live" while the community is streaming. Renders nothing otherwise. */
+export function OnAirDot() {
+  const live = useLive().data?.stream?.live
+  if (!live) return null
+  return <span className="ml-1.5 inline-block size-1.5 animate-pulse rounded-full bg-stop align-middle motion-reduce:animate-none" aria-label="streaming now" />
+}
+
+/** The stream's state in words, for the Live page. */
+export function OnAirStatus() {
+  const { data, now } = useLive()
+  const s = data?.stream
+  if (!s) return <span className="text-ash">checking the stream…</span>
+  if (!s.live) return <span className="text-ash">off air</span>
+  return (
+    <span className="text-stop">
+      on air{s.title ? `: ${s.title}` : ''}
+      {s.viewers > 0 && `, ${s.viewers} watching`}
+      {s.startedAt && now ? `, started ${ago(s.startedAt, now)}` : ''}
+    </span>
+  )
+}

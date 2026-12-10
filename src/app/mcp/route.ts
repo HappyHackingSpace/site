@@ -7,6 +7,7 @@ import { getOwnRepos } from '@/lib/github'
 import { links } from '@/lib/links'
 import { org } from '@/lib/organization'
 import { rules } from '@/lib/rules'
+import { getStream } from '@/lib/stream'
 
 const site = 'https://happyhacking.space'
 const text = (value: unknown) => ({ content: [{ type: 'text' as const, text: typeof value === 'string' ? value : JSON.stringify(value, null, 2) }] })
@@ -37,10 +38,11 @@ function server() {
     text((await getOwnRepos()).filter(r => !r.archived).map(r => ({ name: r.name, description: r.description, stars: r.stars, language: r.language, url: `${site}/projects/${r.name}` })))
   )
   s.registerTool('rules', { description: 'The three rules of Happy Hacking Space.' }, async () => text(rules.map(r => ({ number: r.number, title: r.title, meaning: r.body }))))
-  s.registerTool('space_status', { description: 'Whether someone is in the space right now (from the door lock) and what happens next.' }, async () => {
-    const [door, upcoming] = await Promise.all([getDoor(), getUpcoming()])
+  s.registerTool('space_status', { description: 'Whether someone is in the space right now (from the door lock), whether the community is streaming, and what happens next.' }, async () => {
+    const [door, upcoming, stream] = await Promise.all([getDoor(), getUpcoming(), getStream()])
     return text({
       door: door.state === 'unknown' ? 'no signal' : door.stale ? `last reported ${door.state}, but the report is old` : door.state,
+      streaming: stream.live ? { title: stream.title, viewers: stream.viewers, watch: `${site}/live` } : false,
       next_event: upcoming[0] ? event(upcoming[0]) : null
     })
   })
