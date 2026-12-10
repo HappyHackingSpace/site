@@ -276,8 +276,9 @@ export async function getRepoFile(repo: string, path: string): Promise<string | 
 }
 
 // Commits per week for the last 52 weeks. GitHub answers 202 while it computes
-// the stats, which can take a while the first time; an empty answer is only
-// cached for a minute so the chart appears on a later visit.
+// the stats, which can take a while the first time; an empty answer revalidates
+// after a minute so the chart appears on a later visit. (A lifetime under five
+// minutes would keep the page out of the prerender.)
 export async function getCommitWeeks(repo: string): Promise<number[] | null> {
   'use cache'
   const headers: HeadersInit = process.env.GITHUB_TOKEN ? { authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {}
@@ -285,7 +286,7 @@ export async function getCommitWeeks(repo: string): Promise<number[] | null> {
   const data = res?.status === 200 ? ((await res.json().catch(() => null)) as { total: number }[] | null) : null
   const weeks = Array.isArray(data) && data.length ? data.map(w => w.total) : null
   if (weeks) cacheLife('hours')
-  else cacheLife({ stale: 30, revalidate: 60, expire: 120 })
+  else cacheLife('minutes')
   return weeks
 }
 
