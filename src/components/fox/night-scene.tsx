@@ -2,6 +2,9 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useLive } from '@/components/live/live'
+import { useI18n } from '@/i18n/client'
+import { intlOf } from '@/i18n/locales'
+import { fmt } from '@/i18n/rich'
 import { moonLit, moonName, moonPhase } from '@/lib/moon'
 import { Fox } from './fox'
 import { drawLive, drawStatic, GROUND_FROM_BOTTOM, layout, type Layout } from './night-canvas'
@@ -14,8 +17,8 @@ const STRIDE_MS = 150
 const AWAKE_MS = 9000
 const SAY_MS = 7000
 
-const when = (t: number) =>
-  new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Istanbul', weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).format(t)
+const when = (lang: string, t: number) =>
+  new Intl.DateTimeFormat(intlOf(lang), { timeZone: 'Europe/Istanbul', weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).format(t)
 const rand = (a: number, b: number) => a + Math.random() * (b - a)
 const clip = (s: string, n = 96) => (s.length > n ? `${s.slice(0, n - 1)}…` : s)
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -31,6 +34,7 @@ type Walk = { from: number; to: number; start: number }
  */
 export function NightScene() {
   const { data, now } = useLive()
+  const { t: { fox: t }, lang, city } = useI18n()
   const wrap = useRef<HTMLDivElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const [L, setL] = useState<Layout | null>(null)
@@ -51,21 +55,23 @@ export function NightScene() {
   const open = known && door.state === 'open'
   const asleep = known && !open && now > awakeUntil && !walk
   const phase = moonPhase(now || Date.parse('2026-01-01'))
+  // moonName gives "waxing crescent"; the dictionary keys it as waxingCrescent.
+  const moon = t.moon[moonName(phase).replace(/ (\w)/g, (_, c: string) => c.toUpperCase()) as keyof typeof t.moon]
   const home = L ? L.gateX - 30 - SIZE - 6 : 0
   const fx = x ?? home
 
   const lines = useMemo(() => {
     const out: string[] = []
-    if (open) out.push('The door is open. Someone is in the space right now.')
-    else if (known) out.push('The door is locked, so I am napping. Come to the next meetup.')
-    else out.push('The lock has not reported lately, so I cannot tell if anyone is in.')
+    if (open) out.push(t.says.open)
+    else if (known) out.push(t.says.locked)
+    else out.push(t.says.unknown)
     const next = data?.events[0]
-    if (next) out.push(`Next: ${next.title}, ${when(next.start)}.`)
+    if (next) out.push(fmt(t.says.next, { title: next.title, when: when(lang, next.start) }))
     const merge = data?.activity.find(a => a.what.startsWith('merged'))
-    if (merge) out.push(clip(`${merge.who} merged into ${merge.repo}${merge.detail ? `: ${merge.detail}` : ''}.`))
-    out.push(`Tonight over the walls: ${moonName(phase)}, ${Math.round(moonLit(phase) * 100)}% lit.`)
+    if (merge) out.push(clip(fmt(merge.detail ? t.says.mergedDetail : t.says.merged, { who: merge.who, repo: merge.repo, detail: merge.detail ?? '' })))
+    out.push(fmt(t.says.moon, { moon, lit: Math.round(moonLit(phase) * 100) }))
     return out
-  }, [data, open, known, phase])
+  }, [data, open, known, phase, t, lang, moon])
 
   const speak = (text: string) => setSay({ text, key: Date.now() })
 
@@ -223,13 +229,13 @@ export function NightScene() {
     if (!fresh.length) return
     fresh.forEach(a => seen.current!.add(a.id))
     const a = fresh[0]
-    const t = setTimeout(() => {
+    const timer = setTimeout(() => {
       setAwakeUntil(Date.now() + AWAKE_MS)
       setHop(h => h + 1)
-      speak(clip(`${a.who} ${a.what} ${a.repo}${a.detail ? `: ${a.detail}` : ''}.`))
+      speak(clip(fmt(a.detail ? t.says.activityDetail : t.says.activity, { who: a.who, what: a.what, repo: a.repo, detail: a.detail ?? '' })))
     }, 0)
-    return () => clearTimeout(t)
-  }, [data])
+    return () => clearTimeout(timer)
+  }, [data, t])
 
   const poke = () => {
     setAwakeUntil(Date.now() + AWAKE_MS)
@@ -261,7 +267,7 @@ export function NightScene() {
         data-open={open ? '1' : '0'}
         className="absolute inset-0"
         role="img"
-        aria-label={`Diyarbakır at night: the basalt walls and gate, the Ten-Eyed Bridge over the Tigris, and tonight's moon, ${moonName(phase)}.${open ? ' The gate is lit because the door of the space is open.' : ''}`}
+        aria-label={fmt(open ? t.scene.ariaOpen : t.scene.aria, { city, moon })}
       />
       {L && (
         <div className="absolute" style={{ left: 0, bottom: GROUND_FROM_BOTTOM - 1, transform: `translateX(${fx}px)` }}>
@@ -286,7 +292,7 @@ export function NightScene() {
             type="button"
             onClick={poke}
             className="block cursor-pointer outline-offset-4"
-            aria-label={asleep ? 'Wake the fox' : 'Ask the fox what is going on'}
+            aria-label={asleep ? t.scene.wake : t.scene.ask}
           >
             <span key={hop} className={`block origin-bottom ${hop ? 'fox-hop' : ''} ${asleep ? 'fox-breathe' : ''}`}>
               <Fox pose={pose} flip={flip} size={SIZE} {...face} />
@@ -295,7 +301,7 @@ export function NightScene() {
         </div>
       )}
       <p className="absolute bottom-2 right-4 font-pixel text-[10px] text-shade">
-        Diyarbakır tonight, {moonName(phase)}
+        {fmt(t.scene.caption, { city, moon })}
       </p>
       <div aria-live="polite" className="sr-only">
         {say?.text}

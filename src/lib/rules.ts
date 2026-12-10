@@ -1,20 +1,11 @@
-export const rules = [
-  {
-    number: 1,
-    title: 'Be excellent to each other',
-    body: 'Everything else rests on this. Disagree on code, never on people. Help the newcomer the way someone once helped you.',
-    href: '/rules/1'
-  },
-  {
-    number: 2,
-    title: 'Do-ocracy',
-    body: 'If you want something done, do it. Nobody needs permission to fix the broken thing, start the project or run the event. But remember rule #1 while you do.',
-    href: '/rules/2'
-  },
-  {
-    number: 3,
-    title: 'Knowing is owing',
-    body: 'What you know is not yours to keep. Teach the workshop, write the README, answer the question you once had.',
-    href: '/rules/3'
-  }
-] as const
+import type { Dict } from '@/i18n/dict/en'
+import { rules as en } from '@/i18n/dict/en/rules'
+
+const numbers = [1, 2, 3] as const
+
+/** The three rules, with their text in the language of the dictionary passed in. */
+export const localRules = (t: Pick<Dict, 'rules'>) =>
+  numbers.map(number => ({ number, ...t.rules.items[number], href: `/rules/${number}` }))
+
+// English, for consumers that serve every language at once: llms.txt, MCP, sitemap, OG images.
+export const rules = localRules({ rules: en })

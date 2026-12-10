@@ -3,16 +3,22 @@ import Link from '@/i18n/link'
 import { NewsletterForm } from '@/components/newsletter-form'
 import { PageHeader } from '@/components/page-header'
 import { getPosts } from '@/lib/content'
+import { getT } from '@/i18n/server'
+import { intlOf } from '@/i18n/locales'
+import { rich } from '@/i18n/rich'
 
-export const metadata: Metadata = { title: 'Blog', description: 'Writing from the Happy Hacking Space community.' }
-
-const date = (d: string) => new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(d))
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getT()
+  return { title: t.blog.index.title, description: t.blog.index.metaDescription }
+}
 
 export default async function BlogPage() {
-  const posts = await getPosts()
+  const [posts, { t, lang }] = await Promise.all([getPosts(), getT()])
+  const tx = t.blog.index
+  const date = (d: string) => new Intl.DateTimeFormat(intlOf(lang), { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(d))
   return (
     <>
-      <PageHeader path="/blog" title="Blog" lead="Members write up what they built and learned. Knowing is owing." />
+      <PageHeader path="/blog" title={tx.title} lead={tx.lead} />
       <ol className="mx-auto max-w-7xl px-5 pt-10">
         {posts.map(p => (
           <li key={p.slug} className="border-b border-white/[0.08]">
@@ -37,15 +43,21 @@ export default async function BlogPage() {
       </ol>
       {process.env.LOOPS_API_KEY && (
         <section className="mx-auto max-w-7xl px-5 pt-20">
-          <h2 className="text-2xl font-semibold tracking-tight">The newsletter</h2>
-          <p className="mt-2 max-w-xl text-dust">New posts, upcoming events and what shipped, about once a month.</p>
+          <h2 className="text-2xl font-semibold tracking-tight">{tx.newsletterTitle}</h2>
+          <p className="mt-2 max-w-xl text-dust">{tx.newsletterLead}</p>
           <div className="mt-6 max-w-3xl">
             <NewsletterForm />
           </div>
         </section>
       )}
       <p className="mx-auto max-w-7xl px-5 pt-10 font-pixel text-[12px] text-ash">
-        Or follow along with <a href="/feed.xml" className="text-flag hover:underline">RSS</a>.
+        {rich(tx.rss, {
+          a: chunk => (
+            <a href="/feed.xml" className="text-flag hover:underline">
+              {chunk}
+            </a>
+          )
+        })}
       </p>
     </>
   )

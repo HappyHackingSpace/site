@@ -3,19 +3,25 @@ import { Suspense } from 'react'
 import { EventCollection } from '@/components/events/event-collection'
 import { PageHeader } from '@/components/page-header'
 import { eventKinds } from '@/lib/events'
+import { getT } from '@/i18n/server'
 
-export const metadata: Metadata = { title: 'Workshops', description: 'Hands-on workshops at Happy Hacking Space: AI, Git, 3D printing, electronics and more.' }
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getT()
+  return { title: t.events.workshops.title, description: t.events.workshops.metaDescription }
+}
 
-export default function WorkshopsPage() {
+export default async function WorkshopsPage() {
+  const { t } = await getT()
+  const tx = t.events.workshops
   return (
     <>
       <PageHeader
         path="/workshops"
-        title="Workshops"
-        lead="AI for kids and for women, Git like a pirate, 3D printing, pixel art, electronics labs. Every workshop is taught by a member who learned it first. Knowing is owing."
+        title={tx.title}
+        lead={tx.lead}
       />
       <Suspense fallback={<div className="min-h-[60vh]" />}>
-        <EventCollection match={eventKinds.workshops} empty="No workshop is scheduled right now. Know something worth teaching? Run one." />
+        <EventCollection match={eventKinds.workshops} empty={tx.empty} />
       </Suspense>
     </>
   )

@@ -4,23 +4,30 @@ import { Suspense } from 'react'
 import { EventCollection } from '@/components/events/event-collection'
 import { PageHeader } from '@/components/page-header'
 import { eventKinds } from '@/lib/events'
+import { getT } from '@/i18n/server'
+import { fmt } from '@/i18n/rich'
 
-export const metadata: Metadata = { title: 'Hackathons', description: 'Hackathons and code jams run by Happy Hacking Space in Diyarbakır.' }
+export async function generateMetadata(): Promise<Metadata> {
+  const { t, city } = await getT()
+  return { title: t.events.hackathons.title, description: fmt(t.events.hackathons.metaDescription, { city }) }
+}
 
-export default function HackathonsPage() {
+export default async function HackathonsPage() {
+  const { t } = await getT()
+  const tx = t.events.hackathons
   return (
     <>
       <PageHeader
         path="/hackathons"
-        title="Hackathons"
-        lead="A weekend, a problem from this city, and a room of people who decide to build the answer. Cultural heritage, transport, code jams."
+        title={tx.title}
+        lead={tx.lead}
       >
         <Link href="/projects/awesome-hackathon" className="rounded-full border border-white/20 px-4 py-2 font-pixel text-[12px] hover:border-flag hover:text-flag">
-          our guide to winning one
+          {tx.guide}
         </Link>
       </PageHeader>
       <Suspense fallback={<div className="min-h-[60vh]" />}>
-        <EventCollection match={eventKinds.hackathons} empty="No hackathon is scheduled right now. Want to run one? That is rule #2." />
+        <EventCollection match={eventKinds.hackathons} empty={tx.empty} />
       </Suspense>
     </>
   )

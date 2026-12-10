@@ -3,19 +3,25 @@ import { Suspense } from 'react'
 import { EventCollection } from '@/components/events/event-collection'
 import { PageHeader } from '@/components/page-header'
 import { eventKinds } from '@/lib/events'
+import { getT } from '@/i18n/server'
 
-export const metadata: Metadata = { title: 'AMAs', description: 'Ask-me-anything sessions with people the community wanted to talk to.' }
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getT()
+  return { title: t.events.amas.metaTitle, description: t.events.amas.metaDescription }
+}
 
-export default function AmasPage() {
+export default async function AmasPage() {
+  const { t } = await getT()
+  const tx = t.events.amas
   return (
     <>
       <PageHeader
         path="/amas"
-        title="Ask me anything"
-        lead="We call someone we have always wanted to talk to, and the whole community comes to ask questions live."
+        title={tx.title}
+        lead={tx.lead}
       />
       <Suspense fallback={<div className="min-h-[60vh]" />}>
-        <EventCollection match={eventKinds.amas} empty="No AMA is booked right now. Who should we call next? Tell us in the community." />
+        <EventCollection match={eventKinds.amas} empty={tx.empty} />
       </Suspense>
     </>
   )

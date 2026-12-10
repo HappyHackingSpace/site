@@ -1,7 +1,11 @@
+import { getT } from '@/i18n/server'
+import { fmt } from '@/i18n/rich'
+
 const DAY = 24 * 3600_000
 
 /** Each square is a day; brighter means more pull requests merged by people that day. */
-export function ActivityGrid({ days, end, weeks = 26 }: { days: Record<string, number>; end: number; weeks?: number }) {
+export async function ActivityGrid({ days, end, weeks = 26 }: { days: Record<string, number>; end: number; weeks?: number }) {
+  const t = (await getT()).t.home.activity
   // Weeks run Monday to Sunday, newest column on the right.
   const last = new Date(end + 3 * 3600_000)
   const monday = new Date(Date.UTC(last.getUTCFullYear(), last.getUTCMonth(), last.getUTCDate()) - ((last.getUTCDay() + 6) % 7) * DAY)
@@ -18,13 +22,13 @@ export function ActivityGrid({ days, end, weeks = 26 }: { days: Record<string, n
 
   return (
     <figure>
-      <div className="flex gap-[3px] overflow-x-auto pb-1" role="img" aria-label={`${total} pull requests merged by people in the last ${weeks} weeks`}>
+      <div className="flex gap-[3px] overflow-x-auto pb-1" role="img" aria-label={fmt(t.label, { total, weeks })}>
         {columns.map((col, w) => (
           <div key={w} className="grid shrink-0 grid-rows-7 gap-[3px]">
             {col.map(c => (
               <span
                 key={c.key}
-                title={c.future ? undefined : `${c.key}: ${c.count} merged`}
+                title={c.future ? undefined : fmt(t.day, { date: c.key, count: c.count })}
                 className="block size-3 rounded-[2px] md:size-[17px]"
                 style={{
                   background: c.future
@@ -39,7 +43,7 @@ export function ActivityGrid({ days, end, weeks = 26 }: { days: Record<string, n
         ))}
       </div>
       <figcaption className="mt-3 font-pixel text-[11px] text-ash">
-        {total} pull requests merged by people in {weeks} weeks. One square, one day.
+        {fmt(t.caption, { total, weeks })}
       </figcaption>
     </figure>
   )

@@ -2,12 +2,15 @@
 
 import Image from 'next/image'
 import { useState } from 'react'
+import { useI18n } from '@/i18n/client'
+import { fmt } from '@/i18n/rich'
 
 /**
  * The thumbnail comes through our own image proxy, so nothing reaches YouTube
  * until someone presses play.
  */
 export function VideoTile({ id, title }: { id: string; title: string }) {
+  const { t } = useI18n()
   const [on, setOn] = useState(false)
   if (on)
     return (
@@ -23,7 +26,7 @@ export function VideoTile({ id, title }: { id: string; title: string }) {
     <button
       type="button"
       onClick={() => setOn(true)}
-      aria-label={`Play ${title}`}
+      aria-label={fmt(t.misc.video.play, { title })}
       className="group relative block aspect-video w-full overflow-hidden rounded-xl border border-white/10"
     >
       <Image

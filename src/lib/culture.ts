@@ -1,10 +1,20 @@
-// The lineage HHS sees itself in. Each entry points to its story on /culture.
-export const lineage = [
-  { id: 'procedure', when: '~1800 BC', what: 'Babylonian scribes write step-by-step procedures on clay and end them with "This is the procedure."' },
-  { id: 'jazari', when: '1206', what: 'In Amid, today’s Diyarbakır, al-Jazari finishes a book of fifty machines and how to build them.' },
-  { id: 'hack', when: '1955', what: 'The word "hacking" appears in the minutes of MIT’s Tech Model Railroad Club. It means tinkering.' },
-  { id: 'emblem', when: '1970', what: 'Conway’s Game of Life is published. Five of its cells become a glider.' },
-  { id: 'ethic', when: '1984', what: 'Steven Levy writes down the hacker ethic. The Chaos Computer Club adds two lines about data.' },
-  { id: 'emblem', when: '2003', what: 'Eric S. Raymond proposes the glider as the hacker emblem.' },
-  { id: 'spaces', when: '2007', what: 'Hackerspace design patterns are presented at the 24th Chaos Communication Congress.' }
+import type { Dict } from '@/i18n/dict/en'
+import { culture as en } from '@/i18n/dict/en/culture'
+
+// The lineage HHS sees itself in. `id` is the chapter on /culture each entry points
+// to; `key` names its line in the dictionary.
+const events = [
+  { key: 'procedure', id: 'procedure', when: '~1800 BC' },
+  { key: 'jazari', id: 'jazari', when: '1206' },
+  { key: 'hack', id: 'hack', when: '1955' },
+  { key: 'life', id: 'emblem', when: '1970' },
+  { key: 'ethic', id: 'ethic', when: '1984' },
+  { key: 'emblem', id: 'emblem', when: '2003' },
+  { key: 'spaces', id: 'spaces', when: '2007' }
 ] as const
+
+/** The lineage, with each line in the language of the dictionary passed in. */
+export const localLineage = (t: Pick<Dict, 'culture'>) => events.map(e => ({ ...e, what: t.culture.lineage[e.key] }))
+
+// English, until every caller passes its dictionary.
+export const lineage = localLineage({ culture: en })

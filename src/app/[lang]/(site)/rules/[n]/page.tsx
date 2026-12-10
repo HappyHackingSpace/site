@@ -4,7 +4,9 @@ import { notFound } from 'next/navigation'
 import { Suspense } from 'react'
 import { Glider } from '@/components/glider'
 import { PrintButton } from '@/components/print-button'
-import { rules } from '@/lib/rules'
+import { getT } from '@/i18n/server'
+import { fmt, rich } from '@/i18n/rich'
+import { localRules, rules } from '@/lib/rules'
 
 type Props = { params: Promise<{ n: string }> }
 
@@ -13,9 +15,9 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { n } = await params
-  const r = rules.find(x => String(x.number) === n)
-  return r ? { title: `Rule #${r.number}: ${r.title}`, description: r.body } : {}
+  const [{ n }, { t }] = await Promise.all([params, getT()])
+  const r = localRules(t).find(x => String(x.number) === n)
+  return r ? { title: fmt(t.rules.poster.metaTitle, { n: r.number, title: r.title }), description: r.body } : {}
 }
 
 export default function RulePage({ params }: Props) {
@@ -27,30 +29,27 @@ export default function RulePage({ params }: Props) {
 }
 
 async function Rule({ params }: Props) {
-  const { n } = await params
-  const r = rules.find(x => String(x.number) === n)
+  const [{ n }, { t }] = await Promise.all([params, getT()])
+  const all = localRules(t)
+  const r = all.find(x => String(x.number) === n)
   if (!r) notFound()
-  const others = rules.filter(x => x.number !== r.number)
+  const others = all.filter(x => x.number !== r.number)
   return (
     <div className="mx-auto max-w-7xl px-5 pt-12 print:p-0">
       <div className="flex flex-wrap items-center justify-between gap-4 print:hidden">
         <Link href="/rules" className="font-pixel text-[12px] text-ash hover:text-white">
           guest@hhs:<span className="text-flag">~/rules/{r.number}</span>$ cd ..
         </Link>
-        <PrintButton />
+        <PrintButton label={t.rules.poster.print} />
       </div>
       {/* 50 x 70 cm, the size the posters are printed at in the space. */}
       <article className="poster relative mx-auto mt-8 flex aspect-[5/7] w-full max-w-2xl flex-col overflow-hidden bg-flag p-[7%] text-basalt [container-type:inline-size] print:mt-0 print:max-w-none">
-        <p className="font-pixel text-[2.2cqw]">Happy Hacking Space, rule</p>
+        <p className="font-pixel text-[2.2cqw]">{t.rules.poster.kicker}</p>
         <p className="font-dot text-[48cqw] font-black leading-[0.8]">{r.number}</p>
         <h1 className="mt-auto text-[13cqw] font-semibold leading-[0.92] tracking-[-0.05em]">{r.title}</h1>
         <p className="mt-[3.5cqw] max-w-[30ch] text-[3.4cqw] leading-snug">{r.body}</p>
         <div className="mt-[8cqw] flex items-end justify-between border-t-[0.35cqw] border-basalt pt-[2.4cqw] font-pixel text-[2cqw]">
-          <span>
-            A community space for
-            <br />
-            hackers, crafters, explorers
-          </span>
+          <span>{rich(t.rules.poster.tagline, { br: () => <br /> })}</span>
           <span className="flex items-center gap-[1.8cqw]">
             happyhacking.space
             <Glider size={22} on="fill-basalt" className="size-[3.6cqw]" />

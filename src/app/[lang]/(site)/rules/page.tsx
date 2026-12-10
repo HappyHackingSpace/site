@@ -1,51 +1,55 @@
 import type { Metadata } from 'next'
 import Link from '@/i18n/link'
 import { PageHeader } from '@/components/page-header'
-import { rules } from '@/lib/rules'
+import { getT } from '@/i18n/server'
+import { fmt } from '@/i18n/rich'
+import { localRules } from '@/lib/rules'
 
-export const metadata: Metadata = {
-  title: 'Rules',
-  description: 'The three rules of Happy Hacking Space, and the hacker ethic they come from.'
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getT()
+  return { title: t.rules.index.metaTitle, description: t.rules.index.metaDescription }
 }
 
-// Levy's six principles (Hackers, 1984) and the two the Chaos Computer Club added.
+// Who wrote each line of the ethic; names stay as they are in every language.
 const ethic = [
-  ['Access to computers, and anything that might teach you how the world works, should be unlimited and total.', 'Steven Levy, 1984'],
-  ['All information should be free.', 'Steven Levy, 1984'],
-  ['Mistrust authority. Promote decentralization.', 'Steven Levy, 1984'],
-  ['Hackers should be judged by their hacking, not by degrees, age, race or position.', 'Steven Levy, 1984'],
-  ['You can create art and beauty on a computer.', 'Steven Levy, 1984'],
-  ['Computers can change your life for the better.', 'Steven Levy, 1984'],
-  ["Don't litter other people's data.", 'Chaos Computer Club'],
-  ['Make public data available, protect private data.', 'Chaos Computer Club']
-]
+  ['access', 'Steven Levy, 1984'],
+  ['information', 'Steven Levy, 1984'],
+  ['authority', 'Steven Levy, 1984'],
+  ['judged', 'Steven Levy, 1984'],
+  ['art', 'Steven Levy, 1984'],
+  ['better', 'Steven Levy, 1984'],
+  ['litter', 'Chaos Computer Club'],
+  ['publicData', 'Chaos Computer Club']
+] as const
 
-export default function RulesPage() {
+export default async function RulesPage() {
+  const { t } = await getT()
+  const r = t.rules.index
   return (
     <>
       <PageHeader
         path="/rules"
-        title="Three rules"
-        lead="The rulebook is short on purpose. Remember these and you know how things work here."
+        title={r.title}
+        lead={r.lead}
       />
       <ol>
-        {rules.map((r, i) => (
+        {localRules(t).map((rule, i) => (
           <li
-            key={r.number}
+            key={rule.number}
             className={`border-b border-white/[0.08] ${i === 1 ? 'bg-flag text-basalt' : ''}`}
           >
             <div className="mx-auto grid max-w-7xl items-end gap-8 px-5 py-20 md:grid-cols-[auto_1fr] md:gap-16 md:py-28">
               <span aria-hidden className={`font-dot text-[clamp(9rem,22vw,18rem)] font-black leading-[0.75] ${i === 1 ? '' : 'text-flag'}`}>
-                {r.number}
+                {rule.number}
               </span>
               <div className="pb-2">
                 <h2 className="text-[clamp(2.5rem,6vw,5rem)] font-semibold leading-[0.95] tracking-[-0.045em]">
-                  <span className="sr-only">Rule {r.number}: </span>
-                  {r.title}
+                  <span className="sr-only">{fmt(r.ruleLabel, { n: rule.number })}</span>
+                  {rule.title}
                 </h2>
-                <p className={`mt-6 max-w-xl text-xl leading-relaxed ${i === 1 ? 'text-black/75' : 'text-dust'}`}>{r.body}</p>
-                <Link href={r.href} className={`mt-8 inline-block font-pixel text-[12px] underline underline-offset-4 ${i === 1 ? 'decoration-black/30 hover:decoration-black' : 'text-ash decoration-white/20 hover:text-white'}`}>
-                  open the poster and print it
+                <p className={`mt-6 max-w-xl text-xl leading-relaxed ${i === 1 ? 'text-black/75' : 'text-dust'}`}>{rule.body}</p>
+                <Link href={rule.href} className={`mt-8 inline-block font-pixel text-[12px] underline underline-offset-4 ${i === 1 ? 'decoration-black/30 hover:decoration-black' : 'text-ash decoration-white/20 hover:text-white'}`}>
+                  {r.poster}
                 </Link>
               </div>
             </div>
@@ -56,22 +60,20 @@ export default function RulesPage() {
       <section className="mx-auto max-w-7xl px-5 pt-28">
         <div className="grid gap-10 md:grid-cols-[1fr_1.4fr]">
           <div>
-            <h2 className="text-[clamp(2rem,4vw,3rem)] font-semibold leading-none tracking-[-0.04em]">Where the rules come from</h2>
+            <h2 className="text-[clamp(2rem,4vw,3rem)] font-semibold leading-none tracking-[-0.04em]">{r.originTitle}</h2>
             <p className="mt-5 text-[17px] leading-relaxed text-dust">
-              &ldquo;Be excellent to each other&rdquo; and do-ocracy are how hackerspaces like Noisebridge have run for years. Underneath
-              them sits the older hacker ethic: Steven Levy wrote it down in 1984, and the Chaos Computer Club added two lines about data
-              that matter even more to a space that builds security tools.
+              {r.origin}
             </p>
             <Link href="/culture#ethic" className="mt-5 inline-block font-pixel text-[12px] text-ash underline decoration-white/20 underline-offset-4 hover:text-white">
-              the story behind it
+              {r.originLink}
             </Link>
           </div>
           <ol className="border-t border-white/[0.08]">
-            {ethic.map(([line, who], i) => (
-              <li key={line} className="grid grid-cols-[2.5rem_1fr] gap-4 border-b border-white/[0.08] py-4">
+            {ethic.map(([key, who], i) => (
+              <li key={key} className="grid grid-cols-[2.5rem_1fr] gap-4 border-b border-white/[0.08] py-4">
                 <span className="font-pixel text-[12px] text-flag">{String(i + 1).padStart(2, '0')}</span>
                 <span>
-                  <span className="text-lg leading-snug">{line}</span>
+                  <span className="text-lg leading-snug">{t.rules.ethic[key]}</span>
                   <span className="block font-pixel text-[11px] text-ash">{who}</span>
                 </span>
               </li>

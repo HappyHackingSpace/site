@@ -10,7 +10,7 @@ export async function GET() {
   const upcoming = await getUpcoming()
   const body = `# Happy Hacking Space
 
-> A nonprofit hackerspace in Diyarbakır, Türkiye. Open-source security tools, weekly meetups, workshops and talks, open to anyone who wants to learn.
+> A nonprofit hackerspace in Amed. Open-source security tools, weekly meetups, workshops and talks, open to anyone who wants to learn.
 
 ${identityStatement}
 

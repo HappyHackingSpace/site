@@ -2,8 +2,10 @@
 
 import { useState } from 'react'
 import { Check, Copy } from 'lucide-react'
+import { useI18n } from '@/i18n/client'
 
 export function CopyCommand({ command }: { command: string }) {
+  const t = useI18n().t.home.copy
   const [copied, setCopied] = useState(false)
   const copy = async () => {
     await navigator.clipboard.writeText(command)
@@ -20,12 +22,12 @@ export function CopyCommand({ command }: { command: string }) {
         type="button"
         onClick={copy}
         className="text-dust transition-colors hover:text-mortar"
-        aria-label={copied ? 'Copied' : 'Copy command'}
+        aria-label={copied ? t.copied : t.copy}
       >
         {copied ? <Check size={16} /> : <Copy size={16} />}
       </button>
       <span role="status" className="sr-only">
-        {copied ? 'Copied to clipboard' : ''}
+        {copied ? t.copiedStatus : ''}
       </span>
     </div>
   )

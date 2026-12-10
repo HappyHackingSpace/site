@@ -14,7 +14,7 @@ const site = 'https://happyhacking.space'
 const text = (value: unknown) => ({ content: [{ type: 'text' as const, text: typeof value === 'string' ? value : JSON.stringify(value, null, 2) }] })
 const event = (e: HHSEvent) => ({
   title: e.title,
-  starts: formatDate(e.start, { dateStyle: 'full', timeStyle: 'short' }) + ' (Diyarbakır, UTC+3)',
+  starts: formatDate(e.start, { dateStyle: 'full', timeStyle: 'short' }) + ' (Amed, UTC+3)',
   where: e.location,
   url: `${site}/events/${e.slug}`
 })
@@ -23,7 +23,7 @@ function server() {
   const s = new McpServer({ name: 'happy-hacking-space', version: '1.0.0' })
   s.registerTool(
     'upcoming_events',
-    { description: 'Upcoming Happy Hacking Space events in Diyarbakır and online, soonest first.', inputSchema: { limit: z.number().int().min(1).max(20).default(5) } },
+    { description: 'Upcoming Happy Hacking Space events in Amed and online, soonest first.', inputSchema: { limit: z.number().int().min(1).max(20).default(5) } },
     async ({ limit }) => text((await getUpcoming()).slice(0, limit).map(event))
   )
   s.registerTool(

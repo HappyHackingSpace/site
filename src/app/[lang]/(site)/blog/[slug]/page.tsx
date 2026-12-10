@@ -5,6 +5,8 @@ import { Suspense } from 'react'
 import { Markdown } from '@/components/markdown'
 import { getPosts } from '@/lib/content'
 import { langOf } from '@/lib/events'
+import { getT } from '@/i18n/server'
+import { intlOf } from '@/i18n/locales'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -30,6 +32,7 @@ async function Post({ params }: Props) {
   const { slug } = await params
   const post = (await getPosts()).find(p => p.slug === slug)
   if (!post) notFound()
+  const { lang } = await getT()
   return (
     <article className="mx-auto max-w-3xl px-5 pt-16" lang={langOf(post.body)}>
       <Link href="/blog" className="font-pixel text-[12px] text-ash hover:text-white">
@@ -38,7 +41,7 @@ async function Post({ params }: Props) {
       <h1 className="mt-8 text-[clamp(2.25rem,5vw,3.75rem)] font-semibold leading-[1.02] tracking-[-0.04em]">{post.title}</h1>
       {post.subtitle && post.subtitle !== post.title && <p className="mt-3 text-xl text-chalk">{post.subtitle}</p>}
       <p className="mt-6 font-pixel text-[12px] text-ash">
-        {post.author}, {new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(post.date))}
+        {post.author}, {new Intl.DateTimeFormat(intlOf(lang), { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(post.date))}
       </p>
       <div className="mt-12 text-lg">
         <Markdown>{post.body}</Markdown>

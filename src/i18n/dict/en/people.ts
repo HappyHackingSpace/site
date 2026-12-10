@@ -1,1 +1,80 @@
-export const people = {}
+export const people = {
+  team: {
+    meta: {
+      title: 'People',
+      description: 'The volunteers who run Happy Hacking Space, and everyone who ships with them.'
+    },
+    title: 'People',
+    lead: '{count} volunteers lead the clubs, run the space and keep the Tuesdays going. Point at a face to meet them properly.',
+    // Keyed by the department codes in content/team.json
+    departments: {
+      HQ: 'Headquarters',
+      HHSHD: 'High School Division',
+      HHSCD: 'HHS Dicle'
+    },
+    shippers: {
+      title: 'Everyone who has shipped code here',
+      lead: 'Anyone with a commit in one of our open source projects. Titles are optional; commits are not. Pick a face to light up their leaves in the oak.',
+      tipOne: '@{login}: {commits} commits in {repos} project',
+      tipOther: '@{login}: {commits} commits in {repos} projects'
+    },
+    alumni: {
+      title: 'Thank you',
+      lead: 'They built part of what is here, then handed it on.'
+    },
+    outro: 'Nobody here was appointed. Each of them saw something that needed doing and did it. That is rule #2, and the list is open.'
+  },
+  support: {
+    meta: {
+      title: 'Support',
+      description: 'How to support Happy Hacking Space: time, skills, space and hardware.'
+    },
+    title: 'Support',
+    lead: 'We do not accept monetary donations right now. What keeps the space running is time, skills, rooms and hardware, and all of those we gladly take.',
+    ways: {
+      teach: { title: 'Teach something', body: 'Run a workshop or give a talk. Everything we know, someone here taught us.' },
+      code: { title: 'Ship code', body: 'Every tool is open source. Pick an issue and open a pull request.' },
+      host: { title: 'Host us', body: 'A room, a café corner or a lab for an evening is how events happen.' },
+      hardware: { title: 'Lend hardware', body: 'Laptops for people who do not have one, boards, printers, parts.' },
+      sponsor: { title: 'Sponsor an event', body: 'Tea, food and prizes for a hackathon or a workshop weekend.' },
+      bring: { title: 'Bring people', body: 'Tell one curious person about Tuesdays. That is how most of us came.' }
+    },
+    roles: {
+      title: 'Open roles',
+      body: 'There are no paid positions, and no open roles to apply for right now. Every role here is volunteer, and most of them started because someone did the work before anyone asked. That is do-ocracy.',
+      team: 'Meet the people who did'
+    },
+    institutions: {
+      title: 'for institutions',
+      // {identity} is the registered-name sentence from the footer
+      body: '{identity} Partnership and grant enquiries go to <a>{email}</a>.'
+    }
+  },
+  contact: {
+    meta: {
+      title: 'Contact',
+      description: 'Every way to reach Happy Hacking Space.'
+    },
+    title: 'Contact',
+    lead: 'Write to us, or find us wherever you already are.',
+    email: {
+      title: 'email',
+      body: 'Talks, partnerships, school visits, press. A person reads every one.'
+    },
+    post: {
+      title: 'post',
+      visit: 'plan a visit instead'
+    },
+    // Small monospace headings, lowercase by design
+    groups: {
+      talk: 'talk',
+      watch: 'watch and listen',
+      follow: 'follow',
+      build: 'build'
+    },
+    channels: {
+      whatsapp: 'WhatsApp community',
+      podcast: 'Podcast on Spotify'
+    }
+  }
+}

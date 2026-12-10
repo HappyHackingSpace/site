@@ -1,12 +1,11 @@
 import team from '../../content/team.json'
+import { people } from '@/i18n/dict/en/people'
 
 export type Member = { name: string; role: string; department: string; avatar: string; acknowledged: boolean }
 
-export const departments: Record<string, string> = {
-  HQ: 'Headquarters',
-  HHSHD: 'High School Division',
-  HHSCD: 'HHS Dicle'
-}
+// English labels for English-only callers; pages read the translated ones by the same key.
+export const departments = people.team.departments
+export type Department = keyof typeof departments
 
 const all = team as Member[]
 export const members = all.filter(m => !m.acknowledged)

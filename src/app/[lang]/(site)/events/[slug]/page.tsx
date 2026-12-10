@@ -6,8 +6,11 @@ import { notFound } from 'next/navigation'
 import { Countdown } from '@/components/live/live'
 import { Markdown } from '@/components/markdown'
 import { currentTime, formatDate, getEvent, getEvents, getPast, langOf, plainText } from '@/lib/events'
+import { intlOf } from '@/i18n/locales'
 import { directionsUrl } from '@/lib/places'
 import { links } from '@/lib/links'
+import { getT } from '@/i18n/server'
+import { fmt } from '@/i18n/rich'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -41,7 +44,8 @@ async function EventDetail({ params }: Props) {
   const { slug } = await params
   const event = await getEvent(slug)
   if (!event) notFound()
-  const now = await currentTime()
+  const [now, { t, lang, city }] = await Promise.all([currentTime(), getT()])
+  const tx = t.events.detail
   const isPast = event.end.getTime() < now
   const video = event.youtube ? youtubeId(event.youtube) : undefined
   // Which time this series has met: counted from the archive, this one included.
@@ -56,12 +60,14 @@ async function EventDetail({ params }: Props) {
       <header className="mt-10 grid gap-10 border-b border-white/[0.08] pb-12 lg:grid-cols-[1fr_auto] lg:items-end">
         <div>
           <p className="font-pixel text-[12px] text-flag">
-            {isPast ? 'departed' : event.isCanceled ? 'canceled' : 'departing'} {formatDate(event.start, { weekday: 'long' }).toLowerCase()}
+            {fmt(isPast ? tx.departed : event.isCanceled ? tx.canceled : tx.departing, {
+              day: formatDate(event.start, { weekday: 'long' }, lang).toLocaleLowerCase(intlOf(lang))
+            })}
           </p>
           <h1 className="mt-3 max-w-4xl text-[clamp(2.25rem,5.5vw,4.5rem)] font-semibold leading-[0.98] tracking-[-0.045em]">
             {event.title}
             {same > 1 && (
-              <span className="ml-3 align-top font-dot text-[0.45em] font-black text-flag" title={`Number ${same} of this event in the archive`}>
+              <span className="ml-3 align-top font-dot text-[0.45em] font-black text-flag" title={fmt(tx.seriesNumber, { n: same })}>
                 #{same}
               </span>
             )}
@@ -69,11 +75,15 @@ async function EventDetail({ params }: Props) {
         </div>
         <div className="lg:text-right">
           <p className="font-dot text-[clamp(3rem,8vw,6rem)] font-black leading-[0.85] text-flag">
-            {formatDate(event.start, { day: '2-digit', month: '2-digit' }).replace('/', '.')}
+            {formatDate(event.start, { day: '2-digit', month: '2-digit' }, lang).replace('/', '.')}
           </p>
           <p className="mt-2 font-pixel text-[13px] text-dust">
-            {formatDate(event.start, { year: 'numeric' })}, {formatDate(event.start, { hour: '2-digit', minute: '2-digit' })} to{' '}
-            {formatDate(event.end, { hour: '2-digit', minute: '2-digit' })} Diyarbakır time
+            {fmt(tx.time, {
+              year: formatDate(event.start, { year: 'numeric' }, lang),
+              start: formatDate(event.start, { hour: '2-digit', minute: '2-digit' }, lang),
+              end: formatDate(event.end, { hour: '2-digit', minute: '2-digit' }, lang),
+              city
+            })}
           </p>
         </div>
       </header>
@@ -97,35 +107,35 @@ async function EventDetail({ params }: Props) {
 
         <aside className="h-fit space-y-6 lg:sticky lg:top-24">
           {!isPast && !event.isCanceled && <Countdown start={event.start.getTime()} end={event.end.getTime()} />}
-          {event.isCanceled && <p className="font-medium text-flag">This event was canceled.</p>}
+          {event.isCanceled && <p className="font-medium text-flag">{tx.canceledNote}</p>}
           <dl className="divide-y divide-white/[0.08] border-y border-white/[0.08] text-[15px]">
-            <Row label="where">
+            <Row label={tx.where}>
               {event.location}
               {directionsUrl(event.location) && (
                 <a href={directionsUrl(event.location)!} className="ml-2 text-sm text-dust underline decoration-flag underline-offset-4 hover:text-white">
-                  directions
+                  {tx.directions}
                 </a>
               )}
             </Row>
-            {event.cadence && <Row label="repeats">{event.cadence}</Row>}
-            {event.leader && <Row label="hosted by">{event.leader}</Row>}
+            {event.cadence && <Row label={tx.repeats}>{event.cadence}</Row>}
+            {event.leader && <Row label={tx.hostedBy}>{event.leader}</Row>}
           </dl>
           {!isPast && !event.isCanceled && (
             <div className="space-y-3">
               <a href={links.join} className="block rounded-full bg-flag px-4 py-3 text-center font-medium text-basalt hover:bg-white">
-                Join the community to attend
+                {tx.attend}
               </a>
               <a
                 href={`/events.ics?event=${encodeURIComponent(event.slug)}`}
                 className="block rounded-full border border-white/20 px-4 py-3 text-center font-medium hover:border-flag hover:text-flag"
               >
-                Add to calendar
+                {tx.addToCalendar}
               </a>
             </div>
           )}
           {isPast && (
             <Link href="/events" className="block rounded-full border border-white/20 px-4 py-3 text-center font-medium hover:border-flag hover:text-flag">
-              See what leaves next
+              {tx.next}
             </Link>
           )}
         </aside>

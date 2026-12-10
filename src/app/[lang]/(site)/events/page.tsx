@@ -1,21 +1,25 @@
 import type { Metadata } from 'next'
 import Link from '@/i18n/link'
+import { getT } from '@/i18n/server'
+import { fmt } from '@/i18n/rich'
 import { EventSearch } from '@/components/events/event-search'
 import { Suspense } from 'react'
 import { ArchiveMap, type ArchiveEvent } from '@/components/events/archive-map'
 import { DepartureBoard } from '@/components/home/departure-board'
 import { PageHeader } from '@/components/page-header'
+import type { Dict } from '@/i18n/dict/en'
+import type { Locale } from '@/i18n/locales'
 import { currentTime, formatDate, getPast, getUpcoming, TIME_ZONE, type HHSEvent } from '@/lib/events'
 
-export const metadata: Metadata = {
-  title: 'Events',
-  description: 'Meetups, workshops and talks at Happy Hacking Space in Diyarbakır and online.'
+export async function generateMetadata(): Promise<Metadata> {
+  const { t, city } = await getT()
+  return { title: t.events.index.title, description: fmt(t.events.index.metaDescription, { city }) }
 }
 
 const DAY = 24 * 3600_000
 const localDay = (t: number) => Date.parse(new Intl.DateTimeFormat('en-CA', { timeZone: TIME_ZONE }).format(t))
 
-// Week of the year in Diyarbakır time, 0 to 52.
+// Week of the year in local event time, 0 to 52.
 function week(d: Date) {
   const day = localDay(d.getTime())
   const jan1 = Date.UTC(new Date(day).getUTCFullYear(), 0, 1)
@@ -31,17 +35,19 @@ export default function EventsPage() {
 }
 
 async function Events() {
-  const [upcoming, past, now] = await Promise.all([getUpcoming(), getPast(), currentTime()])
+  const [upcoming, past, now, { t, lang, city }] = await Promise.all([getUpcoming(), getPast(), currentTime(), getT()])
+  const tx = t.events.index
   const first = past.at(-1)
   const status = (d: Date) => {
     const diff = Math.round((localDay(d.getTime()) - localDay(now)) / DAY)
-    return diff === 0 ? 'today' : diff === 1 ? 'tomorrow' : `in ${diff} days`
+    return diff === 0 ? tx.status.today : diff === 1 ? tx.status.tomorrow : fmt(tx.status.inDays, { n: diff })
   }
   const archive: ArchiveEvent[] = past.map(e => ({
     slug: e.slug,
     title: e.title,
-    date: formatDate(e.start, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }),
+    date: formatDate(e.start, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }, lang),
     place: e.location,
+    // Parsed back into a number, so it stays in Latin digits whatever the language.
     year: Number(formatDate(e.start, { year: 'numeric' })),
     week: week(e.start),
     photo: e.photo
@@ -52,21 +58,25 @@ async function Events() {
     <>
       <PageHeader
         path="/events"
-        title="Events"
-        lead={`${past.length + upcoming.length} events since ${first ? formatDate(first.start, { month: 'long', year: 'numeric' }) : '2022'}. All free, all open. Times are Diyarbakır time, UTC+3.`}
+        title={tx.title}
+        lead={fmt(tx.lead, {
+          count: past.length + upcoming.length,
+          since: first ? formatDate(first.start, { month: 'long', year: 'numeric' }, lang) : '2022',
+          city
+        })}
       >
         <a href="/events.ics" className="rounded-full border border-white/20 px-4 py-2 font-pixel text-[12px] hover:border-flag hover:text-flag">
-          + subscribe in your calendar
+          {tx.subscribe}
         </a>
       </PageHeader>
 
       <section className="mx-auto max-w-7xl px-5 pt-16">
-        <h2 className="text-2xl font-semibold tracking-tight">Departing soon</h2>
+        <h2 className="text-2xl font-semibold tracking-tight">{tx.departing}</h2>
         <div className="mt-6">
           <DepartureBoard
             rows={upcoming.slice(0, 8).map(e => ({
-              day: formatDate(e.start, { weekday: 'short', day: '2-digit' }),
-              time: formatDate(e.start, { hour: '2-digit', minute: '2-digit' }),
+              day: formatDate(e.start, { weekday: 'short', day: '2-digit' }, lang),
+              time: formatDate(e.start, { hour: '2-digit', minute: '2-digit' }, lang),
               title: e.title,
               place: e.location,
               status: status(e.start),
@@ -77,8 +87,8 @@ async function Events() {
       </section>
 
       <section className="mx-auto max-w-7xl px-5 pt-24">
-        <h2 className="text-2xl font-semibold tracking-tight">Every event we have run</h2>
-        <p className="mt-2 max-w-xl text-dust">One row per year, one cell per week. Brighter cells had more than one event.</p>
+        <h2 className="text-2xl font-semibold tracking-tight">{tx.archiveTitle}</h2>
+        <p className="mt-2 max-w-xl text-dust">{tx.archiveLead}</p>
         <div className="mt-8">
           <ArchiveMap events={archive} />
         </div>
@@ -86,7 +96,7 @@ async function Events() {
 
       <section className="mx-auto max-w-7xl px-5 pt-24">
         <EventSearch />
-        <nav aria-label="Years" className="mt-10 flex flex-wrap gap-2 font-pixel text-[12px]">
+        <nav aria-label={tx.years} className="mt-10 flex flex-wrap gap-2 font-pixel text-[12px]">
           {years.map(y => (
             <a key={y} href={`#y${y}`} className="rounded-full border border-white/15 px-3 py-1 hover:border-flag hover:text-flag">
               {y}
@@ -94,7 +104,7 @@ async function Events() {
           ))}
         </nav>
         {years.map(y => (
-          <YearList key={y} year={y} events={past.filter(e => Number(formatDate(e.start, { year: 'numeric' })) === y)} />
+          <YearList key={y} year={y} events={past.filter(e => Number(formatDate(e.start, { year: 'numeric' })) === y)} t={tx.year} lang={lang} />
         ))}
       </section>
     </>
@@ -104,7 +114,7 @@ async function Events() {
 // Series titles carry an issue number ("Kod Buluşması #12"); without it they group.
 const seriesKey = (title: string) => title.replace(/\s*[#№]\s*\d+\s*$/u, '').replace(/\s*\|\s*\d+\s*$/, '').trim().toLowerCase()
 
-function YearList({ year, events }: { year: number; events: HHSEvent[] }) {
+function YearList({ year, events, t, lang }: { year: number; events: HHSEvent[]; t: Dict['events']['index']['year']; lang: Locale }) {
   const groups = new Map<string, HHSEvent[]>()
   for (const e of events) groups.set(seriesKey(e.title), [...(groups.get(seriesKey(e.title)) ?? []), e])
   const series = [...groups.values()].filter(g => g.length >= 3).sort((a, b) => b.length - a.length)
@@ -115,7 +125,11 @@ function YearList({ year, events }: { year: number; events: HHSEvent[] }) {
       <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1">
         <h3 className="font-dot text-5xl font-black text-flag">{year}</h3>
         <p className="font-pixel text-[12px] text-ash">
-          {events.length} events, {oneOffs.length} one-off{series.length > 0 && `, ${series.length} running series`}
+          {fmt(series.length > 0 ? t.summaryWithSeries : t.summary, {
+            events: fmt(events.length === 1 ? t.eventsOne : t.eventsOther, { n: events.length }),
+            oneOffs: fmt(t.oneOffs, { n: oneOffs.length }),
+            series: fmt(t.series, { n: series.length })
+          })}
         </p>
       </div>
       {series.length > 0 && (
@@ -131,7 +145,7 @@ function YearList({ year, events }: { year: number; events: HHSEvent[] }) {
                   {g.map(e => (
                     <li key={e.slug}>
                       <Link href={`/events/${e.slug}`} className="hover:text-flag">
-                        {formatDate(e.start, { day: '2-digit', month: 'short' })}
+                        {formatDate(e.start, { day: '2-digit', month: 'short' }, lang)}
                       </Link>
                     </li>
                   ))}
@@ -145,7 +159,7 @@ function YearList({ year, events }: { year: number; events: HHSEvent[] }) {
         {oneOffs.map(e => (
           <li key={e.slug} className="border-b border-white/[0.08]">
             <Link href={`/events/${e.slug}`} className="group grid grid-cols-[5.5rem_1fr] items-baseline gap-4 py-3">
-              <span className="font-pixel text-[12px] text-ash">{formatDate(e.start, { day: '2-digit', month: 'short' })}</span>
+              <span className="font-pixel text-[12px] text-ash">{formatDate(e.start, { day: '2-digit', month: 'short' }, lang)}</span>
               <span>
                 <span className="group-hover:text-flag">{e.title}</span>
                 <span className="block text-sm text-ash">{e.location}</span>

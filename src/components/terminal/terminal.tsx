@@ -2,7 +2,9 @@
 
 import { FOX_EVENT } from '@/components/fox/night-scene'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { useRouter } from '@/i18n/client'
+import { useI18n, useRouter } from '@/i18n/client'
+import { intlOf } from '@/i18n/locales'
+import { fmt } from '@/i18n/rich'
 import { useLive } from '@/components/live/live'
 import { flags, markSolved, sha256, solved } from '@/lib/ctf'
 
@@ -18,18 +20,6 @@ export type TerminalData = {
 
 type Line = { kind: 'in' | 'out' | 'err'; text: string; href?: string }
 
-const FORTUNES = [
-  ['Talk is cheap. Show me the code.', 'Linus Torvalds, 2000'],
-  ['Release early. Release often.', 'Eric S. Raymond, The Cathedral and the Bazaar'],
-  ['Given enough eyeballs, all bugs are shallow.', "Linus's Law, as named by Eric S. Raymond"],
-  ['The best way to predict the future is to invent it.', 'Alan Kay'],
-  ['Simplicity is prerequisite for reliability.', 'Edsger W. Dijkstra'],
-  ['Premature optimization is the root of all evil.', 'Donald Knuth'],
-  ['This is the procedure.', 'how Babylonian clay tablets end their algorithms, ~1800 BC'],
-  ['My crime is that of curiosity.', 'The Mentor, Phrack #7, 1986'],
-  ['Zo relaxen und watschen der blinkenlichten.', 'computer room sign, early 1960s'],
-  ['May you have happy hacking.', 'Richard Stallman, on the farewell he coined']
-]
 
 const PAGES: Record<string, string> = {
   events: '/events',
@@ -55,6 +45,26 @@ const PAGES: Record<string, string> = {
   home: '/'
 }
 
+// Command syntax shown by `help`, keyed by its description in the dictionary.
+const HELP = [
+  ['next', 'next'],
+  ['tools', 'tools'],
+  ['rules [n]', 'rules'],
+  ['log', 'log'],
+  ['ls /', 'ls'],
+  ['grep <words>', 'grep'],
+  ['issues', 'issues'],
+  ['join', 'join'],
+  ['stats', 'stats'],
+  ['fortune', 'fortune'],
+  ['glider', 'glider'],
+  ['jazari', 'jazari'],
+  ['ctf', 'ctf'],
+  ['mcp', 'mcp'],
+  ['finger <login>', 'finger'],
+  ['fox', 'fox']
+] as const
+
 const COMMANDS = ['help', 'next', 'tools', 'man', 'rules', 'log', 'ls', 'join', 'open', 'whoami', 'finger', 'date', 'ctf', 'submit', 'mcp', 'grep', 'issues', 'fortune', 'glider', 'jazari', 'door', 'fox', 'stats', 'clear', 'exit']
 
 export function Terminal({ data }: { data: TerminalData }) {
@@ -66,6 +76,7 @@ export function Terminal({ data }: { data: TerminalData }) {
   const input = useRef<HTMLInputElement>(null)
   const scroller = useRef<HTMLDivElement>(null)
   const router = useRouter()
+  const { t: { terminal: tt }, lang, city } = useI18n()
   const live = useLive().data
   const door = live?.door
 
@@ -82,22 +93,7 @@ export function Terminal({ data }: { data: TerminalData }) {
           return
         case 'help':
           return print(
-            out('next              what is on this week'),
-            out('tools             the tools we build, with `man <tool>` for one'),
-            out('rules [n]         the three rules, or open poster n'),
-            out('log               what people are doing on GitHub, live'),
-            out('ls /              every page; `open <page>` to go'),
-            out('grep <words>      search events, posts, projects and people'),
-            out('issues            open work anyone can pick up'),
-            out('join              get in'),
-            out('stats             numbers, live'),
-            out('fortune           a line from the people who came before'),
-            out('glider            the hacker emblem'),
-            out('jazari            who programmed machines here first'),
-            out('ctf               three flags are hidden in this site'),
-            out('mcp               connect your AI agent to this site'),
-            out('finger <login>    light up one person\'s leaves in the oak'),
-            out('fox               find the fox at the gate'),
+            ...HELP.map(([syntax, key]) => out(`${syntax.padEnd(18)}${tt.help[key]}`)),
             out('date, door, whoami, clear, exit')
           )
         case 'next':
@@ -111,20 +107,20 @@ export function Terminal({ data }: { data: TerminalData }) {
             ...data.tools.map(t => out(`${t.name.padEnd(18)}${t.meaning ? `(${t.meaning}) ` : ''}${t.summary}`, `/projects/${t.repo.split('/').pop()}`))
           )
         case 'log':
-          if (!live?.activity.length) return print(out('No activity has loaded yet. Try again in a moment.'))
+          if (!live?.activity.length) return print(out(tt.log.empty))
           return print(
             ...live.activity.slice(0, 10).map(a => out(`${a.who.padEnd(18)}${a.what} ${a.repo}${a.detail ? `: ${a.detail}` : ''}`, `/projects/${a.repo}`))
           )
         case 'man': {
           const t = data.tools.find(t => t.name.toLowerCase() === arg || t.repo.toLowerCase().endsWith(`/${arg}`))
-          if (!t) return print({ kind: 'err', text: arg ? `No manual entry for ${arg}. Try \`tools\`.` : 'What manual page do you want? Try `man vt`.' })
+          if (!t) return print({ kind: 'err', text: arg ? fmt(tt.man.missing, { name: arg }) : tt.man.ask })
           return print(
             out(`${t.name.toUpperCase()}(1)`),
             out(''),
-            out(`NAME      ${t.name}${t.meaning ? `, Kurdish for "${t.meaning}"` : ''}`),
-            out(`ABOUT     ${t.summary}`),
-            ...(t.install ? [out(`INSTALL   ${t.install}`)] : []),
-            out(`SOURCE    ${t.repo}`, t.repo)
+            out(`${tt.man.name.padEnd(10)}${t.name}${t.meaning ? fmt(tt.man.meaning, { meaning: t.meaning }) : ''}`),
+            out(`${tt.man.about.padEnd(10)}${t.summary}`),
+            ...(t.install ? [out(`${tt.man.install.padEnd(10)}${t.install}`)] : []),
+            out(`${tt.man.source.padEnd(10)}${t.repo}`, t.repo)
           )
         }
         case 'rules':
@@ -135,35 +131,36 @@ export function Terminal({ data }: { data: TerminalData }) {
           }
           return print(...data.rules.flatMap(r => [out(`#${r.number} ${r.title}`), out(`   ${r.body}`)]))
         case 'join':
-          print(out(`Opening ${data.join}`, data.join))
+          print(out(fmt(tt.join.opening, { url: data.join }), data.join))
           window.open(data.join, '_blank', 'noopener')
           return
         case 'cd':
         case 'open': {
           const href = PAGES[arg.replace(/^\/|\/$/g, '')]
-          if (!href) return print({ kind: 'err', text: `No such page: ${arg || '(none)'}. Try ${Object.keys(PAGES).join(', ')}.` })
+          if (!href) return print({ kind: 'err', text: fmt(tt.open.missing, { page: arg || tt.open.none, pages: Object.keys(PAGES).join(', ') }) })
           setOpen(false)
           router.push(href)
           return
         }
         case 'date': {
-          const t = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Istanbul', dateStyle: 'full', timeStyle: 'medium' }).format(Date.now())
+          const t = new Intl.DateTimeFormat(intlOf(lang), { timeZone: 'Europe/Istanbul', dateStyle: 'full', timeStyle: 'medium' }).format(Date.now())
+          // Always Latin digits in 24-hour form, whatever the language, so the parts parse.
           const [h, m, sec] = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Istanbul', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false })
             .format(Date.now())
             .split(':')
-          return print(out(`${t}, Diyarbakır`), out(`${h};${m};${sec} in base 60, as written in Babylon. See it in clay:`, '/culture#procedure'))
+          return print(out(`${t}, ${city}`), out(fmt(tt.date.base60, { h, m, s: sec }), '/culture#procedure'))
         }
         case 'grep':
         case 'search': {
-          if (arg.length < 2) return print({ kind: 'err', text: 'Usage: grep <words>, for example `grep git workshop`.' })
+          if (arg.length < 2) return print({ kind: 'err', text: tt.grep.usage })
           void fetch(`/api/search?q=${encodeURIComponent(arg)}`)
             .then(r => r.json())
             .then(({ hits }: { hits: { kind: string; title: string; detail: string; href: string }[] }) =>
               hits.length
                 ? print(...hits.map(h => out(`${h.kind.padEnd(9)}${h.title}${h.detail ? `, ${h.detail}` : ''}`, h.href)))
-                : print(out(`Nothing matches "${arg}".`))
+                : print(out(fmt(tt.grep.none, { query: arg })))
             )
-            .catch(() => print({ kind: 'err', text: 'Search is unavailable right now.' }))
+            .catch(() => print({ kind: 'err', text: tt.grep.down }))
           return
         }
         case 'issues':
@@ -172,57 +169,58 @@ export function Terminal({ data }: { data: TerminalData }) {
             .then(r => r.json())
             .then(({ total, items }: { total: number; items: { repo: string; number: number; title: string; url: string }[] }) =>
               print(
-                out(`${total} open issues nobody has claimed. Newest newcomer-friendly first:`),
+                out(fmt(tt.issues.total, { total })),
                 ...items.map(i => out(`  ${`${i.repo}#${i.number}`.padEnd(22)}${i.title}`, i.url)),
-                out('Comment that you are on it, then open a pull request. That is rule #2.')
+                out(tt.issues.howTo)
               )
             )
-            .catch(() => print({ kind: 'err', text: 'GitHub is not answering right now.' }))
+            .catch(() => print({ kind: 'err', text: tt.issues.down }))
           return
         }
         case 'mcp':
-          return print(out('Connect your agent to this site:'), out(`  claude mcp add --transport http hhs ${location.origin}/mcp`), out('Then ask it what is on this week.'))
+          return print(out(tt.mcp.intro), out(`  claude mcp add --transport http hhs ${location.origin}/mcp`), out(tt.mcp.then))
         case 'ctf': {
           const done = solved()
           return print(
-            out(`Three flags are hidden in this website. Format: HHS{...}. Found ${done.length} of ${flags.length}.`),
-            ...flags.map((f, i) => out(`${done.includes(i) ? '[x]' : '[ ]'} ${f.hint}`)),
-            out('Submit one with `submit HHS{...}`. Found all three? Show this at a meetup.')
+            out(fmt(tt.ctf.intro, { found: done.length, total: flags.length })),
+            ...flags.map((f, i) => out(`${done.includes(i) ? '[x]' : '[ ]'} ${tt.ctf.hints[String(i + 1) as keyof typeof tt.ctf.hints] ?? f.hint}`)),
+            out(tt.ctf.submit)
           )
         }
         case 'submit': {
           const flag = args.join(' ').trim()
-          if (!flag) return print({ kind: 'err', text: 'Usage: submit HHS{...}' })
-          if (!globalThis.crypto?.subtle) return print({ kind: 'err', text: 'Flags can only be checked over HTTPS.' })
+          if (!flag) return print({ kind: 'err', text: tt.submit.usage })
+          if (!globalThis.crypto?.subtle) return print({ kind: 'err', text: tt.submit.https })
           void sha256(flag).then(h => {
             const i = flags.findIndex(f => f.hash === h)
-            if (i < 0) return print({ kind: 'err', text: 'Not a flag. Keep hacking.' })
+            if (i < 0) return print({ kind: 'err', text: tt.submit.wrong })
             markSolved(i)
             const n = solved().length
-            print(out(n === flags.length ? `Correct. That is all ${n}. Come show us at a meetup: you have earned a sticker.` : `Correct. ${n} of ${flags.length} found.`))
+            print(out(n === flags.length ? fmt(tt.submit.all, { total: n }) : fmt(tt.submit.some, { found: n, total: flags.length })))
           })
           return
         }
         case 'finger': {
           const login = args[0]?.replace(/^@/, '')
-          if (!login || !/^[a-z\d-]{1,39}$/i.test(login)) return print({ kind: 'err', text: 'usage: finger <github login>' })
-          print(out(`Lighting up ${login}'s leaves in the oak.`))
+          if (!login || !/^[a-z\d-]{1,39}$/i.test(login)) return print({ kind: 'err', text: tt.finger.usage })
+          print(out(fmt(tt.finger.lighting, { login })))
           setOpen(false)
           router.push(`/?who=${encodeURIComponent(login)}`)
           return
         }
         case 'whoami':
-          return print(out('guest. Run `join` to change that.'))
+          return print(out(tt.whoami))
         case 'stats':
           return print(
-            out(`${data.eventCount} events since 2022`),
-            out(`${data.mergeCount} pull requests merged by people`),
-            out(`${data.tools.length} open-source tools`, '/projects'),
-            ...(live ? [out(`${live.stars} stars across our repositories, live`)] : [])
+            out(fmt(tt.stats.events, { n: data.eventCount })),
+            out(fmt(tt.stats.merges, { n: data.mergeCount })),
+            out(fmt(tt.stats.tools, { n: data.tools.length }), '/projects'),
+            ...(live ? [out(fmt(tt.stats.stars, { n: live.stars }))] : [])
           )
         case 'fortune': {
-          const [q, who] = FORTUNES[Math.floor(Math.random() * FORTUNES.length)]
-          return print(out(`"${q}"`), out(`    ${who}`))
+          const fortunes = Object.values(tt.fortunes)
+          const { quote, by } = fortunes[Math.floor(Math.random() * fortunes.length)]
+          return print(out(`"${quote}"`), out(`    ${by}`))
         }
         case 'glider':
           return print(
@@ -230,48 +228,46 @@ export function Terminal({ data }: { data: TerminalData }) {
             out(' . . o'),
             out(' o o o'),
             out(''),
-            out('The glider from Conway’s Game of Life, proposed as the hacker emblem in 2003.'),
-            out('It moves one cell diagonally every four generations. Draw on the home page grid to make your own.'),
-            out('/culture#emblem: the story, and a board to play with', '/culture#emblem')
+            out(tt.glider.about),
+            out(tt.glider.moves),
+            out(tt.glider.link, '/culture#emblem')
           )
         case 'jazari':
           return print(
-            out('Ismail al-Jazari served the Artuqid court of Diyar Bakr. His Book of Knowledge of'),
-            out('Ingenious Mechanical Devices was completed in Amid, today’s Diyarbakır, in 1206.'),
-            out('It explains how to build 50 machines. One, a musical automaton, played whatever'),
-            out('rhythm you set with pegs on a drum: arguably one of the first programmable machines.'),
-            out('Open source, 820 years ago, in this city.'),
+            ...Object.values(tt.jazari).map(l => out(l)),
             out('/culture#jazari', '/culture#jazari')
           )
         case 'door':
           return print(
             out(
               !door || door.state === 'unknown'
-                ? 'No signal from the door lock right now.'
+                ? tt.door.unknown
                 : door.stale
-                  ? `The lock last reported ${door.state}${door.since ? ` on ${new Date(door.since).toLocaleDateString('en-GB')}` : ''}. Nothing newer since.`
+                  ? door.since
+                    ? fmt(tt.door.staleOn, { state: door.state, date: new Date(door.since).toLocaleDateString(intlOf(lang)) })
+                    : fmt(tt.door.stale, { state: door.state })
                   : door.state === 'open'
-                    ? 'The door is unlocked: someone is in the space. Come by.'
-                    : 'The door is locked. Nobody is in right now.',
+                    ? tt.door.open
+                    : tt.door.closed,
               '/spaceapi.json'
             )
           )
         case 'fox':
-          print(out('The fox lives at the gate of the old city, at the bottom of every page.'))
+          print(out(tt.fox))
           setOpen(false)
           window.dispatchEvent(new Event(FOX_EVENT))
           return
         case 'sudo':
-          return print({ kind: 'err', text: 'Rule #2 says just do it. Not like that, though.' })
+          return print({ kind: 'err', text: tt.sudo })
         case 'clear':
           return setLines([])
         case 'exit':
           return setOpen(false)
         default:
-          return print({ kind: 'err', text: `${cmd}: command not found. Type \`help\`.` })
+          return print({ kind: 'err', text: fmt(tt.notFound, { cmd }) })
       }
     },
-    [data, router, door, live]
+    [data, router, door, live, tt, lang, city]
   )
 
   useEffect(() => {
@@ -310,16 +306,16 @@ export function Terminal({ data }: { data: TerminalData }) {
       <div
         role="dialog"
         aria-modal="true"
-        aria-label="Terminal"
+        aria-label={tt.label}
         onClick={e => e.stopPropagation()}
         className="w-full max-w-2xl overflow-hidden rounded-lg border border-white/15 bg-panel font-pixel text-[13px] leading-[1.65] text-mortar shadow-[0_30px_80px_-20px_rgba(0,0,0,0.8)]"
       >
         <div className="flex items-center justify-between border-b border-white/10 px-4 py-2 text-[11px] text-ash">
           <span>guest@hhs: ~</span>
-          <span>esc to close</span>
+          <span>{tt.close}</span>
         </div>
         <div ref={scroller} className="max-h-[50vh] overflow-y-auto px-4 py-3" aria-live="polite">
-          <p className="text-flag">Happy Hacking Space, Amid. Type `help`.</p>
+          <p className="text-flag">{fmt(tt.welcome, { city })}</p>
           {lines.map((l, i) => (
             <p key={i} className={`whitespace-pre-wrap ${l.kind === 'in' ? 'mt-2 text-white' : l.kind === 'err' ? 'text-stop' : 'text-dust'}`}>
               {l.kind === 'in' && <span className="text-flag">$ </span>}

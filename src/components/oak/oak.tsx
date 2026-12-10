@@ -2,7 +2,10 @@
 
 import Link from '@/i18n/link'
 import { useSearchParams } from 'next/navigation'
-import { useRouter } from '@/i18n/client'
+import { useI18n, useRouter } from '@/i18n/client'
+import type { Dict } from '@/i18n/dict/en'
+import { intlOf } from '@/i18n/locales'
+import { fmt, rich } from '@/i18n/rich'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
@@ -39,6 +42,9 @@ function hasWebGL() {
 }
 
 type Hover = { ref: Ref; week: number; part: Part } | null
+type T = Dict['client']['oak']
+
+const plural = (forms: { one: string; other: string }, n: number) => fmt(n === 1 ? forms.one : forms.other, { n })
 type Api = { find: (key: string | null) => void; select: (week: number) => void; sprout: (repo: string, who: string) => void }
 
 export function Oak({ weeks }: { weeks: Week[] }) {
@@ -50,6 +56,8 @@ export function Oak({ weeks }: { weeks: Week[] }) {
   const [hover, setHover] = useState<Hover>(null)
   const [dropped, setDropped] = useState<{ text: string; key: string } | null>(null)
   const router = useRouter()
+  const { t: { oak: t }, lang } = useI18n()
+  const nowLabel = t.now
   const { data, now } = useLive()
   const seen = useRef<Set<string> | null>(null)
   const params = useSearchParams()
@@ -254,7 +262,7 @@ export function Oak({ weeks }: { weeks: Week[] }) {
       select: week => {
         if (!grown) return
         mesh.count = week >= 0 ? firstOf[week + 1] : count
-        if (counter.current) counter.current.textContent = week >= 0 ? weeks[week].label : 'now'
+        if (counter.current) counter.current.textContent = week >= 0 ? weeks[week].label : nowLabel
       },
       sprout: (repoName, login) => {
         const s = oak.sprout(repoName, login)
@@ -291,7 +299,7 @@ export function Oak({ weeks }: { weeks: Week[] }) {
           grown = true
           mesh.count = count
           mesh.computeBoundingSphere()
-          if (counter.current) counter.current.textContent = 'now'
+          if (counter.current) counter.current.textContent = nowLabel
         }
       }
       controls?.update()
@@ -338,7 +346,7 @@ export function Oak({ weeks }: { weeks: Week[] }) {
       renderer.domElement.remove()
       api.current = null
     }
-  }, [weeks, oak, router, gl])
+  }, [weeks, oak, router, gl, nowLabel])
 
   // Anything merged while the page is open sprouts on its branch.
   useEffect(() => {
@@ -352,9 +360,9 @@ export function Oak({ weeks }: { weeks: Week[] }) {
     for (const a of fresh) {
       seen.current.add(a.id)
       api.current?.sprout(a.repo, a.who)
-      setDropped({ text: `${a.who} ${a.what} ${a.repo}`, key: a.id })
+      setDropped({ text: fmt(t.sprouted, { who: a.who, what: a.what, repo: a.repo }), key: a.id })
     }
-  }, [data])
+  }, [data, t])
 
   const mine = useMemo(() => {
     const login = who.trim().toLowerCase()
@@ -381,7 +389,8 @@ export function Oak({ weeks }: { weeks: Week[] }) {
   const door = data?.door
   const asleep = !!door && door.state === 'closed' && !door.stale
   const label = (w: number) => weeks[Math.min(w, weeks.length - 1)]?.label
-  const month = (w: number) => new Date(weeks[Math.min(w, weeks.length - 1)].start).toLocaleDateString('en-GB', { month: 'short', year: 'numeric' })
+  const monthOf = (at: number) => new Date(at).toLocaleDateString(intlOf(lang), { month: 'short', year: 'numeric' })
+  const month = (w: number) => monthOf(weeks[Math.min(w, weeks.length - 1)].start)
   const pinnedWeek = pinned >= 0 ? weeks[pinned] : null
 
   return (
@@ -396,13 +405,13 @@ export function Oak({ weeks }: { weeks: Week[] }) {
         <span ref={counter}>&nbsp;</span>
       </p>
       <div ref={tip} className={`pointer-events-none absolute z-10 w-72 rounded-md border border-seam bg-void/90 p-3 text-[13px] shadow-2xl backdrop-blur ${hover ? '' : 'hidden'}`}>
-        {hover && <HoverText hover={hover} weeks={weeks} label={label} month={month} />}
+        {hover && <HoverText t={t} hover={hover} weeks={weeks} label={label} month={month} />}
       </div>
       <div className="absolute bottom-12 right-6 z-10 hidden w-72 space-y-4 md:bottom-16 md:block">
         <label className="block">
           <span className="flex justify-between font-pixel text-[11px] text-ash">
-            <span>replay the weeks</span>
-            <span className="text-mortar">{pinnedWeek ? pinnedWeek.label : 'arrow keys work'}</span>
+            <span>{t.replay}</span>
+            <span className="text-mortar">{pinnedWeek ? pinnedWeek.label : t.arrowKeys}</span>
           </span>
           <input
             type="range"
@@ -415,12 +424,12 @@ export function Oak({ weeks }: { weeks: Week[] }) {
               const ev = e.key === 'Enter' ? pinnedWeek?.seeds.find(isHappening) : null
               if (ev) router.push(`/events/${ev.slug}`)
             }}
-            aria-valuetext={pinnedWeek ? `The oak as it was in the week of ${pinnedWeek.label}` : 'Now'}
+            aria-valuetext={pinnedWeek ? fmt(t.weekAria, { week: pinnedWeek.label }) : t.nowAria}
             className="mt-2 w-full accent-flag"
           />
           {pinnedWeek && (
             <span className="mt-1 block text-[12px] leading-snug text-dust" role="status">
-              {pinnedWeek.seeds.filter(isHappening)[0]?.title ?? 'No event that week.'} {pinnedWeek.seeds.filter(isMerge).length} merged.
+              {pinnedWeek.seeds.filter(isHappening)[0]?.title ?? t.noEvent} {fmt(t.merged, { n: pinnedWeek.seeds.filter(isMerge).length })}
             </span>
           )}
         </label>
@@ -434,13 +443,13 @@ export function Oak({ weeks }: { weeks: Week[] }) {
           }}
         >
           <label className="block font-pixel text-[11px] text-ash" htmlFor="oak-who">
-            find your leaves
+            {t.findLeaves}
           </label>
           <input
             id="oak-who"
             value={who}
             onChange={e => setWho(e.target.value)}
-            placeholder="your GitHub username"
+            placeholder={t.placeholder}
             autoComplete="off"
             spellCheck={false}
             className="mt-2 w-full rounded-md border border-seam bg-void/80 px-3 py-2 font-pixel text-[12px] text-mortar placeholder:text-shade focus:border-flag focus:outline-none"
@@ -448,30 +457,43 @@ export function Oak({ weeks }: { weeks: Week[] }) {
           {theirs && (
             <p className="mt-2 text-[12px] leading-snug text-dust" role="status">
               {theirs.count > 0 ? (
-                <>
-                  <span className="text-flag">{theirs.repo}</span>: {theirs.count} leaves from {theirs.people} {theirs.people === 1 ? 'person' : 'people'} since{' '}
-                  {new Date(theirs.since!).toLocaleDateString('en-GB', { month: 'short', year: 'numeric' })}. Its branch is lit.
-                </>
+                rich(
+                  t.repoLeaves,
+                  { repo: () => <span className="text-flag">{theirs.repo}</span> },
+                  { leaves: plural(t.count.leaves, theirs.count), people: plural(t.count.people, theirs.people), since: monthOf(theirs.since!) }
+                )
               ) : (
-                <>Nothing merged into {theirs.repo} yet.</>
+                fmt(t.repoEmpty, { repo: theirs.repo })
               )}
             </p>
           )}
           {mine && (
             <p className="mt-2 text-[12px] leading-snug text-dust" role="status">
               {mine.count > 0 ? (
-                <>
-                  <span className="text-flag">{mine.login}</span> grew {mine.count} lea{mine.count > 1 ? 'ves' : 'f'} on {mine.repos.slice(0, 3).join(', ')}
-                  {mine.repos.length > 3 ? ` and ${mine.repos.length - 3} more` : ''} since{' '}
-                  {new Date(mine.since!).toLocaleDateString('en-GB', { month: 'short', year: 'numeric' })}. They are lit.
-                </>
+                rich(
+                  t.mine,
+                  { login: () => <span className="text-flag">{mine.login}</span> },
+                  {
+                    leaves: plural(t.count.leaves, mine.count),
+                    repos:
+                      mine.repos.length > 3
+                        ? fmt(t.moreRepos, { repos: mine.repos.slice(0, 3).join(', '), n: mine.repos.length - 3 })
+                        : mine.repos.join(', '),
+                    since: monthOf(mine.since!)
+                  }
+                )
               ) : (
-                <>
-                  No leaves from {mine.login} yet. Yours sprouts the week your first pull request is merged.{' '}
-                  <Link href="/projects#issues" className="text-flag underline underline-offset-2">
-                    Pick something up
-                  </Link>
-                </>
+                rich(
+                  t.mineEmpty,
+                  {
+                    a: chunk => (
+                      <Link href="/projects#issues" className="text-flag underline underline-offset-2">
+                        {chunk}
+                      </Link>
+                    )
+                  },
+                  { login: mine.login }
+                )
               )}
             </p>
           )}
@@ -479,14 +501,14 @@ export function Oak({ weeks }: { weeks: Week[] }) {
       </div>
       {dropped && (
         <p key={dropped.key} className="pointer-events-none absolute right-5 top-32 max-w-xs text-right font-pixel text-[11px] text-flag md:right-8" role="status">
-          just sprouted: {dropped.text}
+          {dropped.text}
         </p>
       )}
     </div>
   )
 }
 
-function HoverText({ hover, weeks, label, month }: { hover: NonNullable<Hover>; weeks: Week[]; label: (w: number) => string; month: (w: number) => string }) {
+function HoverText({ t: { hover: t, count }, hover, weeks, label, month }: { t: T; hover: NonNullable<Hover>; weeks: Week[]; label: (w: number) => string; month: (w: number) => string }) {
   const { ref, week } = hover
   const head = (t: string) => <p className="font-pixel text-[11px] text-flag">{t}</p>
   const body = (t: React.ReactNode) => <p className="mt-2 leading-snug text-mortar">{t}</p>
@@ -495,50 +517,50 @@ function HoverText({ hover, weeks, label, month }: { hover: NonNullable<Hover>; 
     case 'merge':
       return (
         <>
-          {head(`Week of ${label(week)}`)}
-          {body(`${ref.who} merged a pull request into ${ref.repo}.`)}
-          {foot('one leaf, one merge. click to open the project')}
+          {head(fmt(t.weekOf, { week: label(week) }))}
+          {body(fmt(t.merge, { who: ref.who, repo: ref.repo }))}
+          {foot(t.mergeFoot)}
         </>
       )
     case 'repo':
       return (
         <>
           {head(ref.repo)}
-          {body(`${ref.merges} pull request${ref.merges > 1 ? 's' : ''} merged by ${ref.people} ${ref.people === 1 ? 'person' : 'people'} since ${month(ref.since)}.`)}
-          {foot('a branch per project. click to open it')}
+          {body(fmt(t.repo, { pullRequests: plural(count.pullRequests, ref.merges), people: plural(count.people, ref.people), since: month(ref.since) }))}
+          {foot(t.repoFoot)}
         </>
       )
     case 'year':
       return (
         <>
           {head(String(ref.year))}
-          {body(`${ref.projects} project${ref.projects > 1 ? 's' : ''} got a first merge this year. Each is a branch off this limb.`)}
-          {foot('a limb per year')}
+          {body(fmt(t.year, { projects: plural(count.projects, ref.projects) }))}
+          {foot(t.yearFoot)}
         </>
       )
     case 'series':
       return (
         <>
           {head(ref.title)}
-          {body(`${ref.count} meetups since ${month(ref.since)}. The root grows a little after every one.`)}
-          {foot('a root per meetup series. click for events')}
+          {body(fmt(t.series, { count: ref.count, since: month(ref.since) }))}
+          {foot(t.seriesFoot)}
         </>
       )
     case 'event':
       return (
         <>
-          {head(`Week of ${label(week)}`)}
+          {head(fmt(t.weekOf, { week: label(week) }))}
           {body(ref.title)}
-          {foot(`an acorn: a ${ref.what === 'event' ? 'talk or one-off event' : ref.what}. click to open it`)}
+          {foot(fmt(t.acorn, { kind: t.acornKinds[ref.what] }))}
         </>
       )
     default: {
       const ev = weeks[week]?.seeds.filter(isHappening) ?? []
       return (
         <>
-          {head(`This wood grew in the week of ${label(week)}`)}
-          {body(ev.length ? ev.map(e => e.title).slice(0, 3).join(', ') : 'The trunk thickens every week, events or not.')}
-          {foot(`${weeks.length} weeks since the first event`)}
+          {head(fmt(t.wood, { week: label(week) }))}
+          {body(ev.length ? ev.map(e => e.title).slice(0, 3).join(', ') : t.woodEmpty)}
+          {foot(fmt(t.woodFoot, { n: weeks.length }))}
         </>
       )
     }

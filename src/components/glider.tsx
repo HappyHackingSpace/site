@@ -1,8 +1,11 @@
+import { getT } from '@/i18n/server'
+
 /** The hacker emblem: the Game of Life glider on its 3x3 grid. */
-export function Glider({ size = 36, on = 'fill-flag', className }: { size?: number; on?: string; className?: string }) {
+export async function Glider({ size = 36, on = 'fill-flag', className }: { size?: number; on?: string; className?: string }) {
+  const { t } = await getT()
   const live = [[1, 0], [2, 1], [0, 2], [1, 2], [2, 2]]
   return (
-    <svg width={size} height={size} className={className} viewBox="0 0 30 30" aria-label="The hacker emblem, a glider" role="img">
+    <svg width={size} height={size} className={className} viewBox="0 0 30 30" aria-label={t.culture.gliderLabel} role="img">
       {Array.from({ length: 9 }, (_, i) => {
         const x = i % 3, y = Math.floor(i / 3)
         return (

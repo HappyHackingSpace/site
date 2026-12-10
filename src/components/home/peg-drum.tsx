@@ -1,12 +1,14 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { useI18n } from '@/i18n/client'
+import { fmt } from '@/i18n/rich'
 
 const STEPS = 16
 const STEP_MS = 150
 // The musical boat's band: two drummers, a harpist and a flautist.
 const VOICES = ['drum', 'drum', 'harp', 'flute'] as const
-const LABELS = ['low drum', 'high drum', 'harp', 'flute']
+const LABELS = ['lowDrum', 'highDrum', 'harp', 'flute'] as const
 const START: number[][] = [
   [0, 6, 10],
   [4, 12, 14],
@@ -55,6 +57,8 @@ function strike(ctx: AudioContext, voice: number) {
  * musicians. Move a peg and the machine plays something else.
  */
 export function PegDrum() {
+  const t = useI18n().t.home.drum
+  const voice = (v: number) => t.voices[LABELS[v]]
   const [pegs, setPegs] = useState(() => START.map(row => Array.from({ length: STEPS }, (_, i) => row.includes(i))))
   const [playing, setPlaying] = useState(false)
   const [step, setStep] = useState(0)
@@ -107,7 +111,7 @@ export function PegDrum() {
 
   return (
     <div>
-      <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label="A rotating peg drum lifting four levers">
+      <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label={t.aria}>
         <defs>
           <linearGradient id="barrel" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor="#ffffff" stopOpacity="0.02" />
@@ -145,21 +149,21 @@ export function PegDrum() {
         })}
         {LABELS.map((l, v) => (
           <text key={l} x={x0 + v * dx} y={H - 6} textAnchor="middle" className="fill-ash font-pixel text-[11px]">
-            {l}
+            {t.voices[l]}
           </text>
         ))}
       </svg>
 
-      <div className="mt-6 grid gap-1.5" role="group" aria-label="Pegs: four voices by sixteen steps">
+      <div className="mt-6 grid gap-1.5" role="group" aria-label={t.pegs}>
         {pegs.map((row, v) => (
           <div key={v} className="flex items-center gap-1.5">
-            <span className="w-20 shrink-0 font-pixel text-[11px] text-ash">{LABELS[v]}</span>
+            <span className="w-20 shrink-0 font-pixel text-[11px] text-ash">{voice(v)}</span>
             {row.map((on, s) => (
               <button
                 key={s}
                 type="button"
                 aria-pressed={on}
-                aria-label={`${LABELS[v]}, step ${s + 1}`}
+                aria-label={fmt(t.peg, { voice: voice(v), step: s + 1 })}
                 onClick={() => toggle(v, s)}
                 className={`h-6 flex-1 rounded-[3px] border transition-colors ${
                   on ? 'border-flag bg-flag' : 'border-white/15 hover:border-white/40'
@@ -171,12 +175,12 @@ export function PegDrum() {
       </div>
       <div className="mt-6 flex flex-wrap items-center gap-4">
         <button type="button" onClick={play} className="rounded-full bg-flag px-5 py-2.5 font-medium text-basalt hover:bg-white">
-          {playing ? 'Stop the drum' : 'Turn the drum'}
+          {playing ? t.stop : t.play}
         </button>
         <button type="button" onClick={() => setPegs(VOICES.map(() => Array(STEPS).fill(false)))} className="text-sm text-dust underline decoration-white/20 underline-offset-4 hover:text-white">
-          Pull every peg
+          {t.clear}
         </button>
-        <span className="font-pixel text-[11px] text-ash">sound plays only after you press</span>
+        <span className="font-pixel text-[11px] text-ash">{t.soundNote}</span>
       </div>
     </div>
   )

@@ -21,6 +21,8 @@ import { getLabData } from '@/lib/lab-data'
 import { links, mcpInstall } from '@/lib/links'
 import { projects, skillsInstall, skillsRepo } from '@/lib/projects'
 import { rules } from '@/lib/rules'
+import { getT } from '@/i18n/server'
+import { fmt, rich } from '@/i18n/rich'
 
 const DAY = 24 * 3600_000
 const WEEKS = 52
@@ -43,22 +45,24 @@ export default function Home() {
 }
 
 async function Page() {
+  const { t: { home: t, client }, lang, city } = await getT()
   const [{ upcoming, now, eventCount, firstYear, stars }, weeks] = await Promise.all([getLabData(), getSpacetime()])
   const mergeTotal = weeks.reduce((a, w) => a + w.seeds.filter(s => s.kind === 'merge').length, 0)
   const mergeDays = await getMergeDays(new Date(now - WEEKS * 7 * DAY).toISOString().slice(0, 10))
 
-  const status = (d: Date) => {
-    const diff = Math.round((localDay(d.getTime()) - localDay(now)) / DAY)
-    return diff === 0 ? 'today' : diff === 1 ? 'tomorrow' : `in ${diff} days`
-  }
-  const departures: Departure[] = upcoming.slice(0, 6).map(e => ({
-    day: formatDate(e.start, { weekday: 'short', day: '2-digit' }),
-    time: formatDate(e.start, { hour: '2-digit', minute: '2-digit' }),
-    title: e.title,
-    place: e.location,
-    status: status(e.start),
-    href: `/events/${e.slug}`
-  }))
+  const status = (diff: number) => (diff === 0 ? t.status.today : diff === 1 ? t.status.tomorrow : fmt(t.status.inDays, { n: diff }))
+  const departures: Departure[] = upcoming.slice(0, 6).map(e => {
+    const diff = Math.round((localDay(e.start.getTime()) - localDay(now)) / DAY)
+    return {
+      day: formatDate(e.start, { weekday: 'short', day: '2-digit' }, lang),
+      time: formatDate(e.start, { hour: '2-digit', minute: '2-digit' }, lang),
+      title: e.title,
+      place: e.location,
+      status: status(diff),
+      soon: diff <= 1,
+      href: `/events/${e.slug}`
+    }
+  })
 
   return (
     <>
@@ -76,23 +80,21 @@ async function Page() {
             hacking.
           </h1>
           <p className="mt-7 max-w-xl text-[clamp(1.15rem,1.8vw,1.5rem)] leading-snug">
-            We are hackers from in and around Mesopotamia who hack together. Open source, open doors, every week in Diyarbakır.
+            {fmt(t.hero.lede, { city })}
           </p>
           <div className="pointer-events-auto mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
             <a href={links.join} className="rounded-full bg-flag px-5 py-2.5 font-medium text-basalt hover:bg-white">
-              Join us
+              {t.hero.join}
             </a>
             <TerminalButton
               className="rounded-full border border-white/20 px-5 py-2.5 font-pixel text-[13px] hover:border-flag hover:text-flag"
               command="help"
             >
-              $ open the terminal <kbd className="ml-1 opacity-60">/</kbd>
+              {client.nav.openTerminal} <kbd className="ml-1 opacity-60">/</kbd>
             </TerminalButton>
           </div>
           <p className="mt-8 max-w-lg text-[13px] leading-relaxed text-ash">
-            This oak is {weeks.length} weeks of HHS, grown from the record. Each of {mergeTotal} merged pull requests is a clump of
-            leaves shaped like a <Pattern p="merge" />, on its project&rsquo;s branch. Each year is a limb, each meetup series a root, and
-            every workshop, hackathon and talk an acorn on the ground. Hover anything to see what it is. New merges sprout while you watch.
+            {rich(t.hero.oak, { pattern: () => <Pattern p="merge" /> }, { weeks: weeks.length, merges: mergeTotal })}
           </p>
 
         </div>
@@ -101,13 +103,13 @@ async function Page() {
       <section className="mx-auto max-w-7xl px-5 pt-28 md:pt-40">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <h2 className={h2}>Something leaves every week.</h2>
+            <h2 className={h2}>{t.departures.title}</h2>
             <p className={`mt-4 max-w-xl ${muted}`}>
-              Meetups in Diyarbakır cafés, talks online, workshops anyone can teach. Pick one and show up. Nobody checks what you know.
+              {fmt(t.departures.lede, { city })}
             </p>
           </div>
           <Link href="/events" className={`text-sm ${muted} underline decoration-white/20 underline-offset-4 hover:text-white`}>
-            All {eventCount} events since {firstYear}
+            {fmt(t.departures.all, { count: eventCount, year: firstYear })}
           </Link>
         </div>
         <div className="mt-10">
@@ -117,27 +119,21 @@ async function Page() {
 
       <section className="mx-auto grid max-w-7xl gap-12 px-5 pt-32 md:grid-cols-[0.9fr_1.1fr] md:items-center md:pt-48">
         <div>
-          <p className="font-pixel text-[12px] text-flag">Amid, 1206</p>
-          <h2 className={`mt-4 ${h2}`}>Someone in this city programmed a machine 820 years ago.</h2>
+          <p className="font-pixel text-[12px] text-flag">{t.jazari.kicker}</p>
+          <h2 className={`mt-4 ${h2}`}>{t.jazari.title}</h2>
           <div className={`mt-6 space-y-4 text-[17px] leading-relaxed ${muted}`}>
-            <p>
-              Ismail al-Jazari served the Artuqid court of Diyar Bakr. In 1206, in Amid, the city now called Diyarbakır, he finished the{' '}
-              <em>Book of Knowledge of Ingenious Mechanical Devices</em>: fifty machines, each with instructions to build it.
-            </p>
-            <p>
-              One was a band of automaton musicians. Pegs on a turning drum lifted levers that played them, so moving the pegs changed the
-              music. It is arguably one of the first programmable machines, and he wrote down how it worked for anyone to build.
-            </p>
-            <p className="text-mortar">Move the pegs and turn the drum.</p>
+            <p>{rich(t.jazari.p1, { em: chunk => <em>{chunk}</em> })}</p>
+            <p>{t.jazari.p2}</p>
+            <p className="text-mortar">{t.jazari.try}</p>
           </div>
         </div>
         <PegDrum />
       </section>
 
       <section className="mx-auto max-w-7xl px-5 pt-32 md:pt-48">
-        <h2 className={`max-w-3xl ${h2}`}>We build the tools we wanted to learn with, in the open.</h2>
+        <h2 className={`max-w-3xl ${h2}`}>{t.tools.title}</h2>
         <p className="mt-4 font-pixel text-[12px] text-ash">
-          <StarCount /> stars across our repositories, counted live.
+          {rich(t.tools.stars, { count: () => <StarCount /> })}
         </p>
         <div className="mt-10">
           <ActivityGrid days={mergeDays} end={now} weeks={WEEKS} />
@@ -158,43 +154,47 @@ async function Page() {
             />
           ))}
         </ul>
-        <p className="mt-3 font-pixel text-[11px] text-ash">Each pattern is seeded from the tool&rsquo;s name. Hover to run it.</p>
+        <p className="mt-3 font-pixel text-[11px] text-ash">{t.tools.patternHint}</p>
 
         <div className="mt-14 grid gap-6 rounded-xl border border-white/10 p-6 md:grid-cols-[1fr_1.2fr] md:items-center md:p-8">
           <div>
-            <h3 className="text-xl font-semibold tracking-tight">Your agent can use them too.</h3>
+            <h3 className="text-xl font-semibold tracking-tight">{t.tools.agentTitle}</h3>
             <p className={`mt-2 ${muted}`}>
-              Every tool ships as a skill for Claude Code, Codex and Gemini CLI. Machines also get{' '}
-              <a href="/llms.txt" className="underline decoration-white/20 underline-offset-4 hover:text-white">
-                llms.txt
-              </a>
-              ,{' '}
-              <a href="/events.ics" className="underline decoration-white/20 underline-offset-4 hover:text-white">
-                events.ics
-              </a>{' '}
-              and{' '}
-              <a href="/spaceapi.json" className="underline decoration-white/20 underline-offset-4 hover:text-white">
-                spaceapi.json
-              </a>
-              .
+              {rich(t.tools.agentBody, {
+                llms: () => (
+                  <a href="/llms.txt" className="underline decoration-white/20 underline-offset-4 hover:text-white">
+                    llms.txt
+                  </a>
+                ),
+                ics: () => (
+                  <a href="/events.ics" className="underline decoration-white/20 underline-offset-4 hover:text-white">
+                    events.ics
+                  </a>
+                ),
+                spaceapi: () => (
+                  <a href="/spaceapi.json" className="underline decoration-white/20 underline-offset-4 hover:text-white">
+                    spaceapi.json
+                  </a>
+                )
+              })}
             </p>
           </div>
           <div className="space-y-3">
             <CopyCommand command={skillsInstall} />
             <CopyCommand command={mcpInstall} />
-            <p className="text-sm text-ash">The second line connects your agent to this site: ask it what is on this week, or whether the space is open.</p>
+            <p className="text-sm text-ash">{t.tools.mcpHint}</p>
             <a
               href={skillsRepo}
               className={`inline-block text-sm ${muted} underline decoration-white/20 underline-offset-4 hover:text-white`}
             >
-              How the skills work
+              {t.tools.skills}
             </a>
           </div>
         </div>
       </section>
 
       <section className="mx-auto max-w-7xl px-5 pt-32 md:pt-48">
-        <h2 className={`max-w-3xl ${h2}`}>Three rules. Everything else is up to whoever shows up.</h2>
+        <h2 className={`max-w-3xl ${h2}`}>{t.rules.title}</h2>
         <ol className="mt-12 grid gap-10 md:grid-cols-3">
           {rules.map(r => (
             <li key={r.number}>
@@ -208,18 +208,18 @@ async function Page() {
           ))}
         </ol>
         <div className="mt-16 grid grid-cols-2 gap-3 md:grid-cols-4">
-          <DitherPhoto src="/photos/hhs16.jpg" alt="The community in a group photo after an event" className="col-span-2 aspect-[16/10]" />
+          <DitherPhoto src="/photos/hhs16.jpg" alt={t.photos.group} className="col-span-2 aspect-[16/10]" />
           <DitherPhoto
             src="/photos/hhs8.jpg"
-            alt="Two hackers working at a sticker-covered laptop"
+            alt={t.photos.laptop}
             className="aspect-square md:aspect-auto"
           />
-          <DitherPhoto src="/photos/hhs10.jpg" alt="A speaker pointing at a slide during a talk" className="aspect-square md:aspect-auto" />
-          <DitherPhoto src="/photos/hhs9.jpg" alt="Hackers gathered around laptops at a long table" className="aspect-square" />
-          <DitherPhoto src="/photos/hhs7.jpg" alt="A smiling participant holding a trophy" className="aspect-square" />
-          <DitherPhoto src="/photos/hhs.jpg" alt="Students presenting their project on stage" className="col-span-2 aspect-[16/8]" />
+          <DitherPhoto src="/photos/hhs10.jpg" alt={t.photos.talk} className="aspect-square md:aspect-auto" />
+          <DitherPhoto src="/photos/hhs9.jpg" alt={t.photos.table} className="aspect-square" />
+          <DitherPhoto src="/photos/hhs7.jpg" alt={t.photos.trophy} className="aspect-square" />
+          <DitherPhoto src="/photos/hhs.jpg" alt={t.photos.stage} className="col-span-2 aspect-[16/8]" />
         </div>
-        <p className="mt-3 font-pixel text-[11px] text-ash">Hover a photo to see it as it was.</p>
+        <p className="mt-3 font-pixel text-[11px] text-ash">{t.photos.hint}</p>
       </section>
 
       <Suspense fallback={null}>
@@ -228,17 +228,16 @@ async function Page() {
 
       <section className="mx-auto max-w-7xl px-5 pt-32 md:pt-48">
         <div className="rounded-2xl bg-flag p-8 text-basalt md:p-14">
-          <h2 className="font-dot text-[clamp(2.5rem,6vw,5.5rem)] font-black leading-[0.9]">Show up once.</h2>
+          <h2 className="font-dot text-[clamp(2.5rem,6vw,5.5rem)] font-black leading-[0.9]">{t.cta.title}</h2>
           <p className="mt-5 max-w-xl text-lg">
-            That is the whole application. Join the community on WhatsApp to hear about the next meetup, then come say hi. Beginners are the
-            point.
+            {t.cta.body}
           </p>
           <div className="mt-8 flex flex-wrap gap-4">
             <a href={links.join} className="rounded-full bg-basalt px-5 py-2.5 font-medium text-white hover:bg-black/80">
-              Join the community
+              {t.cta.join}
             </a>
             <a href={links.github} className="rounded-full border border-black/25 px-5 py-2.5 font-medium hover:border-black">
-              Start on GitHub
+              {t.cta.github}
             </a>
           </div>
         </div>
@@ -248,22 +247,17 @@ async function Page() {
 }
 
 async function Kinds() {
-  const [past, posts] = await Promise.all([getPast(), getPosts()])
+  const [past, posts, { t: { home: { kinds: t } } }] = await Promise.all([getPast(), getPosts(), getT()])
   const count = (re: RegExp) => past.filter(e => re.test(e.title)).length
   const kinds = [
-    { href: '/hackathons', n: count(eventKinds.hackathons), label: 'hackathons', body: 'A weekend and a problem from this city.' },
-    {
-      href: '/workshops',
-      n: count(eventKinds.workshops),
-      label: 'workshops',
-      body: 'AI, Git, 3D printing, electronics, taught by members.'
-    },
-    { href: '/amas', n: count(eventKinds.amas), label: 'AMAs', body: 'People we wanted to ask, answering live.' },
-    { href: '/blog', n: posts.length, label: 'posts', body: 'What members built and learned, written up.' }
+    { href: '/hackathons', n: count(eventKinds.hackathons), ...t.hackathons },
+    { href: '/workshops', n: count(eventKinds.workshops), ...t.workshops },
+    { href: '/amas', n: count(eventKinds.amas), ...t.amas },
+    { href: '/blog', n: posts.length, ...t.posts }
   ]
   return (
     <section className="mx-auto max-w-7xl px-5 pt-32 md:pt-48">
-      <h2 className={`max-w-3xl ${h2}`}>Besides the weekly meetups.</h2>
+      <h2 className={`max-w-3xl ${h2}`}>{t.title}</h2>
       <ul className="mt-12 grid gap-px overflow-hidden rounded-xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
         {kinds.map(k => (
           <li key={k.href} className="bg-basalt">

@@ -2,8 +2,9 @@
 
 import Link from '@/i18n/link'
 import { useEffect, useRef, useState } from 'react'
+import { useI18n } from '@/i18n/client'
 
-export type Departure = { day: string; time: string; title: string; place: string; status: string; href: string }
+export type Departure = { day: string; time: string; title: string; place: string; status: string; soon?: boolean; href: string }
 
 const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:./'
 
@@ -32,6 +33,7 @@ function Flap({ text, delay, run }: { text: string; delay: number; run: boolean 
 }
 
 export function DepartureBoard({ rows }: { rows: Departure[] }) {
+  const t = useI18n().t.home.board
   const ref = useRef<HTMLDivElement>(null)
   const [run, setRun] = useState(false)
   useEffect(() => {
@@ -44,11 +46,11 @@ export function DepartureBoard({ rows }: { rows: Departure[] }) {
   return (
     <div ref={ref} className="overflow-hidden rounded-xl border border-white/10 bg-void">
       <div className="grid grid-cols-[4.5rem_4rem_1fr] gap-4 border-b border-white/10 px-5 py-3 font-pixel text-[11px] text-ash md:grid-cols-[5rem_4.5rem_1fr_16rem_8rem]">
-        <span>day</span>
-        <span>time</span>
-        <span>event</span>
-        <span className="hidden md:block">where</span>
-        <span className="hidden md:block">status</span>
+        <span>{t.day}</span>
+        <span>{t.time}</span>
+        <span>{t.event}</span>
+        <span className="hidden md:block">{t.where}</span>
+        <span className="hidden md:block">{t.status}</span>
       </div>
       <ul>
         {rows.map((r, i) => (
@@ -61,7 +63,7 @@ export function DepartureBoard({ rows }: { rows: Departure[] }) {
               <span className="text-flag"><Flap text={r.time} delay={i * 120 + 60} run={run} /></span>
               <span className="truncate group-hover:text-flag"><Flap text={r.title} delay={i * 120 + 120} run={run} /></span>
               <span className="hidden truncate text-dust md:block"><Flap text={r.place} delay={i * 120 + 180} run={run} /></span>
-              <span className={`hidden md:block ${r.status === 'today' || r.status === 'tomorrow' ? 'text-flag' : 'text-ash'}`}>
+              <span className={`hidden md:block ${(r.soon ?? (r.status === 'today' || r.status === 'tomorrow')) ? 'text-flag' : 'text-ash'}`}>
                 <Flap text={r.status} delay={i * 120 + 240} run={run} />
               </span>
             </Link>

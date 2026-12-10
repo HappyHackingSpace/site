@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useI18n } from '@/i18n/client'
 import { Fox } from './fox'
 
 const LOOP_MS = 7000
@@ -71,8 +72,9 @@ function At({ x, y = 0, children }: { x: number; y?: number; children: ReactNode
 const HEART = 'M1 0h2v1h-2zM4 0h2v1h-2zM0 1h7v2h-7zM1 3h5v1h-5zM2 4h3v1h-3zM3 5h1v1h-1z'
 
 function Excellent() {
+  const label = useI18n().t.fox.rules.excellent
   return (
-    <Stage label="A fox walks over to a newcomer sitting alone and sits down beside them.">
+    <Stage label={label}>
       {t => {
         const walk = seg(t, 0, 0.4)
         const arrived = t >= 0.4
@@ -101,8 +103,9 @@ const BRICKS = 9
 const GAP = 3
 
 function DoOcracy() {
+  const label = useI18n().t.fox.rules.doOcracy
   return (
-    <Stage label="A brick is missing from a wall. A fox walks up and puts it back without asking anyone.">
+    <Stage label={label}>
       {t => {
         const walk = seg(t, 0, 0.42)
         const fixed = t >= 0.52
@@ -161,8 +164,9 @@ const FRAMES = (() => {
 })()
 
 function Owing() {
+  const label = useI18n().t.fox.rules.owing
   return (
-    <Stage label="A fox sends a spaceship from the Game of Life across a board to a younger fox, who lights up when it arrives.">
+    <Stage label={label}>
       {t => {
         const g = Math.min(FRAMES.length - 1, Math.floor(seg(t, 0.05, 0.75) * FRAMES.length))
         const arrived = t > 0.76

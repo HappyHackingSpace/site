@@ -3,6 +3,8 @@
 import Image from 'next/image'
 import Link from '@/i18n/link'
 import { useState } from 'react'
+import { useI18n } from '@/i18n/client'
+import { fmt } from '@/i18n/rich'
 
 export type ArchiveEvent = { slug: string; title: string; date: string; place: string; year: number; week: number; photo: string | null }
 
@@ -11,6 +13,7 @@ export type ArchiveEvent = { slug: string; title: string; date: string; place: s
  * Hovering or focusing a week shows what happened in it.
  */
 export function ArchiveMap({ events }: { events: ArchiveEvent[] }) {
+  const { t } = useI18n()
   const years = [...new Set(events.map(e => e.year))].sort((a, b) => b - a)
   const byCell = new Map<string, ArchiveEvent[]>()
   for (const e of events) byCell.set(`${e.year}-${e.week}`, [...(byCell.get(`${e.year}-${e.week}`) ?? []), e])
@@ -40,7 +43,7 @@ export function ArchiveMap({ events }: { events: ArchiveEvent[] }) {
                       <Link
                         key={w}
                         href={`/events/${list[0].slug}`}
-                        aria-label={`${list.map(e => e.title).join(', ')}, week ${w + 1} of ${y}`}
+                        aria-label={fmt(t.events.archive.cell, { titles: list.map(e => e.title).join(', '), week: w + 1, year: y })}
                         onPointerEnter={() => setActive(key)}
                         onFocus={() => setActive(key)}
                         className={`aspect-square rounded-[2px] transition-transform hover:scale-150 focus-visible:scale-150 ${
@@ -56,8 +59,8 @@ export function ArchiveMap({ events }: { events: ArchiveEvent[] }) {
           <div className="mt-2 flex gap-3">
             <span className="w-24 shrink-0" />
             <div className="flex flex-1 justify-between font-pixel text-[10px] text-ash">
-              {['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'].map(m => (
-                <span key={m}>{m}</span>
+              {Object.entries(t.events.archive.months).map(([k, m]) => (
+                <span key={k}>{m}</span>
               ))}
             </div>
           </div>
@@ -81,7 +84,7 @@ export function ArchiveMap({ events }: { events: ArchiveEvent[] }) {
             ))}
           </ul>
         ) : (
-          <p className="font-pixel text-[11px] text-ash">Point at a lit cell.</p>
+          <p className="font-pixel text-[11px] text-ash">{t.events.archive.empty}</p>
         )}
       </div>
     </div>

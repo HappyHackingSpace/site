@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 import Link from '@/i18n/link'
+import { fmt } from '@/i18n/rich'
+import { getT } from '@/i18n/server'
 import { Suspense } from 'react'
 import { CopyCommand } from '@/components/copy-command'
 import { ActivityGrid } from '@/components/home/activity-grid'
@@ -10,23 +12,21 @@ import { currentTime } from '@/lib/events'
 import { getMergeDays, getOpenIssues, getOwnRepos, getRecentMerges, relativeTime } from '@/lib/github'
 import { links } from '@/lib/links'
 import { mcpInstall } from '@/lib/links'
-import { projects, skillsInstall, skillsRepo } from '@/lib/projects'
+import { intlOf } from '@/i18n/locales'
+import { projects, projectSlug, skillsInstall, skillsRepo } from '@/lib/projects'
 
-export const metadata: Metadata = {
-  title: 'Projects',
-  description: 'Open-source security, OSINT and AI tools built by the Happy Hacking Space community.'
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getT()
+  return t.projects.meta
 }
 
 const WEEKS = 52
 
-export default function ProjectsPage() {
+export default async function ProjectsPage() {
+  const { t } = await getT()
   return (
     <>
-      <PageHeader
-        path="/projects"
-        title="Projects"
-        lead="Everything we build is open source. Pick one, read the issues, open a pull request. That is the whole onboarding."
-      />
+      <PageHeader path="/projects" title={t.projects.meta.title} lead={t.projects.index.lead} />
       <Suspense fallback={<div className="min-h-dvh" />}>
         <Projects />
       </Suspense>
@@ -35,7 +35,8 @@ export default function ProjectsPage() {
 }
 
 async function Projects() {
-  const now = await currentTime()
+  const [now, { t, lang }] = await Promise.all([currentTime(), getT()])
+  const c = t.projects.index
   const [own, merges, days, issues] = await Promise.all([
     getOwnRepos(),
     getRecentMerges(12),
@@ -51,26 +52,27 @@ async function Projects() {
     <>
       <section className="mx-auto max-w-7xl px-5 pt-16">
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {projects.map(p => (
-            <ToolCard
-              key={p.name}
-              name={p.name}
-              meaning={p.meaning}
-              summary={p.summary}
-              repo={p.repo}
-              stars={stars.get(p.repo.split('/').pop()!.toLowerCase()) ?? 0}
-            />
-          ))}
+          {projects.map(p => {
+            const copy: { summary: string; meaning?: string } = t.projects.tools[projectSlug(p)]
+            return (
+              <ToolCard
+                key={p.name}
+                name={p.name}
+                meaning={copy.meaning}
+                summary={copy.summary}
+                repo={p.repo}
+                stars={stars.get(projectSlug(p).toLowerCase()) ?? 0}
+              />
+            )
+          })}
         </ul>
-        <p className="mt-3 font-pixel text-[11px] text-ash">Each pattern is seeded from the tool&rsquo;s name. Hover to run it.</p>
+        <p className="mt-3 font-pixel text-[11px] text-ash">{c.patternHint}</p>
       </section>
 
       {issues.items.length > 0 && (
         <section id="issues" className="mx-auto max-w-7xl scroll-mt-20 px-5 pt-24">
-          <h2 className="text-2xl font-semibold tracking-tight">Pick something up</h2>
-          <p className="mt-2 max-w-xl text-dust">
-            {issues.total} open issues nobody has claimed yet. Newcomer-friendly ones come first. Comment that you are on it, then open a pull request.
-          </p>
+          <h2 className="text-2xl font-semibold tracking-tight">{c.issues.title}</h2>
+          <p className="mt-2 max-w-xl text-dust">{fmt(c.issues.lead, { count: issues.total.toLocaleString(intlOf(lang)) })}</p>
           <ul className="mt-6 grid border-t border-white/[0.08] md:grid-cols-2 md:gap-x-10">
             {issues.items.map(i => (
               <li key={i.url} className="border-b border-white/[0.08]">
@@ -97,8 +99,8 @@ async function Projects() {
       )}
 
       <section className="mx-auto max-w-7xl px-5 pt-24">
-        <h2 className="text-2xl font-semibold tracking-tight">Every repository</h2>
-        <p className="mt-2 text-dust">{repos.length} active, newest push first. Each one has a page here with its README.</p>
+        <h2 className="text-2xl font-semibold tracking-tight">{c.repos.title}</h2>
+        <p className="mt-2 text-dust">{fmt(c.repos.lead, { count: repos.length })}</p>
         <ul className="mt-6 grid border-t border-white/[0.08] md:grid-cols-2 md:gap-x-10 lg:grid-cols-3">
           {repos.map(r => (
             <li key={r.name} className="border-b border-white/[0.08]">
@@ -106,7 +108,7 @@ async function Projects() {
                 <span className="truncate font-medium group-hover:text-flag">{r.name}</span>
                 <span className="font-pixel text-[11px] text-ash">{r.stars}★</span>
                 <span className="col-span-2 truncate text-sm text-ash">
-                  {r.language ? `${r.language}, ` : ''}pushed {relativeTime(r.pushedAt, now)}
+                  {r.language ? `${r.language}, ` : ''}{fmt(c.repos.pushed, { time: relativeTime(r.pushedAt, now) })}
                   {r.description ? `. ${r.description}` : ''}
                 </span>
               </Link>
@@ -117,8 +119,8 @@ async function Projects() {
 
       {archived.length > 0 && (
         <section className="mx-auto max-w-7xl px-5 pt-16">
-          <h2 className="text-xl font-semibold tracking-tight">Archived</h2>
-          <p className="mt-2 text-dust">Finished or set aside. Still readable, still forkable.</p>
+          <h2 className="text-xl font-semibold tracking-tight">{c.archived.title}</h2>
+          <p className="mt-2 text-dust">{c.archived.lead}</p>
           <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
             {archived.map(r => (
               <li key={r.name}>
@@ -132,7 +134,7 @@ async function Projects() {
       )}
 
       <section className="mx-auto max-w-7xl px-5 pt-24">
-        <h2 className="text-2xl font-semibold tracking-tight">A year of merges</h2>
+        <h2 className="text-2xl font-semibold tracking-tight">{c.merges.title}</h2>
         <div className="mt-6">
           <ActivityGrid days={days} end={now} weeks={WEEKS} />
         </div>
@@ -140,7 +142,7 @@ async function Projects() {
           <div className="space-y-14">
             <LiveFeed limit={12} />
             <div>
-            <h3 className="font-pixel text-[12px] text-ash">merged recently, by {authors.size} people</h3>
+            <h3 className="font-pixel text-[12px] text-ash">{fmt(c.merges.recent, { count: authors.size })}</h3>
             <ul className="mt-3 border-t border-white/[0.08]">
               {merges.items.map(m => (
                 <li key={m.url}>
@@ -148,7 +150,7 @@ async function Projects() {
                     <span className="truncate group-hover:text-flag">{m.title}</span>
                     <span className="font-pixel text-[11px] text-ash">{relativeTime(m.at, now)}</span>
                     <span className="font-pixel text-[11px] text-ash">
-                      {m.repo} by @{m.author}
+                      {fmt(c.merges.byline, { repo: m.repo, author: m.author })}
                     </span>
                   </a>
                 </li>
@@ -157,18 +159,18 @@ async function Projects() {
             </div>
           </div>
           <aside className="h-fit rounded-xl border border-white/10 p-6">
-            <h3 className="text-xl font-semibold tracking-tight">Use them from your agent</h3>
-            <p className="mt-2 text-dust">Every tool ships as a skill for Claude Code, Codex and Gemini CLI.</p>
+            <h3 className="text-xl font-semibold tracking-tight">{c.agents.title}</h3>
+            <p className="mt-2 text-dust">{c.agents.lead}</p>
             <div className="mt-5">
               <CopyCommand command={skillsInstall} />
-              <p className="mt-4 text-sm text-ash">Or connect your agent to this site:</p>
+              <p className="mt-4 text-sm text-ash">{c.agents.mcp}</p>
               <div className="mt-2">
                 <CopyCommand command={mcpInstall} />
               </div>
             </div>
             <div className="mt-4 flex gap-5 text-sm text-dust">
-              <a href={skillsRepo} className="underline decoration-white/20 underline-offset-4 hover:text-white">How the skills work</a>
-              <a href={links.github} className="underline decoration-white/20 underline-offset-4 hover:text-white">All repositories</a>
+              <a href={skillsRepo} className="underline decoration-white/20 underline-offset-4 hover:text-white">{c.agents.skills}</a>
+              <a href={links.github} className="underline decoration-white/20 underline-offset-4 hover:text-white">{c.agents.all}</a>
             </div>
           </aside>
         </div>

@@ -3,11 +3,14 @@
 import { useEffect, useRef } from 'react'
 import { growOak } from '@/lib/oak'
 import type { Week } from '@/lib/spacetime-sim'
+import { useI18n } from '@/i18n/client'
+import { fmt } from '@/i18n/rich'
 
 const COLOR = { trunk: '#5a4a3a', limb: '#5a4a3a', root: '#41362c', acorn: '#e0a030', leaf: '#ffd82b' }
 
 /** Without WebGL the oak is drawn from the side, nearest voxels last. */
 export function OakFlat({ weeks }: { weeks: Week[] }) {
+  const t = useI18n().t.oak
   const ref = useRef<HTMLCanvasElement>(null)
   useEffect(() => {
     const cv = ref.current
@@ -30,7 +33,7 @@ export function OakFlat({ weeks }: { weeks: Week[] }) {
     <canvas
       ref={ref}
       role="img"
-      aria-label={`An oak grown from ${weeks.length} weeks of HHS: a branch per project, a leaf per merged pull request.`}
+      aria-label={fmt(t.flatAria, { weeks: weeks.length })}
       className="absolute left-1/2 top-[6%] w-[min(86vw,28rem)] -translate-x-1/2 [image-rendering:pixelated] md:left-auto md:right-[5%] md:top-1/2 md:w-[min(44vw,40rem)] md:-translate-x-0 md:-translate-y-1/2"
     />
   )

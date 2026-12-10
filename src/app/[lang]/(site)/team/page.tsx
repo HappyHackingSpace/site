@@ -1,25 +1,28 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from '@/i18n/link'
+import { fmt } from '@/i18n/rich'
+import { getT } from '@/i18n/server'
 import { Suspense } from 'react'
 import { DitherPhoto } from '@/components/home/dither-photo'
 import { PageHeader } from '@/components/page-header'
 import { getContributors } from '@/lib/github'
-import { alumni, departments, members } from '@/lib/team'
+import { alumni, departments, members, type Department } from '@/lib/team'
 
-export const metadata: Metadata = { title: 'People', description: 'The volunteers who run Happy Hacking Space, and everyone who ships with them.' }
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getT()
+  return t.people.team.meta
+}
 
-export default function TeamPage() {
-  const groups = Object.entries(departments)
-    .map(([key, label]) => ({ label, people: members.filter(m => m.department === key) }))
+export default async function TeamPage() {
+  const { t } = await getT()
+  const c = t.people.team
+  const groups = (Object.keys(departments) as Department[])
+    .map(key => ({ label: c.departments[key], people: members.filter(m => m.department === key) }))
     .filter(g => g.people.length)
   return (
     <>
-      <PageHeader
-        path="/team"
-        title="People"
-        lead={`${members.length} volunteers lead the clubs, run the space and keep the Tuesdays going. Point at a face to meet them properly.`}
-      />
+      <PageHeader path="/team" title={c.title} lead={fmt(c.lead, { count: members.length })} />
       {groups.map(g => (
         <section key={g.label} className="mx-auto max-w-7xl px-5 pt-20">
           <h2 className="flex items-baseline gap-3 text-2xl font-semibold tracking-tight">
@@ -44,8 +47,8 @@ export default function TeamPage() {
 
       {alumni.length > 0 && (
         <section className="mx-auto max-w-7xl px-5 pt-24">
-          <h2 className="text-2xl font-semibold tracking-tight">Thank you</h2>
-          <p className="mt-2 max-w-xl text-dust">They built part of what is here, then handed it on.</p>
+          <h2 className="text-2xl font-semibold tracking-tight">{c.alumni.title}</h2>
+          <p className="mt-2 max-w-xl text-dust">{c.alumni.lead}</p>
           <ul className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
             {alumni.map(m => (
               <li key={m.name}>
@@ -58,34 +61,30 @@ export default function TeamPage() {
       )}
 
       <section className="mx-auto max-w-7xl px-5 pt-24">
-        <p className="max-w-xl text-lg text-dust">
-          Nobody here was appointed. Each of them saw something that needed doing and did it. That is rule #2, and the list is open.
-        </p>
+        <p className="max-w-xl text-lg text-dust">{c.outro}</p>
       </section>
     </>
   )
 }
 
 async function Shippers() {
-  const people = await getContributors()
+  const [people, { t }] = await Promise.all([getContributors(), getT()])
   if (!people.length) return null
+  const c = t.people.team.shippers
   return (
     <section className="mx-auto max-w-7xl px-5 pt-24">
       <h2 className="flex items-baseline gap-3 text-2xl font-semibold tracking-tight">
-        Everyone who has shipped code here
+        {c.title}
         <span className="font-pixel text-[12px] font-normal text-ash">{people.length}</span>
       </h2>
-      <p className="mt-2 max-w-xl text-dust">
-        Anyone with a commit in one of our open source projects. Titles are optional; commits are not. Pick a face to light up their leaves in
-        the oak.
-      </p>
+      <p className="mt-2 max-w-xl text-dust">{c.lead}</p>
       <ul className="mt-8 grid grid-cols-[repeat(auto-fill,minmax(4.5rem,1fr))] gap-3">
         {people.map(p => (
           <li key={p.login}>
             <Link
               href={`/?who=${encodeURIComponent(p.login)}`}
               className="group block text-center"
-              title={`@${p.login}: ${p.commits} commits in ${p.repos} ${p.repos === 1 ? 'project' : 'projects'}`}
+              title={fmt(p.repos === 1 ? c.tipOne : c.tipOther, { login: p.login, commits: p.commits, repos: p.repos })}
             >
               <Image
                 src={`https://github.com/${p.login}.png?size=96`}

@@ -2,11 +2,14 @@
 
 import Link from '@/i18n/link'
 import { useEffect, useState } from 'react'
+import { useI18n } from '@/i18n/client'
+import { fmt } from '@/i18n/rich'
 
 type Hit = { title: string; detail: string; href: string }
 
 /** Searches titles and descriptions of every event, past and upcoming. */
 export function EventSearch() {
+  const { t } = useI18n()
   const [q, setQ] = useState('')
   const [hits, setHits] = useState<Hit[] | null>(null)
   useEffect(() => {
@@ -35,13 +38,13 @@ export function EventSearch() {
           value={q}
           onChange={e => setQ(e.target.value)}
           placeholder="docker, AMA, Kodlama, TRT…"
-          aria-label="Search every event"
+          aria-label={t.events.search.label}
           className="w-full bg-transparent outline-none placeholder:text-ash"
         />
       </label>
       {shown && (
         <ul className="mt-2 border-t border-white/[0.08]" aria-live="polite">
-          {shown.length === 0 && <li className="py-3 text-dust">No event mentions &ldquo;{q}&rdquo;.</li>}
+          {shown.length === 0 && <li className="py-3 text-dust">{fmt(t.events.search.noHits, { q })}</li>}
           {shown.map(h => (
             <li key={h.href} className="border-b border-white/[0.08]">
               <Link href={h.href} className="group grid grid-cols-[1fr_auto] gap-4 py-2.5">

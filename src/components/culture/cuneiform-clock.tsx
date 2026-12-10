@@ -1,6 +1,8 @@
 'use client'
 
 import { useLive } from '@/components/live/live'
+import { useI18n } from '@/i18n/client'
+import { fmt } from '@/i18n/rich'
 
 const TZ = 'Europe/Istanbul'
 
@@ -38,17 +40,19 @@ function Digit({ n }: { n: number }) {
   )
 }
 
-/** Diyarbakır's current time in Babylonian sexagesimal numerals, ticking. */
+/** The city's current time in Babylonian sexagesimal numerals, ticking. */
 export function CuneiformClock() {
   const { now } = useLive()
+  const { t, city } = useI18n()
   if (!now) return <div className="h-48" />
+  // Always Latin digits in 24-hour form, whatever the language, so the parts parse.
   const [h, m, s] = new Intl.DateTimeFormat('en-GB', { timeZone: TZ, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false })
     .format(now)
     .split(':')
     .map(Number)
   return (
     <figure className="rounded-xl border border-white/10 bg-void p-6">
-      <div className="flex flex-wrap items-start gap-x-12 gap-y-6" role="img" aria-label={`${h} hours, ${m} minutes, ${s} seconds in base 60`}>
+      <div className="flex flex-wrap items-start gap-x-12 gap-y-6" role="img" aria-label={fmt(t.life.clock.label, { h, m, s })}>
         {[h, m, s].map((n, i) => (
           <div key={i} className="flex flex-col items-start gap-3">
             <Digit n={n} />
@@ -57,8 +61,7 @@ export function CuneiformClock() {
         ))}
       </div>
       <figcaption className="mt-6 max-w-md text-sm text-dust">
-        The time in Diyarbakır right now, hours, minutes and seconds, written the way a Babylonian scribe wrote numbers. A zero is an empty
-        space: their placeholder sign came later.
+        {fmt(t.life.clock.caption, { city })}
       </figcaption>
     </figure>
   )
