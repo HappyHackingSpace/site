@@ -94,7 +94,7 @@ const WEEK = 7 * 24 * 60 * 60_000
 
 // A weekly series whose `next` has passed still happens next week, so roll it
 // forward instead of waiting for someone to bump the file.
-function rollWeekly(e: HHSEvent, now: number): HHSEvent {
+export function rollWeekly(e: HHSEvent, now: number): HHSEvent {
   if (e.cadence !== 'Weekly' || e.end.getTime() >= now) return e
   const weeks = Math.ceil((now - e.end.getTime()) / WEEK)
   return {
