@@ -9,6 +9,10 @@ export const events = {
     status: { today: 'today', tomorrow: 'tomorrow', inDays: 'in {n} days' },
     archiveTitle: 'Every event we have run',
     archiveLead: 'One row per year, one cell per week. Brighter cells had more than one event.',
+    wall: {
+      title: 'The poster wall',
+      lead: '{posters} posters announced {events} events. Point at one to see it; the number is how many events it announced.'
+    },
     years: 'Years',
     // Per-year summary line, e.g. "24 events, 10 one-off, 3 running series".
     year: {

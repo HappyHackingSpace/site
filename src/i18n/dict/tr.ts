@@ -588,6 +588,10 @@ const dict: PartialDict = {
       status: { today: 'bugün', tomorrow: 'yarın', inDays: '{n} gün sonra' },
       archiveTitle: 'Düzenlediğimiz tüm etkinlikler',
       archiveLead: 'Her yıl bir satır, her hafta bir hücre. Daha parlak hücrelerde birden fazla etkinlik var.',
+      wall: {
+        title: 'Afiş duvarı',
+        lead: '{posters} afiş {events} etkinliği duyurdu. Görmek için birinin üzerine gel; sayı, o afişin kaç etkinliği duyurduğunu gösterir.'
+      },
       years: 'Yıllar',
       year: {
         summary: '{events}, {oneOffs}',

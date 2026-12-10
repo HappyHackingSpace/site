@@ -589,6 +589,10 @@ const dict: PartialDict = {
       status: { today: 'heute', tomorrow: 'morgen', inDays: 'in {n} Tagen' },
       archiveTitle: 'Jedes Event, das wir gemacht haben',
       archiveLead: 'Eine Zeile pro Jahr, eine Zelle pro Woche. Hellere Zellen hatten mehr als ein Event.',
+      wall: {
+        title: 'Die Plakatwand',
+        lead: '{posters} Plakate haben {events} Events angekündigt. Zeig auf eines, um es zu sehen; die Zahl sagt, wie viele Events es angekündigt hat.'
+      },
       years: 'Jahre',
       year: {
         summary: '{events}, {oneOffs}',

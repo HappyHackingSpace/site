@@ -588,6 +588,10 @@ const dict: PartialDict = {
       status: { today: 'ewro', tomorrow: 'meşte', inDays: '{n} rojan de' },
       archiveTitle: 'Her aktîvîteya ke ma kerda',
       archiveLead: 'Her serre rê yew rêze, her hefte rê yew hucre. Hucreyanê roşnan de yewe ra zêde aktîvîteyî bîy.',
+      wall: {
+        title: 'Dêsê posteran',
+        lead: '{posters} posteran {events} aktîvîteyî îlan kerdî. Yewe ake ke bivînî; numre mojneno ke na posterî çend aktîvîteyî îlan kerdî.'
+      },
       years: 'Serrî',
       year: {
         summary: '{events}, {oneOffs}',

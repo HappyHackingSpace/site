@@ -589,6 +589,10 @@ const dict: PartialDict = {
       status: { today: '今天', tomorrow: '明天', inDays: '{n} 天后' },
       archiveTitle: '我们办过的每一场活动',
       archiveLead: '每年一行，每周一格。更亮的格子代表那周有不止一场活动。',
+      wall: {
+        title: '海报墙',
+        lead: '{posters} 张海报宣布了 {events} 场活动。指向一张即可查看；数字表示它宣布了几场活动。'
+      },
       years: '年份',
       year: {
         summary: '{events}，{oneOffs}',

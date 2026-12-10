@@ -589,6 +589,10 @@ const dict: PartialDict = {
       status: { today: 'आज', tomorrow: 'कल', inDays: '{n} दिन में' },
       archiveTitle: 'हमारे अब तक के सारे इवेंट',
       archiveLead: 'हर साल की एक पंक्ति, हर हफ़्ते का एक सेल। ज़्यादा चमकीले सेल में एक से ज़्यादा इवेंट थे।',
+      wall: {
+        title: 'पोस्टर की दीवार',
+        lead: '{posters} पोस्टरों ने {events} इवेंट की घोषणा की। देखने के लिए किसी एक पर पॉइंट करें; संख्या बताती है कि उसने कितने इवेंट की घोषणा की।'
+      },
       years: 'साल',
       year: {
         summary: '{events}, {oneOffs}',

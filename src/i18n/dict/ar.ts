@@ -588,6 +588,10 @@ const dict: PartialDict = {
       status: { today: 'اليوم', tomorrow: 'غدًا', inDays: 'بعد {n} أيام' },
       archiveTitle: 'كل فعالية نظمناها',
       archiveLead: 'صف لكل عام، وخلية لكل أسبوع. الخلايا الأكثر سطوعًا شهدت أكثر من فعالية.',
+      wall: {
+        title: 'جدار الملصقات',
+        lead: 'أعلن {posters} ملصقًا عن {events} فعالية. افتح أحدها لتراه؛ الرقم هو عدد الفعاليات التي أعلن عنها.'
+      },
       years: 'السنوات',
       year: {
         summary: '{events}، {oneOffs}',

@@ -589,6 +589,10 @@ const dict: PartialDict = {
       status: { today: '今日', tomorrow: '明日', inDays: '{n} 日後' },
       archiveTitle: 'これまでに開いたすべてのイベント',
       archiveLead: '1 年が 1 行、1 週が 1 マス。明るいマスは複数のイベントがあった週です。',
+      wall: {
+        title: 'ポスターの壁',
+        lead: '{posters} 枚のポスターで {events} 件のイベントを告知しました。1 枚を指すと表示されます。数字はそのポスターで告知したイベントの数です。'
+      },
       years: '年',
       year: {
         summary: '{events}、{oneOffs}',
