@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Suspense } from 'react'
+import { DoorDot } from '@/components/live/live'
 import { PageHeader } from '@/components/page-header'
 import { formatDate, getUpcoming } from '@/lib/events'
 import { links } from '@/lib/links'
@@ -38,6 +39,9 @@ export default function VisitPage() {
             ))}
           </address>
           <p className="mt-4 text-sm text-ash">Some events happen in cafés or online. Each event page says where.</p>
+          <p className="mt-4 font-pixel text-[11px] text-dust">
+            <DoorDot />
+          </p>
         </div>
         <div className="rounded-xl border border-white/10 p-6">
           <p className="font-pixel text-[12px] text-flag">bring</p>
