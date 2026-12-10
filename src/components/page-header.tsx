@@ -23,8 +23,8 @@ export function PageHeader({
     <header className="relative overflow-hidden border-b border-white/[0.08]">
       {image ? (
         <>
-          <Image src={image.src} alt={image.alt} fill priority sizes="100vw" quality={70} className={`object-cover grayscale-[0.85] brightness-75 ${image.position ?? ''}`} />
-          <span aria-hidden className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_1.1px,rgb(10_10_11/0.9)_1.7px)] bg-[length:4px_4px]" />
+          <Image src={image.src} alt={image.alt} fill priority sizes="100vw" quality={70} className={`object-cover grayscale contrast-[1.15] sepia-[0.12] brightness-75 ${image.position ?? ''}`} />
+          <span aria-hidden className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0.9px,rgb(10_10_11/0.55)_1.3px)] bg-[length:3px_3px]" />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-basalt via-basalt/70 to-basalt/10" />
         </>
       ) : (
