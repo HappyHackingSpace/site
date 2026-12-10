@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import { Photo } from '@/components/photo'
 import { LifeField } from '@/components/life/life-field'
 
 /**
@@ -16,15 +16,14 @@ export function PageHeader({
   path: string
   title: string
   lead?: React.ReactNode
-  image?: { src: string; alt: string; position?: string }
+  image?: { src: string; alt: string; focus?: [number, number] }
   children?: React.ReactNode
 }) {
   return (
     <header className="relative overflow-hidden border-b border-white/[0.08]">
       {image ? (
         <>
-          <Image src={image.src} alt={image.alt} fill priority sizes="100vw" quality={70} className={`object-cover grayscale contrast-[1.15] sepia-[0.12] brightness-75 ${image.position ?? ''}`} />
-          <span aria-hidden className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0.9px,rgb(10_10_11/0.55)_1.3px)] bg-[length:3px_3px]" />
+          <Photo src={image.src} alt={image.alt} priority still sizes="100vw" focus={image.focus} className="!absolute inset-0 !rounded-none opacity-70" />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-basalt via-basalt/70 to-basalt/10" />
         </>
       ) : (

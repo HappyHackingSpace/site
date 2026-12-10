@@ -21,7 +21,7 @@ export default async function TeamPage() {
   const c = t.people.team
   return (
     <>
-      <PageHeader path="/team" title={c.title} lead={fmt(c.lead, { count: members.length })} image={{ src: '/team/hhsteam.jpg', alt: c.photo, position: 'object-[25%_65%]' }} />
+      <PageHeader path="/team" title={c.title} lead={fmt(c.lead, { count: members.length })} image={{ src: '/team/hhsteam.jpg', alt: c.photo, focus: [0.25, 0.65] }} />
 
       <Section title={c.board.title}>
         <ul className="grid grid-cols-1 gap-4 md:grid-cols-2">
