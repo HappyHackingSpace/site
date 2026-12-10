@@ -9,13 +9,13 @@ import { currentTime, formatDate, getEvent, getEvents, getPast, langOf, plainTex
 import { intlOf } from '@/i18n/locales'
 import { directionsUrl } from '@/lib/places'
 import { links } from '@/lib/links'
-import { getT } from '@/i18n/server'
+import { getT, prebuild } from '@/i18n/server'
 import { fmt } from '@/i18n/rich'
 
 type Props = { params: Promise<{ slug: string }> }
 
 export async function generateStaticParams() {
-  return (await getEvents()).map(e => ({ slug: e.slug }))
+  return prebuild((await getEvents()).map(e => ({ slug: e.slug })))
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

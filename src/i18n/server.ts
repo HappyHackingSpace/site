@@ -40,6 +40,15 @@ export const getDict = cache(async (l: Locale): Promise<Dict> => {
   return l === defaultLocale ? en : merge(en, (await load[l]()).default)
 })
 
+/**
+ * Builds every page of a long list in English only; other languages build the
+ * first and render the rest on first visit, which keeps builds from multiplying
+ * by the number of languages.
+ */
+export async function prebuild<T>(all: T[]): Promise<T[]> {
+  return (await getLocale()) === defaultLocale ? all : all.slice(0, 1)
+}
+
 export async function getLocale(): Promise<Locale> {
   const l = await rootLang()
   return isLocale(l) ? l : defaultLocale

@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from '@/i18n/link'
 import type { Dict } from '@/i18n/dict/en'
 import { fmt } from '@/i18n/rich'
-import { getT } from '@/i18n/server'
+import { getT, prebuild } from '@/i18n/server'
 import { notFound } from 'next/navigation'
 import { Suspense } from 'react'
 import { CopyCommand } from '@/components/copy-command'
@@ -17,7 +17,7 @@ type Props = { params: Promise<{ repo: string }> }
 // The curated list keeps the build working when GitHub is rate limited.
 export async function generateStaticParams() {
   const names = (await getRepos()).map(r => r.name)
-  return (names.length ? names : projects.map(projectSlug)).map(repo => ({ repo }))
+  return prebuild((names.length ? names : projects.map(projectSlug)).map(repo => ({ repo })))
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

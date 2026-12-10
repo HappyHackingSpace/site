@@ -21,7 +21,7 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 One Next.js app for everything HHS publishes. Content is plain files so a person or an agent can change the site with one small pull request. Content lives on the site: link out only for actions (joining WhatsApp, contributing on GitHub).
 
 Content
-- `content/events/` holds events as Markdown with flat frontmatter. One-off events go in `past/` or `upcoming/`; series definitions go in `recurring/` (`cadence`, `next`, `durationMinutes`). Times are Diyarbakır local time (UTC+3), written without an offset. Hackathons, workshops and AMAs are filtered from these by title.
+- `content/events/` holds events as Markdown with flat frontmatter. One-off events go in `past/` or `upcoming/`; series definitions go in `recurring/` (`cadence`, `next`, `durationMinutes`). Times are local time in Amed (UTC+3), written without an offset. Hackathons, workshops and AMAs are filtered from these by title.
 - `content/blog/` holds posts; `content/pages/` holds long-form pages (philosophy).
 - `content/team.json` holds the team (`acknowledged: true` marks past members); photos live in `public/team/`.
 - `src/lib/projects.ts`, `src/lib/rules.ts`, `src/lib/culture.ts`, `src/lib/sitemap.ts` and `src/lib/organization.ts` hold curated projects, the three rules, the hacker-culture lineage, the page map and the registered nonprofit identity. Keep the identity verbatim: reviewers match it against the registry.
@@ -32,6 +32,14 @@ Live data
 - `src/lib/stream.ts` asks Kick whether the community is streaming; `src/lib/youtube.ts` reads the channel's public feed for recordings. Neither needs a key.
 - `src/lib/door.ts` reads the door lock: directly from Seam when `SEAM_API_KEY` and `LOCK_DEVICE_ID` are set, otherwise from the file the door-status job commits. A report older than a week is shown as history, never as the current state.
 - `/api/live` serves door, activity, stars, stream and the next events to the browser; `LiveProvider` polls it every 30 seconds. `/api/search` and `/api/issues` back the terminal's `grep` and `issues`.
+
+Languages
+- Every page lives under `src/app/[lang]/`. English is served at unprefixed paths (`src/proxy.ts` rewrites them to `/en`); other languages get a prefix (`/kmr`, `/ckb`, `/tr`, ...). The proxy sends first-time visitors to their browser's language and remembers a choice made in the language picker.
+- `src/i18n/locales.ts` lists the languages, their script direction and how each names the city: Amed in English and every Kurdish dialect, Diyarbakır in Turkish. The registered postal address stays as registered.
+- Copy lives in dictionaries, never in components. English is `src/i18n/dict/en/` (split by page; `client/` is what client components need and ships to the browser). Each other language is one file, `src/i18n/dict/<code>.ts`, with the same keys; a missing key falls back to English.
+- Server components call `getT()` from `@/i18n/server` (it reads the language with `next/root-params`); client components call `useI18n()`. Use `fmt()` for `{placeholders}` and `rich()` for `<tags>` so translators can reorder sentences. Import `Link` and `useRouter` from `@/i18n/` so links keep the reader's language.
+- When adding a string, add it to English and to every language file. `src/i18n/dict.test.ts` fails on a missing key, a changed placeholder or tag, or an em dash. The Kurdish dialects other than Kurmanji and Sorani, and Zazaki, need review by native speakers.
+- Use logical spacing (`ms-`, `pe-`, `start-`, `text-end`) so right-to-left languages mirror.
 
 Design
 - Tokens live in `src/app/globals.css` under `@theme`. Use the named colors (`basalt`, `void`, `panel`, `seam`, `mortar`, `chalk`, `dust`, `ash`, `shade`, `flag`, `go`, `stop`), never raw hex in class names. The flag yellow is the only accent; `go` and `stop` are for status.
