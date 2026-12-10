@@ -40,6 +40,7 @@ export function NightScene() {
   const [face, setFace] = useState<Face>({})
   const [say, setSay] = useState<{ text: string; key: number } | null>(null)
   const [hop, setHop] = useState(0)
+  const [hopping, setHopping] = useState(false)
   const [awakeUntil, setAwakeUntil] = useState(0)
   const [line, setLine] = useState(0)
   const seen = useRef<Set<string> | null>(null)
@@ -67,6 +68,17 @@ export function NightScene() {
   }, [data, open, known, phase])
 
   const speak = (text: string) => setSay({ text, key: Date.now() })
+
+  // Legs tuck in for as long as the jump animation runs.
+  useEffect(() => {
+    if (!hop) return
+    const on = setTimeout(() => setHopping(true), 0)
+    const off = setTimeout(() => setHopping(false), 600)
+    return () => {
+      clearTimeout(on)
+      clearTimeout(off)
+    }
+  }, [hop])
 
   useEffect(() => {
     if (!say) return
@@ -239,7 +251,7 @@ export function NightScene() {
     return () => window.removeEventListener(FOX_EVENT, call)
   }, [])
 
-  const pose = walk ? (stride ? 'walkB' : 'walkA') : asleep ? 'sleep' : 'sit'
+  const pose = walk ? (stride ? 'walkB' : 'walkA') : asleep ? 'sleep' : hopping ? 'jump' : 'sit'
   const flip = !!walk && walk.to < walk.from
 
   return (
@@ -262,7 +274,7 @@ export function NightScene() {
             </p>
           )}
           {asleep && (
-            <span aria-hidden className="absolute -top-2 left-[58px]">
+            <span aria-hidden className="absolute left-[18px] top-0">
               {[0, 1, 2].map(i => (
                 <svg key={i} viewBox="0 0 4 4" width={8 + i * 2} height={8 + i * 2} className="fox-z absolute" style={{ animationDelay: `${i * 1.1}s` }} shapeRendering="crispEdges">
                   <path d="M0 0h4v1h-4zM2 1h1v1h-1zM1 2h1v1h-1zM0 3h4v1h-4z" fill="#efe9dc" />
