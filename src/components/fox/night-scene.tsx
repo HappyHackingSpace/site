@@ -8,7 +8,7 @@ import { fmt } from '@/i18n/rich'
 import { moonLit, moonName, moonPhase } from '@/lib/moon'
 import { Fox } from './fox'
 import { drawLive, drawStatic, GROUND_FROM_BOTTOM, layout, type Layout } from './night-canvas'
-import type { Face } from './sprites'
+import { PALETTE, SPACE_FOX, type Face } from './sprites'
 
 const HEIGHT = 260
 const SIZE = 72
@@ -32,6 +32,21 @@ type Walk = { from: number; to: number; start: number }
  * The fox lives at the gate of the old city. It sleeps while the door of the
  * space is locked, sits up when someone is in, and jumps when someone ships.
  */
+function SpaceFox() {
+  return (
+    <svg viewBox={`0 0 ${SPACE_FOX[0].length} ${SPACE_FOX.length}`} width={51} height={48} shapeRendering="crispEdges" aria-hidden>
+      <circle cx="8.5" cy="6" r="5.6" fill="rgba(239,233,220,0.07)" />
+      {SPACE_FOX.flatMap((row, y) =>
+        [...row].map((ch, x) =>
+          ch === '.' ? null : (
+            <rect key={`${x}-${y}`} x={x} y={y} width="1" height="1" fill={ch === 'H' ? 'rgba(239,233,220,0.75)' : PALETTE[ch]} />
+          )
+        )
+      )}
+    </svg>
+  )
+}
+
 export function NightScene() {
   const { data, now } = useLive()
   const { t: { fox: t, live }, lang, city } = useI18n()
@@ -269,6 +284,9 @@ export function NightScene() {
         role="img"
         aria-label={fmt(open ? t.scene.ariaOpen : t.scene.aria, { city, moon })}
       />
+      <div aria-hidden className="space-fox pointer-events-none absolute left-0 top-3">
+        <SpaceFox />
+      </div>
       {L && (
         <div className="absolute" style={{ left: 0, bottom: GROUND_FROM_BOTTOM - 1, transform: `translateX(${fx}px)` }}>
           {say && (

@@ -96,7 +96,58 @@ export function drawStatic(ctx: CanvasRenderingContext2D, L: Layout, phase: numb
   }
 }
 
+type Cell = [number, number]
+const GLIDER: Cell[] = [[1, 0], [2, 1], [0, 2], [1, 2], [2, 2]]
+
+function lifeStep(cells: Cell[]): Cell[] {
+  const key = (x: number, y: number) => `${x},${y}`
+  const alive = new Set(cells.map(([x, y]) => key(x, y)))
+  const counts = new Map<string, number>()
+  for (const [x, y] of cells)
+    for (let dx = -1; dx <= 1; dx++)
+      for (let dy = -1; dy <= 1; dy++) if (dx || dy) counts.set(key(x + dx, y + dy), (counts.get(key(x + dx, y + dy)) ?? 0) + 1)
+  return [...counts].filter(([k, n]) => n === 3 || (n === 2 && alive.has(k))).map(([k]) => k.split(',').map(Number) as Cell)
+}
+
+// The hacker emblem as a constellation: five brighter stars that really run
+// Life, so the glider crawls across the sky one generation at a time.
+function drawGlider(ctx: CanvasRenderingContext2D, L: Layout, t: number) {
+  const cell = 9
+  const top = 6
+  const cols = Math.floor((L.w * 0.5) / cell)
+  const rows = Math.floor((L.ground - 130 - top) / cell)
+  if (rows < 5) return
+  const gen = Math.floor(t / 1.1)
+  let cells = GLIDER
+  for (let i = 0; i < gen % 4; i++) cells = lifeStep(cells)
+  const shift = Math.floor(gen / 4)
+  const left = L.w * 0.08
+  for (const [x, y] of cells) {
+    const gx = (((x + shift) % cols) + cols) % cols
+    const gy = (((y + shift) % rows) + rows) % rows
+    ctx.fillStyle = 'rgba(255,216,43,0.85)'
+    ctx.fillRect(left + gx * cell, top + gy * cell, 3, 3)
+  }
+}
+
+function drawShootingStar(ctx: CanvasRenderingContext2D, L: Layout, t: number) {
+  const every = 13
+  const k = Math.floor(t / every)
+  const p = (t - k * every) / 0.9
+  if (p > 1) return
+  const x0 = L.w * (0.25 + noise(k, 1) * 0.6)
+  const y0 = 8 + noise(k, 2) * (L.ground - 160)
+  for (let i = 0; i < 9; i++) {
+    const q = p - i * 0.04
+    if (q < 0) continue
+    ctx.fillStyle = `rgba(239,233,220,${(1 - i / 9) * (1 - p) * 0.9})`
+    ctx.fillRect(Math.round((x0 - q * 140) / STEP) * STEP, Math.round((y0 + q * 50) / STEP) * STEP, 2, 2)
+  }
+}
+
 export function drawLive(ctx: CanvasRenderingContext2D, L: Layout, t: number, open: boolean) {
+  drawGlider(ctx, L, t)
+  drawShootingStar(ctx, L, t)
   for (let gy = 0; gy * STEP < L.ground - 120; gy++) {
     for (let gx = 0; gx * STEP < L.w; gx++) {
       const n = noise(gx, gy)

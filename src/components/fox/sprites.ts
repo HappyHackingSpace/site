@@ -78,3 +78,23 @@ export function paths(pose: Pose, face: Face = {}) {
   })
   return d
 }
+
+// The fox in a round helmet, for the sky over the walls. H is the helmet ring.
+export const SPACE_FOX = [
+  '.....HHHHHHH.....',
+  '...HH.......HH...',
+  '..H..Y.....Y..H..',
+  '.H...YY...YY...H.',
+  '.H...YYYYYYY...H.',
+  'H....YEYYYEY....H',
+  'H....YYWWWYY....H',
+  'H....YYWKWYY....H',
+  '.H....YYYYY....H.',
+  '.H.............H.',
+  '..HH.........HH..',
+  '....HHHHHHHHH....',
+  '...WWWWWWWWWWW...',
+  '..WW.WWWWWWW.WW.Y',
+  '.....WW...WW..YYY',
+  '.....WW...WW...YW'
+]

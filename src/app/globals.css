@@ -184,11 +184,24 @@ body {
 @keyframes fox-say {
   from { opacity: 0; transform: translateY(4px); }
 }
+/* Drifts across the whole sky in a minute and a half, bobbing and turning slowly. */
+@keyframes space-fox-drift {
+  from { transform: translateX(-80px); }
+  to { transform: translateX(calc(100vw + 80px)); }
+}
+@keyframes space-fox-float {
+  0%, 100% { translate: 0 0; rotate: -12deg; }
+  50% { translate: 0 18px; rotate: 14deg; }
+}
+.space-fox { animation: space-fox-drift 90s linear -38s infinite; }
+.space-fox > svg { animation: space-fox-float 7s ease-in-out infinite; }
 .fox-hop { animation: fox-hop 0.6s ease-out; }
 .fox-z { animation: fox-z 3.3s ease-out infinite; opacity: 0; }
 .fox-breathe { animation: fox-breathe 3.2s ease-in-out infinite; }
 .fox-say { animation: fox-say 0.18s ease-out; }
 @media (prefers-reduced-motion: reduce) {
   .fox-hop, .fox-breathe, .fox-say { animation: none; }
+  .space-fox, .space-fox > svg { animation: none; }
+  .space-fox { transform: translateX(62vw); }
   .fox-z { animation: none; opacity: 0.8; }
 }
