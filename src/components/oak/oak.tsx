@@ -212,8 +212,8 @@ export function Oak({ weeks }: { weeks: Week[] }) {
       // Push the oak away from the headline on wide screens: right, or left in right-to-left languages.
       if (W > 900) camera.setViewOffset(W, H, (document.documentElement.dir === 'rtl' ? 1 : -1) * W * 0.25, 0, W, H)
       // On a phone it takes the space above the headline instead.
-      else camera.setViewOffset(W, H, 0, H * 0.3, W, H)
-      dist = Math.max(height, reach * 1.7) * (W > 900 ? 3.1 : 7)
+      else camera.setViewOffset(W, H, 0, H * 0.31, W, H)
+      dist = Math.max(height, reach * 1.7) * (W > 900 ? 3.1 : 6.6)
       if (!controls || !camera.position.lengthSq()) camera.position.set(dist * 0.75, height * 0.75, dist * 0.66)
       camera.updateProjectionMatrix()
     }
