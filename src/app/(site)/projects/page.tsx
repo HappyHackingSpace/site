@@ -66,7 +66,7 @@ async function Projects() {
       </section>
 
       {issues.items.length > 0 && (
-        <section className="mx-auto max-w-7xl px-5 pt-24">
+        <section id="issues" className="mx-auto max-w-7xl scroll-mt-20 px-5 pt-24">
           <h2 className="text-2xl font-semibold tracking-tight">Pick something up</h2>
           <p className="mt-2 max-w-xl text-dust">
             {issues.total} open issues nobody has claimed yet. Newcomer-friendly ones come first. Comment that you are on it, then open a pull request.

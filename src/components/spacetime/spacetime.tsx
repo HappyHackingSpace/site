@@ -1,7 +1,8 @@
 'use client'
 
-import { useRouter } from 'next/navigation'
-import { useEffect, useRef, useState } from 'react'
+import Link from 'next/link'
+import { useRouter, useSearchParams } from 'next/navigation'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { useLive } from '@/components/live/live'
@@ -19,18 +20,22 @@ const HOT = new THREE.Color('#fff4c2')
 const OLD = new THREE.Color('#0b0a0a')
 const RECENT = new THREE.Color('#24221f')
 
-
 export function Spacetime({ weeks }: { weeks: Week[] }) {
   const mount = useRef<HTMLDivElement>(null)
   const labels = useRef<HTMLDivElement>(null)
   const counter = useRef<HTMLSpanElement>(null)
-  const api = useRef<{ drop: (seed: Seed) => void } | null>(null)
+  const api = useRef<{ drop: (seed: Seed) => void; find: (login: string | null) => void; select: (week: number) => void } | null>(null)
   const tip = useRef<HTMLDivElement>(null)
   const [hover, setHover] = useState(-1)
   const [dropped, setDropped] = useState<{ text: string; key: string } | null>(null)
   const router = useRouter()
   const { data } = useLive()
   const seen = useRef<Set<string> | null>(null)
+  const params = useSearchParams()
+  const [who, setWho] = useState(params.get('who') ?? '')
+  const [pinned, setPinned] = useState(-1)
+  // Read by the scene when it is built, so a ?who= link lights up on first paint.
+  const lit = useRef<string | null>(null)
 
   useEffect(() => {
     const el = mount.current
@@ -69,25 +74,37 @@ export function Spacetime({ weeks }: { weeks: Week[] }) {
       total + SPARE
     )
     const weekOf = new Uint16Array(total + SPARE)
+    // Who dropped the glider each cell came from (0 for nobody), and the colour to go back to.
+    const ownerOf = new Uint16Array(total + SPARE)
+    const base = new Float32Array((total + SPARE) * 3)
+    const people = new Map<string, number>()
+    const personId = (login: string) => {
+      const key = login.toLowerCase()
+      if (!people.has(key)) people.set(key, people.size + 1)
+      return people.get(key)!
+    }
     const firstOf: number[] = []
     const m = new THREE.Matrix4()
     const c = new THREE.Color()
     let i = 0
-    const paint = (layer: Layer, w: number, n: number, live = false) => {
+    const paint = (layer: Layer, w: number, n: number, seeds: Seed[], live = false) => {
       firstOf[w] = i
       const age = w / Math.max(1, n - 1)
       for (let k = 0; k < SIZE * SIZE; k++) {
         if (!layer.cells[k]) continue
         m.makeTranslation((k % SIZE) - SIZE / 2 + 0.5, w * LAYER_H, Math.floor(k / SIZE) - SIZE / 2 + 0.5)
         mesh.setMatrixAt(i, m)
+        const seed = layer.seeded[k] ? seeds[layer.seeded[k] - 1] : undefined
+        ownerOf[i] = seed && isMerge(seed) ? personId(seed.who) : 0
         if (live) c.copy(HOT)
-        else if (layer.seeded[k]) c.copy(SEED)
+        else if (seed) c.copy(SEED)
         else c.copy(OLD).lerp(RECENT, age ** 2)
         mesh.setColorAt(i, c)
+        c.toArray(base, i * 3)
         weekOf[i++] = w
       }
     }
-    layers.forEach((l, w) => paint(l, w, layers.length))
+    layers.forEach((l, w) => paint(l, w, layers.length, weeks[w].seeds))
     firstOf[layers.length] = i
     mesh.count = still ? i : 0
     // The bounds would be computed once while the tower is still empty.
@@ -199,9 +216,9 @@ export function Spacetime({ weeks }: { weeks: Week[] }) {
     api.current = {
       drop: seed => {
         if (i + SIZE * SIZE > total + SPARE) return
-        const seeded = new Uint8Array(SIZE * SIZE)
+        const seeded = new Uint16Array(SIZE * SIZE)
         stamp(grid, seed, liveWeeks, seeded)
-        paint({ cells: grid, seeded }, liveWeeks, liveWeeks + 1, true)
+        paint({ cells: grid, seeded }, liveWeeks, liveWeeks + 1, [seed], true)
         top.position.y = liveWeeks * LAYER_H
         liveWeeks++
         firstOf[liveWeeks] = i
@@ -209,8 +226,24 @@ export function Spacetime({ weeks }: { weeks: Week[] }) {
         mesh.instanceMatrix.needsUpdate = true
         if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true
         total = i
+      },
+      find: login => {
+        const id = login ? people.get(login.toLowerCase()) ?? -1 : 0
+        for (let k = 0; k < i; k++) {
+          c.fromArray(base, k * 3)
+          if (id && ownerOf[k] === id) c.copy(HOT)
+          else if (id) c.multiplyScalar(0.35)
+          mesh.setColorAt(k, c)
+        }
+        if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true
+      },
+      select: w => {
+        hovered = w
+        ring.visible = w >= 0
+        ring.position.y = w * LAYER_H
       }
     }
+    api.current.find(lit.current)
 
     let raf = 0
     let visible = true
@@ -260,12 +293,12 @@ export function Spacetime({ weeks }: { weeks: Week[] }) {
 
       const { clientWidth: W, clientHeight: H } = el
       for (const yr of years) {
-        // Just right of the tower, whichever way it is turned.
-        right.setFromMatrixColumn(camera.matrixWorld, 0).multiplyScalar(SIZE * 0.78)
+        // Just left of the tower, whichever way it is turned; the controls own the right.
+        right.setFromMatrixColumn(camera.matrixWorld, 0).multiplyScalar(-SIZE * 0.78)
         corner.set(right.x, yr.y, right.z).project(camera)
         const show = yr.y <= (mesh.count ? weekOf[Math.max(0, mesh.count - 1)] : 0) * LAYER_H && corner.z < 1
         yr.el.style.opacity = show ? '1' : '0'
-        yr.el.style.transform = `translate(${((corner.x + 1) / 2) * W + 10}px, ${((1 - corner.y) / 2) * H - 8}px)`
+        yr.el.style.transform = `translate(${((corner.x + 1) / 2) * W - 44}px, ${((1 - corner.y) / 2) * H - 8}px)`
       }
       renderer.render(scene, camera)
     }
@@ -301,7 +334,25 @@ export function Spacetime({ weeks }: { weeks: Week[] }) {
     }
   }, [data])
 
-  const w = hover >= 0 ? weeks[hover] : null
+  // A person's history, straight from the same data the tower was built from.
+  const mine = useMemo(() => {
+    const login = who.trim().toLowerCase()
+    if (!login) return null
+    const merges = weeks.flatMap(w => w.seeds.filter(isMerge).filter(s => s.who.toLowerCase() === login).map(s => ({ ...s, at: w.start })))
+    return { login: who.trim(), count: merges.length, repos: [...new Set(merges.map(s => s.repo))], since: merges[0]?.at }
+  }, [who, weeks])
+
+  useEffect(() => {
+    lit.current = mine?.count ? mine.login : null
+    api.current?.find(lit.current)
+  }, [mine])
+
+  useEffect(() => {
+    api.current?.select(pinned)
+  }, [pinned])
+
+  const shownWeek = hover >= 0 ? hover : pinned
+  const w = shownWeek >= 0 ? weeks[shownWeek] : null
   const events = w?.seeds.filter(isHappening) ?? []
   const merges = w?.seeds.filter(isMerge) ?? []
   const repos = [...new Set(merges.map(s => s.repo))]
@@ -315,7 +366,7 @@ export function Spacetime({ weeks }: { weeks: Week[] }) {
       </p>
       <div
         ref={tip}
-        className={`pointer-events-none absolute z-10 w-72 rounded-md border border-seam bg-void/90 p-3 text-[13px] shadow-2xl backdrop-blur ${w ? '' : 'hidden'}`}
+        className={`pointer-events-none absolute z-10 w-72 rounded-md border border-seam bg-void/90 p-3 text-[13px] shadow-2xl backdrop-blur ${w ? '' : 'hidden'} ${hover < 0 && pinned >= 0 ? '!bottom-[19rem] !left-auto !right-6 !top-auto' : ''}`}
       >
         {w && (
           <>
@@ -334,10 +385,78 @@ export function Spacetime({ weeks }: { weeks: Week[] }) {
             </p>
           )}
           {events.length + merges.length > 0 && (
-            <p className="mt-2 font-pixel text-[10px] text-ash">click to open {events.length ? 'the event' : 'the project'}</p>
+            <p className="mt-2 font-pixel text-[10px] text-ash">
+              {hover >= 0 ? 'click' : 'press enter'} to open {events.length ? 'the event' : 'the project'}
+            </p>
           )}
           </>
         )}
+      </div>
+      <div className="absolute bottom-12 right-6 z-10 hidden w-72 space-y-4 md:bottom-16 md:block">
+        <label className="block">
+          <span className="flex justify-between font-pixel text-[11px] text-ash">
+            <span>scrub the weeks</span>
+            <span className="text-mortar">{pinned >= 0 ? weeks[pinned].label : 'arrow keys work'}</span>
+          </span>
+          <input
+            type="range"
+            min={0}
+            max={weeks.length - 1}
+            value={pinned >= 0 ? pinned : weeks.length - 1}
+            onChange={e => setPinned(Number(e.target.value))}
+            onBlur={() => setPinned(-1)}
+            onKeyDown={e => {
+              const s = e.key === 'Enter' && pinned >= 0 ? weeks[pinned].seeds : null
+              const ev = s?.find(isHappening)
+              const mg = s?.find(isMerge)
+              if (ev) router.push(`/events/${ev.slug}`)
+              else if (mg) router.push(`/projects/${mg.repo}`)
+            }}
+            aria-valuetext={pinned >= 0 ? `Week of ${weeks[pinned].label}` : 'Now'}
+            className="mt-2 w-full accent-flag"
+          />
+        </label>
+        <form
+          onSubmit={e => {
+            e.preventDefault()
+            const url = new URL(location.href)
+            if (who.trim()) url.searchParams.set('who', who.trim())
+            else url.searchParams.delete('who')
+            history.replaceState(null, '', url)
+          }}
+        >
+          <label className="block font-pixel text-[11px] text-ash" htmlFor="spacetime-who">
+            find your gliders
+          </label>
+          <input
+            id="spacetime-who"
+            value={who}
+            onChange={e => setWho(e.target.value)}
+            placeholder="your GitHub username"
+            autoComplete="off"
+            spellCheck={false}
+            className="mt-2 w-full rounded-md border border-seam bg-void/80 px-3 py-2 font-pixel text-[12px] text-mortar placeholder:text-shade focus:border-flag focus:outline-none"
+          />
+          {mine && (
+            <p className="mt-2 text-[12px] leading-snug text-dust" role="status">
+              {mine.count > 0 ? (
+                <>
+                  <span className="text-flag">{mine.login}</span> dropped {mine.count} glider{mine.count > 1 ? 's' : ''} into{' '}
+                  {mine.repos.slice(0, 3).join(', ')}
+                  {mine.repos.length > 3 ? ` and ${mine.repos.length - 3} more` : ''} since{' '}
+                  {new Date(mine.since!).toLocaleDateString('en-GB', { month: 'short', year: 'numeric' })}. They are lit.
+                </>
+              ) : (
+                <>
+                  No gliders from {mine.login} yet. Yours lands the week your first pull request is merged.{' '}
+                  <Link href="/projects#issues" className="text-flag underline underline-offset-2">
+                    Pick something up
+                  </Link>
+                </>
+              )}
+            </p>
+          )}
+        </form>
       </div>
       {dropped && (
         <p key={dropped.key} className="pointer-events-none absolute right-5 top-32 max-w-xs text-right font-pixel text-[11px] text-flag md:right-8" role="status">

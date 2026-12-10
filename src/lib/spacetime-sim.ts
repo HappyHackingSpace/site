@@ -55,7 +55,8 @@ export function hash(s: string) {
 
 const keyOf = (s: Seed) => (s.kind === 'merge' ? s.repo : s.kind === 'meetup' ? s.title : s.slug)
 
-export function stamp(grid: Uint8Array, seed: Seed, salt = 0, mark?: Uint8Array) {
+// `mark` remembers which seed (1-based) made each cell, so the page can find a person's gliders.
+export function stamp(grid: Uint8Array, seed: Seed, salt = 0, mark?: Uint16Array, id = 1) {
   const h = hash(keyOf(seed))
   const x0 = h % SIZE
   const y0 = (h >>> 8) % SIZE
@@ -68,7 +69,7 @@ export function stamp(grid: Uint8Array, seed: Seed, salt = 0, mark?: Uint8Array)
     const x = (((x0 + px + jitter) % SIZE) + SIZE) % SIZE
     const y = (((y0 + py + jitter) % SIZE) + SIZE) % SIZE
     grid[y * SIZE + x] = 1
-    if (mark) mark[y * SIZE + x] = 1
+    if (mark) mark[y * SIZE + x] = id
   }
 }
 
@@ -90,21 +91,21 @@ export function step(grid: Uint8Array): Uint8Array {
   return next
 }
 
-export type Layer = { cells: Uint8Array; seeded: Uint8Array }
+export type Layer = { cells: Uint8Array; seeded: Uint16Array }
 
 /** Runs the whole history: each week drops its seeds, is recorded as a layer, then the universe moves on. */
 export function simulate(weeks: Week[]): { layers: Layer[]; grid: Uint8Array } {
   let grid: Uint8Array = new Uint8Array(SIZE * SIZE)
   const layers: Layer[] = []
   for (const w of weeks) {
-    const seeded = new Uint8Array(SIZE * SIZE)
+    const seeded = new Uint16Array(SIZE * SIZE)
     const perRepo = new Map<string, number>()
-    for (const s of w.seeds) {
+    w.seeds.forEach((s, id) => {
       const k = keyOf(s)
       const n = perRepo.get(k) ?? 0
       perRepo.set(k, n + 1)
-      stamp(grid, s, n, seeded)
-    }
+      stamp(grid, s, n, seeded, id + 1)
+    })
     layers.push({ cells: grid.slice(), seeded })
     for (let g = 0; g < GENS_PER_WEEK; g++) grid = step(grid)
   }

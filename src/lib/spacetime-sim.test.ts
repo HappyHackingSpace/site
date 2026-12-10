@@ -24,7 +24,7 @@ describe('spacetime', () => {
       { start: 1, label: 'b', seeds: [] }
     ])
     expect(layers).toHaveLength(2)
-    expect(live(layers[0].seeded)).toBe(5)
-    expect(live(layers[1].seeded)).toBe(0)
+    expect(layers[0].seeded.filter(Boolean)).toHaveLength(5)
+    expect(layers[1].seeded.filter(Boolean)).toHaveLength(0)
   })
 })
