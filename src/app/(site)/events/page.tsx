@@ -99,12 +99,48 @@ async function Events() {
   )
 }
 
+// Series titles carry an issue number ("Kod Buluşması #12"); without it they group.
+const seriesKey = (title: string) => title.replace(/\s*[#№]\s*\d+\s*$/u, '').replace(/\s*\|\s*\d+\s*$/, '').trim().toLowerCase()
+
 function YearList({ year, events }: { year: number; events: HHSEvent[] }) {
+  const groups = new Map<string, HHSEvent[]>()
+  for (const e of events) groups.set(seriesKey(e.title), [...(groups.get(seriesKey(e.title)) ?? []), e])
+  const series = [...groups.values()].filter(g => g.length >= 3).sort((a, b) => b.length - a.length)
+  const inSeries = new Set(series.flat().map(e => e.slug))
+  const oneOffs = events.filter(e => !inSeries.has(e.slug))
   return (
     <div id={`y${year}`} className="mt-14 scroll-mt-24">
-      <h3 className="font-dot text-5xl font-black text-flag">{year}</h3>
-      <ul className="mt-4 grid border-t border-white/[0.08] md:grid-cols-2 md:gap-x-10">
-        {events.map(e => (
+      <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1">
+        <h3 className="font-dot text-5xl font-black text-flag">{year}</h3>
+        <p className="font-pixel text-[12px] text-ash">
+          {events.length} events, {oneOffs.length} one-off{series.length > 0 && `, ${series.length} running series`}
+        </p>
+      </div>
+      {series.length > 0 && (
+        <ul className="mt-5 flex flex-wrap gap-2">
+          {series.map(g => (
+            <li key={g[0].slug}>
+              <details className="group rounded-lg border border-white/10 open:w-full open:border-flag/40">
+                <summary className="flex cursor-pointer list-none items-baseline gap-3 px-3 py-2 [&::-webkit-details-marker]:hidden">
+                  <span className="font-dot text-xl font-black text-flag">{g.length}×</span>
+                  <span className="group-open:text-flag">{g[0].title.replace(/\s*[#№]\s*\d+\s*$/u, '')}</span>
+                </summary>
+                <ul className="flex flex-wrap gap-x-4 gap-y-1 px-3 pb-3 font-pixel text-[12px] text-ash">
+                  {g.map(e => (
+                    <li key={e.slug}>
+                      <Link href={`/events/${e.slug}`} className="hover:text-flag">
+                        {formatDate(e.start, { day: '2-digit', month: 'short' })}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            </li>
+          ))}
+        </ul>
+      )}
+      <ul className="mt-6 grid border-t border-white/[0.08] md:grid-cols-2 md:gap-x-10">
+        {oneOffs.map(e => (
           <li key={e.slug} className="border-b border-white/[0.08]">
             <Link href={`/events/${e.slug}`} className="group grid grid-cols-[5.5rem_1fr] items-baseline gap-4 py-3">
               <span className="font-pixel text-[12px] text-ash">{formatDate(e.start, { day: '2-digit', month: 'short' })}</span>
