@@ -84,4 +84,5 @@ export const projects: Project[] = [
 ]
 
 export const skillsInstall = '/plugin marketplace add happyhackingspace/skills'
-export const skillsRepo = gh('skills')
+// The skills repository's page on this site.
+export const skillsRepo = '/projects/skills'

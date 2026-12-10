@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { Suspense } from 'react'
 import { EventCollection } from '@/components/events/event-collection'
 import { PageHeader } from '@/components/page-header'
+import { eventKinds } from '@/lib/events'
 
 export const metadata: Metadata = { title: 'Hackathons', description: 'Hackathons and code jams run by Happy Hacking Space in Diyarbakır.' }
 
@@ -19,7 +20,7 @@ export default function HackathonsPage() {
         </Link>
       </PageHeader>
       <Suspense fallback={<div className="min-h-[60vh]" />}>
-        <EventCollection match={/hackathon|code ?jam|ctf/i} empty="No hackathon is scheduled right now. Want to run one? That is rule #2." />
+        <EventCollection match={eventKinds.hackathons} empty="No hackathon is scheduled right now. Want to run one? That is rule #2." />
       </Suspense>
     </>
   )

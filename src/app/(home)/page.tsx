@@ -11,7 +11,8 @@ import { LiveFeed, LiveLine, StarCount } from '@/components/live/live'
 import { TerminalButton } from '@/components/terminal/terminal'
 import { SiteFooter } from '@/components/site/site-footer'
 import { SiteNav } from '@/components/site/site-nav'
-import { formatDate, TIME_ZONE } from '@/lib/events'
+import { getPosts } from '@/lib/content'
+import { eventKinds, formatDate, getPast, TIME_ZONE } from '@/lib/events'
 import { getMergeDays, relativeTime } from '@/lib/github'
 import { getLabData } from '@/lib/lab-data'
 import { links } from '@/lib/links'
@@ -190,6 +191,10 @@ async function Page() {
         <p className="mt-3 font-pixel text-[11px] text-ash">Hover a photo to see it as it was.</p>
       </section>
 
+      <Suspense fallback={null}>
+        <Kinds />
+      </Suspense>
+
       <section className="mx-auto max-w-7xl px-5 pt-32 md:pt-48">
         <div className="rounded-2xl bg-flag p-8 text-basalt md:p-14">
           <h2 className="font-dot text-[clamp(2.5rem,6vw,5.5rem)] font-black leading-[0.9]">Show up once.</h2>
@@ -210,5 +215,32 @@ async function Page() {
       </section>
       <SiteFooter />
     </>
+  )
+}
+
+async function Kinds() {
+  const [past, posts] = await Promise.all([getPast(), getPosts()])
+  const count = (re: RegExp) => past.filter(e => re.test(e.title)).length
+  const kinds = [
+    { href: '/hackathons', n: count(eventKinds.hackathons), label: 'hackathons', body: 'A weekend and a problem from this city.' },
+    { href: '/workshops', n: count(eventKinds.workshops), label: 'workshops', body: 'AI, Git, 3D printing, electronics, taught by members.' },
+    { href: '/amas', n: count(eventKinds.amas), label: 'AMAs', body: 'People we wanted to ask, answering live.' },
+    { href: '/blog', n: posts.length, label: 'posts', body: 'What members built and learned, written up.' }
+  ]
+  return (
+    <section className="mx-auto max-w-7xl px-5 pt-32 md:pt-48">
+      <h2 className={`max-w-3xl ${h2}`}>Besides the weekly meetups.</h2>
+      <ul className="mt-12 grid gap-px overflow-hidden rounded-xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
+        {kinds.map(k => (
+          <li key={k.href} className="bg-basalt">
+            <Link href={k.href} className="group block h-full p-6">
+              <span className="font-dot text-6xl font-black leading-none text-flag">{k.n}</span>
+              <span className="mt-3 block text-xl font-semibold tracking-tight group-hover:text-flag">{k.label}</span>
+              <span className={`mt-1 block text-[15px] ${muted}`}>{k.body}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
   )
 }

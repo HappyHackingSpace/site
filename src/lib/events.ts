@@ -136,3 +136,10 @@ export const plainText = (html: string) =>
 // Many events and posts are written in Turkish. Marking them lets screen
 // readers and translators pick the right language.
 export const langOf = (text: string) => ((text.match(/[ğşıİĞŞ]/g)?.length ?? 0) > 3 ? 'tr' : undefined)
+
+// Kinds of event, recognised by title. Each has its own page.
+export const eventKinds = {
+  hackathons: /hackathon|code ?jam|ctf/i,
+  workshops: /workshop|atölye/i,
+  amas: /^AMA/i
+} as const
