@@ -2,9 +2,9 @@
 
 import { useEffect, useRef } from 'react'
 import { createSky, type Rect } from './space-canvas'
-import { idleFace, PALETTE, SPACE_FOX, SPACE_FOX_KICK } from './sprites'
+import { HELMET, idleFace, PALETTE, SPACE_FOX, SPACE_FOX_KICK } from './sprites'
 
-const PX = 2.7
+const PX = 4.5
 const FPS = 7
 const HOME = { x: 0.5, y: 0.58 }
 const LAUNCH = 2.2
@@ -30,18 +30,19 @@ function foxFrames() {
           ctx.fillRect(x + 3 + look, y, 1, 1)
           return
         }
-        ctx.fillStyle = ch === 'H' ? 'rgba(239,233,220,0.8)' : PALETTE[ch]
+        ctx.fillStyle = PALETTE[ch]
         ctx.fillRect(x + 3, y, 1, 1)
       })
     )
     ctx.fillStyle = 'rgba(239,233,220,0.07)'
     ctx.beginPath()
-    ctx.arc(3 + 8.5, 6, 5.4, 0, Math.PI * 2)
+    ctx.arc(3 + HELMET.cx + 0.5, HELMET.cy + 0.5, HELMET.r - 0.5, Math.PI, 0)
+    ctx.rect(3 + HELMET.cx + 1.5 - HELMET.r, HELMET.cy + 0.5, HELMET.r * 2 - 2, HELMET.collar - HELMET.cy - 0.5)
     ctx.fill()
     if (jet) {
       ctx.fillStyle = PALETTE.Y
-      ctx.fillRect(1, 13, 1, 1)
-      ctx.fillRect(0, 14, 1, 1)
+      ctx.fillRect(7, 14, 1, 1)
+      ctx.fillRect(6, 15, 1, 1)
     }
     return c
   }

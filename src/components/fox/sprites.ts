@@ -45,7 +45,9 @@ export const PALETTE: Record<string, string> = {
   Y: '#ffd82b',
   W: '#efe9dc',
   K: '#0a0a0b',
-  E: '#0a0a0b'
+  E: '#0a0a0b',
+  H: '#c9c4ba',
+  G: '#ffffff'
 }
 
 export type Face = { look?: -1 | 0 | 1; blink?: boolean; ear?: boolean; swish?: boolean }
@@ -111,30 +113,31 @@ export function idleFace(ms: number, seed = 0): Face & { bob: boolean } {
   }
 }
 
-// The fox in a round helmet, for the sky over the walls. H is the helmet ring.
-export const SPACE_FOX = [
-  '.....HHHHHHH.....',
-  '...HH.......HH...',
-  '..H..Y.....Y..H..',
-  '.H...YY...YY...H.',
-  '.H...YYYYYYY...H.',
-  'H....YEYYYEY....H',
-  'H....YYWWWYY....H',
-  'H....YYWKWYY....H',
-  '.H....YYYYY....H.',
-  '.H.............H.',
-  '..HH.........HH..',
-  '....HHHHHHHHH....',
-  '...WWWWWWWWWWW...',
-  '..WW.WWWWWWW.WW.Y',
-  '.....WW...WW..YYY',
-  '.....WW...WW...YW'
-]
+// The same fox in a round helmet, for the sky over the walls, so it reads as the
+// one animal everywhere. The helmet is the outline of a disk around its head,
+// cut flat where it seals at the neck; H is the ring, G the glint on the glass.
+const PAD = 3
+export const HELMET = { cx: 7 + PAD, cy: 7.5 + PAD, r: 9, collar: 9 + PAD }
 
-// Its legs and tail mid-paddle, swapped in while someone points at it.
-export const SPACE_FOX_KICK = [
-  ...SPACE_FOX.slice(0, 13),
-  '..WW.WWWWWWW.WW..',
-  '....WW.....WW.YYY',
-  '...WW.......WWYW.'
-]
+function helmeted(rows: string[]) {
+  const w = rows[0].length + PAD * 2
+  const h = rows.length + PAD
+  const g = Array.from({ length: h }, (_, y) => [...'.'.repeat(PAD) + (rows[y - PAD] ?? '.'.repeat(rows[0].length)) + '.'.repeat(PAD)])
+  const { cx, cy, r, collar } = HELMET
+  const inside = (x: number, y: number) => y <= collar && (x - cx) ** 2 + (y - cy) ** 2 <= r * r
+  for (let y = 0; y < h; y++)
+    for (let x = 0; x < w; x++) {
+      if (!inside(x, y)) continue
+      const edge = !inside(x - 1, y) || !inside(x + 1, y) || !inside(x, y - 1) || !inside(x, y + 1)
+      // The seal crosses the fox's neck; elsewhere the fox stays in front of the glass.
+      if (edge && (y === collar || g[y][x] === '.')) g[y][x] = 'H'
+    }
+  const gx = Math.round(cx + r * 0.2)
+  const gy = Math.round(cy - r * 0.8)
+  for (const [x, y] of [[gx - 1, gy], [gx, gy], [gx, gy + 1]]) if (g[y][x] === '.') g[y][x] = 'G'
+  return g.map(row => row.join(''))
+}
+
+export const SPACE_FOX = helmeted(SIT)
+// Its legs mid-paddle, swapped in while it swims.
+export const SPACE_FOX_KICK = helmeted(WALK_A)
