@@ -1,3 +1,4 @@
+import { bannedGithubUsers } from '@/lib/banned'
 import { intlOf } from '@/i18n/locales'
 import { cacheLife } from 'next/cache'
 import { projects } from './projects'
@@ -85,11 +86,14 @@ type SearchResult = {
 
 export type Merge = { repo: string; title: string; author: string; at: string; url: string }
 
+// Search terms that leave out people banned from the community.
+const notBanned = () => [...bannedGithubUsers()].map(u => ` -author:${u}`).join('')
+
 // Merged pull requests by people (bots excluded) across the whole org.
 export async function getRecentMerges(limit = 8): Promise<{ total: number; items: Merge[] }> {
   'use cache'
   cacheLife('hours')
-  const q = `org:${ORG} is:public is:pr is:merged -author:app/dependabot -author:app/github-actions`
+  const q = `org:${ORG} is:public is:pr is:merged -author:app/dependabot -author:app/github-actions${notBanned()}`
   const data = await gh<SearchResult>(
     `/search/issues?q=${encodeURIComponent(q)}&sort=updated&order=desc&per_page=${limit}`
   )
@@ -160,7 +164,8 @@ const AUTOMATION = new Set(['actions-user', 'claude', 'copilot', 'gitbutler-clie
 
 export type Contributor = { login: string; avatar: string; commits: number; repos: number }
 
-// Everyone with a commit in any public repository, all time, bots excluded.
+// Everyone with a commit in any public repository, all time, bots and people
+// banned from the community excluded.
 export async function getContributors(): Promise<Contributor[]> {
   'use cache'
   cacheLife('hours')
@@ -168,10 +173,11 @@ export async function getContributors(): Promise<Contributor[]> {
   const lists = await Promise.all(
     repos.map(r => gh<{ login: string; type: string; avatar_url: string; contributions: number }[]>(`/repos/${ORG}/${r.name}/contributors?per_page=100`))
   )
+  const banned = bannedGithubUsers()
   const by = new Map<string, Contributor>()
   for (const list of lists)
     for (const c of Array.isArray(list) ? list : []) {
-      if (c.type !== 'User' || c.login.endsWith('[bot]') || AUTOMATION.has(c.login.toLowerCase())) continue
+      if (c.type !== 'User' || c.login.endsWith('[bot]') || AUTOMATION.has(c.login.toLowerCase()) || banned.has(c.login.toLowerCase())) continue
       const cur = by.get(c.login) ?? { login: c.login, avatar: c.avatar_url, commits: 0, repos: 0 }
       cur.commits += c.contributions
       cur.repos += 1
@@ -232,9 +238,10 @@ export async function getActivity(limit = 20): Promise<Activity[]> {
   'use cache'
   cacheLife({ stale: 30, revalidate: 60, expire: 600 })
   const events = (await gh<OrgEvent[]>(`/orgs/${ORG}/events?per_page=100`)) ?? []
+  const banned = bannedGithubUsers()
   return events
     // A member's token can be shown private activity; only public work belongs on the site.
-    .filter(e => e.public !== false && !e.actor.login.endsWith('[bot]'))
+    .filter(e => e.public !== false && !e.actor.login.endsWith('[bot]') && !banned.has(e.actor.login.toLowerCase()))
     .flatMap(e => {
       const d = describe(e)
       return d
@@ -258,7 +265,7 @@ export async function getReadme(repo: string): Promise<string | null> {
 export async function getRepoMerges(repo: string, limit = 8): Promise<Merge[]> {
   'use cache'
   cacheLife('hours')
-  const q = `repo:${ORG}/${repo} is:public is:pr is:merged -author:app/dependabot -author:app/github-actions`
+  const q = `repo:${ORG}/${repo} is:public is:pr is:merged -author:app/dependabot -author:app/github-actions${notBanned()}`
   const data = await gh<SearchResult>(`/search/issues?q=${encodeURIComponent(q)}&sort=updated&order=desc&per_page=${limit}`)
   return (data?.items ?? []).map(i => ({ repo, title: i.title, author: i.user.login, at: i.closed_at, url: i.html_url }))
 }

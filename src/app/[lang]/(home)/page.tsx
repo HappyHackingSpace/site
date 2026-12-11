@@ -21,7 +21,6 @@ import { getPosts } from '@/lib/content'
 import { partnered } from '@/lib/partnered'
 import { eventKinds, formatDate, getPast, TIME_ZONE } from '@/lib/events'
 import { getContributors, getMergeDays } from '@/lib/github'
-import { blockedLogins } from '@/lib/wall'
 import { getLabData } from '@/lib/lab-data'
 import { links, mcpInstall } from '@/lib/links'
 import { localProjects, skillsInstall, skillsRepo } from '@/lib/projects'
@@ -50,9 +49,8 @@ export default function Home() {
 async function Page() {
   const { t: { home: t, client }, t: dict, lang, city } = await getT()
   const [{ upcoming, now, eventCount, firstYear, stars }, weeks, contributors] = await Promise.all([getLabData(), getSpacetime(), getContributors()])
-  // Live from GitHub: new contributors join by themselves; banned people never show.
-  const blocked = blockedLogins()
-  const faces = contributors.filter(c => !blocked.has(c.login.toLowerCase())).map(c => `${c.avatar}&s=96`)
+  // Live from GitHub: new contributors join by themselves.
+  const faces = contributors.map(c => `${c.avatar}&s=96`)
   const mergeTotal = weeks.reduce((a, w) => a + w.seeds.filter(s => s.kind === 'merge').length, 0)
   const mergeDays = await getMergeDays(new Date(now - WEEKS * 7 * DAY).toISOString().slice(0, 10))
 
