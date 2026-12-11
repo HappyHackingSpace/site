@@ -48,8 +48,14 @@ async function Rule({ params }: Props) {
       </div>
       {/* 50 x 70 cm, the size the posters are printed at in the space. */}
       <article className="poster relative mx-auto mt-8 flex aspect-[5/7] w-full max-w-2xl flex-col overflow-hidden bg-flag p-[7%] text-basalt [container-type:inline-size] print:mt-0 print:max-w-none">
-        <p className="font-pixel text-[2.2cqw]">{t.rules.poster.kicker}</p>
-        <p className="font-dot text-[38cqw] font-black leading-[0.8]">{r.number}</p>
+        <div className="flex items-start justify-between">
+          <div>
+            <p className="font-pixel text-[2.2cqw]">{t.rules.poster.kicker}</p>
+            <p className="font-dot text-[38cqw] font-black leading-[0.8]">{r.number}</p>
+          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element -- a vector logo that must print at poster size */}
+          <img src="/flag.svg" alt="Happy Hacking Space" className="w-[24cqw]" />
+        </div>
         <RulePosterArt n={r.number} label={t.client.fox.rules[SCENES[r.number]]} className="my-auto w-full" />
         <h1 className=" text-[13cqw] font-semibold leading-[0.92] tracking-[-0.05em]">{r.title}</h1>
         <p className="mt-[3.5cqw] max-w-[30ch] text-[3.4cqw] leading-snug">{r.body}</p>
