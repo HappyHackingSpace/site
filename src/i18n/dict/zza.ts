@@ -445,12 +445,7 @@ const dict: PartialDict = {
       title: 'Hîrê qaîdeyî. Çîyê bînî ê kesê ke yeno rê manenê.'
     },
     photos: {
-      group: 'Komel, dima yew aktîvîte, fotoyêkê grubî de',
-      laptop: 'Di hackerî yew laptopo ke bi etîketan pinêyayo ser o xebitîyenê',
-      talk: 'Yew qiseykerdox qiseykerdişî de yew slayt nîşan dano',
-      table: 'Hackerî yew maseya derge de dorê laptopan de kom bîyê',
-      trophy: 'Yew beşdaro ke huyeno û yew kupa girewta',
-      stage: 'Qiseker kursî ser de, verê salonêko pirr de'
+      wall: 'Dêsêk bi fotografanê hackathon, qisekerdiş, atolye û pêameyîşanê Happy Hacking Space, logo ser o'
     },
     kinds: {
       title: 'Kombîyayîşanê hefteyinan ra teber.',

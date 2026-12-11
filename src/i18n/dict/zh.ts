@@ -446,12 +446,7 @@ const dict: PartialDict = {
       title: '三条规则。其他的都由来的人决定。'
     },
     photos: {
-      group: '活动结束后社区的合影',
-      laptop: '两位黑客在一台贴满贴纸的笔记本电脑前工作',
-      talk: '讲座中一位讲者指着幻灯片',
-      table: '黑客们围坐在长桌边的笔记本电脑前',
-      trophy: '一位笑着举着奖杯的参与者',
-      stage: '在坐满人的大厅前站在讲台上发言的人'
+      wall: '一面由 Happy Hacking Space 黑客松、讲座、工作坊和聚会照片拼成的墙，上面画着标志'
     },
     kinds: {
       title: '除了每周的聚会。',

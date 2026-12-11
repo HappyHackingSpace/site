@@ -3,7 +3,7 @@ import { placeName } from '@/lib/places'
 import { Suspense } from 'react'
 import { ActivityGrid } from '@/components/home/activity-grid'
 import { DepartureBoard, type Departure } from '@/components/home/departure-board'
-import { Photo } from '@/components/photo'
+import { PhotoWall } from '@/components/home/photo-wall'
 import { button, Label, Num, Panel, Section, Statement, text } from '@/components/ui'
 import { PixelIcon } from '@/components/pixel/pixel-icon'
 import { PegDrum } from '@/components/home/peg-drum'
@@ -200,17 +200,8 @@ async function Page() {
             </li>
           ))}
         </ol>
-        <div className="mt-16 grid grid-cols-2 gap-3 md:grid-cols-4">
-          <Photo src="/photos/codejam-group.jpg" alt={t.photos.group} className="col-span-2 aspect-[16/10]" />
-          <Photo
-            src="/photos/hackathon-laptop.jpg"
-            alt={t.photos.laptop}
-            className="aspect-square md:aspect-auto"
-          />
-          <Photo src="/photos/talk-room.jpg" alt={t.photos.talk} className="aspect-square md:aspect-auto" />
-          <Photo src="/photos/hackathon-hall.jpg" alt={t.photos.table} className="aspect-square" />
-          <Photo src="/photos/codejam-winner.jpg" alt={t.photos.trophy} className="aspect-square" focus={[0.5, 0.35]} />
-          <Photo src="/photos/codejam-stage.jpg" alt={t.photos.stage} className="col-span-2 aspect-[16/8]" />
+        <div className="mt-16">
+          <PhotoWall label={t.photos.wall} />
         </div>
       </Section>
 

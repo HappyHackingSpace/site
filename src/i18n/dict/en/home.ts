@@ -34,12 +34,7 @@ export const home = {
     title: 'Three rules. Everything else is up to whoever shows up.'
   },
   photos: {
-    group: 'The community in a group photo after an event',
-    laptop: 'Two hackers working at a sticker-covered laptop',
-    talk: 'A speaker pointing at a slide during a talk',
-    table: 'Hackers gathered around laptops at a long table',
-    trophy: 'A smiling participant holding a trophy',
-    stage: 'A speaker at the lectern in front of a full hall'
+    wall: 'A wall of photos from Happy Hacking Space hackathons, talks, workshops and meetups, with the logo drawn across it'
   },
   kinds: {
     title: 'Besides the weekly meetups.',

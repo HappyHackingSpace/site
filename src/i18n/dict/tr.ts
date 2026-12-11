@@ -445,12 +445,7 @@ const dict: PartialDict = {
       title: 'Üç kural. Gerisi kim gelirse ona kalmış.'
     },
     photos: {
-      group: 'Bir etkinlik sonrası toplu fotoğrafta topluluk',
-      laptop: 'Çıkartmalarla kaplı bir laptopta çalışan iki hacker',
-      talk: 'Bir konuşma sırasında slayta işaret eden bir konuşmacı',
-      table: 'Uzun bir masada laptopların başında toplanmış hacker’lar',
-      trophy: 'Kupa tutan, gülümseyen bir katılımcı',
-      stage: 'Dolu bir salonun önünde kürsüde konuşan biri'
+      wall: 'Happy Hacking Space hackathonlarından, konuşmalarından, atölyelerinden ve buluşmalarından fotoğraflarla dolu bir duvar; üzerinde logo'
     },
     kinds: {
       title: 'Haftalık buluşmaların dışında.',

@@ -445,12 +445,7 @@ const dict: PartialDict = {
       title: 'Sê qayde. Yên mayî hemû li ser wan e ku tên.'
     },
     photos: {
-      group: 'Civak di wêneyeke komî de piştî çalakiyekê',
-      laptop: 'Du hacker li ser laptopeke bi stîkeran nixumandî dixebitin',
-      talk: 'Axaftvanek di dema axaftinê de slaytekê nîşan dide',
-      table: 'Hacker li dora laptopan li ser maseyeke dirêj kom bûne',
-      trophy: 'Beşdarek bi ken kupayekê digire',
-      stage: 'Axaftvanek li ber kursiyê li hember salonek tije'
+      wall: 'Dîwarek ji wêneyên hackathon, axaftin, atolye û hevdîtinên Happy Hacking Space, logo li ser'
     },
     kinds: {
       title: 'Ji bilî hevdîtinên heftane.',

@@ -445,12 +445,7 @@ const dict: PartialDict = {
       title: 'هیرێ یاسێ. باقی گرد چێوێ بە دەسو ئاکەسایەنە کە مەیێ.'
     },
     photos: {
-      group: 'کۆمەڵ نە وێنێوی دەستەجەمعی دمای بەرنامێوی',
-      laptop: 'دوێ هاکەرێ کە سەر لەپتاپێوی پڕ جە ئیستیکەری کار مەکەرێ',
-      talk: 'قسەکەرێو کە وەختو قسەی ئیشارە بە سلایدێوی مەکەرۆ',
-      table: 'هاکەرەکێ کە دەورو لەپتاپەکا سەر مێزێوی درێژی کۆ بیێنێ',
-      trophy: 'بەشدارێو کە مەخەنۆ و جامێوش نە دەسەنە گێرتەن',
-      stage: 'Qisekerêw we pişt sekoy we werdem salonêwî pirr'
+      wall: 'Dîwarêw ce wêney hakaton, qise, atolye û dîdaranî Happy Hacking Space, logo we serîşewe'
     },
     kinds: {
       title: 'جیا جە دیدارە هەفتانەکا.',
