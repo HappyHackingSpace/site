@@ -445,7 +445,7 @@ const dict: PartialDict = {
       title: 'هیرێ یاسێ. باقی گرد چێوێ بە دەسو ئاکەسایەنە کە مەیێ.'
     },
     photos: {
-      wall: 'Dîwarêw ce wêney hakaton, qise, atolye û dîdaranî Happy Hacking Space, logo we serîşewe'
+      wall: 'Gişt ewanê ce GitHub beşdarî Happy Hacking Space kerdin, dewrû xendey HHS'
     },
     kinds: {
       title: 'جیا جە دیدارە هەفتانەکا.',

@@ -445,7 +445,7 @@ const dict: PartialDict = {
       title: 'سێ قانوون. باقی گشت دەس ئەو کەسەیلەسە کە حازر مەون.'
     },
     photos: {
-      wall: 'دیوارێگ لە وێنەیل هاکاتۆن، قسە، وۆرکشۆپ و دیدارەیل Happy Hacking Space، لۆگۆ لە سەری'
+      wall: 'هەر کەسێگ لە GitHub بەشداری لە Happy Hacking Space کردێە، دەورەی خەنەی HHS'
     },
     kinds: {
       title: 'جیا لە دیدارەیل هەفتەیی.',

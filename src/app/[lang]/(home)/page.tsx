@@ -21,8 +21,7 @@ import { getPosts } from '@/lib/content'
 import { partnered } from '@/lib/partnered'
 import { eventKinds, formatDate, getPast, TIME_ZONE } from '@/lib/events'
 import { getContributors, getMergeDays } from '@/lib/github'
-import { alumni, board, members } from '@/lib/team'
-import { ghId, isApproved, teamId, wallState } from '@/lib/wall'
+import { blockedLogins } from '@/lib/wall'
 import { getLabData } from '@/lib/lab-data'
 import { links, mcpInstall } from '@/lib/links'
 import { localProjects, skillsInstall, skillsRepo } from '@/lib/projects'
@@ -51,10 +50,9 @@ export default function Home() {
 async function Page() {
   const { t: { home: t, client }, t: dict, lang, city } = await getT()
   const [{ upcoming, now, eventCount, firstYear, stars }, weeks, contributors] = await Promise.all([getLabData(), getSpacetime(), getContributors()])
-  const faces = [
-    ...[...board, ...members, ...alumni].filter(m => m.avatar && isApproved(teamId(m.name))).map(m => ({ src: m.avatar, name: m.name })),
-    ...contributors.filter(c => isApproved(ghId(c.login))).map(c => ({ src: `${c.avatar}&s=96`, name: `@${c.login}` }))
-  ]
+  // Live from GitHub: new contributors join by themselves; banned people never show.
+  const blocked = blockedLogins()
+  const faces = contributors.filter(c => !blocked.has(c.login.toLowerCase())).map(c => `${c.avatar}&s=96`)
   const mergeTotal = weeks.reduce((a, w) => a + w.seeds.filter(s => s.kind === 'merge').length, 0)
   const mergeDays = await getMergeDays(new Date(now - WEEKS * 7 * DAY).toISOString().slice(0, 10))
 
@@ -207,7 +205,7 @@ async function Page() {
           ))}
         </ol>
         <div className="mt-16">
-          <PhotoWall faces={faces} photos={wallState.photos.length} version={wallState.version} label={t.photos.wall} />
+          <PhotoWall faces={faces} label={t.photos.wall} />
         </div>
       </Section>
 

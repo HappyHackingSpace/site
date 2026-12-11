@@ -445,7 +445,7 @@ const dict: PartialDict = {
       title: 'ثلاث قواعد. وكل ما عداها متروك لمن يحضر.'
     },
     photos: {
-      wall: 'جدار من صور هاكاثونات Happy Hacking Space ومحاضراته وورشه ولقاءاته، والشعار مرسوم فوقه'
+      wall: 'كل من ساهم في Happy Hacking Space على GitHub، مصفوفون حول وجه HHS المبتسم'
     },
     kinds: {
       title: 'إلى جانب اللقاءات الأسبوعية.',

@@ -445,7 +445,7 @@ const dict: PartialDict = {
       title: 'Hîrê qaîdeyî. Çîyê bînî ê kesê ke yeno rê manenê.'
     },
     photos: {
-      wall: 'Dêsêk bi fotografanê hackathon, qisekerdiş, atolye û pêameyîşanê Happy Hacking Space, logo ser o'
+      wall: 'Kamî ke GitHub de Happy Hacking Space rê ardim kerdo, pêro dorê huyayîşê HHS de'
     },
     kinds: {
       title: 'Kombîyayîşanê hefteyinan ra teber.',

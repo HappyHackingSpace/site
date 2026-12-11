@@ -445,7 +445,7 @@ const dict: PartialDict = {
       title: 'Üç kural. Gerisi kim gelirse ona kalmış.'
     },
     photos: {
-      wall: 'Happy Hacking Space hackathonlarından, konuşmalarından, atölyelerinden ve buluşmalarından fotoğraflarla dolu bir duvar; üzerinde logo'
+      wall: "Happy Hacking Space'e GitHub'da katkı veren herkes, HHS gülen yüzünün etrafında"
     },
     kinds: {
       title: 'Haftalık buluşmaların dışında.',

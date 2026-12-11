@@ -446,7 +446,7 @@ const dict: PartialDict = {
       title: 'Tres reglas. Todo lo demás depende de quien venga.'
     },
     photos: {
-      wall: 'Un muro de fotos de hackathons, charlas, talleres y encuentros de Happy Hacking Space, con el logo dibujado encima'
+      wall: 'Todas las personas que han contribuido a Happy Hacking Space en GitHub, alrededor de la sonrisa de HHS'
     },
     kinds: {
       title: 'Además de los meetups semanales.',

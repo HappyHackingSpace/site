@@ -34,7 +34,7 @@ export const home = {
     title: 'Three rules. Everything else is up to whoever shows up.'
   },
   photos: {
-    wall: 'A wall of photos from Happy Hacking Space hackathons, talks, workshops and meetups, with the logo drawn across it'
+    wall: 'Everyone who has contributed to Happy Hacking Space on GitHub, packed around the HHS smiley'
   },
   kinds: {
     title: 'Besides the weekly meetups.',

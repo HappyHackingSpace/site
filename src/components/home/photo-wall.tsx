@@ -1,63 +1,74 @@
-// Approved archive photos, cropped square and packed into one sprite so the wall is one download.
-const SPRITE = { src: '/photos/mosaic.webp', cols: 16 }
+'use client'
 
-// The HHS face in the fox's pixels: these cells stay empty and show yellow.
-const FACE = [
-  '....#####....',
-  '..##.....##..',
-  '.#.........#.',
-  '#...#...#...#',
-  '#..##..##...#',
-  '#...........#',
-  '#...........#',
-  '#.#...#...#.#',
-  '#..###.###..#',
-  '.#.........#.',
-  '..##.....##..',
-  '....#####....'
-]
-const COLS = 32
-const NARROW = 16 // columns kept on phones, around the face
-const ROWS = FACE.length
-const LEFT = (COLS - FACE[0].length) / 2 | 0
+import { useEffect, useRef } from 'react'
+import grid from '@/lib/wall-layout.json'
 
-export type Face = { src: string; name: string }
-type Item = { kind: 'face'; src: string; name: string } | { kind: 'photo'; index: number }
+// The face is bare wall between the tiles, in the logo's yellow.
+const WALL = '#ffd82b'
 
 /**
- * The people who built HHS as one wall, with the HHS face drawn in yellow by
- * the cells left empty. Event photos fill in while too few people are approved.
+ * Everyone who built HHS on GitHub as one wall, packed around the HHS face so
+ * the face is the bare wall between them: tiles shrink as they near its lines,
+ * the way the framed collages in hackerspaces are built.
  */
-export function PhotoWall({ faces, photos, version, label }: { faces: Face[]; photos: number; version: string; label: string }) {
-  const pool: Item[] = [
-    ...faces.map(f => ({ kind: 'face' as const, ...f })),
-    ...(faces.length >= 24 ? [] : Array.from({ length: photos }, (_, index) => ({ kind: 'photo' as const, index })))
-  ]
-  const narrowFrom = (COLS - NARROW) / 2
+export function PhotoWall({ faces, label }: { faces: string[]; label: string }) {
+  const ref = useRef<HTMLCanvasElement>(null)
+
+  useEffect(() => {
+    const canvas = ref.current
+    const ctx = canvas?.getContext('2d')
+    if (!canvas || !ctx) return
+
+    // A new order on every visit, so everyone gets their turn in the big tiles.
+    const order = [...faces]
+    for (let i = order.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1))
+      ;[order[i], order[j]] = [order[j], order[i]]
+    }
+    const imgs = order.map(src => {
+      const im = new Image()
+      im.referrerPolicy = 'no-referrer'
+      im.src = src
+      return im
+    })
+    // Neighbours sit close together in the list, so stepping through the people
+    // by a stride that shares nothing with their count keeps repeats apart.
+    const step = [7, 11, 13, 17].find(p => faces.length % p) ?? 1
+
+    const draw = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      const w = canvas.clientWidth, h = canvas.clientHeight
+      canvas.width = Math.round(w * dpr)
+      canvas.height = Math.round(h * dpr)
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+      // Scale by height so a narrow screen crops the sides and keeps the face whole.
+      const k = h / grid.h, ox = (w - grid.w * k) / 2
+      ctx.fillStyle = WALL
+      ctx.fillRect(0, 0, w, h)
+      grid.tiles.forEach(([tx, ty, ts], i) => {
+        // Whole-pixel edges shared with the neighbours, or the wall shows through as hairlines.
+        const x = Math.round(ox + tx * k), y = Math.round(ty * k)
+        const dw = Math.round(ox + (tx + ts) * k) - x, dh = Math.round((ty + ts) * k) - y
+        const im = faces.length ? imgs[(i * step) % faces.length] : null
+        if (im?.complete && im.naturalWidth) {
+          const m = Math.min(im.naturalWidth, im.naturalHeight)
+          ctx.drawImage(im, (im.naturalWidth - m) / 2, (im.naturalHeight - m) / 2, m, m, x, y, dw, dh)
+        } else {
+          ctx.fillStyle = '#18181a'
+          ctx.fillRect(x, y, dw, dh)
+        }
+      })
+    }
+
+    const ro = new ResizeObserver(draw)
+    ro.observe(canvas)
+    for (const im of imgs) im.onload = draw
+    return () => ro.disconnect()
+  }, [faces])
+
   return (
-    <div role="img" aria-label={label} data-photo-wall className="grid gap-[3px] max-md:grid-cols-16 md:grid-cols-32">
-      {Array.from({ length: ROWS * COLS }, (_, i) => {
-        const r = (i / COLS) | 0, c = i % COLS
-        const hide = c < narrowFrom || c >= narrowFrom + NARROW ? 'max-md:hidden' : ''
-        if (FACE[r][c - LEFT] === '#') return <div key={i} className={`aspect-square bg-flag ${hide}`} />
-        // Neighbours across and down are 1 and 13 apart in the pool, so they never repeat.
-        const item = pool.length ? pool[(c + r * 13) % pool.length] : null
-        if (!item) return <div key={i} className={`aspect-square bg-seam ${hide}`} />
-        if (item.kind === 'face')
-          // eslint-disable-next-line @next/next/no-img-element -- GitHub avatars at a fixed small size
-          return <img key={i} src={item.src} alt="" loading="lazy" referrerPolicy="no-referrer" className={`aspect-square w-full object-cover ${hide}`} />
-        return (
-          <div
-            key={i}
-            className={`aspect-square ${hide}`}
-            style={{
-              backgroundImage: `url(${SPRITE.src}?v=${version})`,
-              backgroundSize: `${SPRITE.cols * 100}% ${Math.ceil(photos / SPRITE.cols) * 100}%`,
-              backgroundPosition: `${((item.index % SPRITE.cols) / (SPRITE.cols - 1)) * 100}% ${Math.ceil(photos / SPRITE.cols) > 1 ? (((item.index / SPRITE.cols) | 0) / (Math.ceil(photos / SPRITE.cols) - 1)) * 100 : 0}%`
-            }}
-          />
-        )
-      })}
-    </div>
+    <canvas ref={ref} role="img" aria-label={label} data-photo-wall className="block aspect-[5/2] w-full max-md:aspect-[4/3]">
+      {label}
+    </canvas>
   )
 }
