@@ -47,7 +47,8 @@ export const PALETTE: Record<string, string> = {
   K: '#0a0a0b',
   E: '#0a0a0b',
   H: '#c9c4ba',
-  G: '#ffffff'
+  G: '#ffffff',
+  S: '#f5db9a'
 }
 
 export type Face = { look?: -1 | 0 | 1; blink?: boolean; ear?: boolean; swish?: boolean }
@@ -141,3 +142,30 @@ function helmeted(rows: string[]) {
 export const SPACE_FOX = helmeted(SIT)
 // Its legs mid-paddle, swapped in while it swims.
 export const SPACE_FOX_KICK = helmeted(WALK_A)
+
+// Little stars that twinkle around the space fox: each grows from a dot to a
+// diamond to a cross and back, at its own spot and time, as on claude.dev.
+const TWINKLE_SPOTS: [number, number, number][] = [
+  [-3, 15, 0],
+  [21, 5, 8],
+  [-2, 6, 17],
+  [22, 13, 23],
+  [24, 1, 26],
+  [-1, 11, 35]
+]
+const DOT = [[0, 0]]
+const DIAMOND = [[0, -1], [-1, 0], [1, 0], [0, 1]]
+const CROSS = [[-1, -1], [1, -1], [0, 0], [-1, 1], [1, 1]]
+const TWINKLE = [DOT, DIAMOND, CROSS, DIAMOND, DOT]
+export const TWINKLE_FPS = 12
+const TWINKLE_LOOP = 60
+
+/** The twinkle cells lit at a frame, in the helmeted sprite's own grid. */
+export function twinkles(frame: number): [number, number][] {
+  const out: [number, number][] = []
+  for (const [x, y, start] of TWINKLE_SPOTS) {
+    const k = Math.floor((((frame - start) % TWINKLE_LOOP) + TWINKLE_LOOP) % TWINKLE_LOOP / 3)
+    if (k < TWINKLE.length) for (const [dx, dy] of TWINKLE[k]) out.push([x + dx, y + dy])
+  }
+  return out
+}

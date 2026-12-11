@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { cells, COLS, idleFace, paths, POSES, ROWS } from './sprites'
+import { cells, COLS, idleFace, paths, POSES, ROWS, SPACE_FOX, twinkles } from './sprites'
 
 describe('fox sprites', () => {
   it('keeps every pose on the same grid', () => {
@@ -20,5 +20,19 @@ describe('fox sprites', () => {
     const blinks = Array.from({ length: 430 }, (_, i) => idleFace(i * 10).blink).filter(Boolean).length
     expect(blinks).toBeGreaterThan(0)
     expect(blinks).toBeLessThan(43)
+  })
+
+  it('twinkles grow from a dot to a cross and back, and never all at once', () => {
+    const sizes = Array.from({ length: 8 }, (_, f) => twinkles(f).length)
+    expect(sizes).toEqual([1, 1, 1, 4, 4, 4, 5, 5])
+    for (let f = 0; f < 60; f++) expect(twinkles(f).length).toBeLessThan(15)
+  })
+
+  it('wears its helmet over the same fox', () => {
+    SPACE_FOX.forEach((row, y) =>
+      [...row].forEach((c, x) => {
+        if (!'.HG'.includes(c)) expect(c).toBe(POSES.sit[y - 3][x - 3])
+      })
+    )
   })
 })

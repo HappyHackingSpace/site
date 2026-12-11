@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 import { createSky, type Rect } from './space-canvas'
-import { HELMET, idleFace, PALETTE, SPACE_FOX, SPACE_FOX_KICK } from './sprites'
+import { HELMET, idleFace, PALETTE, SPACE_FOX, SPACE_FOX_KICK, TWINKLE_FPS, twinkles } from './sprites'
 
 const PX = 4.5
 const FPS = 7
@@ -236,6 +236,11 @@ export function SpaceSky({ asleep, onPoke, label, children }: { asleep: boolean;
         fctx.rotate(((tilt + 360 * ease(spun) + roll) * Math.PI) / 180)
         fctx.translate(0, bob)
         fctx.drawImage(f, -fw / 2, -fh / 2, fw, fh)
+        if (!still) {
+          fctx.fillStyle = PALETTE.S
+          // The frames carry three columns of margin on the left for the jet.
+          for (const [sx, sy] of twinkles(Math.floor(t * TWINKLE_FPS))) fctx.fillRect(-fw / 2 + (sx + 3) * PX, -fh / 2 + sy * PX, PX, PX)
+        }
         fctx.restore()
         const rr = rectOf()
         const place = `translate(${rr.left}px, ${rr.top + bob}px)`
