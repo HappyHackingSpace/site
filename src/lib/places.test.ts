@@ -24,7 +24,7 @@ describe('placeName', () => {
   })
 
   it('leaves links, hashtags and longer words alone', () => {
-    expect(placeName('Chat: https://t.me/diyarbakirdevelopers #diyarbakır', 'Amed')).toBe('Chat: https://t.me/diyarbakirdevelopers #diyarbakır')
+    expect(placeName('Chat: https://example.com/diyarbakir #diyarbakır', 'Amed')).toBe('Chat: https://example.com/diyarbakir #diyarbakır')
     expect(placeName('q=diyarbak%C4%B1r and Diyarbakırlı hackers', 'Amed')).toBe('q=diyarbak%C4%B1r and Diyarbakırlı hackers')
     expect(placeName('around Diyarbakır, consider', 'Amed')).toBe('around Amed, consider')
   })
