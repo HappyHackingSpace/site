@@ -81,11 +81,13 @@ async function Page() {
             <br />
             hacking
             {/* The full stop is the hacker emblem, drawn on the same grid as the dot type. */}
-            <svg viewBox="0 0 30 30" className="ms-[0.05em] inline-block size-[0.3em] fill-current align-baseline" aria-hidden>
-              {[[1, 0], [2, 1], [0, 2], [1, 2], [2, 2]].map(([x, y]) => (
-                <rect key={`${x}${y}`} x={x * 10} y={y * 10} width="9" height="9" />
-              ))}
-            </svg>
+            <Link href="/culture#emblem" title={dict.common.footer.emblem} aria-label={dict.common.footer.emblem} className="pointer-events-auto ms-[0.05em] inline-block hover:text-white">
+              <svg viewBox="0 0 30 30" className="inline-block size-[0.3em] fill-current align-baseline" aria-hidden>
+                {[[1, 0], [2, 1], [0, 2], [1, 2], [2, 2]].map(([x, y]) => (
+                  <rect key={`${x}${y}`} x={x * 10} y={y * 10} width="9" height="9" />
+                ))}
+              </svg>
+            </Link>
           </h1>
           <p className="mt-7 max-w-xl text-[clamp(1.15rem,1.8vw,1.5rem)] leading-snug">
             {fmt(t.hero.lede, { city })}

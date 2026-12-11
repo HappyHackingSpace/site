@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "@/i18n/link";
 import { NightScene } from "@/components/fox/night-scene";
-import { Glider } from "@/components/glider";
 import { links, socials } from "@/lib/links";
 import { org, registry } from "@/lib/organization";
 import { sitemap } from "@/lib/sitemap";
@@ -96,14 +95,7 @@ export async function SiteFooter() {
               </li>
             ))}
           </ul>
-          <Link
-            href="/culture#emblem"
-            className="flex flex-col items-start gap-3 hover:text-white md:items-end"
-            title={t.common.footer.emblem}
-          >
-            <Glider />
-            <span className="font-pixel text-[11px]">{t.common.footer.signoff}</span>
-          </Link>
+          <span className="font-pixel text-[11px]">{t.common.footer.signoff}</span>
         </div>
       </div>
       <NightScene />
