@@ -29,7 +29,7 @@ export default async function VisitPage() {
   return (
     <>
       <PageHeader
-        path="/visit"
+        path="/visit" image={{ src: '/photos/hq-dusk.jpg', alt: '', focus: [0.5, 0.5] }}
         title={tx.title}
         lead={tx.lead}
       />

@@ -20,7 +20,7 @@ export default async function HackathonsPage() {
   return (
     <>
       <PageHeader
-        path="/hackathons"
+        path="/hackathons" image={{ src: '/photos/codejam-hall.jpg', alt: '', focus: [0.5, 0.6] }}
         title={tx.title}
         lead={tx.lead}
       >

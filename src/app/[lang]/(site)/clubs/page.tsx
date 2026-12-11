@@ -31,7 +31,7 @@ export default async function ClubsPage() {
   const c = t.clubs
   return (
     <>
-      <PageHeader path="/clubs" title={c.title} lead={fmt(c.lead, { city })}>
+      <PageHeader path="/clubs" image={{ src: '/photos/outreach-stand.jpg', alt: '', focus: [0.5, 0.45] }} title={c.title} lead={fmt(c.lead, { city })}>
         <a href="#start" className={button.primary}>
           {c.startCta}
         </a>

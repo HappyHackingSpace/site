@@ -450,7 +450,7 @@ const dict: PartialDict = {
       talk: 'Axaftvanek di dema axaftinê de slaytekê nîşan dide',
       table: 'Hacker li dora laptopan li ser maseyeke dirêj kom bûne',
       trophy: 'Beşdarek bi ken kupayekê digire',
-      stage: 'Xwendekar projeya xwe li ser sehneyê pêşkêş dikin'
+      stage: 'Axaftvanek li ber kursiyê li hember salonek tije'
     },
     kinds: {
       title: 'Ji bilî hevdîtinên heftane.',

@@ -450,7 +450,7 @@ const dict: PartialDict = {
       talk: 'Yew qiseykerdox qiseykerdişî de yew slayt nîşan dano',
       table: 'Hackerî yew maseya derge de dorê laptopan de kom bîyê',
       trophy: 'Yew beşdaro ke huyeno û yew kupa girewta',
-      stage: 'Wendekarî sehne ser o projeyê xo pêşkêş kenê'
+      stage: 'Qiseker kursî ser de, verê salonêko pirr de'
     },
     kinds: {
       title: 'Kombîyayîşanê hefteyinan ra teber.',

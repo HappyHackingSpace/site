@@ -39,7 +39,7 @@ export const home = {
     talk: 'A speaker pointing at a slide during a talk',
     table: 'Hackers gathered around laptops at a long table',
     trophy: 'A smiling participant holding a trophy',
-    stage: 'Students presenting their project on stage'
+    stage: 'A speaker at the lectern in front of a full hall'
   },
   kinds: {
     title: 'Besides the weekly meetups.',

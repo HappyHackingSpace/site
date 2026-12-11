@@ -4,7 +4,7 @@ import { LifeField } from '@/components/life/life-field'
 /**
  * Inner-page header: the page's path as a shell prompt, a dot-matrix title,
  * and a band of the same Game of Life that runs on the home page. A page about
- * people can put a photo there instead, on the same dot screen photos use.
+ * people or places can put a photo there instead.
  */
 export function PageHeader({
   path,

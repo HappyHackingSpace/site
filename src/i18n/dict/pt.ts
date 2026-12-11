@@ -451,7 +451,7 @@ const dict: PartialDict = {
       talk: 'Uma pessoa apontando para um slide durante uma palestra',
       table: 'Hackers reunidos em volta de notebooks numa mesa comprida',
       trophy: 'Uma participante sorridente segurando um troféu',
-      stage: 'Estudantes apresentando seu projeto no palco'
+      stage: 'Uma pessoa no púlpito diante de um salão cheio'
     },
     kinds: {
       title: 'Além dos meetups semanais.',

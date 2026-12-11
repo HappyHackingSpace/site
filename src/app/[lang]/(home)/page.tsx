@@ -201,16 +201,16 @@ async function Page() {
           ))}
         </ol>
         <div className="mt-16 grid grid-cols-2 gap-3 md:grid-cols-4">
-          <Photo src="/photos/hhs16.jpg" alt={t.photos.group} className="col-span-2 aspect-[16/10]" />
+          <Photo src="/photos/codejam-group.jpg" alt={t.photos.group} className="col-span-2 aspect-[16/10]" />
           <Photo
-            src="/photos/hhs8.jpg"
+            src="/photos/hackathon-laptop.jpg"
             alt={t.photos.laptop}
             className="aspect-square md:aspect-auto"
           />
-          <Photo src="/photos/hhs10.jpg" alt={t.photos.talk} className="aspect-square md:aspect-auto" />
-          <Photo src="/photos/hhs9.jpg" alt={t.photos.table} className="aspect-square" />
-          <Photo src="/photos/hhs7.jpg" alt={t.photos.trophy} className="aspect-square" />
-          <Photo src="/photos/hhs.jpg" alt={t.photos.stage} className="col-span-2 aspect-[16/8]" />
+          <Photo src="/photos/talk-room.jpg" alt={t.photos.talk} className="aspect-square md:aspect-auto" />
+          <Photo src="/photos/hackathon-hall.jpg" alt={t.photos.table} className="aspect-square" />
+          <Photo src="/photos/codejam-winner.jpg" alt={t.photos.trophy} className="aspect-square" focus={[0.5, 0.35]} />
+          <Photo src="/photos/codejam-stage.jpg" alt={t.photos.stage} className="col-span-2 aspect-[16/8]" />
         </div>
       </Section>
 

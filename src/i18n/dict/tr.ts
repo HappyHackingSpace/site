@@ -450,7 +450,7 @@ const dict: PartialDict = {
       talk: 'Bir konuşma sırasında slayta işaret eden bir konuşmacı',
       table: 'Uzun bir masada laptopların başında toplanmış hacker’lar',
       trophy: 'Kupa tutan, gülümseyen bir katılımcı',
-      stage: 'Sahnede projelerini sunan öğrenciler'
+      stage: 'Dolu bir salonun önünde kürsüde konuşan biri'
     },
     kinds: {
       title: 'Haftalık buluşmaların dışında.',

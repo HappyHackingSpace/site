@@ -16,7 +16,7 @@ export default async function WorkshopsPage() {
   return (
     <>
       <PageHeader
-        path="/workshops"
+        path="/workshops" image={{ src: '/photos/workshop-room.jpg', alt: '', focus: [0.5, 0.55] }}
         title={tx.title}
         lead={tx.lead}
       />

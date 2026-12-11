@@ -451,7 +451,7 @@ const dict: PartialDict = {
       talk: '讲座中一位讲者指着幻灯片',
       table: '黑客们围坐在长桌边的笔记本电脑前',
       trophy: '一位笑着举着奖杯的参与者',
-      stage: '学生们在台上展示他们的项目'
+      stage: '在坐满人的大厅前站在讲台上发言的人'
     },
     kinds: {
       title: '除了每周的聚会。',
