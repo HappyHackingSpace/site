@@ -4,12 +4,15 @@ import { notFound } from 'next/navigation'
 import { Suspense } from 'react'
 import { Glider } from '@/components/glider'
 import { PrintButton } from '@/components/print-button'
+import { RulePosterArt } from '@/components/fox/rule-poster-art'
 import { Num, text } from '@/components/ui'
 import { getT } from '@/i18n/server'
 import { fmt, rich } from '@/i18n/rich'
 import { localRules, rules } from '@/lib/rules'
 
 type Props = { params: Promise<{ n: string }> }
+
+const SCENES = { 1: 'excellent', 2: 'doOcracy', 3: 'owing' } as const
 
 export function generateStaticParams() {
   return rules.map(r => ({ n: String(r.number) }))
@@ -46,8 +49,9 @@ async function Rule({ params }: Props) {
       {/* 50 x 70 cm, the size the posters are printed at in the space. */}
       <article className="poster relative mx-auto mt-8 flex aspect-[5/7] w-full max-w-2xl flex-col overflow-hidden bg-flag p-[7%] text-basalt [container-type:inline-size] print:mt-0 print:max-w-none">
         <p className="font-pixel text-[2.2cqw]">{t.rules.poster.kicker}</p>
-        <p className="font-dot text-[48cqw] font-black leading-[0.8]">{r.number}</p>
-        <h1 className="mt-auto text-[13cqw] font-semibold leading-[0.92] tracking-[-0.05em]">{r.title}</h1>
+        <p className="font-dot text-[38cqw] font-black leading-[0.8]">{r.number}</p>
+        <RulePosterArt n={r.number} label={t.client.fox.rules[SCENES[r.number]]} className="my-auto w-full" />
+        <h1 className=" text-[13cqw] font-semibold leading-[0.92] tracking-[-0.05em]">{r.title}</h1>
         <p className="mt-[3.5cqw] max-w-[30ch] text-[3.4cqw] leading-snug">{r.body}</p>
         <div className="mt-[8cqw] flex items-end justify-between border-t-[0.35cqw] border-basalt pt-[2.4cqw] font-pixel text-[2cqw]">
           <span>{rich(t.rules.poster.tagline, { br: () => <br /> })}</span>
