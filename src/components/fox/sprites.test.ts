@@ -31,7 +31,7 @@ describe('fox sprites', () => {
   it('wears its helmet over the same fox', () => {
     SPACE_FOX.forEach((row, y) =>
       [...row].forEach((c, x) => {
-        if (!'.HG'.includes(c)) expect(c).toBe(POSES.sit[y - 3][x - 3])
+        if (!'.HG'.includes(c)) expect(c).toBe(POSES.sit[y - 5][x - 3])
       })
     )
   })

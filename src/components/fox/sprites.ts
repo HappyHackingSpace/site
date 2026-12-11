@@ -46,8 +46,8 @@ export const PALETTE: Record<string, string> = {
   W: '#efe9dc',
   K: '#0a0a0b',
   E: '#0a0a0b',
-  H: '#c9c4ba',
-  G: '#ffffff',
+  H: '#d1cfc4',
+  G: '#faf9f4',
   S: '#f5db9a'
 }
 
@@ -115,27 +115,28 @@ export function idleFace(ms: number, seed = 0): Face & { bob: boolean } {
 }
 
 // The same fox in a round helmet, for the sky over the walls, so it reads as the
-// one animal everywhere. The helmet is the outline of a disk around its head,
-// cut flat where it seals at the neck; H is the ring, G the glint on the glass.
-const PAD = 3
-export const HELMET = { cx: 7 + PAD, cy: 7.5 + PAD, r: 9, collar: 9 + PAD }
+// one animal everywhere. The helmet is a glass bubble around its head: the
+// outline of a squarish ellipse whose lower rim crosses in front of the fox,
+// like the helmet on claude.dev's astronaut. H is the rim, G the glint.
+const TOP = 5
+const SIDE = 3
+export const HELMET = { cx: 7 + SIDE, cy: 3 + TOP, rx: 9.4, ry: 6.4, p: 2.6 }
 
 function helmeted(rows: string[]) {
-  const w = rows[0].length + PAD * 2
-  const h = rows.length + PAD
-  const g = Array.from({ length: h }, (_, y) => [...'.'.repeat(PAD) + (rows[y - PAD] ?? '.'.repeat(rows[0].length)) + '.'.repeat(PAD)])
-  const { cx, cy, r, collar } = HELMET
-  const inside = (x: number, y: number) => y <= collar && (x - cx) ** 2 + (y - cy) ** 2 <= r * r
+  const w = rows[0].length + SIDE * 2
+  const h = rows.length + TOP
+  const g = Array.from({ length: h }, (_, y) => [...'.'.repeat(SIDE) + (rows[y - TOP] ?? '.'.repeat(rows[0].length)) + '.'.repeat(SIDE)])
+  const { cx, cy, rx, ry, p } = HELMET
+  const inside = (x: number, y: number) => Math.abs((x - cx) / rx) ** p + Math.abs((y - cy) / ry) ** p <= 1
   for (let y = 0; y < h; y++)
     for (let x = 0; x < w; x++) {
-      if (!inside(x, y)) continue
-      const edge = !inside(x - 1, y) || !inside(x + 1, y) || !inside(x, y - 1) || !inside(x, y + 1)
-      // The seal crosses the fox's neck; elsewhere the fox stays in front of the glass.
-      if (edge && (y === collar || g[y][x] === '.')) g[y][x] = 'H'
+      const rim = inside(x, y) && !(inside(x - 1, y) && inside(x + 1, y) && inside(x, y - 1) && inside(x, y + 1))
+      // The rim passes in front of the fox but never over its eyes or nose.
+      if (rim && g[y][x] !== 'E' && g[y][x] !== 'K') g[y][x] = 'H'
     }
-  const gx = Math.round(cx + r * 0.2)
-  const gy = Math.round(cy - r * 0.8)
-  for (const [x, y] of [[gx - 1, gy], [gx, gy], [gx, gy + 1]]) if (g[y][x] === '.') g[y][x] = 'G'
+  const gx = Math.round(cx + rx * 0.5)
+  const gy = g.findIndex(row => row[gx] === 'H') + 1
+  for (const [x, y] of [[gx - 1, gy], [gx, gy], [gx + 1, gy + 1]]) if (g[y][x] === '.') g[y][x] = 'G'
   return g.map(row => row.join(''))
 }
 
@@ -146,12 +147,12 @@ export const SPACE_FOX_KICK = helmeted(WALK_A)
 // Little stars that twinkle around the space fox: each grows from a dot to a
 // diamond to a cross and back, at its own spot and time, as on claude.dev.
 const TWINKLE_SPOTS: [number, number, number][] = [
-  [-3, 15, 0],
-  [21, 5, 8],
+  [-3, 17, 0],
+  [22, 7, 8],
   [-2, 6, 17],
-  [22, 13, 23],
-  [24, 1, 26],
-  [-1, 11, 35]
+  [23, 15, 23],
+  [24, 2, 26],
+  [-2, 12, 35]
 ]
 const DOT = [[0, 0]]
 const DIAMOND = [[0, -1], [-1, 0], [1, 0], [0, 1]]
