@@ -158,7 +158,7 @@ export async function getMergeDays(since: string): Promise<Record<string, number
 // Automation accounts that GitHub reports as ordinary users.
 const AUTOMATION = new Set(['actions-user', 'claude', 'copilot', 'gitbutler-client', 'web-flow', 'dependabot', 'renovate'])
 
-export type Contributor = { login: string; commits: number; repos: number }
+export type Contributor = { login: string; avatar: string; commits: number; repos: number }
 
 // Everyone with a commit in any public repository, all time, bots excluded.
 export async function getContributors(): Promise<Contributor[]> {
@@ -166,13 +166,13 @@ export async function getContributors(): Promise<Contributor[]> {
   cacheLife('hours')
   const repos = await getOwnRepos()
   const lists = await Promise.all(
-    repos.map(r => gh<{ login: string; type: string; contributions: number }[]>(`/repos/${ORG}/${r.name}/contributors?per_page=100`))
+    repos.map(r => gh<{ login: string; type: string; avatar_url: string; contributions: number }[]>(`/repos/${ORG}/${r.name}/contributors?per_page=100`))
   )
   const by = new Map<string, Contributor>()
   for (const list of lists)
     for (const c of Array.isArray(list) ? list : []) {
       if (c.type !== 'User' || c.login.endsWith('[bot]') || AUTOMATION.has(c.login.toLowerCase())) continue
-      const cur = by.get(c.login) ?? { login: c.login, commits: 0, repos: 0 }
+      const cur = by.get(c.login) ?? { login: c.login, avatar: c.avatar_url, commits: 0, repos: 0 }
       cur.commits += c.contributions
       cur.repos += 1
       by.set(c.login, cur)
