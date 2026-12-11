@@ -79,7 +79,13 @@ async function Page() {
           <h1 dir="ltr" className="mt-5 rtl:text-right font-dot text-[clamp(4rem,min(13vw,15svh),11.5rem)] font-black leading-[0.82] tracking-[-0.02em] text-flag">
             happy
             <br />
-            hacking.
+            hacking
+            {/* The full stop is the hacker emblem, drawn on the same grid as the dot type. */}
+            <svg viewBox="0 0 30 30" className="ms-[0.05em] inline-block size-[0.3em] fill-current align-baseline" aria-hidden>
+              {[[1, 0], [2, 1], [0, 2], [1, 2], [2, 2]].map(([x, y]) => (
+                <rect key={`${x}${y}`} x={x * 10} y={y * 10} width="9" height="9" />
+              ))}
+            </svg>
           </h1>
           <p className="mt-7 max-w-xl text-[clamp(1.15rem,1.8vw,1.5rem)] leading-snug">
             {fmt(t.hero.lede, { city })}
