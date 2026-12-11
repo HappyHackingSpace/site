@@ -3,13 +3,23 @@
 import { useEffect, useRef } from 'react'
 import grid from '@/lib/wall-layout.json'
 
-// The face is bare wall between the tiles, in the logo's yellow.
+// The face's lines are bare wall between the tiles, in the logo's yellow.
 const WALL = '#ffd82b'
 
+const shuffle = <T,>(a: T[]) => {
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[a[i], a[j]] = [a[j], a[i]]
+  }
+  return a
+}
+
 /**
- * Everyone who built HHS on GitHub as one wall, packed around the HHS face so
- * the face is the bare wall between them: tiles shrink as they near its lines,
- * the way the framed collages in hackerspaces are built.
+ * Everyone who built HHS on GitHub as one wall, with the HHS face left as bare
+ * wall between them, like a framed collage round its mark. The biggest tiles
+ * each show someone different; only the specks at the lines' edges repeat,
+ * spread far apart.
+ * A new arrangement on every visit.
  */
 export function PhotoWall({ faces, label }: { faces: string[]; label: string }) {
   const ref = useRef<HTMLCanvasElement>(null)
@@ -19,33 +29,26 @@ export function PhotoWall({ faces, label }: { faces: string[]; label: string }) 
     const ctx = canvas?.getContext('2d')
     if (!canvas || !ctx) return
 
-    // A new order on every visit, so everyone gets their turn in the big tiles.
-    const order = [...faces]
-    for (let i = order.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1))
-      ;[order[i], order[j]] = [order[j], order[i]]
-    }
-    const imgs = order.map(src => {
+    const imgs = shuffle([...faces]).map(src => {
       const im = new Image()
       im.referrerPolicy = 'no-referrer'
       im.src = src
       return im
     })
+
     // Biggest tiles first, each to whoever has been used least, then whoever's
-    // nearest copy is furthest away: the big tiles never repeat and the copies
-    // of anyone are spread across the wall.
+    // nearest copy is furthest away.
     const who = new Array<number>(grid.tiles.length).fill(-1)
     const spots: [number, number][][] = imgs.map(() => [])
-    const bySize = grid.tiles.map((t, i) => i).sort((a, b) => grid.tiles[b][2] - grid.tiles[a][2])
-    for (const i of bySize) {
+    const order = grid.tiles.map((_, i) => i).sort((a, b) => grid.tiles[b][2] - grid.tiles[a][2])
+    for (const i of order) {
       if (!imgs.length) break
       const [x, y, s] = grid.tiles[i]
       const cx = x + s / 2, cy = y + s / 2
       let best = 0, bestUses = Infinity, bestFar = -1
-      imgs.forEach((_, p) => {
-        const uses = spots[p].length
-        const far = uses ? Math.min(...spots[p].map(([a, b]) => Math.hypot(a - cx, b - cy))) : Infinity
-        if (uses < bestUses || (uses === bestUses && far > bestFar)) [best, bestUses, bestFar] = [p, uses, far]
+      spots.forEach((at, p) => {
+        const far = at.length ? Math.min(...at.map(([a, b]) => Math.hypot(a - cx, b - cy))) : Infinity
+        if (at.length < bestUses || (at.length === bestUses && far > bestFar)) [best, bestUses, bestFar] = [p, at.length, far]
       })
       who[i] = best
       spots[best].push([cx, cy])
