@@ -1,7 +1,7 @@
 import { COLS, paths, PALETTE, ROWS, type Face, type Pose } from './sprites'
 
 // The story each rule's scene tells on the home page, frozen at the moment it
-// lands. The foxes keep their real colours on a night panel, as on the site;
+// lands. The foxes keep their real colours on the night, as on the site;
 // like there, they are not twins: the one who helps, teaches or fixes is
 // grown, the newcomer and the learner are smaller.
 const GREY = '#4a4743'
@@ -40,7 +40,7 @@ function DoOcracy() {
       const x = 32 + i * 5 + (r % 2 ? 2 : 0)
       if (x + 4 > 62) continue
       if (r === 3 && i === 2) continue
-      bricks.push(<rect key={`${r}${i}`} x={x} y={20 - r * 3 - 2 + 2} width={4} height={2} fill={GREY} />)
+      bricks.push(<rect key={`${r}${i}`} x={x} y={ROWS + 4 - r * 3} width={4} height={2} fill={GREY} />)
     }
   return (
     <>
@@ -74,7 +74,10 @@ function Owing() {
 
 export function RulePosterArt({ n, label, className = '' }: { n: 1 | 2 | 3; label: string; className?: string }) {
   return (
-    <svg viewBox={`0 0 64 ${ROWS + 8}`} className={`rounded-[1.5cqw] bg-basalt ${className}`} role="img" aria-label={label} shapeRendering="crispEdges">
+    <svg viewBox={`0 0 64 ${ROWS + 8}`} className={className} role="img" aria-label={label} shapeRendering="crispEdges">
+      {Array.from({ length: 32 }, (_, i) => (
+        <rect key={i} x={i * 2} y={ROWS + 6} width={1} height={0.5} fill={GREY} />
+      ))}
       {n === 1 ? <Excellent /> : n === 2 ? <DoOcracy /> : <Owing />}
     </svg>
   )

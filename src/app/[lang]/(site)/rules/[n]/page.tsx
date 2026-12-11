@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import Link from '@/i18n/link'
 import { notFound } from 'next/navigation'
 import { Suspense } from 'react'
-import { Glider } from '@/components/glider'
 import { PrintButton } from '@/components/print-button'
 import { RulePosterArt } from '@/components/fox/rule-poster-art'
 import { Num, text } from '@/components/ui'
@@ -47,24 +46,21 @@ async function Rule({ params }: Props) {
         <PrintButton label={t.rules.poster.print} />
       </div>
       {/* 50 x 70 cm, the size the posters are printed at in the space. */}
-      <article className="poster relative mx-auto mt-8 flex aspect-[5/7] w-full max-w-2xl flex-col overflow-hidden bg-flag p-[7%] text-basalt [container-type:inline-size] print:mt-0 print:max-w-none">
-        <div className="flex items-start justify-between">
-          <div>
-            <p className="font-pixel text-[2.2cqw]">{t.rules.poster.kicker}</p>
-            <p className="font-dot text-[38cqw] font-black leading-[0.8]">{r.number}</p>
-          </div>
+      <article className="poster relative mx-auto mt-8 flex aspect-[5/7] w-full max-w-2xl flex-col overflow-hidden bg-basalt p-[7%] text-chalk [container-type:inline-size] print:mt-0 print:max-w-none">
+        {/* The same dot grid the footer sky is drawn on. */}
+        <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle,rgba(239,233,220,0.07)_0.18cqw,transparent_0.22cqw)] bg-[length:2.4cqw_2.4cqw]" />
+        <div className="relative flex items-start justify-between">
           {/* eslint-disable-next-line @next/next/no-img-element -- a vector logo that must print at poster size */}
-          <img src="/flag.svg" alt="Happy Hacking Space" className="w-[24cqw]" />
+          <img src="/flag.svg" alt="Happy Hacking Space" className="w-[17cqw]" />
+          <p className="font-pixel text-[2.2cqw] text-ash">{t.rules.poster.kicker} {r.number}/{all.length}</p>
         </div>
-        <RulePosterArt n={r.number} label={t.client.fox.rules[SCENES[r.number]]} className="my-auto w-full" />
-        <h1 className=" text-[13cqw] font-semibold leading-[0.92] tracking-[-0.05em]">{r.title}</h1>
-        <p className="mt-[3.5cqw] max-w-[30ch] text-[3.4cqw] leading-snug">{r.body}</p>
-        <div className="mt-[8cqw] flex items-end justify-between border-t-[0.35cqw] border-basalt pt-[2.4cqw] font-pixel text-[2cqw]">
+        <p className="relative mt-[4cqw] font-dot text-[40cqw] font-black leading-[0.8] text-flag">{r.number}</p>
+        <RulePosterArt n={r.number} label={t.client.fox.rules[SCENES[r.number]]} className="relative my-auto w-full" />
+        <h1 className="relative text-[12cqw] font-semibold leading-[0.92] tracking-[-0.05em] text-white">{r.title}</h1>
+        <p className="relative mt-[3cqw] max-w-[32ch] text-[3.3cqw] leading-snug text-dust">{r.body}</p>
+        <div className="relative mt-[7cqw] flex items-end justify-between border-t-[0.25cqw] border-white/20 pt-[2.4cqw] font-pixel text-[2cqw] text-ash">
           <span>{rich(t.rules.poster.tagline, { br: () => <br /> })}</span>
-          <span className="flex items-center gap-[1.8cqw]">
-            happyhacking.space
-            <Glider size={22} on="fill-basalt" className="size-[3.6cqw]" />
-          </span>
+          <span className="text-flag">happyhacking.space</span>
         </div>
       </article>
       <nav className="mx-auto mt-10 flex max-w-2xl justify-between gap-6 print:hidden">
