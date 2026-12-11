@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { cells, COLS, idleFace, paths, POSES, ROWS, SPACE_FOX, twinkles } from './sprites'
+import { cells, COLS, idleFace, paths, POSES, ROWS, SPACE_FOX, swim, SWIM_FRAMES, twinkles } from './sprites'
 
 describe('fox sprites', () => {
   it('keeps every pose on the same grid', () => {
@@ -34,5 +34,14 @@ describe('fox sprites', () => {
         if (!'.HG'.includes(c)) expect(c).toBe(POSES.sit[y - 5][x - 3])
       })
     )
+  })
+
+  it('swims in frames the size of the helmeted fox', () => {
+    for (let k = 0; k < SWIM_FRAMES; k++) {
+      const f = swim(k)
+      expect(f.length).toBe(SPACE_FOX.length)
+      expect(f.every(row => row.length === SPACE_FOX[0].length)).toBe(true)
+    }
+    expect(swim(0)).not.toEqual(swim(SWIM_FRAMES / 2))
   })
 })

@@ -140,9 +140,34 @@ function helmeted(rows: string[]) {
   return g.map(row => row.join(''))
 }
 
-export const SPACE_FOX = helmeted(SIT)
-// Its legs mid-paddle, swapped in while it swims.
-export const SPACE_FOX_KICK = helmeted(WALK_A)
+// A spare row under the legs so the fox can sink a pixel inside its helmet.
+const EMPTY = '.'.repeat(COLS)
+export const SPACE_FOX = helmeted([...SIT, EMPTY])
+
+// The swim: like claude.dev's astronaut, it never stops moving in small ways.
+// Over two seconds at 12 frames a second the fox rises and sinks a pixel inside
+// its helmet, its legs wave one after another and its tail sways.
+export const SWIM_FRAMES = 24
+export const SWIM_FPS = 12
+const LEGS = [3, 6, 10, 13]
+
+export function swim(k: number) {
+  const turn = (2 * Math.PI * k) / SWIM_FRAMES
+  const up = [...EMPTY]
+  const tip = [...EMPTY]
+  LEGS.forEach((x, i) => {
+    const s = Math.sin(2 * turn + (i * Math.PI) / 2)
+    up[x] = 'Y'
+    tip[x + (s > 0.35 ? -1 : s < -0.35 ? 1 : 0)] = 'Y'
+  })
+  const sway = Math.sin(turn) > 0
+  const head = HEAD.map((row, y) =>
+    [...row].map((c, x) => (x > 12 && y > 4 && y < 11 && sway ? (HEAD[y + 1]?.[x] ?? '.') : c)).join('')
+  )
+  const rows = [...head, up.join(''), tip.join('')]
+  const sink = Math.cos(turn) < 0
+  return helmeted(sink ? [EMPTY, ...rows] : [...rows, EMPTY])
+}
 
 // Little stars that twinkle around the space fox: each grows from a dot to a
 // diamond to a cross and back, at its own spot and time, as on claude.dev.
