@@ -50,7 +50,14 @@ export const events = {
     title: 'Hackathons',
     lead: 'A weekend, a problem from this city, and a room of people who decide to build the answer. Cultural heritage, transport, code jams.',
     guide: 'our guide to winning one',
-    empty: 'No hackathon is scheduled right now. Want to run one? That is rule #2.'
+    empty: 'No hackathon is scheduled right now. Want to run one? That is rule #2.',
+    partners: {
+      title: 'Organized with partners',
+      lead: 'Worldwide hackathons with an edition in {city}, run together with others.',
+      spaceApps2026: 'Two days, free, on NASA’s open data. A member was the Local Lead for the second year and HHS was the local organizing partner, with mentors and jury from the community.',
+      spaceApps2025: 'HHS members on the organizing team, mentoring the teams and on the jury.',
+      daydream2025: 'The local edition of Daydream, the worldwide game jam for teenagers. 24 hours, five games made.'
+    }
   },
   workshops: {
     metaDescription: 'Hands-on workshops at Happy Hacking Space: AI, Git, 3D printing, electronics and more.',

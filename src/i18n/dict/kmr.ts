@@ -630,7 +630,14 @@ const dict: PartialDict = {
       title: 'Hackathon',
       lead: 'Dawiya hefteyekê, pirsgirêkeke ji vî bajarî, û odeyek tijî mirovên ku biryar didin bersivê çêkin. Mîrata çandî, veguhastin, code jam.',
       guide: 'rêbera me ya ji bo qezenckirinê',
-      empty: 'Niha tu hackathon nehatiye plankirin. Tu dixwazî yekê li dar bixî? Ev qayde #2 e.'
+      empty: 'Niha tu hackathon nehatiye plankirin. Tu dixwazî yekê li dar bixî? Ev qayde #2 e.',
+      partners: {
+        title: 'Bi hevkaran re hatin lidarxistin',
+        lead: 'Hackathonên cîhanî yên ku beşeke wan li {city} heye, bi yên din re.',
+        spaceApps2026: 'Du roj, belaş, li ser daneyên vekirî yên NASA. Endamekî me cara duyemîn Rêberê Herêmî bû; HHS hevkarê rêxistinê yê herêmî bû, mentor û jûrî ji civakê.',
+        spaceApps2025: 'Endamên HHS di tîma rêxistinê de, mentorê tîman û di jûriyê de.',
+        daydream2025: 'Beşa herêmî ya Daydream, game jama cîhanî ya ji bo ciwanan. 24 saet, pênc lîstik.'
+      }
     },
     workshops: {
       metaDescription: 'Kargehên pratîkî li Happy Hacking Space: AI, Git, çapkirina 3D, elektronîk û hê bêtir.',

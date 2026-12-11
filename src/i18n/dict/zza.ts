@@ -630,7 +630,14 @@ const dict: PartialDict = {
       title: 'Hackathonî',
       lead: 'Yew peynîya hefteyî, na sûke ra yew problem, û yew oda merdimanê ke qerar danê ke cewabî virazê. Mîrasê kulturî, transport, code jamî.',
       guide: 'rehberê ma seba qezenckerdişê yewî',
-      empty: 'Nika yew hackathon plan nêbîyo. Wazena yewe îdare bike? Qaîdeya #2 na ya.'
+      empty: 'Nika yew hackathon plan nêbîyo. Wazena yewe îdare bike? Qaîdeya #2 na ya.',
+      partners: {
+        title: 'Ortaxan ra pêser amade bî',
+        lead: 'Hackathonê dinyayî yê ke qismêkê înan {city} de esto, bi kesanê bînan ra.',
+        spaceApps2026: 'Di rojî, bêpere, ser datayanê akerdeyanê NASA. Endamêkê ma serra diyine de Lîderê Mehelî bî; HHS ortaxê organîzasyonê mehelî bî, mentorî û jurî komele ra.',
+        spaceApps2025: 'Endamê HHS tîmê organîzasyonî de, mentorê tîman û jurî de.',
+        daydream2025: 'Qismê mehelî yê Daydream, game jamê dinyayî yo ke ciwanan rê yo. 24 saetî, panc kayî.'
+      }
     },
     workshops: {
       metaDescription: 'Happy Hacking Space de atolyeyê pratîkî: AI, Git, çapkerdişo 3D, elektronîk û hîna zaf.',

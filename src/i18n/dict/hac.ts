@@ -630,7 +630,14 @@ const dict: PartialDict = {
       title: 'هاکاتۆنەکێ',
       lead: 'ئاخر هەفتێو، کێشێو جە ئی شارە، و ئۆتاقێو پڕ جە مەردمی کە بڕیار مەدێ جوابەکە دروس کەرا. میراتو فەرهەنگی، گواستەیوە، کۆد جەم.',
       guide: 'ڕێنمایی ئێمە پەی بەردەیوەی یۆوێ',
-      empty: 'ئیسە هیچ هاکاتۆنێو نە بەرنامەنە نیەن. مەوازی یۆوێ بەڕێوە بەری؟ یاسای #2 مانێش ئینەن.'
+      empty: 'ئیسە هیچ هاکاتۆنێو نە بەرنامەنە نیەن. مەوازی یۆوێ بەڕێوە بەری؟ یاسای #2 مانێش ئینەن.',
+      partners: {
+        title: 'Ward hawbeşan rêkxiyê',
+        lead: 'Hakatonê cîhanîyê ke beşêwşan we {city} hen, ward kesanî tîr.',
+        spaceApps2026: 'Dû rojî, belaş, we ser datay akerdey NASA. Endamêwman sałî dûyem Rêberî Nawçeyî bî; HHS hawbeşî rêkxistinî nawçeyî bî, mentor û jûrî jê komełgey.',
+        spaceApps2025: 'Endamanî HHS we tîmî rêkxistinî, mentorî tîman û we jûrî.',
+        daydream2025: "Beşî nawçeyî Daydream, game jamî cîhanî pey cwanan. 24 se'ate, pênc kay."
+      }
     },
     workshops: {
       metaDescription: 'کارگا کردارییەکێ Happy Hacking Space: AI، Git، چاپی سێ‌ڕەهەندی، ئەلێکترۆنیک و فرەتەر.',

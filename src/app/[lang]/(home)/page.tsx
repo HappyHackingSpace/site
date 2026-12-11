@@ -18,6 +18,7 @@ import { TerminalButton } from '@/components/terminal/terminal'
 import { SiteFooter } from '@/components/site/site-footer'
 import { SiteNav } from '@/components/site/site-nav'
 import { getPosts } from '@/lib/content'
+import { partnered } from '@/lib/partnered'
 import { eventKinds, formatDate, getPast, TIME_ZONE } from '@/lib/events'
 import { getMergeDays } from '@/lib/github'
 import { getLabData } from '@/lib/lab-data'
@@ -230,7 +231,7 @@ async function Kinds() {
   const [past, posts, { t: { home: { kinds: t } } }] = await Promise.all([getPast(), getPosts(), getT()])
   const count = (re: RegExp) => past.filter(e => re.test(e.title)).length
   const kinds = [
-    { href: '/hackathons', n: count(eventKinds.hackathons), icon: 'rpentomino', ...t.hackathons },
+    { href: '/hackathons', n: count(eventKinds.hackathons) + partnered.length, icon: 'rpentomino', ...t.hackathons },
     { href: '/workshops', n: count(eventKinds.workshops), icon: 'spaceship', ...t.workshops },
     { href: '/amas', n: count(eventKinds.amas), icon: 'piheptomino', ...t.amas },
     { href: '/blog', n: posts.length, icon: 'glider', ...t.posts }

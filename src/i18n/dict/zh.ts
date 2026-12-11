@@ -628,7 +628,14 @@ const dict: PartialDict = {
       title: '黑客松',
       lead: '一个周末，一个来自这座城市的问题，还有一屋子决定动手做出答案的人。文化遗产、交通、code jam。',
       guide: '我们的获胜指南',
-      empty: '目前没有安排黑客松。想办一场？这就是规则 #2。'
+      empty: '目前没有安排黑客松。想办一场？这就是规则 #2。',
+      partners: {
+        title: '与伙伴合办',
+        lead: '在{city}设有分站的全球黑客松，与他人共同举办。',
+        spaceApps2026: '两天，免费，基于 NASA 的开放数据。一名成员第二年担任本地负责人，HHS 是本地合办方，导师和评委来自社区。',
+        spaceApps2025: 'HHS 成员加入组织团队，担任各队导师并出任评委。',
+        daydream2025: 'Daydream 的本地分站，面向青少年的全球游戏创作马拉松。24 小时，五款游戏。'
+      }
     },
     workshops: {
       metaDescription: 'Happy Hacking Space 的动手工作坊：AI、Git、3D 打印、电子等等。',

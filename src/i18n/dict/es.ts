@@ -628,7 +628,14 @@ const dict: PartialDict = {
       title: 'Hackathons',
       lead: 'Un fin de semana, un problema de esta ciudad y una sala de personas que deciden construir la respuesta. Patrimonio cultural, transporte, code jams.',
       guide: 'nuestra guía para ganar uno',
-      empty: 'Ahora no hay ningún hackathon programado. ¿Quieres organizar uno? Esa es la regla #2.'
+      empty: 'Ahora no hay ningún hackathon programado. ¿Quieres organizar uno? Esa es la regla #2.',
+      partners: {
+        title: 'Organizados con socios',
+        lead: 'Hackathons mundiales con una edición en {city}, hechos junto a otros.',
+        spaceApps2026: 'Dos días, gratis, con los datos abiertos de la NASA. Un miembro fue Local Lead por segundo año y HHS fue el socio organizador local, con mentores y jurado de la comunidad.',
+        spaceApps2025: 'Miembros de HHS en el equipo organizador, como mentores de los equipos y en el jurado.',
+        daydream2025: 'La edición local de Daydream, la game jam mundial para adolescentes. 24 horas, cinco juegos.'
+      }
     },
     workshops: {
       metaDescription: 'Talleres prácticos en Happy Hacking Space: IA, Git, impresión 3D, electrónica y más.',
