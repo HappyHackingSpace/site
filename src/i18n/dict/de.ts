@@ -538,6 +538,22 @@ const dict: PartialDict = {
       title: "Happy Hacking Space, zwischen zwei Flüssen.",
       p1: "Unser erstes Event fand {year} in {city} statt. {count} Events später machen immer noch die Meetups, Workshops, AMAs und Hackathons, die auftauchen und anpacken.",
       p2: "Unser Teil der Linie, Event für Event, steht auf der <a>Über-uns-Seite</a>. Der nächste Eintrag gehört dir."
+    },
+    visuals: {
+      relay: { caption: "Die Anlage des Tech Model Railroad Club lief mit Telefonrelais. Stell eine Weiche um, und der Zug nimmt das andere Gleis.", a: "Weiche A", b: "Weiche B", straight: "gerade", diverted: "abgezweigt", label: "Eine Modelleisenbahn-Schleife mit zwei Weichen" },
+      teletype: { caption: "Levys sechs Prinzipien, dann die zwei des Chaos Computer Club, so wie ein Terminal sie druckt.", reprint: "Nochmal drucken" },
+      patterns: {
+        caption: "Muster aus dieser Tradition und wo Happy Hacking Space sie lebt.",
+        items: [
+        { name: "Ein festes Treffen", body: "Jede Woche zur selben Zeit, damit alle wissen, wann sie kommen können." },
+        { name: "Be excellent to each other", body: "Die Regel, auf der alles andere ruht." },
+        { name: "Do-ocracy", body: "Wenn es getan werden muss, tu es. Ohne Erlaubnis." },
+        { name: "Eine offene Tür", body: "Alle dürfen vorbeikommen. Um Einsteiger geht es." },
+        { name: "Mitglieder lehren", body: "Workshops und Vorträge hält, wer es zuerst gelernt hat." },
+        { name: "Unabhängig", body: "Ein gemeinnütziger Verein, der seinen Mitgliedern gehört." }
+        ]
+      },
+      strip: { caption: "Jedes Event seit dem ersten, ein Quadrat pro Event, das älteste zuerst. Zeig auf eines, um es zu sehen.", weekly: "wöchentliche Treffen" }
     }
   },
   rules: {

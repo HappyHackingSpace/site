@@ -59,5 +59,21 @@ export const culture = {
     title: "Happy Hacking Space, between two rivers.",
     p1: "Our first event was in {city} in {year}. {count} events later, the meetups, workshops, AMAs and hackathons are still run by whoever shows up to do them.",
     p2: "Our part of the line, event by event, is on the <a>about page</a>. The next entry is yours."
+  },
+  visuals: {
+    relay: { caption: "The Tech Model Railroad Club’s layout ran on telephone relays. Throw a switch and the train takes the other track.", a: "Switch A", b: "Switch B", straight: "straight", diverted: "diverted", label: "A model railroad loop with two switches" },
+    teletype: { caption: "Levy’s six principles, then the Chaos Computer Club’s two, as a terminal prints them.", reprint: "Print again" },
+    patterns: {
+      caption: "Patterns from that tradition, and where Happy Hacking Space keeps them.",
+      items: [
+      { name: "A regular meetup", body: "Every week at the same time, so anyone knows when to come." },
+      { name: "Be excellent to each other", body: "The rule everything else rests on." },
+      { name: "Do-ocracy", body: "If it needs doing, do it. No permission needed." },
+      { name: "An open door", body: "Anyone can visit. Beginners are the point." },
+      { name: "Members teach", body: "Workshops and talks run by whoever learned it first." },
+      { name: "Independent", body: "A nonprofit association, owned by its members." }
+      ]
+    },
+    strip: { caption: "Every event since the first, one square each, oldest first. Point at one to see it.", weekly: "weekly meetups" }
   }
 }

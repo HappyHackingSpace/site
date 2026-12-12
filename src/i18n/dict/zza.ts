@@ -537,6 +537,22 @@ const dict: PartialDict = {
       title: "Happy Hacking Space, mabênê di çeman de.",
       p1: "Hadiseyê ma yo verên serra {year} de {city} de bi. {count} hadiseyan ra pey, kom bîyayîşî, atolyeyî, AMA û hackathonî hema zî hetê kesanê ke yenê û kenê ra virazîyenê.",
       p2: "Parçeyê ma yê xetî, hadise bi hadise, <a>pela derheqê ma de</a> yo. Qeydo bîn yê to yo."
+    },
+    visuals: {
+      relay: { caption: "Maketê Tech Model Railroad Clubî bi releyanê telefonî xebitîyêne. Yew makasî bivurne, tren rayîrê bînî ra şono.", a: "Makas A", b: "Makas B", straight: "rast", diverted: "çarnaye", label: "Xetêka trenî ya maketî bi di makasan" },
+      teletype: { caption: "Şeş prensîbê Levyî, dima di yê Chaos Computer Clubî, sey ke termînalêk înan çap keno.", reprint: "Reyna çap bike" },
+      patterns: {
+        caption: "Qalibê na kevneşopî ra, û Happy Hacking Space înan koti de domneno.",
+        items: [
+        { name: "Kombîyayîşo rêkûpêk", body: "Her hefte eynî saete de, ke her kes bizano key bêro." },
+        { name: "Yewbînan rê weş bê", body: "Qaîdeyo ke her çî ey ser o yo." },
+        { name: "Do-ocracy", body: "Eke lazim o bêro kerdene, bike. Destûr lazim nîyo." },
+        { name: "Berê akerde", body: "Her kes eşkeno bêro. Destpêkerî armanc ê." },
+        { name: "Endamî musnenê", body: "Atolyeyî û qiseykerdişî hetê kesê ke verî mûsayo ra virazîyenê." },
+        { name: "Serbest", body: "Komeleyêka bêqazanc, ya endamanê xo." }
+        ]
+      },
+      strip: { caption: "Hadiseyo verên ra nat her hadise, her yew yew çarçike, kanî ra newe ser. Seba dîyayîşî yewî nîşan bide.", weekly: "kombîyayîşê heftane" }
     }
   },
   rules: {

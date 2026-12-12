@@ -538,6 +538,22 @@ const dict: PartialDict = {
       title: "Happy Hacking Space, entre deux fleuves.",
       p1: "Notre premier événement a eu lieu à {city} en {year}. {count} événements plus tard, les rencontres, ateliers, AMA et hackathons sont toujours portés par celles et ceux qui viennent les faire.",
       p2: "Notre part de la lignée, événement par événement, est sur la <a>page à propos</a>. La prochaine entrée, c’est toi."
+    },
+    visuals: {
+      relay: { caption: "Le réseau du Tech Model Railroad Club tournait sur des relais téléphoniques. Bascule un aiguillage et le train prend l’autre voie.", a: "Aiguillage A", b: "Aiguillage B", straight: "droit", diverted: "dévié", label: "Une boucle de train miniature à deux aiguillages" },
+      teletype: { caption: "Les six principes de Levy, puis les deux du Chaos Computer Club, comme un terminal les imprime.", reprint: "Réimprimer" },
+      patterns: {
+        caption: "Des motifs de cette tradition, et où Happy Hacking Space les fait vivre.",
+        items: [
+        { name: "Une rencontre régulière", body: "Chaque semaine à la même heure, pour que chacun sache quand venir." },
+        { name: "Be excellent to each other", body: "La règle sur laquelle repose tout le reste." },
+        { name: "Do-ocracy", body: "S’il faut le faire, fais-le. Sans demander la permission." },
+        { name: "Une porte ouverte", body: "Tout le monde peut passer. Les débutants, c’est le but." },
+        { name: "Les membres enseignent", body: "Ateliers et talks animés par qui l’a appris en premier." },
+        { name: "Indépendant", body: "Une association à but non lucratif, à ses membres." }
+        ]
+      },
+      strip: { caption: "Chaque événement depuis le premier, un carré chacun, du plus ancien au plus récent. Pointe-en un pour le voir.", weekly: "rencontres hebdomadaires" }
     }
   },
   rules: {

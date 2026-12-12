@@ -538,6 +538,22 @@ const dict: PartialDict = {
       title: "Happy Hacking Space、ふたつの川のあいだで。",
       p1: "最初のイベントは {year} 年に {city} で開きました。{count} 回のイベントを経た今も、ミートアップ、ワークショップ、AMA、ハッカソンは、来てやる人たちが運営しています。",
       p2: "この系譜の私たちの部分は、イベントごとに<a>概要ページ</a>にあります。次の一行はあなたのものです。"
+    },
+    visuals: {
+      relay: { caption: "Tech Model Railroad Club のレイアウトは電話用リレーで動いていました。ポイントを切り替えると、列車はもう一方の線路を走ります。", a: "ポイント A", b: "ポイント B", straight: "直進", diverted: "分岐", label: "ポイントが 2 つある模型鉄道の周回線" },
+      teletype: { caption: "Levy の 6 原則、続いて Chaos Computer Club の 2 原則を、端末が印字するように。", reprint: "もう一度印字" },
+      patterns: {
+        caption: "その伝統のパターンと、Happy Hacking Space がそれを守っている場所。",
+        items: [
+        { name: "定期的なミートアップ", body: "毎週同じ時間に。いつ来ればいいか誰にでもわかるように。" },
+        { name: "お互いに最高であれ", body: "ほかのすべてが拠って立つルール。" },
+        { name: "Do-ocracy", body: "やるべきことなら、やる。許可はいらない。" },
+        { name: "開かれた扉", body: "誰でも来られます。初心者こそが目的です。" },
+        { name: "メンバーが教える", body: "ワークショップやトークは、先に学んだ人が担当します。" },
+        { name: "独立", body: "メンバーのものである非営利団体。" }
+        ]
+      },
+      strip: { caption: "最初のイベントからのすべて。1 つにつき 1 マス、古い順。指すと内容が見られます。", weekly: "毎週のミートアップ" }
     }
   },
   rules: {

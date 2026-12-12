@@ -537,6 +537,22 @@ const dict: PartialDict = {
       title: "Happy Hacking Space, iki nehir arasında.",
       p1: "İlk etkinliğimiz {year} yılında {city}’da oldu. {count} etkinlik sonra buluşmaları, atölyeleri, AMA’ları ve hackathon’ları hâlâ gelip yapanlar yürütüyor.",
       p2: "Çizginin bize düşen kısmı, etkinlik etkinlik, <a>hakkımızda sayfasında</a>. Sıradaki kayıt senin."
+    },
+    visuals: {
+      relay: { caption: "Tech Model Railroad Club’ın maketi telefon röleleriyle çalışırdı. Bir makası değiştir, tren öbür hattan gitsin.", a: "Makas A", b: "Makas B", straight: "düz", diverted: "sapmış", label: "İki makaslı bir maket demiryolu hattı" },
+      teletype: { caption: "Levy’nin altı ilkesi, ardından Chaos Computer Club’ın iki ilkesi, bir terminalin yazdığı gibi.", reprint: "Yeniden yazdır" },
+      patterns: {
+        caption: "O gelenekten kalıplar ve Happy Hacking Space’in onları nerede sürdürdüğü.",
+        items: [
+        { name: "Düzenli buluşma", body: "Her hafta aynı saatte, herkes ne zaman geleceğini bilsin diye." },
+        { name: "Birbirinize harika davranın", body: "Her şeyin üzerine kurulduğu kural." },
+        { name: "Do-ocracy", body: "Yapılması gerekiyorsa yap. İzin gerekmez." },
+        { name: "Açık kapı", body: "Herkes uğrayabilir. Yeni başlayanlar asıl mesele." },
+        { name: "Üyeler öğretir", body: "Atölyeleri ve konuşmaları önce öğrenen yürütür." },
+        { name: "Bağımsız", body: "Üyelerine ait, kâr amacı gütmeyen bir dernek." }
+        ]
+      },
+      strip: { caption: "İlk etkinlikten bu yana her etkinlik, her biri bir kare, eskiden yeniye. Görmek için birinin üzerine gel.", weekly: "haftalık buluşmalar" }
     }
   },
   rules: {

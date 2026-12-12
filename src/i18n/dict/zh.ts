@@ -538,6 +538,22 @@ const dict: PartialDict = {
       title: "Happy Hacking Space，在两河之间。",
       p1: "我们的第一场活动于 {year} 年在 {city} 举办。{count} 场活动之后，聚会、工作坊、AMA 和黑客松依然由愿意来动手的人来办。",
       p2: "我们在这条线上的部分，一场接一场，都在<a>关于页面</a>上。下一条，由你来写。"
+    },
+    visuals: {
+      relay: { caption: "Tech Model Railroad Club 的模型铁路靠电话继电器运行。拨动一个道岔，火车就走另一条轨道。", a: "道岔 A", b: "道岔 B", straight: "直行", diverted: "分岔", label: "带两个道岔的模型铁路环线" },
+      teletype: { caption: "Levy 的六条原则，接着是 Chaos Computer Club 的两条，像终端那样打印出来。", reprint: "重新打印" },
+      patterns: {
+        caption: "来自那个传统的模式，以及 Happy Hacking Space 在哪里坚持它们。",
+        items: [
+        { name: "固定的聚会", body: "每周同一时间，让每个人都知道什么时候来。" },
+        { name: "待人以善", body: "其他一切所依托的规则。" },
+        { name: "Do-ocracy", body: "需要做的事，就去做。不需要许可。" },
+        { name: "敞开的门", body: "谁都可以来。初学者正是意义所在。" },
+        { name: "成员来教", body: "工作坊和讲座由先学会的人来带。" },
+        { name: "独立", body: "一个属于成员的非营利协会。" }
+        ]
+      },
+      strip: { caption: "从第一场起的每一场活动，一场一个方块，从旧到新。指向一个即可查看。", weekly: "每周聚会" }
     }
   },
   rules: {
