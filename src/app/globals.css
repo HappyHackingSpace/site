@@ -216,3 +216,27 @@ body {
     mask-composite: add;
   }
 }
+
+/* A clip shown whole only dissolves into the dot grid along its inner edge. */
+.dot-edge {
+  --dot: radial-gradient(circle, #000 2.2px, transparent 2.6px) 0 0 / 9px 9px;
+  mask:
+    linear-gradient(to right, transparent, #000 18%),
+    var(--dot);
+  mask-composite: add;
+}
+[dir='rtl'] .dot-edge {
+  mask:
+    linear-gradient(to left, transparent, #000 18%),
+    var(--dot);
+  mask-composite: add;
+}
+@media (max-width: 767px) {
+  .dot-edge,
+  [dir='rtl'] .dot-edge {
+    mask:
+      linear-gradient(to top, transparent, #000 18%),
+      var(--dot);
+    mask-composite: add;
+  }
+}
