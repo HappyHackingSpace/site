@@ -472,7 +472,7 @@ export function Oak({ weeks }: { weeks: Week[] }) {
       </div>
       <div className="absolute bottom-12 end-6 z-10 hidden w-72 space-y-4 md:bottom-16 md:block">
         <label className="block">
-          <span className="flex justify-between font-pixel text-[11px] text-ash">
+          <span className="flex flex-wrap justify-between gap-x-3 font-pixel text-[11px] text-ash">
             <span>{t.replay}</span>
             <span className="text-mortar">{pinnedWeek ? weekLabel(pinnedWeek.start, lang) : t.arrowKeys}</span>
           </span>
