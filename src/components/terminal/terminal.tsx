@@ -124,7 +124,7 @@ export function Terminal({ data }: { data: TerminalData }) {
           )
         }
         case 'rules':
-          if (/^[123]$/.test(arg)) {
+          if (/^[0-3]$/.test(arg)) {
             setOpen(false)
             router.push(`/rules/${arg}`)
             return

@@ -192,6 +192,43 @@ function Owing() {
   )
 }
 
-export function RuleScene({ n }: { n: 1 | 2 | 3 }) {
-  return n === 1 ? <Excellent /> : n === 2 ? <DoOcracy /> : <Owing />
+const STALKS = 28
+
+// Rule 0: a field of stubble after the harvest. The fox clears a patch, and once
+// the ground is bare a yellow sprout comes up in it.
+function Zero() {
+  const label = useI18n().t.fox.rules.zero
+  return (
+    <Stage label={label}>
+      {t => {
+        const walk = seg(t, 0, 0.45)
+        const fox = -14 + walk * 50
+        const sprout = seg(t, 0.55, 0.8)
+        return (
+          <>
+            <div className="absolute inset-x-0 bottom-0 flex items-end justify-between px-1" aria-hidden>
+              {Array.from({ length: STALKS }, (_, i) => {
+                const x = (i / (STALKS - 1)) * 100
+                // Stalks in the patch fall as the fox reaches them.
+                const cleared = x > 34 && x < 62 && fox + 10 > x - 34
+                return <div key={i} className="w-[3px] bg-white/20" style={{ height: cleared ? 0 : 8 + ((i * 7) % 3) * 4 }} />
+              })}
+            </div>
+            {sprout > 0 && (
+              <svg viewBox="0 0 5 6" width={20} height={24} className="absolute bottom-0" style={{ left: '50%', clipPath: `inset(${(1 - sprout) * 100}% 0 0 0)` }} shapeRendering="crispEdges" aria-hidden>
+                <path d="M2 2h1v4h-1zM0 1h2v1h-2zM3 0h2v1h-2zM3 1h1v1h-1z" fill="#ffd82b" />
+              </svg>
+            )}
+            <At x={fox}>
+              <Fox alive seed={7} pose={t >= 0.45 ? 'sit' : stride(t)} size={56} look={t >= 0.5 ? 1 : 0} blink={t > 0.7 && t < 0.72} />
+            </At>
+          </>
+        )
+      }}
+    </Stage>
+  )
+}
+
+export function RuleScene({ n }: { n: 0 | 1 | 2 | 3 }) {
+  return n === 0 ? <Zero /> : n === 1 ? <Excellent /> : n === 2 ? <DoOcracy /> : <Owing />
 }

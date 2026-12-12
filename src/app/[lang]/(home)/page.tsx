@@ -199,7 +199,7 @@ async function Page() {
       </Section>
 
       <Section title={t.rules.title}>
-        <ol className="grid grid-cols-1 gap-10 md:grid-cols-3">
+        <ol className="grid grid-cols-1 gap-10 md:grid-cols-2 xl:grid-cols-4">
           {localRules(dict).map(r => (
             <li key={r.number}>
               <Link href={r.href} className="group block">

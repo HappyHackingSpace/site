@@ -12,7 +12,6 @@ import { currentTime, formatDate, getPast, getUpcoming, TIME_ZONE } from '@/lib/
 import { mergedSince } from '@/lib/github'
 import { links } from '@/lib/links'
 import { rules } from '@/lib/rules'
-import { rules as enRules } from '@/i18n/dict/en/rules'
 import { Bbs } from '@/components/culture/bbs'
 import { NowLive } from '@/components/culture/now-live'
 import { PaperTape } from '@/components/culture/paper-tape'
@@ -111,7 +110,7 @@ export default async function CulturePage() {
               join: links.join.replace(/^https?:\/\//, ''),
               events: upcoming.slice(0, 4).map(x => ({ date: when(x.start).slice(0, 10), title: plain(x.title) })),
               // The BBS is a 1984 English-only machine, so its rules stay in English in every language.
-              rules: [{ n: 0, title: plain(enRules.zero.title) }, ...rules.map(r => ({ n: r.number, title: plain(r.title) }))]
+              rules: rules.map(r => ({ n: r.number, title: plain(r.title) }))
             }}
           />
         }>

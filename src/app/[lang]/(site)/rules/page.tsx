@@ -56,7 +56,9 @@ export default async function RulesPage() {
         </div>
       </section>
       <ol>
-        {localRules(t).map((rule, i) => (
+        {localRules(t)
+          .filter(rule => rule.number !== 0)
+          .map((rule, i) => (
           <li
             key={rule.number}
             className={`border-b border-white/[0.08] ${i === 1 ? 'bg-flag text-basalt' : ''}`}
