@@ -11,14 +11,17 @@ import { localRules, rules } from '@/lib/rules'
 
 type Props = { params: Promise<{ n: string }> }
 
-const SCENES = { 1: 'excellent', 2: 'doOcracy', 3: 'owing' } as const
+const SCENES = { 0: 'zero', 1: 'excellent', 2: 'doOcracy', 3: 'owing' } as const
+// Rule zero keeps its original words in every language.
+const ZERO = 'Pirêze hayat doxrî yaşanmaz'
 
 export function generateStaticParams() {
-  return rules.map(r => ({ n: String(r.number) }))
+  return [{ n: '0' }, ...rules.map(r => ({ n: String(r.number) }))]
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const [{ n }, { t }] = await Promise.all([params, getT()])
+  if (n === '0') return { title: fmt(t.rules.poster.metaTitle, { n: 0, title: ZERO }), description: t.rules.zero.meaning }
   const r = localRules(t).find(x => String(x.number) === n)
   return r ? { title: fmt(t.rules.poster.metaTitle, { n: r.number, title: r.title }), description: r.body } : {}
 }
@@ -33,7 +36,8 @@ export default function RulePage({ params }: Props) {
 
 async function Rule({ params }: Props) {
   const [{ n }, { t }] = await Promise.all([params, getT()])
-  const all = localRules(t)
+  const zero = { number: 0 as const, title: ZERO, body: t.rules.zero.meaning, href: '/rules/0' }
+  const all = [zero, ...localRules(t)]
   const r = all.find(x => String(x.number) === n)
   if (!r) notFound()
   const others = all.filter(x => x.number !== r.number)
@@ -52,11 +56,11 @@ async function Rule({ params }: Props) {
         <div className="relative flex items-start justify-between">
           {/* eslint-disable-next-line @next/next/no-img-element -- a vector logo that must print at poster size */}
           <img src="/flag.svg" alt="Happy Hacking Space" className="w-[17cqw]" />
-          <p className="font-pixel text-[2.2cqw] text-ash">{t.rules.poster.kicker} {r.number}/{all.length}</p>
+          <p className="font-pixel text-[2.2cqw] text-ash">{t.rules.poster.kicker} {r.number}/{all.length - 1}</p>
         </div>
         <p className="relative mt-[4cqw] font-dot text-[40cqw] font-black leading-[0.8] text-flag">{r.number}</p>
         <RulePosterArt n={r.number} label={t.client.fox.rules[SCENES[r.number]]} className="relative my-auto w-full" />
-        <h1 className="relative text-[12cqw] font-semibold leading-[0.92] tracking-[-0.05em] text-white">{r.title}</h1>
+        <h1 lang={r.number === 0 ? 'ku' : undefined} className="relative text-[12cqw] font-semibold leading-[0.92] tracking-[-0.05em] text-white">{r.title}</h1>
         <p className="relative mt-[3cqw] max-w-[32ch] text-[3.3cqw] leading-snug text-dust">{r.body}</p>
         <div className="relative mt-[7cqw] flex items-end justify-between border-t-[0.25cqw] border-white/20 pt-[2.4cqw] font-pixel text-[2cqw] text-ash">
           <span>{rich(t.rules.poster.tagline, { br: () => <br /> })}</span>

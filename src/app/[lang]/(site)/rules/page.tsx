@@ -49,6 +49,9 @@ export default async function RulesPage() {
             <Link href="/blog/pireze-hayat-doxri-yasanmaz" className="mt-8 inline-block font-pixel text-[12px] text-ash underline decoration-white/20 underline-offset-4 hover:text-white">
               {t.rules.zero.read}
             </Link>
+            <Link href="/rules/0" className="ms-6 mt-8 inline-block font-pixel text-[12px] text-ash underline decoration-white/20 underline-offset-4 hover:text-white">
+              {r.poster}
+            </Link>
           </div>
         </div>
       </section>

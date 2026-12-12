@@ -72,13 +72,34 @@ function Owing() {
   )
 }
 
-export function RulePosterArt({ n, label, className = '' }: { n: 1 | 2 | 3; label: string; className?: string }) {
+// Pirêze: the stubble left after harvest. The fox has cleared a patch of it,
+// and the first shoot is coming up in the bare ground.
+function Zero() {
+  const stubble = []
+  for (let i = 0; i < 30; i++) {
+    const x = 2 + i * 2
+    if (x > 26 && x < 48) continue
+    const tall = 2 + ((i * 7) % 3)
+    stubble.push(<rect key={i} x={x} y={ROWS + 6 - tall} width={1} height={tall} fill={GREY} />)
+  }
+  return (
+    <>
+      {stubble}
+      {/* The cleared patch, raked into rows. */}
+      <rect x={27} y={ROWS + 5} width={20} height={1} fill="#2e2b28" />
+      <path d={`M38 ${ROWS - 2}h1v7h-1zM35 ${ROWS}h3v1h-3zM34 ${ROWS - 1}h1v1h-1zM39 ${ROWS - 2}h3v1h-3zM42 ${ROWS - 3}h1v1h-1z`} fill={FLAG} />
+      <FoxAt x={7} y={6} pose="walkA" face={{ look: 1 }} />
+    </>
+  )
+}
+
+export function RulePosterArt({ n, label, className = '' }: { n: 0 | 1 | 2 | 3; label: string; className?: string }) {
   return (
     <svg viewBox={`0 0 64 ${ROWS + 8}`} className={className} role="img" aria-label={label} shapeRendering="crispEdges">
       {Array.from({ length: 32 }, (_, i) => (
         <rect key={i} x={i * 2} y={ROWS + 6} width={1} height={0.5} fill={GREY} />
       ))}
-      {n === 1 ? <Excellent /> : n === 2 ? <DoOcracy /> : <Owing />}
+      {n === 0 ? <Zero /> : n === 1 ? <Excellent /> : n === 2 ? <DoOcracy /> : <Owing />}
     </svg>
   )
 }

@@ -29,6 +29,7 @@ export const fox = {
     waningCrescent: 'waning crescent'
   },
   rules: {
+    zero: "After the harvest the field is covered in stubble. A fox clears a patch of it, and one green shoot comes up in the cleared ground.",
     excellent: 'A fox walks over to a newcomer sitting alone and sits down beside them.',
     doOcracy: 'A brick is missing from a wall. A fox walks up and puts it back without asking anyone.',
     owing: 'A fox sends a spaceship from the Game of Life across a board to a younger fox, who lights up when it arrives.'
