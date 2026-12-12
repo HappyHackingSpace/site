@@ -18,7 +18,7 @@ export type TerminalData = {
   mergeCount: number
 }
 
-type Line = { kind: 'in' | 'out' | 'err'; text: string; href?: string }
+type Line = { kind: 'in' | 'out' | 'err' | 'wait'; text: string; href?: string; slot?: number }
 
 
 const PAGES: Record<string, string> = {
@@ -81,6 +81,14 @@ export function Terminal({ data }: { data: TerminalData }) {
   const door = live?.door
 
   const print = (...out: Line[]) => setLines(l => [...l, ...out])
+  // A slow command keeps its place: a waiting line goes in now and its output
+  // replaces it later, so results never land under a command typed after it.
+  const slots = useRef(0)
+  const later = useCallback(() => {
+    const slot = ++slots.current
+    setLines(l => [...l, { kind: 'wait', text: '...', slot }])
+    return (...out: Line[]) => setLines(l => l.flatMap(x => (x.slot === slot ? out : [x])))
+  }, [])
   const out = (text: string, href?: string): Line => ({ kind: 'out', text, href })
 
   const run = useCallback(
@@ -153,28 +161,30 @@ export function Terminal({ data }: { data: TerminalData }) {
         case 'grep':
         case 'search': {
           if (arg.length < 2) return print({ kind: 'err', text: tt.grep.usage })
+          const done = later()
           void fetch(`/api/search?lang=${lang}&q=${encodeURIComponent(arg)}`)
             .then(r => r.json())
             .then(({ hits }: { hits: { kind: string; title: string; detail: string; href: string }[] }) =>
               hits.length
-                ? print(...hits.map(h => out(`${h.kind.padEnd(9)}${h.title}${h.detail ? `, ${h.detail}` : ''}`, h.href)))
-                : print(out(fmt(tt.grep.none, { query: arg })))
+                ? done(...hits.map(h => out(`${h.kind.padEnd(9)}${h.title}${h.detail ? `, ${h.detail}` : ''}`, h.href)))
+                : done(out(fmt(tt.grep.none, { query: arg })))
             )
-            .catch(() => print({ kind: 'err', text: tt.grep.down }))
+            .catch(() => done({ kind: 'err', text: tt.grep.down }))
           return
         }
         case 'issues':
         case 'todo': {
+          const done = later()
           void fetch('/api/issues')
             .then(r => r.json())
             .then(({ total, items }: { total: number; items: { repo: string; number: number; title: string; url: string }[] }) =>
-              print(
+              done(
                 out(fmt(tt.issues.total, { total })),
                 ...items.map(i => out(`  ${`${i.repo}#${i.number}`.padEnd(22)}${i.title}`, i.url)),
                 out(tt.issues.howTo)
               )
             )
-            .catch(() => print({ kind: 'err', text: tt.issues.down }))
+            .catch(() => done({ kind: 'err', text: tt.issues.down }))
           return
         }
         case 'mcp':
@@ -191,11 +201,12 @@ export function Terminal({ data }: { data: TerminalData }) {
           const flag = args.join(' ').trim()
           if (!flag) return print({ kind: 'err', text: tt.submit.usage })
           if (!globalThis.crypto?.subtle) return print({ kind: 'err', text: tt.submit.https })
+          const done = later()
           void checkFlag(flag).then(i => {
-            if (i < 0) return print({ kind: 'err', text: tt.submit.wrong })
+            if (i < 0) return done({ kind: 'err', text: tt.submit.wrong })
             markSolved(i)
             const n = solved().length
-            print(out(n === flags.length ? fmt(tt.submit.all, { total: n }) : fmt(tt.submit.some, { found: n, total: flags.length })))
+            done(out(n === flags.length ? fmt(tt.submit.all, { total: n }) : fmt(tt.submit.some, { found: n, total: flags.length })))
           })
           return
         }
@@ -266,7 +277,7 @@ export function Terminal({ data }: { data: TerminalData }) {
           return print({ kind: 'err', text: fmt(tt.notFound, { cmd }) })
       }
     },
-    [data, router, door, live, tt, lang, city]
+    [data, router, door, live, tt, lt, lang, city, later]
   )
 
   useEffect(() => {
@@ -316,7 +327,7 @@ export function Terminal({ data }: { data: TerminalData }) {
         <div ref={scroller} className="max-h-[50vh] overflow-y-auto px-4 py-3" aria-live="polite">
           <p className="text-flag">{fmt(tt.welcome, { city })}</p>
           {lines.map((l, i) => (
-            <p key={i} className={`whitespace-pre-wrap ${l.kind === 'in' ? 'mt-2 text-white' : l.kind === 'err' ? 'text-stop' : 'text-dust'}`}>
+            <p key={i} className={`whitespace-pre-wrap ${l.kind === 'in' ? 'mt-2 text-white' : l.kind === 'err' ? 'text-stop' : l.kind === 'wait' ? 'animate-pulse text-shade' : 'text-dust'}`}>
               {l.kind === 'in' && <span className="text-flag">$ </span>}
               {l.href ? (
                 <a href={l.href} className="hover:text-flag hover:underline">{l.text}</a>
