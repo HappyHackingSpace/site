@@ -17,21 +17,6 @@ export type Repo = {
   archived: boolean
 }
 
-// GitHub could not answer right now (offline, rate limited, erroring). Thrown
-// inside cached functions so the last good answer stays cached instead of an
-// empty one; the exported readers turn it into an empty result that is not cached.
-// The marker is in the message because errors lose their class crossing a cache boundary.
-const DOWN = 'GitHubDown'
-export class GitHubDown extends Error {
-  constructor(path: string) {
-    // The path only: queries carry the ban list, which stays out of logs.
-    super(`${DOWN}: ${path.split('?')[0]}`)
-  }
-}
-const isDown = (e: unknown) => e instanceof GitHubDown || String((e as Error)?.message).startsWith(DOWN)
-// Read at call time: build workers get the phase after modules may have loaded.
-const building = () => process.env.NEXT_PHASE === 'phase-production-build'
-
 const authHeaders = (accept: string): HeadersInit => ({
   accept,
   // Optional: lifts the unauthenticated limit of 60 requests an hour.
@@ -41,13 +26,11 @@ const authHeaders = (accept: string): HeadersInit => ({
 // One run of a cached function: whether any GitHub call in it failed.
 type Pass = { failed: boolean }
 
-// On the live site a failure throws, so the cache keeps the last good answer.
-// A build cannot prerender a page whose cached data threw (or waited out a rate
-// limit), so there it marks the pass and the result is kept only for minutes.
+// Throwing inside a cached function fails the whole page when Next.js renders it,
+// so a refused or failed call returns nothing and the result is kept only for minutes.
 async function request(path: string, pass: Pass, accept = 'application/vnd.github+json') {
   const res = await fetch(`${API}${path}`, { headers: authHeaders(accept) }).catch(() => null)
   if (res && res.status !== 401 && res.status !== 403 && res.status !== 429 && res.status < 500) return res
-  if (!building()) throw new GitHubDown(path)
   pass.failed = true
   return null
 }
@@ -66,12 +49,6 @@ async function gh<T>(path: string, pass: Pass): Promise<T | null> {
   if (!res.ok || res.status === 204 || res.status === 202) return null
   return (await res.json().catch(() => null)) as T | null
 }
-
-export const orEmpty = <T>(p: Promise<T>, empty: T): Promise<T> =>
-  p.catch(e => {
-    if (isDown(e)) return empty
-    throw e
-  })
 
 type ApiRepo = {
   name: string
@@ -95,7 +72,7 @@ const own = (repos: Repo[]) => repos.filter(r => !r.name.startsWith('.') && (!r.
 
 export const getOwnRepos = async (): Promise<Repo[]> => own(await getRepos())
 
-export const getRepos = () => orEmpty(repos(), [] as Repo[])
+export const getRepos = () => repos()
 
 async function repos(): Promise<Repo[]> {
   'use cache: remote'
@@ -140,7 +117,7 @@ export type Merge = { repo: string; title: string; author: string; at: string; u
 const notBanned = () => [...bannedGithubUsers()].map(u => ` -author:${u}`).join('')
 
 // Merged pull requests by people (bots excluded) across the whole org.
-export const getRecentMerges = (limit = 8) => orEmpty(recentMerges(limit), { total: 0, items: [] as Merge[] })
+export const getRecentMerges = (limit = 8) => recentMerges(limit)
 
 async function recentMerges(limit: number): Promise<{ total: number; items: Merge[] }> {
   'use cache: remote'
@@ -181,7 +158,7 @@ const ymd = (t: number) => new Date(t).toISOString().slice(0, 10)
 // Every pull request merged by a person since `since`. Search returns at most
 // 1000 results per query, so the range is split into yearly windows; search
 // also allows only 30 requests a minute, so fewer windows matter more.
-export const mergedSince = (since: string) => orEmpty(merged(since), [] as Merged[])
+export const mergedSince = (since: string) => merged(since)
 
 async function merged(since: string): Promise<Merged[]> {
   'use cache: remote'
@@ -218,7 +195,7 @@ export type Contributor = { login: string; avatar: string; commits: number; repo
 
 // Everyone with a commit in any public repository, all time, bots and people
 // banned from the community excluded.
-export const getContributors = () => orEmpty(contributors(), [] as Contributor[])
+export const getContributors = () => contributors()
 
 async function contributors(): Promise<Contributor[]> {
   'use cache: remote'
@@ -289,7 +266,7 @@ function describe(e: OrgEvent): Pick<Activity, 'what' | 'detail'> | null {
 }
 
 // Everything happening across the org, people only, newest first.
-export const getActivity = (limit = 20) => orEmpty(activity(limit), [] as Activity[])
+export const getActivity = (limit = 20) => activity(limit)
 
 async function activity(limit: number): Promise<Activity[]> {
   'use cache: remote'
@@ -310,7 +287,7 @@ async function activity(limit: number): Promise<Activity[]> {
     .slice(0, limit)
 }
 
-export const getReadme = (repo: string) => orEmpty(readme(repo), null)
+export const getReadme = (repo: string) => readme(repo)
 
 async function readme(repo: string): Promise<string | null> {
   'use cache: remote'
@@ -322,7 +299,7 @@ async function readme(repo: string): Promise<string | null> {
 }
 
 // Activity for one repository, newest first: merged pull requests by people.
-export const getRepoMerges = (repo: string, limit = 8) => orEmpty(repoMerges(repo, limit), [] as Merge[])
+export const getRepoMerges = (repo: string, limit = 8) => repoMerges(repo, limit)
 
 async function repoMerges(repo: string, limit: number): Promise<Merge[]> {
   'use cache: remote'
@@ -336,7 +313,7 @@ async function repoMerges(repo: string, limit: number): Promise<Merge[]> {
 export const repoUrl = (repo: string) => `https://github.com/${ORG}/${repo}`
 
 // A Markdown file from a repository, read through the API so it stays current.
-export const getRepoFile = (repo: string, path: string) => orEmpty(repoFile(repo, path), null)
+export const getRepoFile = (repo: string, path: string) => repoFile(repo, path)
 
 async function repoFile(repo: string, path: string): Promise<string | null> {
   'use cache: remote'
@@ -372,7 +349,7 @@ type IssueSearch = {
  * Work anyone can pick up: issues labelled for newcomers first, then the
  * newest unassigned ones. Rule #2 in practice.
  */
-export const getOpenIssues = (limit = 8) => orEmpty(openIssues(limit), { total: 0, items: [] as OpenIssue[] })
+export const getOpenIssues = (limit = 8) => openIssues(limit)
 
 async function openIssues(limit: number): Promise<{ total: number; items: OpenIssue[] }> {
   'use cache: remote'
