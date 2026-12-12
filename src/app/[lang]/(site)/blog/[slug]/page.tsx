@@ -4,6 +4,7 @@ import { PixelIcon } from '@/components/pixel/pixel-icon'
 import { notFound } from 'next/navigation'
 import { Suspense } from 'react'
 import { Markdown } from '@/components/markdown'
+import { PostTree } from '@/components/blog/post-tree'
 import { getPosts, type Post } from '@/lib/content'
 import { headings } from '@/lib/headings'
 import { langOf } from '@/lib/events'
@@ -92,7 +93,8 @@ async function PostView({ params }: Props) {
             <Meta label={t.author}>{post.author}</Meta>
             <Meta label={t.published}>
               <time dateTime={post.date}>{date(post.date)}</time>
-              <span className="block text-sm text-ash">{fmt(t.minutes, { n: minutes })}</span>
+              {/* Phones have no sidebar, so the reading time stays up here for them. */}
+              <span className="block text-sm text-ash lg:hidden">{fmt(t.minutes, { n: minutes })}</span>
             </Meta>
             <Meta label={t.topics}>{post.tags.length ? post.tags.slice(0, 2).join(', ') : 'hhs'}</Meta>
           </dl>
@@ -102,23 +104,9 @@ async function PostView({ params }: Props) {
       <div className="mt-14 border-t border-white/10">
         <div className="mx-auto max-w-7xl px-5 pt-12 lg:grid lg:grid-cols-[17rem_minmax(0,44rem)] lg:gap-16">
           <aside className="max-lg:hidden">
-            {toc.length > 1 && (
-              <nav aria-label={t.tree} className="sticky top-24">
-                <p className="font-pixel text-[12px] text-ash">{t.tree}</p>
-                <ol className="mt-3 space-y-1.5 font-pixel text-[12px] leading-snug">
-                  {toc.map(h => (
-                    <li key={h.id} className={`flex gap-2 ${h.depth === 3 ? 'ps-4' : ''}`}>
-                      <span aria-hidden className="text-ash">└</span>
-                      <a href={`#${h.id}`} className="text-chalk hover:text-flag">
-                        {h.text}
-                      </a>
-                    </li>
-                  ))}
-                </ol>
-              </nav>
-            )}
+            <PostTree title={post.title} toc={toc} label={t.tree} readTime={fmt(t.minutes, { n: minutes })} bodyId="post-body" />
           </aside>
-          <div className="min-w-0 text-[17px]">
+          <div id="post-body" className="min-w-0 text-[17px]">
             <Markdown anchors>{post.body}</Markdown>
           </div>
         </div>
