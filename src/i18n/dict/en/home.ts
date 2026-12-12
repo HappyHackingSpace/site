@@ -13,9 +13,9 @@ export const home = {
     all: 'All {count} events since {year}'
   },
   jazari: {
-    kicker: 'Amid, 1206',
+    kicker: 'Amed, 1206',
     title: 'Someone in this city programmed a machine 820 years ago.',
-    p1: 'Ismail al-Jazari served the Artuqid court of Diyar Bakr. In 1206, in Amid, he finished the <em>Book of Knowledge of Ingenious Mechanical Devices</em>: fifty machines, each with instructions to build it.',
+    p1: 'Ismail al-Jazari served the Artuqid court in Amed. In 1206 he finished the <em>Book of Knowledge of Ingenious Mechanical Devices</em>: fifty machines, each with instructions to build it.',
     p2: 'One was a band of automaton musicians. Pegs on a turning drum lifted levers that played them, so moving the pegs changed the music. It is arguably one of the first programmable machines, and he wrote down how it worked for anyone to build.',
     try: 'Move the pegs and turn the drum.'
   },

@@ -128,8 +128,8 @@ const dict: PartialDict = {
         link: '/culture#emblem: a história, e um tabuleiro para brincar'
       },
       jazari: {
-        line1: 'Ismail al-Jazari serviu a corte artúquida de Diyar Bakr. Seu Livro do Conhecimento',
-        line2: 'dos Engenhosos Dispositivos Mecânicos foi concluído em Amid em 1206.',
+        line1: 'Ismail al-Jazari serviu a corte artúquida de Amed. Seu Livro do Conhecimento',
+        line2: 'dos Engenhosos Dispositivos Mecânicos foi concluído em Amed em 1206.',
         line3: 'Ele explica como construir 50 máquinas. Uma, um autômato musical, tocava o ritmo',
         line4: 'que você definisse com pinos num tambor: talvez uma das primeiras máquinas programáveis.',
         line5: 'Open source, 820 anos atrás, nesta cidade.'
@@ -430,9 +430,9 @@ const dict: PartialDict = {
       all: 'Todos os {count} eventos desde {year}'
     },
     jazari: {
-      kicker: 'Amid, 1206',
+      kicker: 'Amed, 1206',
       title: 'Alguém nesta cidade programou uma máquina há 820 anos.',
-      p1: 'Ismail al-Jazari serviu a corte artúquida de Diyar Bakr. Em 1206, em Amid, ele concluiu o <em>Livro do Conhecimento dos Engenhosos Dispositivos Mecânicos</em>: cinquenta máquinas, cada uma com instruções para construí-la.',
+      p1: 'Ismail al-Jazari serviu a corte artúquida de Amed. Em 1206, em Amed, ele concluiu o <em>Livro do Conhecimento dos Engenhosos Dispositivos Mecânicos</em>: cinquenta máquinas, cada uma com instruções para construí-la.',
       p2: 'Uma delas era uma banda de músicos autômatos. Pinos num tambor giratório levantavam alavancas que os faziam tocar, então mudar os pinos mudava a música. É talvez uma das primeiras máquinas programáveis, e ele escreveu como ela funcionava para qualquer um construir.',
       try: 'Mude os pinos e gire o tambor.'
     },
@@ -489,7 +489,7 @@ const dict: PartialDict = {
     gliderLabel: 'O emblema hacker, um planador',
     lineage: {
       procedure: 'Escribas babilônicos escrevem procedimentos passo a passo em argila e os terminam com "Este é o procedimento."',
-      jazari: 'Em Amid, al-Jazari conclui um livro de cinquenta máquinas e de como construí-las.',
+      jazari: 'Em Amed, al-Jazari conclui um livro de cinquenta máquinas e de como construí-las.',
       hack: 'A palavra "hacking" aparece nas atas do Tech Model Railroad Club do MIT. Significa fuçar.',
       life: 'O Jogo da Vida de Conway é publicado. Cinco de suas células viram um planador.',
       ethic: 'Steven Levy registra por escrito a ética hacker. O Chaos Computer Club acrescenta duas linhas sobre dados.',
@@ -507,7 +507,7 @@ const dict: PartialDict = {
     jazari: {
       kicker: 'amid, 1206',
       title: 'A primeira máquina programável desta cidade.',
-      p1: 'Ismail al-Jazari serviu a corte artúquida de Diyar Bakr por cerca de vinte e cinco anos. Seu <em>Livro do Conhecimento dos Engenhosos Dispositivos Mecânicos</em> foi concluído em Amid em 1206. Ele descreve cinquenta máquinas, de relógios d’água a autômatos, cada uma com instruções para que outra pessoa pudesse construí-la.',
+      p1: 'Ismail al-Jazari serviu a corte artúquida de Amed por cerca de vinte e cinco anos. Seu <em>Livro do Conhecimento dos Engenhosos Dispositivos Mecânicos</em> foi concluído em Amed em 1206. Ele descreve cinquenta máquinas, de relógios d’água a autômatos, cada uma com instruções para que outra pessoa pudesse construí-la.',
       p2: 'Uma das máquinas era um barco de músicos autômatos. Pinos num tambor giratório levantavam alavancas que os faziam tocar, então mudar os pinos mudava o ritmo. É talvez uma das primeiras máquinas programáveis. Publicar como ela funcionava é a parte em que mais nos reconhecemos.'
     },
     procedure: {

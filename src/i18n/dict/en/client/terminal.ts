@@ -96,8 +96,8 @@ export const terminal = {
   },
   // Printed one line each, so keep every line about as long as the English.
   jazari: {
-    line1: 'Ismail al-Jazari served the Artuqid court of Diyar Bakr. His Book of Knowledge of',
-    line2: 'Ingenious Mechanical Devices was completed in Amid in 1206.',
+    line1: 'Ismail al-Jazari served the Artuqid court in Amed. His Book of Knowledge of',
+    line2: 'Ingenious Mechanical Devices was completed there in 1206.',
     line3: 'It explains how to build 50 machines. One, a musical automaton, played whatever',
     line4: 'rhythm you set with pegs on a drum: arguably one of the first programmable machines.',
     line5: 'Open source, 820 years ago, in this city.'

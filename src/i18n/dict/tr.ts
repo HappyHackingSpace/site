@@ -128,8 +128,8 @@ const dict: PartialDict = {
         link: '/culture#emblem: hikâyesi ve oynamak için bir tahta'
       },
       jazari: {
-        line1: 'İsmail el-Cezerî, Diyarbekir’deki Artuklu sarayına hizmet etti. Olağanüstü Mekanik',
-        line2: 'Araçların Bilgisi Üzerine Kitap’ı 1206’da Amid’de tamamladı.',
+        line1: 'İsmail el-Cezerî, Amed’deki Artuklu sarayına hizmet etti. Olağanüstü Mekanik',
+        line2: 'Araçların Bilgisi Üzerine Kitap’ı 1206’da Amed’de tamamladı.',
         line3: 'Kitap 50 makinenin nasıl yapılacağını anlatır. Biri, müzik çalan bir otomat,',
         line4: 'tamburdaki çivilerle ayarladığın ritmi çalardı: belki de ilk programlanabilir makine.',
         line5: 'Açık kaynak, 820 yıl önce, bu şehirde.'
@@ -429,9 +429,9 @@ const dict: PartialDict = {
       all: '{year} yılından beri tüm {count} etkinlik'
     },
     jazari: {
-      kicker: 'Amid, 1206',
+      kicker: 'Amed, 1206',
       title: 'Bu şehirde biri 820 yıl önce bir makine programladı.',
-      p1: 'İsmail el-Cezerî, Diyarbekir’deki Artuklu sarayına hizmet etti. 1206’da Amid’de <em>Olağanüstü Mekanik Araçların Bilgisi Üzerine Kitap</em> adlı eserini bitirdi: elli makine, her biri yapım talimatıyla.',
+      p1: 'İsmail el-Cezerî, Amed’deki Artuklu sarayına hizmet etti. 1206’da Amed’de <em>Olağanüstü Mekanik Araçların Bilgisi Üzerine Kitap</em> adlı eserini bitirdi: elli makine, her biri yapım talimatıyla.',
       p2: 'Bunlardan biri otomat müzisyenlerden oluşan bir topluluktu. Dönen bir tamburdaki çiviler onları çaldıran kolları kaldırıyordu, yani çivilerin yerini değiştirmek müziği değiştiriyordu. Belki de ilk programlanabilir makinelerden biri. Nasıl çalıştığını da herkes yapabilsin diye yazıya döktü.',
       try: 'Çivilerin yerini değiştir ve tamburu çevir.'
     },
@@ -488,7 +488,7 @@ const dict: PartialDict = {
     gliderLabel: 'Hacker amblemi, bir planör',
     lineage: {
       procedure: 'Babil kâtipleri kil üzerine adım adım işlemler yazar ve bunları "İşlem budur." diye bitirir.',
-      jazari: 'Amid’de el-Cezerî, elli makineyi ve nasıl yapılacaklarını anlatan bir kitabı tamamlar.',
+      jazari: 'Amed’de el-Cezerî, elli makineyi ve nasıl yapılacaklarını anlatan bir kitabı tamamlar.',
       hack: '"Hacking" kelimesi MIT Tech Model Railroad Club’ın toplantı tutanaklarında geçer. Kurcalamak anlamına gelir.',
       life: 'Conway’in Hayat Oyunu yayımlanır. Beş hücresi bir planöre dönüşür.',
       ethic: 'Steven Levy hacker etiğini yazıya döker. Chaos Computer Club veriyle ilgili iki satır ekler.',
@@ -506,7 +506,7 @@ const dict: PartialDict = {
     jazari: {
       kicker: 'amid, 1206',
       title: 'Bu şehirdeki ilk programlanabilir makine.',
-      p1: 'İsmail el-Cezerî, yaklaşık yirmi beş yıl Diyarbekir’deki Artuklu sarayına hizmet etti. <em>Olağanüstü Mekanik Araçların Bilgisi Üzerine Kitap</em> adlı eseri 1206’da Amid’de tamamlandı. Su saatlerinden otomatlara elli makineyi, her birini başkası da yapabilsin diye talimatlarıyla anlatır.',
+      p1: 'İsmail el-Cezerî, yaklaşık yirmi beş yıl Amed’deki Artuklu sarayına hizmet etti. <em>Olağanüstü Mekanik Araçların Bilgisi Üzerine Kitap</em> adlı eseri 1206’da Amed’de tamamlandı. Su saatlerinden otomatlara elli makineyi, her birini başkası da yapabilsin diye talimatlarıyla anlatır.',
       p2: 'Makinelerden biri, otomat müzisyenlerin bulunduğu bir kayıktı. Dönen bir tamburdaki çiviler onları çaldıran kolları kaldırıyordu, yani çivilerin yerini değiştirmek ritmi değiştiriyordu. Belki de ilk programlanabilir makinelerden biri. Nasıl çalıştığını yayımlaması, kendimizi en çok gördüğümüz kısım.'
     },
     procedure: {

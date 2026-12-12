@@ -9,7 +9,7 @@ export const culture = {
   // The lineage timeline, also shown on the about page. Keyed by event, not by chapter.
   lineage: {
     procedure: 'Babylonian scribes write step-by-step procedures on clay and end them with "This is the procedure."',
-    jazari: 'In Amid, al-Jazari finishes a book of fifty machines and how to build them.',
+    jazari: 'In Amed, al-Jazari finishes a book of fifty machines and how to build them.',
     hack: 'The word "hacking" appears in the minutes of MIT’s Tech Model Railroad Club. It means tinkering.',
     life: 'Conway’s Game of Life is published. Five of its cells become a glider.',
     ethic: 'Steven Levy writes down the hacker ethic. The Chaos Computer Club adds two lines about data.',
@@ -26,10 +26,9 @@ export const culture = {
     p4: 'Run the board. Then load the glider gun and watch the emblem being born.'
   },
   jazari: {
-    // Amid is the city's name in 1206.
     kicker: 'amid, 1206',
     title: 'The first programmable machine in this city.',
-    p1: 'Ismail al-Jazari served the Artuqid court of Diyar Bakr for about twenty-five years. His <em>Book of Knowledge of Ingenious Mechanical Devices</em> was finished in Amid in 1206. It describes fifty machines, from water clocks to automata, each with instructions so that someone else could build it.',
+    p1: 'Ismail al-Jazari served the Artuqid court in Amed for about twenty-five years. His <em>Book of Knowledge of Ingenious Mechanical Devices</em> was finished there in 1206. It describes fifty machines, from water clocks to automata, each with instructions so that someone else could build it.',
     p2: 'One machine was a boat of automaton musicians. Pegs on a turning drum lifted levers that played them, so moving the pegs changed the rhythm. It is arguably one of the first programmable machines. Publishing how it worked is the part we recognise most.'
   },
   procedure: {

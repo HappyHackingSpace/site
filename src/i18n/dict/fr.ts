@@ -128,8 +128,8 @@ const dict: PartialDict = {
         link: '/culture#emblem : l’histoire, et une grille pour jouer'
       },
       jazari: {
-        line1: 'Ismail al-Jazari servait la cour artukide de Diyar Bakr. Son Livre de la connaissance',
-        line2: 'des procédés mécaniques ingénieux fut achevé à Amid en 1206.',
+        line1: 'Ismail al-Jazari servait la cour artukide d’Amed. Son Livre de la connaissance',
+        line2: 'des procédés mécaniques ingénieux fut achevé à Amed en 1206.',
         line3: 'Il explique comment construire 50 machines. L’une, un automate musicien, jouait',
         line4: 'le rythme réglé par des chevilles sur un tambour : l’une des premières machines programmables.',
         line5: 'De l’open source, il y a 820 ans, dans cette ville.'
@@ -430,9 +430,9 @@ const dict: PartialDict = {
       all: 'Les {count} événements depuis {year}'
     },
     jazari: {
-      kicker: 'Amid, 1206',
+      kicker: 'Amed, 1206',
       title: 'Quelqu’un dans cette ville a programmé une machine il y a 820 ans.',
-      p1: 'Ismail al-Jazari servait la cour artukide de Diyar Bakr. En 1206, à Amid, il acheva le <em>Livre de la connaissance des procédés mécaniques ingénieux</em> : cinquante machines, chacune avec les instructions pour la construire.',
+      p1: 'Ismail al-Jazari servait la cour artukide d’Amed. En 1206, à Amed, il acheva le <em>Livre de la connaissance des procédés mécaniques ingénieux</em> : cinquante machines, chacune avec les instructions pour la construire.',
       p2: 'L’une était un orchestre de musiciens automates. Des chevilles sur un tambour qui tourne soulevaient des leviers qui les faisaient jouer, donc déplacer les chevilles changeait la musique. C’est sans doute l’une des premières machines programmables, et il a écrit comment elle marchait pour que n’importe qui puisse la construire.',
       try: 'Déplace les chevilles et tourne le tambour.'
     },
@@ -489,7 +489,7 @@ const dict: PartialDict = {
     gliderLabel: 'L’emblème hacker, un planeur',
     lineage: {
       procedure: 'Les scribes babyloniens écrivent des procédures pas à pas sur l’argile et les terminent par « Telle est la procédure. »',
-      jazari: 'À Amid, al-Jazari achève un livre de cinquante machines et de la façon de les construire.',
+      jazari: 'À Amed, al-Jazari achève un livre de cinquante machines et de la façon de les construire.',
       hack: 'Le mot « hacking » apparaît dans les comptes rendus du Tech Model Railroad Club du MIT. Il veut dire bricoler.',
       life: 'Le Jeu de la vie de Conway est publié. Cinq de ses cellules deviennent un planeur.',
       ethic: 'Steven Levy met par écrit l’éthique hacker. Le Chaos Computer Club ajoute deux lignes sur les données.',
@@ -507,7 +507,7 @@ const dict: PartialDict = {
     jazari: {
       kicker: 'amid, 1206',
       title: 'La première machine programmable de cette ville.',
-      p1: 'Ismail al-Jazari a servi la cour artukide de Diyar Bakr pendant environ vingt-cinq ans. Son <em>Livre de la connaissance des procédés mécaniques ingénieux</em> fut achevé à Amid en 1206. Il décrit cinquante machines, des horloges à eau aux automates, chacune avec des instructions pour que quelqu’un d’autre puisse la construire.',
+      p1: 'Ismail al-Jazari a servi la cour artukide d’Amed pendant environ vingt-cinq ans. Son <em>Livre de la connaissance des procédés mécaniques ingénieux</em> fut achevé à Amed en 1206. Il décrit cinquante machines, des horloges à eau aux automates, chacune avec des instructions pour que quelqu’un d’autre puisse la construire.',
       p2: 'L’une d’elles était un bateau de musiciens automates. Des chevilles sur un tambour qui tourne soulevaient des leviers qui les faisaient jouer, donc déplacer les chevilles changeait le rythme. C’est sans doute l’une des premières machines programmables. Publier comment elle marchait, c’est ce qui nous parle le plus.'
     },
     procedure: {

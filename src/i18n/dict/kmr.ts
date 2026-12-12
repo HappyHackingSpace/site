@@ -128,8 +128,8 @@ const dict: PartialDict = {
         link: '/culture#emblem: çîrok, û tabloyek ji bo lîstinê'
       },
       jazari: {
-        line1: 'Ismail al-Jazari di dîwana Artuqiyan a Diyar Bakr de xebitî. Kitêba wî ya Zanîna',
-        line2: 'Amûrên Mekanîkî yên Jîr di 1206an de li Amidê qediya.',
+        line1: 'Ismail al-Jazari di dîwana Artuqiyan a Amedê de xebitî. Kitêba wî ya Zanîna',
+        line2: 'Amûrên Mekanîkî yên Jîr di 1206an de li Amedê qediya.',
         line3: 'Ew rave dike ka 50 makîne çawa têne çêkirin. Yek, otomateke muzîkê, kîjan rîtm',
         line4: 'bi mêxan li ser silindirê danîbûya ew lêdixist: belkî yek ji makîneyên pêşîn ên bernamekirî.',
         line5: 'Çavkaniya vekirî, 820 sal berê, li vî bajarî.'
@@ -429,9 +429,9 @@ const dict: PartialDict = {
       all: 'Hemû {count} çalakî ji {year}an vir ve'
     },
     jazari: {
-      kicker: 'Amid, 1206',
+      kicker: 'Amed, 1206',
       title: 'Kesekî li vî bajarî 820 sal berê makîneyek bername kir.',
-      p1: 'Ismail al-Jazari di dîwana Artuqiyan a Diyar Bakr de xebitî. Di 1206an de, li Amidê, wî <em>Kitêba Zanîna Amûrên Mekanîkî yên Jîr</em> qedand: pêncî makîne, her yek bi rêwerzên çêkirina xwe.',
+      p1: 'Ismail al-Jazari di dîwana Artuqiyan a Amedê de xebitî. Di 1206an de, li Amedê, wî <em>Kitêba Zanîna Amûrên Mekanîkî yên Jîr</em> qedand: pêncî makîne, her yek bi rêwerzên çêkirina xwe.',
       p2: 'Yek ji wan komeke muzîkjenên otomat bû. Mêxên li ser silindireke ku dizivirî darik bilind dikirin û ew dilîstin, loma guhertina cihê mêxan muzîk diguhert. Belkî ew yek ji makîneyên pêşîn ên bernamekirî ye, û wî nivîsand ka çawa dixebite da ku her kes bikaribe çêke.',
       try: 'Mêxan bilivîne û silindirê bizivirîne.'
     },
@@ -488,7 +488,7 @@ const dict: PartialDict = {
     gliderLabel: 'Amblema hackeran, glider',
     lineage: {
       procedure: 'Nivîskarên Babîlê rêbazên gav bi gav li ser heriyê dinivîsin û bi "Rêbaz ev e." diqedînin.',
-      jazari: 'Li Amidê, al-Jazari kitêbeke pêncî makîneyan û çawaniya çêkirina wan diqedîne.',
+      jazari: 'Li Amedê, al-Jazari kitêbeke pêncî makîneyan û çawaniya çêkirina wan diqedîne.',
       hack: 'Peyva "hacking" di zabitnameyên Tech Model Railroad Club a MITê de derdikeve. Wateya wê kurcandin e.',
       life: 'Lîstika Jiyanê ya Conway tê weşandin. Pênc xaneyên wê dibin glider.',
       ethic: 'Steven Levy etîka hackeran dinivîse. Chaos Computer Club du rêzan li ser daneyan lê zêde dike.',
@@ -506,7 +506,7 @@ const dict: PartialDict = {
     jazari: {
       kicker: 'amid, 1206',
       title: 'Makîneya bernamekirî ya pêşîn li vî bajarî.',
-      p1: 'Ismail al-Jazari nêzî bîst û pênc salan di dîwana Artuqiyan a Diyar Bakr de xebitî. <em>Kitêba Zanîna Amûrên Mekanîkî yên Jîr</em> a wî di 1206an de li Amidê qediya. Ew pêncî makîneyan, ji saetên avê heta otomatan, bi rêwerzan rave dike da ku kesekî din jî bikaribe wan çêke.',
+      p1: 'Ismail al-Jazari nêzî bîst û pênc salan di dîwana Artuqiyan a Amedê de xebitî. <em>Kitêba Zanîna Amûrên Mekanîkî yên Jîr</em> a wî di 1206an de li Amedê qediya. Ew pêncî makîneyan, ji saetên avê heta otomatan, bi rêwerzan rave dike da ku kesekî din jî bikaribe wan çêke.',
       p2: 'Makîneyek qeyikeke muzîkjenên otomat bû. Mêxên li ser silindireke ku dizivirî darik bilind dikirin û ew dilîstin, loma guhertina cihê mêxan rîtm diguhert. Belkî ew yek ji makîneyên pêşîn ên bernamekirî ye. Ku wî eşkere kir ka çawa dixebitî, ew beş e ku em herî zêde xwe tê de dibînin.'
     },
     procedure: {

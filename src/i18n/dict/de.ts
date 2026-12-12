@@ -128,8 +128,8 @@ const dict: PartialDict = {
         link: '/culture#emblem: die Geschichte, und ein Spielfeld zum Ausprobieren'
       },
       jazari: {
-        line1: 'Ismail al-Dschazari diente dem Artuqidenhof von Diyar Bakr. Sein Buch des Wissens',
-        line2: 'von sinnreichen mechanischen Vorrichtungen wurde 1206 in Amid vollendet.',
+        line1: 'Ismail al-Dschazari diente dem Artuqidenhof in Amed. Sein Buch des Wissens',
+        line2: 'von sinnreichen mechanischen Vorrichtungen wurde 1206 in Amed vollendet.',
         line3: 'Es erklärt, wie man 50 Maschinen baut. Ein Musikautomat spielte jeden Rhythmus,',
         line4: 'den man mit Stiften auf einer Walze setzte: wohl eine der ersten programmierbaren Maschinen.',
         line5: 'Open Source, vor 820 Jahren, in dieser Stadt.'
@@ -430,9 +430,9 @@ const dict: PartialDict = {
       all: 'Alle {count} Events seit {year}'
     },
     jazari: {
-      kicker: 'Amid, 1206',
+      kicker: 'Amed, 1206',
       title: 'Jemand in dieser Stadt hat vor 820 Jahren eine Maschine programmiert.',
-      p1: 'Ismail al-Dschazari diente dem Artuqidenhof von Diyar Bakr. 1206 vollendete er in Amid das <em>Buch des Wissens von sinnreichen mechanischen Vorrichtungen</em>: fünfzig Maschinen, jede mit einer Bauanleitung.',
+      p1: 'Ismail al-Dschazari diente dem Artuqidenhof in Amed. 1206 vollendete er in Amed das <em>Buch des Wissens von sinnreichen mechanischen Vorrichtungen</em>: fünfzig Maschinen, jede mit einer Bauanleitung.',
       p2: 'Eine davon war eine Kapelle automatischer Musiker. Stifte auf einer drehenden Walze hoben Hebel, die sie spielen ließen, also änderte sich die Musik, wenn man die Stifte umsteckte. Sie ist wohl eine der ersten programmierbaren Maschinen, und er schrieb auf, wie sie funktioniert, damit jeder sie bauen kann.',
       try: 'Steck die Stifte um und dreh die Walze.'
     },
@@ -489,7 +489,7 @@ const dict: PartialDict = {
     gliderLabel: 'Das Hacker-Emblem, ein Glider',
     lineage: {
       procedure: 'Babylonische Schreiber schreiben Schritt-für-Schritt-Verfahren auf Ton und beenden sie mit „Dies ist das Verfahren.“',
-      jazari: 'In Amid vollendet al-Dschazari ein Buch über fünfzig Maschinen und wie man sie baut.',
+      jazari: 'In Amed vollendet al-Dschazari ein Buch über fünfzig Maschinen und wie man sie baut.',
       hack: 'Das Wort „hacking“ taucht in den Protokollen des Tech Model Railroad Club am MIT auf. Es bedeutet Tüfteln.',
       life: 'Conways Spiel des Lebens wird veröffentlicht. Fünf seiner Zellen werden zu einem Glider.',
       ethic: 'Steven Levy schreibt die Hackerethik auf. Der Chaos Computer Club ergänzt zwei Sätze über Daten.',
@@ -507,7 +507,7 @@ const dict: PartialDict = {
     jazari: {
       kicker: 'amid, 1206',
       title: 'Die erste programmierbare Maschine in dieser Stadt.',
-      p1: 'Ismail al-Dschazari diente dem Artuqidenhof von Diyar Bakr etwa fünfundzwanzig Jahre lang. Sein <em>Buch des Wissens von sinnreichen mechanischen Vorrichtungen</em> wurde 1206 in Amid vollendet. Es beschreibt fünfzig Maschinen, von Wasseruhren bis zu Automaten, jede mit einer Anleitung, damit jemand anderes sie bauen kann.',
+      p1: 'Ismail al-Dschazari diente dem Artuqidenhof in Amed etwa fünfundzwanzig Jahre lang. Sein <em>Buch des Wissens von sinnreichen mechanischen Vorrichtungen</em> wurde 1206 in Amed vollendet. Es beschreibt fünfzig Maschinen, von Wasseruhren bis zu Automaten, jede mit einer Anleitung, damit jemand anderes sie bauen kann.',
       p2: 'Eine Maschine war ein Boot mit automatischen Musikern. Stifte auf einer drehenden Walze hoben Hebel, die sie spielen ließen, also änderte sich der Rhythmus, wenn man die Stifte umsteckte. Sie ist wohl eine der ersten programmierbaren Maschinen. Dass er veröffentlichte, wie sie funktioniert, erkennen wir am meisten wieder.'
     },
     procedure: {

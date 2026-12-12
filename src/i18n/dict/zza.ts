@@ -128,8 +128,8 @@ const dict: PartialDict = {
         link: '/culture#emblem: hîkaye, û yew tor ke pê kay bikerê'
       },
       jazari: {
-        line1: 'Îsmaîl el-Cezerî Diyarbekir de serayê Artuqiyan rê xizmet kerd. Kitabê ey,',
-        line2: 'Kitabê Zanayîşê Makîneyanê Hunerînan, 1206 de Amid de qedîya.',
+        line1: 'Îsmaîl el-Cezerî Amed de serayê Artuqiyan rê xizmet kerd. Kitabê ey,',
+        line2: 'Kitabê Zanayîşê Makîneyanê Hunerînan, 1206 de Amed de qedîya.',
         line3: 'Vano ke 50 makîneyî senî virazîyenê. Yew otomato muzîkî, her rîtmo ke',
         line4: 'ti bi mixan dahol ser o eyar kerdêne cinitêne: belkî makîneya programbîyaye ya verêne.',
         line5: 'Çimeyo akerde, 820 serrî verê, na sûke de.'
@@ -429,9 +429,9 @@ const dict: PartialDict = {
       all: '{year} ra nat her {count} aktîvîteyî'
     },
     jazari: {
-      kicker: 'Amid, 1206',
+      kicker: 'Amed, 1206',
       title: 'Na sûke de yewî 820 serrî verê yew makîne program kerd.',
-      p1: 'Îsmaîl el-Cezerî Diyarbekir de serayê Artuqiyan rê xizmet kerd. 1206 de, Amid de, <em>Kitabê Zanayîşê Makîneyanê Hunerînan</em> qedêna: pancas makîneyî, her yewî rê talîmatê viraştişî.',
+      p1: 'Îsmaîl el-Cezerî Amed de serayê Artuqiyan rê xizmet kerd. 1206 de, Amed de, <em>Kitabê Zanayîşê Makîneyanê Hunerînan</em> qedêna: pancas makîneyî, her yewî rê talîmatê viraştişî.',
       p2: 'Yewe ra yew grubê muzîkjenanê otomatan bî. Mixê daholêka ke çarxe dayêne manivelayî berz kerdêne û înan cinitêne; coka vurnayîşê mixan muzîk vurnayêne. Belkî makîneya programbîyaye ya verêne ya, û ey nuşt ke senî xebitîyena, ke her kes bieşko bivirazo.',
       try: 'Mixan bilewne û daholî çarx de.'
     },
@@ -488,7 +488,7 @@ const dict: PartialDict = {
     gliderLabel: 'Nîşanê hackeran, yew glider',
     lineage: {
       procedure: 'Katibê Babîlî herre ser o procedurê gam bi gam nuşenê û înan bi "Procedur no yo." qedênenê.',
-      jazari: 'Amid de, el-Cezerî kitabêko ke pancas makîneyî û viraştişê înan tede yo qedêneno.',
+      jazari: 'Amed de, el-Cezerî kitabêko ke pancas makîneyî û viraştişê înan tede yo qedêneno.',
       hack: 'Çekuya "hacking" protokolanê Tech Model Railroad Clubê MITî de aseno. Manaya ey çîyan ser o kay kerdiş o.',
       life: 'Game of Lifeê Conwayî weşanîyeno. Panc hucreyê ey benê glider.',
       ethic: 'Steven Levy exlaqê hackeran nuşeno. Chaos Computer Club seba daneyan di rêzeyan îlawe keno.',
@@ -506,7 +506,7 @@ const dict: PartialDict = {
     jazari: {
       kicker: 'amid, 1206',
       title: 'Na sûke de makîneya programbîyaye ya verêne.',
-      p1: 'Îsmaîl el-Cezerî Diyarbekir de nêzdîyê vîst û panc serran serayê Artuqiyan rê xizmet kerd. <em>Kitabê Zanayîşê Makîneyanê Hunerînan</em> yê ey 1206 de Amid de qedîya. Saetanê awe ra heta otomatan, pancas makîneyan tarîf keno; her yewî rê talîmatî estê ke kesêko bîn bieşko bivirazo.',
+      p1: 'Îsmaîl el-Cezerî Amed de nêzdîyê vîst û panc serran serayê Artuqiyan rê xizmet kerd. <em>Kitabê Zanayîşê Makîneyanê Hunerînan</em> yê ey 1206 de Amed de qedîya. Saetanê awe ra heta otomatan, pancas makîneyan tarîf keno; her yewî rê talîmatî estê ke kesêko bîn bieşko bivirazo.',
       p2: 'Yew makîne keştîyêka muzîkjenanê otomatan bîye. Mixê daholêka ke çarxe dayêne manivelayî berz kerdêne û înan cinitêne; coka vurnayîşê mixan rîtm vurnayêne. Belkî makîneya programbîyaye ya verêne ya. Weşanayîşê xebitîyayîşê ey, para ke ma tewr zaf xo tede vînenê ya.'
     },
     procedure: {
