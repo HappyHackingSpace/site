@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
 import { AddToCart } from '@/components/shop/add-to-cart'
 import { Cart } from '@/components/shop/cart'
+import { ProductArt, tilt } from '@/components/shop/product-art'
 import { PageHeader } from '@/components/page-header'
 import { Label, Panel, Section, text } from '@/components/ui'
 import Link from '@/i18n/link'
@@ -9,33 +9,11 @@ import { fmt, rich } from '@/i18n/rich'
 import { getT } from '@/i18n/server'
 import { org, registry } from '@/lib/organization'
 import { paymentProvider } from '@/lib/payments'
-import { findProduct, formatPrice, products, type Product } from '@/lib/shop'
+import { formatPrice, products } from '@/lib/shop'
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t, city } = await getT()
   return { title: t.shop.meta.title, description: fmt(t.shop.meta.description, { city }) }
-}
-
-// The same slight tilts as the stickers page, so the shop reads as the same table.
-const tilt = [-4, 3, -2, 5, -3, 2]
-
-function Art({ product, name }: { product: Product; name: string }) {
-  if (!product.includes) return <Image src={product.image} alt={name} width={400} height={400} className="aspect-square w-full object-contain drop-shadow-[0_12px_18px_rgba(0,0,0,0.6)]" />
-  return (
-    <div role="img" aria-label={name} className="relative aspect-square w-full">
-      {product.includes.map((id, i, all) => (
-        <Image
-          key={id}
-          src={findProduct(id)!.image}
-          alt=""
-          width={200}
-          height={200}
-          className="absolute top-1/2 w-1/2 -translate-y-1/2 object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.6)]"
-          style={{ insetInlineStart: `${(i / (all.length - 1)) * 50}%`, rotate: `${tilt[i]}deg`, zIndex: i }}
-        />
-      ))}
-    </div>
-  )
 }
 
 export default async function ShopPage() {
@@ -62,7 +40,7 @@ export default async function ShopPage() {
                   className="p-6 transition-transform duration-300 ease-out group-hover:[transform:rotateX(14deg)_rotateY(-16deg)_scale(1.04)] motion-reduce:transition-none"
                   style={{ transform: `rotate(${tilt[i % tilt.length]}deg)` }}
                 >
-                  <Art product={p} name={names[p.id]} />
+                  <ProductArt product={p} name={names[p.id]} px={400} className="w-full drop-shadow-[0_12px_18px_rgba(0,0,0,0.6)]" />
                 </div>
                 <div className="mt-5 flex items-baseline justify-between gap-3">
                   <h2 className={`min-w-0 ${text.h3}`}>{names[p.id]}</h2>
