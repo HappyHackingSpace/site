@@ -9,7 +9,7 @@ import { getPosts, type Post } from '@/lib/content'
 import { headings } from '@/lib/headings'
 import { langOf } from '@/lib/events'
 import { links } from '@/lib/links'
-import { getT } from '@/i18n/server'
+import { getT, prebuild } from '@/i18n/server'
 import { fmt } from '@/i18n/rich'
 import { intlOf } from '@/i18n/locales'
 
@@ -18,7 +18,7 @@ type Props = { params: Promise<{ slug: string }> }
 const SUBMIT = `${links.github}/site/issues/new?template=blog-post.yml`
 
 export async function generateStaticParams() {
-  return (await getPosts()).map(p => ({ slug: p.slug }))
+  return prebuild((await getPosts()).map(p => ({ slug: p.slug })))
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
