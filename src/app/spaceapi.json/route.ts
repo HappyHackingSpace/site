@@ -1,3 +1,4 @@
+import { flag } from '@/lib/flags'
 import { getDoor } from '@/lib/door'
 import { links } from '@/lib/links'
 import { org } from '@/lib/organization'
@@ -37,6 +38,6 @@ export async function GET() {
       ]
     },
     // x-hhs-flag is part of the site's capture-the-flag.
-    { headers: { 'access-control-allow-origin': '*', 'x-hhs-flag': 'HHS{h34d3rs_t3ll_st0r13s}' } }
+    { headers: { 'access-control-allow-origin': '*', 'x-hhs-flag': flag(3) } }
   )
 }

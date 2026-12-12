@@ -87,10 +87,17 @@ export function Bbs({ data, labels }: { data: Data; labels: Labels }) {
       rules: data.rules.map(r => `  ${r.n}. ${r.title.toUpperCase()}`),
       join: ['  No dues, no application.', `  ${data.join}`],
       who: ['  guest      (you)', '  sysop      away, soldering'],
-      // Not in HELP on purpose: every BBS had a sysop, and curious callers paged them.
-      sysop: ['  Paging sysop...', '  The sysop is out, but left a note for whoever asked:', '  HHS{d14l_1n_t0_4m3d}']
     }
     if (cmd === 'bye' || cmd === 'logoff') return hangup()
+    // Not in HELP on purpose: every BBS had a sysop, and curious callers paged them.
+    if (cmd === 'sysop') {
+      print(['  Paging sysop...'])
+      void fetch('/api/ctf/sysop')
+        .then(r => (r.ok ? r.text() : Promise.reject()))
+        .then(note => print(['  The sysop is out, but left a note for whoever asked:', `  ${note}`, '']))
+        .catch(() => print(['  No answer. Try again later.', '']))
+      return
+    }
     print([...(say[cmd] ?? [`  Unknown command: ${cmd.toUpperCase()}. Type HELP.`]), ''])
   }
 
