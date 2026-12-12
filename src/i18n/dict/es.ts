@@ -540,20 +540,10 @@ const dict: PartialDict = {
       p2: "Nuestra parte de la línea, evento a evento, está en la <a>página sobre nosotros</a>. La próxima entrada es tuya."
     },
     visuals: {
-      relay: { caption: "La maqueta del Tech Model Railroad Club funcionaba con relés telefónicos. Cambia una aguja y el tren toma la otra vía.", a: "Aguja A", b: "Aguja B", straight: "recta", diverted: "desviada", label: "Un circuito de tren de maqueta con dos agujas" },
-      teletype: { caption: "Los seis principios de Levy y luego los dos del Chaos Computer Club, tal como los imprime una terminal.", reprint: "Imprimir otra vez" },
-      patterns: {
-        caption: "Patrones de esa tradición y dónde los mantiene Happy Hacking Space.",
-        items: [
-        { name: "Un encuentro fijo", body: "Cada semana a la misma hora, para que cualquiera sepa cuándo venir." },
-        { name: "Sed excelentes entre vosotros", body: "La regla sobre la que descansa todo lo demás." },
-        { name: "Do-ocracy", body: "Si hay que hacerlo, hazlo. Sin pedir permiso." },
-        { name: "Una puerta abierta", body: "Cualquiera puede venir. Los principiantes son la idea." },
-        { name: "Los miembros enseñan", body: "Talleres y charlas a cargo de quien lo aprendió primero." },
-        { name: "Independiente", body: "Una asociación sin ánimo de lucro, de sus miembros." }
-        ]
-      },
-      strip: { caption: "Cada evento desde el primero, un cuadrado cada uno, del más antiguo al más reciente. Señala uno para verlo.", weekly: "encuentros semanales" }
+      xray: { on: "Desmontar esta página", off: "Volver a montarla", hint: "Señala cualquier cosa para ver de qué está hecha. Esc la vuelve a montar.", count: "Esta página tiene {n} elementos.", caption: "En 1955, un hack era desmontar algo para ver cómo funciona. Este interruptor le hace eso a la página que estás leyendo." },
+      declassify: { caption: "Las seis líneas de Levy y las dos del Chaos Computer Club, tachadas. La información debe ser libre: haz clic en una línea para liberarla.", all: "Desclasificar todo", record: "Ficha de miembro", protected: "Sigue tachada. Línea 08: protege los datos privados.", stamp: "CLASIFICADO" },
+      spaceapi: { caption: "Los hackerspaces cuentan al mundo si su puerta está abierta con un formato común, SpaceAPI. Este es el nuestro, cargado en directo desde este sitio.", noState: "no hay un aviso reciente de la puerta, así que el estado se omite en vez de adivinarlo" },
+      strip: { caption: "Cada evento desde el primero, una celda cada uno, del más antiguo al más reciente. Señala uno para verlo o ejecútalo: nuestra historia como tablero del Juego de la Vida.", weekly: "encuentros semanales", play: "Ejecutar nuestra historia", pause: "Pausa", reset: "Volver al archivo", generation: "generación {n}" }
     }
   },
   rules: {

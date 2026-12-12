@@ -216,3 +216,13 @@ body {
     mask-composite: add;
   }
 }
+
+/* The culture page's "take the page apart" switch: outlines every element so the page shows how it's built. */
+.xray body * {
+  outline: 1px dashed color-mix(in srgb, var(--color-flag) 45%, transparent);
+  outline-offset: -1px;
+}
+.xray body *:hover {
+  outline: 1px solid var(--color-flag);
+  background-color: color-mix(in srgb, var(--color-flag) 6%, transparent);
+}

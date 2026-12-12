@@ -10,9 +10,9 @@ import { fmt, rich } from '@/i18n/rich'
 import { localLineage } from '@/lib/culture'
 import { eventKinds, formatDate, getPast } from '@/lib/events'
 import { EventStrip, type StripEvent } from '@/components/culture/event-strip'
-import { Patterns } from '@/components/culture/patterns'
-import { RelayBoard } from '@/components/culture/relay-board'
-import { Teletype } from '@/components/culture/teletype'
+import { Declassify } from '@/components/culture/declassify'
+import { PageXray } from '@/components/culture/page-xray'
+import { SpaceApiTerminal } from '@/components/culture/spaceapi-terminal'
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getT()
@@ -43,8 +43,6 @@ export default async function CulturePage() {
   const strip: StripEvent[] = [...past]
     .sort((x, y) => x.start.getTime() - y.start.getTime())
     .map(e => ({ slug: e.slug, title: e.title, year: e.start.getFullYear(), date: formatDate(e.start, { day: 'numeric', month: 'short', year: 'numeric' }, lang), kind: kindOf(e.title) }))
-  // Each pattern points at the page where HHS keeps it, in the same order as the dictionary.
-  const patternHref = ['/events/hhs-weekly', '/rules/1', '/rules/2', '/visit', '/workshops', '/about#legal']
   const lineage = [...localLineage(t), { when: year, id: 'hhs', what: t.about.lineage.milestones.first }]
   return (
     <>
@@ -81,12 +79,12 @@ export default async function CulturePage() {
         <p>{c.procedure.p2}</p>
       </Chapter>
 
-      <Chapter id="hack" kicker={c.hack.kicker} title={c.hack.title} aside={<RelayBoard labels={v.relay} />}>
+      <Chapter id="hack" kicker={c.hack.kicker} title={c.hack.title} aside={<PageXray labels={v.xray} />}>
         <p>{c.hack.p1}</p>
         <p>{c.hack.p2}</p>
       </Chapter>
 
-      <Chapter id="ethic" kicker={c.ethic.kicker} title={c.ethic.title} aside={<Teletype lines={Object.values(t.rules.ethic)} labels={v.teletype} />}>
+      <Chapter id="ethic" kicker={c.ethic.kicker} title={c.ethic.title} aside={<Declassify lines={Object.values(t.rules.ethic)} labels={v.declassify} />}>
         <p>{c.ethic.p1}</p>
         <p>
           {rich(c.ethic.p2, {
@@ -99,7 +97,7 @@ export default async function CulturePage() {
         </p>
       </Chapter>
 
-      <Chapter id="spaces" kicker={c.spaces.kicker} title={c.spaces.title} aside={<Patterns items={v.patterns.items.map((p, i) => ({ ...p, href: patternHref[i] }))} caption={v.patterns.caption} />}>
+      <Chapter id="spaces" kicker={c.spaces.kicker} title={c.spaces.title} aside={<SpaceApiTerminal labels={v.spaceapi} />}>
         <p>{c.spaces.p1}</p>
         <p>
           {rich(
@@ -116,7 +114,7 @@ export default async function CulturePage() {
         </p>
       </Chapter>
 
-      <Chapter id="hhs" kicker={year} title={c.hhs.title} aside={<EventStrip events={strip} labels={{ caption: v.strip.caption, weekly: v.strip.weekly, events: t.home.kinds.events.label, workshops: t.home.kinds.workshops.label, amas: t.home.kinds.amas.label, hackathons: t.home.kinds.hackathons.label }} />}>
+      <Chapter id="hhs" kicker={year} title={c.hhs.title} aside={<EventStrip events={strip} labels={{ ...v.strip, events: t.home.kinds.events.label, workshops: t.home.kinds.workshops.label, amas: t.home.kinds.amas.label, hackathons: t.home.kinds.hackathons.label }} />}>
         <p>{fmt(c.hhs.p1, { city, year, count: past.length })}</p>
         <p>
           {rich(c.hhs.p2, {

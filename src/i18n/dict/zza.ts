@@ -539,20 +539,10 @@ const dict: PartialDict = {
       p2: "Parçeyê ma yê xetî, hadise bi hadise, <a>pela derheqê ma de</a> yo. Qeydo bîn yê to yo."
     },
     visuals: {
-      relay: { caption: "Maketê Tech Model Railroad Clubî bi releyanê telefonî xebitîyêne. Yew makasî bivurne, tren rayîrê bînî ra şono.", a: "Makas A", b: "Makas B", straight: "rast", diverted: "çarnaye", label: "Xetêka trenî ya maketî bi di makasan" },
-      teletype: { caption: "Şeş prensîbê Levyî, dima di yê Chaos Computer Clubî, sey ke termînalêk înan çap keno.", reprint: "Reyna çap bike" },
-      patterns: {
-        caption: "Qalibê na kevneşopî ra, û Happy Hacking Space înan koti de domneno.",
-        items: [
-        { name: "Kombîyayîşo rêkûpêk", body: "Her hefte eynî saete de, ke her kes bizano key bêro." },
-        { name: "Yewbînan rê weş bê", body: "Qaîdeyo ke her çî ey ser o yo." },
-        { name: "Do-ocracy", body: "Eke lazim o bêro kerdene, bike. Destûr lazim nîyo." },
-        { name: "Berê akerde", body: "Her kes eşkeno bêro. Destpêkerî armanc ê." },
-        { name: "Endamî musnenê", body: "Atolyeyî û qiseykerdişî hetê kesê ke verî mûsayo ra virazîyenê." },
-        { name: "Serbest", body: "Komeleyêka bêqazanc, ya endamanê xo." }
-        ]
-      },
-      strip: { caption: "Hadiseyo verên ra nat her hadise, her yew yew çarçike, kanî ra newe ser. Seba dîyayîşî yewî nîşan bide.", weekly: "kombîyayîşê heftane" }
+      xray: { on: "Na pele vaje", off: "Reyna têser ke", hint: "Seba dîyayîşê ke çi ra virazîyaya, her çî nîşan bide. Esc ey peyser keno.", count: "Na pele {n} hêmanan ra virazîyaya.", caption: "1955 de hack, seba dîyayîşê xebitîyayîşî vatişê yew çî bi kerdene bi. Na bişkoke no karî pela ke ti wanena de kena." },
+      declassify: { caption: "Şeş rêzê Levyî û di yê Chaos Computer Clubî, siyakerdeyî. Melumat gere serbest bo: seba serbestkerdişê yew rêze bitikne.", all: "Pêrine ake", record: "Qeydê endamî", protected: "Girewte maneno. Rêza 08: daneyanê taybetan bipawe.", stamp: "NIMITE" },
+      spaceapi: { caption: "Hackerspaceyî bi yew formatê hevpariye, SpaceAPI, dinya rê vanê ke berê înan akerde yo ya nê. No yê ma yo, na sita ra rasterast yeno antiş.", noState: "raporê berî yo newe çin o, coka rewş texmîn nêbeno, veng verdîyeno" },
+      strip: { caption: "Hadiseyo verên ra nat her hadise yew hucre, kanî ra newe ser. Seba dîyayîşî yewî nîşan bide ya zî bixebitne: tarîxê ma sey textê Kayê Cuye.", weekly: "kombîyayîşê heftane", play: "Tarîxê ma bixebitne", pause: "Vindarne", reset: "Arşîw ra peyser şo", generation: "nesil {n}" }
     }
   },
   rules: {

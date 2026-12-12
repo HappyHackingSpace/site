@@ -539,20 +539,10 @@ const dict: PartialDict = {
       p2: "Çizginin bize düşen kısmı, etkinlik etkinlik, <a>hakkımızda sayfasında</a>. Sıradaki kayıt senin."
     },
     visuals: {
-      relay: { caption: "Tech Model Railroad Club’ın maketi telefon röleleriyle çalışırdı. Bir makası değiştir, tren öbür hattan gitsin.", a: "Makas A", b: "Makas B", straight: "düz", diverted: "sapmış", label: "İki makaslı bir maket demiryolu hattı" },
-      teletype: { caption: "Levy’nin altı ilkesi, ardından Chaos Computer Club’ın iki ilkesi, bir terminalin yazdığı gibi.", reprint: "Yeniden yazdır" },
-      patterns: {
-        caption: "O gelenekten kalıplar ve Happy Hacking Space’in onları nerede sürdürdüğü.",
-        items: [
-        { name: "Düzenli buluşma", body: "Her hafta aynı saatte, herkes ne zaman geleceğini bilsin diye." },
-        { name: "Birbirinize harika davranın", body: "Her şeyin üzerine kurulduğu kural." },
-        { name: "Do-ocracy", body: "Yapılması gerekiyorsa yap. İzin gerekmez." },
-        { name: "Açık kapı", body: "Herkes uğrayabilir. Yeni başlayanlar asıl mesele." },
-        { name: "Üyeler öğretir", body: "Atölyeleri ve konuşmaları önce öğrenen yürütür." },
-        { name: "Bağımsız", body: "Üyelerine ait, kâr amacı gütmeyen bir dernek." }
-        ]
-      },
-      strip: { caption: "İlk etkinlikten bu yana her etkinlik, her biri bir kare, eskiden yeniye. Görmek için birinin üzerine gel.", weekly: "haftalık buluşmalar" }
+      xray: { on: "Bu sayfayı sök", off: "Geri topla", hint: "Neden yapıldığını görmek için herhangi bir şeyin üzerine gel. Esc geri toplar.", count: "Bu sayfa {n} öğeden oluşuyor.", caption: "1955’te hack, bir şeyin nasıl çalıştığını görmek için onu sökmek demekti. Bu düğme okuduğun sayfaya bunu yapar." },
+      declassify: { caption: "Levy’nin altı satırı ve Chaos Computer Club’ın iki satırı, karartılmış. Bilgi özgür olmalı: bir satırı serbest bırakmak için tıkla.", all: "Hepsini aç", record: "Üye kaydı", protected: "Kapalı kalır. Satır 08: özel veriyi koru.", stamp: "GİZLİ" },
+      spaceapi: { caption: "Hackerspace’ler kapılarının açık olup olmadığını tek bir ortak formatla, SpaceAPI ile duyurur. Bu bizimki, bu siteden canlı çekiliyor.", noState: "güncel kapı bilgisi yok, bu yüzden durum tahmin edilmek yerine boş bırakılıyor" },
+      strip: { caption: "İlk etkinlikten bu yana her etkinlik bir hücre, eskiden yeniye. Görmek için birinin üzerine gel ya da çalıştır: tarihimiz bir Hayat Oyunu tahtası olarak.", weekly: "haftalık buluşmalar", play: "Tarihimizi çalıştır", pause: "Duraklat", reset: "Arşive dön", generation: "nesil {n}" }
     }
   },
   rules: {

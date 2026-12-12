@@ -540,20 +540,10 @@ const dict: PartialDict = {
       p2: "Notre part de la lignée, événement par événement, est sur la <a>page à propos</a>. La prochaine entrée, c’est toi."
     },
     visuals: {
-      relay: { caption: "Le réseau du Tech Model Railroad Club tournait sur des relais téléphoniques. Bascule un aiguillage et le train prend l’autre voie.", a: "Aiguillage A", b: "Aiguillage B", straight: "droit", diverted: "dévié", label: "Une boucle de train miniature à deux aiguillages" },
-      teletype: { caption: "Les six principes de Levy, puis les deux du Chaos Computer Club, comme un terminal les imprime.", reprint: "Réimprimer" },
-      patterns: {
-        caption: "Des motifs de cette tradition, et où Happy Hacking Space les fait vivre.",
-        items: [
-        { name: "Une rencontre régulière", body: "Chaque semaine à la même heure, pour que chacun sache quand venir." },
-        { name: "Be excellent to each other", body: "La règle sur laquelle repose tout le reste." },
-        { name: "Do-ocracy", body: "S’il faut le faire, fais-le. Sans demander la permission." },
-        { name: "Une porte ouverte", body: "Tout le monde peut passer. Les débutants, c’est le but." },
-        { name: "Les membres enseignent", body: "Ateliers et talks animés par qui l’a appris en premier." },
-        { name: "Indépendant", body: "Une association à but non lucratif, à ses membres." }
-        ]
-      },
-      strip: { caption: "Chaque événement depuis le premier, un carré chacun, du plus ancien au plus récent. Pointe-en un pour le voir.", weekly: "rencontres hebdomadaires" }
+      xray: { on: "Démonter cette page", off: "La remonter", hint: "Pointe n’importe quoi pour voir de quoi c’est fait. Échap la remonte.", count: "Cette page compte {n} éléments.", caption: "En 1955, un hack, c’était démonter quelque chose pour voir comment ça marche. Cet interrupteur le fait à la page que tu lis." },
+      declassify: { caption: "Les six lignes de Levy et les deux du Chaos Computer Club, caviardées. L’information doit être libre : clique sur une ligne pour la libérer.", all: "Tout déclassifier", record: "Fiche membre", protected: "Reste caviardée. Ligne 08 : protéger les données privées.", stamp: "CLASSIFIÉ" },
+      spaceapi: { caption: "Les hackerspaces disent au monde si leur porte est ouverte dans un format commun, SpaceAPI. Voici le nôtre, chargé en direct depuis ce site.", noState: "pas de relevé récent de la porte, donc l’état est omis plutôt que deviné" },
+      strip: { caption: "Chaque événement depuis le premier, une cellule chacun, du plus ancien au plus récent. Pointe-en un pour le voir, ou lance-le : notre histoire en plateau du Jeu de la vie.", weekly: "rencontres hebdomadaires", play: "Lancer notre histoire", pause: "Pause", reset: "Retour aux archives", generation: "génération {n}" }
     }
   },
   rules: {

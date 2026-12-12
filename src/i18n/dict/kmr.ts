@@ -539,20 +539,10 @@ const dict: PartialDict = {
       p2: "Para me ya rêzê, bûyer bi bûyer, li <a>rûpela derbarê me de</a> ye. Tomara din a te ye."
     },
     visuals: {
-      relay: { caption: "Maketa Tech Model Railroad Clubê bi releyên telefonê dixebitî. Makasekê biguherîne, trên di rêya din re diçe.", a: "Makas A", b: "Makas B", straight: "rast", diverted: "zivirî", label: "Xeteke trênê ya maketê bi du makasan" },
-      teletype: { caption: "Şeş prensîbên Levy, paşê duyên Chaos Computer Clubê, wekî ku termînalek wan çap dike.", reprint: "Dîsa çap bike" },
-      patterns: {
-        caption: "Qalibên ji wê kevneşopiyê, û Happy Hacking Space wan li ku derê didomîne.",
-        items: [
-        { name: "Civîna birêkûpêk", body: "Her hefte di heman demê de, da ku her kes bizanibe kengî were." },
-        { name: "Ji hev re hêja bin", body: "Qaîdeya ku her tişt li ser e." },
-        { name: "Do-ocracy", body: "Ger divê were kirin, bike. Destûr ne pêwîst e." },
-        { name: "Deriyê vekirî", body: "Her kes dikare were. Destpêker armanc in." },
-        { name: "Endam hîn dikin", body: "Atolye û axaftin ji aliyê yê ku pêşî hîn bûye ve têne meşandin." },
-        { name: "Serbixwe", body: "Komeleyeke ne-qezenckar, ya endamên xwe." }
-        ]
-      },
-      strip: { caption: "Her bûyer ji ya yekem û pê ve, her yek çargoşeyek, ji kevn ber bi nû. Ji bo dîtinê nîşanî yekê bide.", weekly: "civînên heftane" }
+      xray: { on: "Vê rûpelê veqetîne", off: "Dîsa bi hev ve bike", hint: "Ji bo dîtina ji çi pêk tê, nîşanî her tiştî bide. Esc wê vedigerîne.", count: "Ev rûpel ji {n} hêmanan pêk tê.", caption: "Di 1955an de hack tê wateya veqetandina tiştekî da ku bê dîtin ka çawa dixebite. Ev bişkok vê yekê bi rûpela ku tu dixwînî dike." },
+      declassify: { caption: "Şeş rêzên Levy û duyên Chaos Computer Clubê, reşkirî. Agahî divê azad be: ji bo azadkirina rêzekê lê bitikîne.", all: "Hemûyan veke", record: "Tomara endam", protected: "Girtî dimîne. Rêz 08: daneyên taybet biparêze.", stamp: "NEPENÎ" },
+      spaceapi: { caption: "Hackerspace bi formateke hevpar, SpaceAPI, ji cîhanê re dibêjin ka deriyê wan vekirî ye an na. Ev ya me ye, rasterast ji vê malperê tê kişandin.", noState: "raporeke deriyê ya nû tune, ji ber vê rewş li şûna texmînê vala tê hiştin" },
+      strip: { caption: "Her bûyer ji ya yekem û pê ve, her yek xaneyek, ji kevn ber bi nû. Ji bo dîtinê nîşanî yekê bide, an jî bixebitîne: dîroka me wekî tabloya Lîstika Jiyanê.", weekly: "civînên heftane", play: "Dîroka me bixebitîne", pause: "Rawestîne", reset: "Vegere arşîvê", generation: "nifş {n}" }
     }
   },
   rules: {

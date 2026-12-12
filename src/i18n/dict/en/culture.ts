@@ -61,19 +61,9 @@ export const culture = {
     p2: "Our part of the line, event by event, is on the <a>about page</a>. The next entry is yours."
   },
   visuals: {
-    relay: { caption: "The Tech Model Railroad Club’s layout ran on telephone relays. Throw a switch and the train takes the other track.", a: "Switch A", b: "Switch B", straight: "straight", diverted: "diverted", label: "A model railroad loop with two switches" },
-    teletype: { caption: "Levy’s six principles, then the Chaos Computer Club’s two, as a terminal prints them.", reprint: "Print again" },
-    patterns: {
-      caption: "Patterns from that tradition, and where Happy Hacking Space keeps them.",
-      items: [
-      { name: "A regular meetup", body: "Every week at the same time, so anyone knows when to come." },
-      { name: "Be excellent to each other", body: "The rule everything else rests on." },
-      { name: "Do-ocracy", body: "If it needs doing, do it. No permission needed." },
-      { name: "An open door", body: "Anyone can visit. Beginners are the point." },
-      { name: "Members teach", body: "Workshops and talks run by whoever learned it first." },
-      { name: "Independent", body: "A nonprofit association, owned by its members." }
-      ]
-    },
-    strip: { caption: "Every event since the first, one square each, oldest first. Point at one to see it.", weekly: "weekly meetups" }
+    xray: { on: "Take this page apart", off: "Put it back together", hint: "Point at anything to see what it’s made of. Esc puts it back.", count: "This page is {n} elements.", caption: "In 1955 a hack meant taking something apart to see how it works. This switch does that to the page you’re reading." },
+    declassify: { caption: "Levy’s six lines and the Chaos Computer Club’s two, redacted. Information should be free: click a line to free it.", all: "Declassify all", record: "Member record", protected: "Stays redacted. Line 08: protect private data.", stamp: "CLASSIFIED" },
+    spaceapi: { caption: "Hackerspaces tell the world whether their door is open in one shared format, SpaceAPI. This is ours, fetched live from this site.", noState: "no fresh door report, so the state is left out instead of guessed" },
+    strip: { caption: "Every event since the first, one cell each, oldest first. Point at one to see it, or run it: our history as a Game of Life board.", weekly: "weekly meetups", play: "Run our history", pause: "Pause", reset: "Back to the archive", generation: "generation {n}" }
   }
 }

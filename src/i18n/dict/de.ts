@@ -540,20 +540,10 @@ const dict: PartialDict = {
       p2: "Unser Teil der Linie, Event für Event, steht auf der <a>Über-uns-Seite</a>. Der nächste Eintrag gehört dir."
     },
     visuals: {
-      relay: { caption: "Die Anlage des Tech Model Railroad Club lief mit Telefonrelais. Stell eine Weiche um, und der Zug nimmt das andere Gleis.", a: "Weiche A", b: "Weiche B", straight: "gerade", diverted: "abgezweigt", label: "Eine Modelleisenbahn-Schleife mit zwei Weichen" },
-      teletype: { caption: "Levys sechs Prinzipien, dann die zwei des Chaos Computer Club, so wie ein Terminal sie druckt.", reprint: "Nochmal drucken" },
-      patterns: {
-        caption: "Muster aus dieser Tradition und wo Happy Hacking Space sie lebt.",
-        items: [
-        { name: "Ein festes Treffen", body: "Jede Woche zur selben Zeit, damit alle wissen, wann sie kommen können." },
-        { name: "Be excellent to each other", body: "Die Regel, auf der alles andere ruht." },
-        { name: "Do-ocracy", body: "Wenn es getan werden muss, tu es. Ohne Erlaubnis." },
-        { name: "Eine offene Tür", body: "Alle dürfen vorbeikommen. Um Einsteiger geht es." },
-        { name: "Mitglieder lehren", body: "Workshops und Vorträge hält, wer es zuerst gelernt hat." },
-        { name: "Unabhängig", body: "Ein gemeinnütziger Verein, der seinen Mitgliedern gehört." }
-        ]
-      },
-      strip: { caption: "Jedes Event seit dem ersten, ein Quadrat pro Event, das älteste zuerst. Zeig auf eines, um es zu sehen.", weekly: "wöchentliche Treffen" }
+      xray: { on: "Diese Seite zerlegen", off: "Wieder zusammensetzen", hint: "Zeig auf irgendetwas, um zu sehen, woraus es besteht. Esc setzt sie wieder zusammen.", count: "Diese Seite besteht aus {n} Elementen.", caption: "1955 hieß ein Hack, etwas auseinanderzunehmen, um zu sehen, wie es funktioniert. Dieser Schalter macht das mit der Seite, die du gerade liest." },
+      declassify: { caption: "Levys sechs Zeilen und die zwei des Chaos Computer Club, geschwärzt. Informationen sollten frei sein: Klick auf eine Zeile, um sie freizugeben.", all: "Alles freigeben", record: "Mitgliederdaten", protected: "Bleibt geschwärzt. Zeile 08: private Daten schützen.", stamp: "GEHEIM" },
+      spaceapi: { caption: "Hackerspaces teilen der Welt in einem gemeinsamen Format, SpaceAPI, mit, ob ihre Tür offen ist. Das ist unseres, live von dieser Seite geladen.", noState: "keine aktuelle Türmeldung, deshalb fehlt der Status statt geraten zu werden" },
+      strip: { caption: "Jedes Event seit dem ersten als eine Zelle, das älteste zuerst. Zeig auf eine, um sie zu sehen, oder lass es laufen: unsere Geschichte als Game-of-Life-Feld.", weekly: "wöchentliche Treffen", play: "Unsere Geschichte laufen lassen", pause: "Pause", reset: "Zurück zum Archiv", generation: "Generation {n}" }
     }
   },
   rules: {

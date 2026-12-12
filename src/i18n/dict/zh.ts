@@ -540,20 +540,10 @@ const dict: PartialDict = {
       p2: "我们在这条线上的部分，一场接一场，都在<a>关于页面</a>上。下一条，由你来写。"
     },
     visuals: {
-      relay: { caption: "Tech Model Railroad Club 的模型铁路靠电话继电器运行。拨动一个道岔，火车就走另一条轨道。", a: "道岔 A", b: "道岔 B", straight: "直行", diverted: "分岔", label: "带两个道岔的模型铁路环线" },
-      teletype: { caption: "Levy 的六条原则，接着是 Chaos Computer Club 的两条，像终端那样打印出来。", reprint: "重新打印" },
-      patterns: {
-        caption: "来自那个传统的模式，以及 Happy Hacking Space 在哪里坚持它们。",
-        items: [
-        { name: "固定的聚会", body: "每周同一时间，让每个人都知道什么时候来。" },
-        { name: "待人以善", body: "其他一切所依托的规则。" },
-        { name: "Do-ocracy", body: "需要做的事，就去做。不需要许可。" },
-        { name: "敞开的门", body: "谁都可以来。初学者正是意义所在。" },
-        { name: "成员来教", body: "工作坊和讲座由先学会的人来带。" },
-        { name: "独立", body: "一个属于成员的非营利协会。" }
-        ]
-      },
-      strip: { caption: "从第一场起的每一场活动，一场一个方块，从旧到新。指向一个即可查看。", weekly: "每周聚会" }
+      xray: { on: "拆开这个页面", off: "装回去", hint: "指向任何东西，看看它由什么构成。按 Esc 装回去。", count: "这个页面由 {n} 个元素组成。", caption: "1955 年，hack 的意思是把东西拆开，看看它怎么运作。这个开关就对你正在读的页面这么做。" },
+      declassify: { caption: "Levy 的六条和 Chaos Computer Club 的两条，被涂黑了。信息应当自由：点击一行就能让它重见天日。", all: "全部解密", record: "成员记录", protected: "保持涂黑。第 08 条：保护私人数据。", stamp: "机密" },
+      spaceapi: { caption: "黑客空间用同一种通用格式 SpaceAPI 告诉世界自己的门开着没有。这是我们的，直接从本站实时读取。", noState: "没有最新的门状态报告，所以状态留空，而不是去猜" },
+      strip: { caption: "从第一场起的每一场活动，一场一个格子，从旧到新。指向一个即可查看，或者运行它：把我们的历史变成生命游戏的棋盘。", weekly: "每周聚会", play: "运行我们的历史", pause: "暂停", reset: "回到档案", generation: "第 {n} 代" }
     }
   },
   rules: {
