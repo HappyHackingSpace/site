@@ -435,6 +435,7 @@ const dict: PartialDict = {
     tools: {
       title: 'نبني علنًا الأدوات التي تمنينا أن نتعلم بها.',
       stars: '<count/> نجمة على مستودعاتنا، تُحصى مباشرة.',
+      more: 'شاهد كل المشاريع الـ{count} على GitHub',
       patternHint: 'كل نمط مشتق من اسم الأداة. مرّر المؤشر لتشغيله.',
       agentTitle: 'وكيلك يستطيع استخدامها أيضًا.',
       agentBody: 'كل أداة متاحة كمهارة (skill) لـ Claude Code وCodex وGemini CLI. وللآلات أيضًا <llms/> و<ics/> و<spaceapi/>.',

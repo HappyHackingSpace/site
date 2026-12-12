@@ -20,10 +20,10 @@ import { SiteNav } from '@/components/site/site-nav'
 import { getPosts } from '@/lib/content'
 import { partnered } from '@/lib/partnered'
 import { eventKinds, formatDate, getPast, TIME_ZONE } from '@/lib/events'
-import { getContributors, getMergeDays } from '@/lib/github'
+import { getContributors, getMergeDays, getRepos } from '@/lib/github'
 import { getLabData } from '@/lib/lab-data'
 import { links, mcpInstall } from '@/lib/links'
-import { localProjects, skillsInstall, skillsRepo } from '@/lib/projects'
+import { liveProjects, skillsInstall, skillsRepo } from '@/lib/projects'
 import { localRules } from '@/lib/rules'
 import { getT } from '@/i18n/server'
 import { fmt, rich } from '@/i18n/rich'
@@ -48,7 +48,7 @@ export default function Home() {
 
 async function Page() {
   const { t: { home: t, client }, t: dict, lang, city } = await getT()
-  const [{ upcoming, now, eventCount, firstYear, stars }, weeks, contributors] = await Promise.all([getLabData(), getSpacetime(), getContributors()])
+  const [{ upcoming, now, eventCount, firstYear }, weeks, contributors, repos] = await Promise.all([getLabData(), getSpacetime(), getContributors(), getRepos()])
   // Live from GitHub: new contributors join by themselves.
   const faces = contributors.map(c => `${c.avatar}&s=96`)
   const mergeTotal = weeks.reduce((a, w) => a + w.seeds.filter(s => s.kind === 'merge').length, 0)
@@ -142,16 +142,15 @@ async function Page() {
         </div>
 
         <ul className="mt-16 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {localProjects(dict).map(p => (
-            <ToolCard
-              key={p.name}
-              name={p.name}
-              meaning={p.meaning}
-              summary={p.summary}
-              repo={p.repo}
-              stars={stars.get(p.repo.split('/').pop()!.toLowerCase()) ?? 0}
-            />
+          {liveProjects(dict, repos, 11, now).map(p => (
+            <ToolCard key={p.repo} name={p.name} meaning={p.meaning} summary={p.summary} repo={p.repo} stars={p.stars} />
           ))}
+          <li className="group relative flex rounded-xl border border-dashed border-white/15 transition-colors hover:border-flag">
+            <a href={links.github} className="flex w-full flex-col justify-end p-6">
+              <span className={`group-hover:text-flag ${text.h3}`}>{fmt(t.tools.more, { count: repos.filter(r => !r.fork && !r.archived).length })}</span>
+              <span className="mt-2 font-pixel text-[12px] text-ash">github.com/HappyHackingSpace</span>
+            </a>
+          </li>
         </ul>
         <Label className="mt-3">{t.tools.patternHint}</Label>
 

@@ -435,6 +435,7 @@ const dict: PartialDict = {
     tools: {
       title: 'Ma hacetê ke ma wazayêne pê bimusê, bi akerdeyî virazenê.',
       stars: 'Depoyanê ma de <count/> estareyî, zindî hûmarîyenê.',
+      more: 'Pêro {count} projeyan GitHub de bivîne',
       patternHint: 'Her şablon nameyê hacetî ra toxim beno. Seba xebitnayîşî ser o vinde.',
       agentTitle: 'Ajanê to zî eşkeno înan bişuxulno.',
       agentBody: 'Her hacet sey yew skill seba Claude Code, Codex û Gemini CLI yeno. Makîneyî zî <llms/>, <ics/> û <spaceapi/> genê.',

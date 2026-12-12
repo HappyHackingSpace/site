@@ -436,6 +436,7 @@ const dict: PartialDict = {
     tools: {
       title: '我们公开地做那些我们当初想用来学习的工具。',
       stars: '我们的仓库共有 <count/> 颗星，实时统计。',
+      more: '在 GitHub 查看全部 {count} 个',
       patternHint: '每个图案都以工具的名字为种子生成。鼠标悬停即可运行。',
       agentTitle: '你的智能体也能用。',
       agentBody: '每个工具都以 skill 的形式提供给 Claude Code、Codex 和 Gemini CLI。机器还能读取 <llms/>、<ics/> 和 <spaceapi/>。',

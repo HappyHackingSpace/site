@@ -2,6 +2,7 @@
 // single source for English-only callers (llms.txt, MCP) and pages can look up
 // a translation by slug.
 import type { Dict } from '@/i18n/dict/en'
+import type { Repo } from '@/lib/github'
 import { projects as en } from '@/i18n/dict/en/projects'
 
 export type Project = {
@@ -95,3 +96,25 @@ export const localProjects = (t: Dict): Project[] =>
 export const skillsInstall = '/plugin marketplace add happyhackingspace/skills'
 // The skills repository's page on this site.
 export const skillsRepo = '/projects/skills'
+
+// Repositories that are plumbing, not projects to feature.
+const NOT_PROJECTS = new Set(['.github', 'site'])
+const YEAR = 365 * 24 * 3600 * 1000
+
+/**
+ * What HHS is building now, live from GitHub: public repositories that are
+ * neither forks nor archived and saw a push in the last year, by stars. Our own
+ * copy (translated summary, the Kurdish name) wins over GitHub's description.
+ */
+export function liveProjects(t: Dict, repos: Repo[], limit: number, now = Date.now()): (Project & { stars: number })[] {
+  const known = new Map(projects.map(p => [projectSlug(p).toLowerCase(), p]))
+  return repos
+    .filter(r => !r.fork && !r.archived && !NOT_PROJECTS.has(r.name) && now - Date.parse(r.pushedAt) < YEAR)
+    .sort((a, b) => b.stars - a.stars || Date.parse(b.pushedAt) - Date.parse(a.pushedAt))
+    .slice(0, limit)
+    .map(r => {
+      const p = known.get(r.name.toLowerCase())
+      const copy: { summary: string; meaning?: string } | undefined = p && t.projects.tools[projectSlug(p)]
+      return { name: p?.name ?? r.name, repo: r.url, summary: copy?.summary ?? r.description ?? '', meaning: copy?.meaning, stars: r.stars }
+    })
+}

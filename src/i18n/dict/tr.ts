@@ -435,6 +435,7 @@ const dict: PartialDict = {
     tools: {
       title: 'Öğrenirken elimizde olsun istediğimiz araçları açıkta yapıyoruz.',
       stars: 'Depolarımızda toplam <count/> yıldız, canlı sayılıyor.',
+      more: '{count} projenin hepsi GitHub’da',
       patternHint: 'Her desen aracın adından tohumlanır. Çalıştırmak için üstüne gel.',
       agentTitle: 'Ajanın da kullanabilir.',
       agentBody: 'Her araç Claude Code, Codex ve Gemini CLI için bir skill olarak gelir. Makineler için ayrıca <llms/>, <ics/> ve <spaceapi/> var.',

@@ -23,6 +23,7 @@ export const home = {
     title: 'We build the tools we wanted to learn with, in the open.',
     // <count/> is the live star count.
     stars: '<count/> stars across our repositories, counted live.',
+    more: 'See all {count} on GitHub',
     patternHint: 'Each pattern is seeded from the tool’s name. Hover to run it.',
     agentTitle: 'Your agent can use them too.',
     // The tags are links to the files llms.txt, events.ics and spaceapi.json.

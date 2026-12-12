@@ -435,6 +435,7 @@ const dict: PartialDict = {
     tools: {
       title: 'Amûrên ku me dixwest pê hîn bibin, em bi awayekî vekirî çêdikin.',
       stars: '<count/> stêrk li hemû depoyên me, zindî tên hejmartin.',
+      more: 'Hemû {count} projeyan li GitHubê bibîne',
       patternHint: 'Her şêwe ji navê amûrê tê çandin. Mişkê bibe ser da ku bixebite.',
       agentTitle: 'Ajanê te jî dikare wan bi kar bîne.',
       agentBody: 'Her amûr ji bo Claude Code, Codex û Gemini CLI wekî skill tê. Ji bo makîneyan <llms/>, <ics/> û <spaceapi/> jî hene.',

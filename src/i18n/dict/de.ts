@@ -436,6 +436,7 @@ const dict: PartialDict = {
     tools: {
       title: 'Wir bauen die Tools, mit denen wir selbst lernen wollten, offen.',
       stars: '<count/> Sterne über alle unsere Repositories, live gezählt.',
+      more: 'Alle {count} auf GitHub',
       patternHint: 'Jedes Muster entsteht aus dem Namen des Tools. Fahr drüber, um es laufen zu lassen.',
       agentTitle: 'Dein Agent kann sie auch benutzen.',
       agentBody: 'Jedes Tool gibt es als Skill für Claude Code, Codex und Gemini CLI. Maschinen bekommen außerdem <llms/>, <ics/> und <spaceapi/>.',
