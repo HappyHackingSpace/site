@@ -547,7 +547,7 @@ const dict: PartialDict = {
     }
   },
   rules: {
-    zero: { title: "Bi pirêzeyê mirov rast najî", meaning: "Pirêze ew qurmik in ku piştî dirûnê li zeviyê dimînin. Li Amedê, pirêze derew e jî.", body: "Heta ku pirêze axê dinixumîne, tiştekî nû şîn nabe. Pêşî wê paqij bike: li ser kodê, li ser hevdu û li ser vî bajarî rastiyê bibêje. Sê qaydeyên din li ser vê axê radiwestin.", read: "Nivîsê bixwîne" },
+    zero: { title: "Jiyana pirêze rast nayê jiyîn", meaning: "Pirêze ew qurmik in ku piştî dirûnê li zeviyê dimînin. Li Amedê, pirêze derew e jî.", body: "Heta ku pirêze axê dinixumîne, tiştekî nû şîn nabe. Pêşî wê paqij bike: li ser kodê, li ser hevdu û li ser vî bajarî rastiyê bibêje. Sê qaydeyên din li ser vê axê radiwestin.", read: "Nivîsê bixwîne" },
     items: {
       '1': {
         title: 'Ji hev re herî baş bin',
