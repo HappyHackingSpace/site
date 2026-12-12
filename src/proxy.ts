@@ -3,10 +3,17 @@ import { defaultLocale, isLocale, LOCALE_COOKIE, negotiate } from '@/i18n/locale
 
 // English lives at unprefixed paths, so old links keep working. Everyone else
 // is sent to their language once: by the choice they made, else by the browser.
+// Each language version is its own canonical page; the sitemap links them as
+// alternates. Sent as a header because the root layout cannot see the path.
+const canonical = (res: NextResponse, pathname: string) => {
+  res.headers.set('link', `<https://happyhacking.space${pathname === '/' ? '' : pathname.replace(/\/$/, '')}>; rel="canonical"`)
+  return res
+}
+
 export function proxy(req: NextRequest) {
   const { pathname, search } = req.nextUrl
   const first = pathname.split('/')[1]
-  if (isLocale(first) && first !== defaultLocale) return NextResponse.next()
+  if (isLocale(first) && first !== defaultLocale) return canonical(NextResponse.next(), pathname)
 
   // Collapse leading slashes so /en//example.com stays on this site.
   const to = (path: string) => NextResponse.redirect(new URL(path.replace(/^\/+/, '/') + search, req.url))
@@ -17,7 +24,7 @@ export function proxy(req: NextRequest) {
   const lang = isLocale(chosen) ? chosen : negotiate(req.headers.get('accept-language'))
   if (lang && lang !== defaultLocale) return to(`/${lang}${pathname === '/' ? '' : pathname}`)
 
-  return NextResponse.rewrite(new URL(`/${defaultLocale}${pathname}${search}`, req.url))
+  return canonical(NextResponse.rewrite(new URL(`/${defaultLocale}${pathname}${search}`, req.url)), pathname)
 }
 
 export const config = {
