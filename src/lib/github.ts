@@ -17,15 +17,69 @@ export type Repo = {
   archived: boolean
 }
 
-async function gh<T>(path: string): Promise<T | null> {
-  const headers: HeadersInit = { accept: 'application/vnd.github+json' }
+// GitHub could not answer right now (offline, rate limited, erroring). Thrown
+// inside cached functions so the last good answer stays cached instead of an
+// empty one; the exported readers turn it into an empty result that is not cached.
+// The marker is in the message because errors lose their class crossing a cache boundary.
+const DOWN = 'GitHubDown'
+export class GitHubDown extends Error {
+  constructor(path: string) {
+    // The path only: queries carry the ban list, which stays out of logs.
+    super(`${DOWN}: ${path.split('?')[0]}`)
+  }
+}
+const isDown = (e: unknown) => e instanceof GitHubDown || String((e as Error)?.message).startsWith(DOWN)
+// Read at call time: build workers get the phase after modules may have loaded.
+const building = () => process.env.NEXT_PHASE === 'phase-production-build'
+const sleep = (ms: number) => new Promise(r => setTimeout(r, ms))
+
+const authHeaders = (accept: string): HeadersInit => ({
+  accept,
   // Optional: lifts the unauthenticated limit of 60 requests an hour.
-  if (process.env.GITHUB_TOKEN) headers.authorization = `Bearer ${process.env.GITHUB_TOKEN}`
-  const res = await fetch(`${API}${path}`, { headers }).catch(() => null)
-  // 204 (an empty repository, for one) is ok but has no body.
-  if (!res?.ok || res.status === 204 || res.status === 202) return null
+  ...(process.env.GITHUB_TOKEN ? { authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {})
+})
+
+// One run of a cached function: whether any GitHub call in it failed.
+type Pass = { failed: boolean }
+
+// On the live site a failure throws, so the cache keeps the last good answer.
+// A build cannot prerender a page whose cached data threw, so there it waits out
+// rate limits and, failing that, marks the pass so its result is kept only briefly.
+async function request(path: string, pass: Pass, accept = 'application/vnd.github+json') {
+  for (let attempt = 0; ; attempt++) {
+    const res = await fetch(`${API}${path}`, { headers: authHeaders(accept) }).catch(() => null)
+    if (res && res.status !== 401 && res.status !== 403 && res.status !== 429 && res.status < 500) return res
+    if (!building()) throw new GitHubDown(path)
+    const reset = Number(res?.headers.get('x-ratelimit-reset')) * 1000 - Date.now()
+    const wait = Number(res?.headers.get('retry-after')) * 1000 || reset + 1000
+    if (attempt >= 3 || !(wait > 0 && wait <= 65_000)) {
+      pass.failed = true
+      return null
+    }
+    await sleep(wait)
+  }
+}
+
+// Ends a cached function: a failed pass revalidates within minutes, a good one hourly.
+function settle(pass: Pass, life: 'github' | 'githubLive' = 'github') {
+  if (pass.failed) cacheLife('minutes')
+  else if (life === 'githubLive') cacheLife('githubLive')
+  else cacheLife('github')
+}
+
+async function gh<T>(path: string, pass: Pass): Promise<T | null> {
+  const res = await request(path, pass)
+  if (!res) return null
+  // 204 (an empty repository, for one) is ok but has no body; 404 means there is nothing.
+  if (!res.ok || res.status === 204 || res.status === 202) return null
   return (await res.json().catch(() => null)) as T | null
 }
+
+export const orEmpty = <T>(p: Promise<T>, empty: T): Promise<T> =>
+  p.catch(e => {
+    if (isDown(e)) return empty
+    throw e
+  })
 
 type ApiRepo = {
   name: string
@@ -44,22 +98,25 @@ type ApiRepo = {
 const featured = new Set(projects.map(p => p.repo.split('/').pop()!.toLowerCase()))
 
 /** Repositories the community actually builds: not template forks. Archived ones included. */
-export async function getOwnRepos(): Promise<Repo[]> {
-  // Dot repos (.github) hold org settings, not projects, and their URLs read as files.
-  return (await getRepos()).filter(r => !r.name.startsWith('.') && (!r.fork || featured.has(r.name.toLowerCase())))
-}
+// Dot repos (.github) hold org settings, not projects, and their URLs read as files.
+const own = (repos: Repo[]) => repos.filter(r => !r.name.startsWith('.') && (!r.fork || featured.has(r.name.toLowerCase())))
 
-export async function getRepos(): Promise<Repo[]> {
-  'use cache'
-  cacheLife('hours')
+export const getOwnRepos = async (): Promise<Repo[]> => own(await getRepos())
+
+export const getRepos = () => orEmpty(repos(), [] as Repo[])
+
+async function repos(): Promise<Repo[]> {
+  'use cache: remote'
+  const pass: Pass = { failed: false }
   const all: ApiRepo[] = []
   for (let page = 1; page <= 5; page++) {
-    const data = await gh<ApiRepo[]>(`/orgs/${ORG}/repos?type=public&per_page=100&sort=pushed&page=${page}`)
+    const data = await gh<ApiRepo[]>(`/orgs/${ORG}/repos?type=public&per_page=100&sort=pushed&page=${page}`, pass)
     all.push(...(data ?? []))
     if (!data || data.length < 100) break
   }
   // A token can see private repositories; the site must never list them.
   // Forks and archived repositories still get pages; lists decide what to show.
+  settle(pass)
   return all
     .filter(r => !r.private)
     .map(r => ({
@@ -91,13 +148,16 @@ export type Merge = { repo: string; title: string; author: string; at: string; u
 const notBanned = () => [...bannedGithubUsers()].map(u => ` -author:${u}`).join('')
 
 // Merged pull requests by people (bots excluded) across the whole org.
-export async function getRecentMerges(limit = 8): Promise<{ total: number; items: Merge[] }> {
-  'use cache'
-  cacheLife('hours')
+export const getRecentMerges = (limit = 8) => orEmpty(recentMerges(limit), { total: 0, items: [] as Merge[] })
+
+async function recentMerges(limit: number): Promise<{ total: number; items: Merge[] }> {
+  'use cache: remote'
+  const pass: Pass = { failed: false }
   const q = `org:${ORG} is:public is:pr is:merged -author:app/dependabot -author:app/github-actions${notBanned()}`
   const data = await gh<SearchResult>(
-    `/search/issues?q=${encodeURIComponent(q)}&sort=updated&order=desc&per_page=${limit}`
+    `/search/issues?q=${encodeURIComponent(q)}&sort=updated&order=desc&per_page=${limit}`, pass
   )
+  settle(pass)
   return {
     total: data?.total_count ?? 0,
     items: (data?.items ?? []).map(i => ({
@@ -129,25 +189,24 @@ const ymd = (t: number) => new Date(t).toISOString().slice(0, 10)
 // Every pull request merged by a person since `since`. Search returns at most
 // 1000 results per query, so the range is split into yearly windows; search
 // also allows only 30 requests a minute, so fewer windows matter more.
-export async function mergedSince(since: string): Promise<Merged[]> {
-  'use cache'
+export const mergedSince = (since: string) => orEmpty(merged(since), [] as Merged[])
+
+async function merged(since: string): Promise<Merged[]> {
+  'use cache: remote'
+  const pass: Pass = { failed: false }
   const out: Merged[] = []
-  let complete = true
   const end = Date.now()
   for (let from = Date.parse(since); from <= end; from += 365 * DAY_MS) {
     const to = Math.min(from + 364 * DAY_MS, end)
     const q = `org:${ORG} is:public is:pr is:merged merged:${ymd(from)}..${ymd(to)} -author:app/dependabot -author:app/github-actions${notBanned()}`
     for (let page = 1; page <= 10; page++) {
-      const data = await gh<SearchResult>(`/search/issues?q=${encodeURIComponent(q)}&sort=created&order=desc&per_page=100&page=${page}`)
-      if (!data) complete = false
+      const data = await gh<SearchResult>(`/search/issues?q=${encodeURIComponent(q)}&sort=created&order=desc&per_page=100&page=${page}`, pass)
       for (const i of data?.items ?? [])
         if (!i.user.login.endsWith('[bot]')) out.push({ at: i.closed_at, author: i.user.login, repo: i.repository_url.split('/').pop()! })
       if (!data || data.items.length < 100) break
     }
   }
-  // A rate-limited answer is partial: keep it only briefly so the next visit retries.
-  if (complete) cacheLife('hours')
-  else cacheLife('minutes')
+  settle(pass)
   return out
 }
 
@@ -167,12 +226,14 @@ export type Contributor = { login: string; avatar: string; commits: number; repo
 
 // Everyone with a commit in any public repository, all time, bots and people
 // banned from the community excluded.
-export async function getContributors(): Promise<Contributor[]> {
-  'use cache'
-  cacheLife('hours')
-  const repos = await getOwnRepos()
+export const getContributors = () => orEmpty(contributors(), [] as Contributor[])
+
+async function contributors(): Promise<Contributor[]> {
+  'use cache: remote'
+  const pass: Pass = { failed: false }
+  const list = own(await repos())
   const lists = await Promise.all(
-    repos.map(r => gh<{ login: string; type: string; avatar_url: string; contributions: number }[]>(`/repos/${ORG}/${r.name}/contributors?per_page=100`))
+    list.map(r => gh<{ login: string; type: string; avatar_url: string; contributions: number }[]>(`/repos/${ORG}/${r.name}/contributors?per_page=100`, pass))
   )
   const banned = bannedGithubUsers()
   const by = new Map<string, Contributor>()
@@ -184,6 +245,7 @@ export async function getContributors(): Promise<Contributor[]> {
       cur.repos += 1
       by.set(c.login, cur)
     }
+  settle(pass)
   return [...by.values()].sort((a, b) => b.commits - a.commits)
 }
 
@@ -235,11 +297,14 @@ function describe(e: OrgEvent): Pick<Activity, 'what' | 'detail'> | null {
 }
 
 // Everything happening across the org, people only, newest first.
-export async function getActivity(limit = 20): Promise<Activity[]> {
-  'use cache'
-  cacheLife({ stale: 30, revalidate: 60, expire: 600 })
-  const events = (await gh<OrgEvent[]>(`/orgs/${ORG}/events?per_page=100`)) ?? []
+export const getActivity = (limit = 20) => orEmpty(activity(limit), [] as Activity[])
+
+async function activity(limit: number): Promise<Activity[]> {
+  'use cache: remote'
+  const pass: Pass = { failed: false }
+  const events = (await gh<OrgEvent[]>(`/orgs/${ORG}/events?per_page=100`, pass)) ?? []
   const banned = bannedGithubUsers()
+  settle(pass, 'githubLive')
   return events
     // A member's token can be shown private activity; only public work belongs on the site.
     .filter(e => e.public !== false && !e.actor.login.endsWith('[bot]') && !banned.has(e.actor.login.toLowerCase()))
@@ -253,34 +318,41 @@ export async function getActivity(limit = 20): Promise<Activity[]> {
     .slice(0, limit)
 }
 
-export async function getReadme(repo: string): Promise<string | null> {
-  'use cache'
-  cacheLife('hours')
-  const headers: HeadersInit = { accept: 'application/vnd.github.raw+json' }
-  if (process.env.GITHUB_TOKEN) headers.authorization = `Bearer ${process.env.GITHUB_TOKEN}`
-  const res = await fetch(`${API}/repos/${ORG}/${repo}/readme`, { headers }).catch(() => null)
-  return res?.ok ? scrubBanned(await res.text()) : null
+export const getReadme = (repo: string) => orEmpty(readme(repo), null)
+
+async function readme(repo: string): Promise<string | null> {
+  'use cache: remote'
+  const pass: Pass = { failed: false }
+  const res = await request(`/repos/${ORG}/${repo}/readme`, pass, 'application/vnd.github.raw+json')
+  const text = res?.ok ? scrubBanned(await res.text()) : null
+  settle(pass)
+  return text
 }
 
 // Activity for one repository, newest first: merged pull requests by people.
-export async function getRepoMerges(repo: string, limit = 8): Promise<Merge[]> {
-  'use cache'
-  cacheLife('hours')
+export const getRepoMerges = (repo: string, limit = 8) => orEmpty(repoMerges(repo, limit), [] as Merge[])
+
+async function repoMerges(repo: string, limit: number): Promise<Merge[]> {
+  'use cache: remote'
+  const pass: Pass = { failed: false }
   const q = `repo:${ORG}/${repo} is:public is:pr is:merged -author:app/dependabot -author:app/github-actions${notBanned()}`
-  const data = await gh<SearchResult>(`/search/issues?q=${encodeURIComponent(q)}&sort=updated&order=desc&per_page=${limit}`)
+  const data = await gh<SearchResult>(`/search/issues?q=${encodeURIComponent(q)}&sort=updated&order=desc&per_page=${limit}`, pass)
+  settle(pass)
   return (data?.items ?? []).map(i => ({ repo, title: i.title, author: i.user.login, at: i.closed_at, url: i.html_url }))
 }
 
 export const repoUrl = (repo: string) => `https://github.com/${ORG}/${repo}`
 
 // A Markdown file from a repository, read through the API so it stays current.
-export async function getRepoFile(repo: string, path: string): Promise<string | null> {
-  'use cache'
-  cacheLife('hours')
-  const headers: HeadersInit = { accept: 'application/vnd.github.raw+json' }
-  if (process.env.GITHUB_TOKEN) headers.authorization = `Bearer ${process.env.GITHUB_TOKEN}`
-  const res = await fetch(`${API}/repos/${ORG}/${repo}/contents/${path}`, { headers }).catch(() => null)
-  return res?.ok ? scrubBanned(await res.text()) : null
+export const getRepoFile = (repo: string, path: string) => orEmpty(repoFile(repo, path), null)
+
+async function repoFile(repo: string, path: string): Promise<string | null> {
+  'use cache: remote'
+  const pass: Pass = { failed: false }
+  const res = await request(`/repos/${ORG}/${repo}/contents/${path}`, pass, 'application/vnd.github.raw+json')
+  const text = res?.ok ? scrubBanned(await res.text()) : null
+  settle(pass)
+  return text
 }
 
 // Commits per week for the last 52 weeks. GitHub answers 202 while it computes
@@ -308,11 +380,13 @@ type IssueSearch = {
  * Work anyone can pick up: issues labelled for newcomers first, then the
  * newest unassigned ones. Rule #2 in practice.
  */
-export async function getOpenIssues(limit = 8): Promise<{ total: number; items: OpenIssue[] }> {
-  'use cache'
-  cacheLife('minutes')
+export const getOpenIssues = (limit = 8) => orEmpty(openIssues(limit), { total: 0, items: [] as OpenIssue[] })
+
+async function openIssues(limit: number): Promise<{ total: number; items: OpenIssue[] }> {
+  'use cache: remote'
+  const pass: Pass = { failed: false }
   const base = `org:${ORG} is:public is:issue is:open no:assignee`
-  const search = (q: string, n: number) => gh<IssueSearch>(`/search/issues?q=${encodeURIComponent(q)}&sort=created&order=desc&per_page=${n}`)
+  const search = (q: string, n: number) => gh<IssueSearch>(`/search/issues?q=${encodeURIComponent(q)}&sort=created&order=desc&per_page=${n}`, pass)
   const [first, help, rest] = await Promise.all([
     search(`${base} label:"good first issue"`, limit),
     search(`${base} label:"help wanted"`, limit),
@@ -331,5 +405,6 @@ export async function getOpenIssues(limit = 8): Promise<{ total: number; items: 
       comments: i.comments,
       at: i.created_at
     }))
+  settle(pass, 'githubLive')
   return { total: rest?.total_count ?? 0, items }
 }

@@ -2,6 +2,12 @@ import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
+  // GitHub data: refreshed hourly (or every minute for live activity), and the
+  // last good answer is kept for a month so an outage or rate limit never empties a page.
+  cacheLife: {
+    github: { stale: 300, revalidate: 3600, expire: 30 * 24 * 3600 },
+    githubLive: { stale: 30, revalidate: 60, expire: 30 * 24 * 3600 }
+  },
   partialPrefetching: true,
   experimental: { globalNotFound: true },
   // Lets the headless browser in Docker load dev assets for screenshots.
