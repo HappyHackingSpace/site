@@ -22,7 +22,7 @@ export async function SiteFooter() {
   return (
     <footer>
       <div className="mx-auto mt-32 max-w-7xl border-t border-white/[0.08] px-5 pb-12 pt-12 text-sm text-ash">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1.2fr_0.9fr_2.6fr_0.8fr_16rem]">
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 xl:grid-cols-[1fr_0.8fr_3fr_0.7fr_15rem]">
           <div>
             <Image
               src="/flag.svg"
@@ -53,7 +53,7 @@ export async function SiteFooter() {
           </address>
           <nav
             aria-label={t.common.footer.sitemap}
-            className="grid grid-cols-2 gap-x-8 gap-y-6 sm:grid-cols-4"
+            className="grid grid-cols-2 gap-x-6 gap-y-6 sm:col-span-2 sm:grid-cols-4 xl:col-span-1"
           >
             {sitemap.map(([name, list]) => (
               <div key={name}>
