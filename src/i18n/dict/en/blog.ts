@@ -9,6 +9,18 @@ export const blog = {
     all: 'All',
     topics: 'Topics'
   },
+  post: {
+    author: "Author",
+    topics: "Topics",
+    published: "Published",
+    minutes: "{n} min read",
+    tree: "Contents",
+    newer: "Newer",
+    older: "Older",
+    writeTitle: "Write for the blog",
+    writeBody: "Anyone can send a post: a write-up, a lab walkthrough, a talk, an essay. Fill in the form on GitHub; a maintainer reads it and it goes live here.",
+    writeCta: "Send a post"
+  },
   philosophy: {
     metaTitle: 'Philosophy',
     metaDescription: "We're at our best when we're hacking, crafting, exploring.",

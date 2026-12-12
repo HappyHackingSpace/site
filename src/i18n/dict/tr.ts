@@ -689,6 +689,18 @@ const dict: PartialDict = {
       all: 'Tümü',
       topics: 'Konular'
     },
+    post: {
+      author: "Yazar",
+      topics: "Konular",
+      published: "Yayın",
+      minutes: "{n} dk okuma",
+      tree: "İçindekiler",
+      newer: "Daha yeni",
+      older: "Daha eski",
+      writeTitle: "Bloga yaz",
+      writeBody: "Herkes yazı gönderebilir: bir yazı, lab çözümü, konuşma ya da deneme. GitHub’daki formu doldur; bir sorumlu okur ve yazı burada yayına girer.",
+      writeCta: "Yazı gönder"
+    },
     philosophy: {
       metaTitle: 'Felsefe',
       metaDescription: 'En iyi halimiz hacklerken, üretirken ve keşfederken.',

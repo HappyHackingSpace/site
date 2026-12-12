@@ -3,6 +3,7 @@ title: "PortSwigger “File path traversal, validation of file extension with nu
 summary: "PortSwigger “File path traversal, validation of file extension with null byte bypass” Lab — Çözüm & Walkthrough Path Traversal Nedir? Path Traversal, uygulamada kullanılan dosya veya görsellere erişim sırasında dosya…"
 publishedAt: "2025-09-14"
 author: "Mirac Kayikci"
+icon: "climb"
 tags: ["path-traversal", "web-security", "portswigger-lab", "walkthrough", "portswigger"]
 ---
 

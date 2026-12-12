@@ -689,6 +689,18 @@ const dict: PartialDict = {
       all: 'الكل',
       topics: 'المواضيع'
     },
+    post: {
+      author: "الكاتب",
+      topics: "المواضيع",
+      published: "نُشر",
+      minutes: "{n} دقائق قراءة",
+      tree: "المحتوى",
+      newer: "أحدث",
+      older: "أقدم",
+      writeTitle: "اكتب للمدونة",
+      writeBody: "يمكن لأي شخص إرسال تدوينة: شرح، حل مختبر، محاضرة أو مقال. املأ النموذج على GitHub؛ يقرؤه أحد المشرفين ثم يُنشر هنا.",
+      writeCta: "أرسل تدوينة"
+    },
     philosophy: {
       metaTitle: 'الفلسفة',
       metaDescription: 'نكون في أفضل حالاتنا حين نخترق ونصنع ونستكشف.',

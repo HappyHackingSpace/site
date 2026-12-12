@@ -689,6 +689,18 @@ const dict: PartialDict = {
       all: 'گشت',
       topics: 'مەوزووعەیل'
     },
+    post: {
+      author: "نووسەر",
+      topics: "بابەتەیل",
+      published: "بڵاوکریاس",
+      minutes: "{n} خولەک خوەنن",
+      tree: "ناوەڕۆک",
+      newer: "تازەتر",
+      older: "کۆنەتر",
+      writeTitle: "پەی بلۆگ بنویس",
+      writeBody: "هەر کەسێ توانێ بابەتێ بنێرێ. فۆرمەگە لە GitHub پڕ بکە؛ بەرپرسێ خوەنێدێ و ئێرە بڵاو بوود.",
+      writeCta: "بابەت بنێر"
+    },
     philosophy: {
       metaTitle: 'فەلسەفە',
       metaDescription: 'ئێمە وەختێ لە خاسترین حاڵمانیم کە هاک مەکەیم، دروس مەکەیم و مەگەردیم.',

@@ -687,6 +687,18 @@ const dict: PartialDict = {
       all: 'すべて',
       topics: 'トピック'
     },
+    post: {
+      author: "著者",
+      topics: "トピック",
+      published: "公開日",
+      minutes: "{n}分で読めます",
+      tree: "目次",
+      newer: "新しい記事",
+      older: "古い記事",
+      writeTitle: "ブログに書く",
+      writeBody: "記事は誰でも送れます。レポート、ラボの解説、講演、エッセイなど。GitHub のフォームに記入すると、メンテナーが読んでからここに公開します。",
+      writeCta: "記事を送る"
+    },
     philosophy: {
       metaTitle: '理念',
       metaDescription: '私たちはハックし、つくり、探求しているときに一番輝きます。',

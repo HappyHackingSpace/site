@@ -3,6 +3,7 @@ title: "Python’ın Yapı Taşları: Değişkenler, Veri Tipleri ve Operatörle
 summary: "Merhaba bu yazımda sizlere Python’ın temel konusu olan değişkenlerin, bazı özelliklerinden ve değişken isimlendirmelerinden bahsedeceğim. DEĞİŞKENLER(VARIABLES) Bir veriyi içerisinde depolayan birime değişken denir.…"
 publishedAt: "2025-11-21"
 author: "İbrahim Şahin"
+icon: "code"
 tags: ["programming-languages", "variables", "python"]
 ---
 

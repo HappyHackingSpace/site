@@ -3,6 +3,7 @@ title: "Happy Hacking Space HQ: The Space Is Open (Physically, Really Open)"
 summary: "Happy Hacking Space HQ Between two rivers, we started as an idea. Today we stand with four walls, a roof, and the tools to make things happen. This is the physical update: Happy Hacking Space now has a home, a simple,…"
 publishedAt: "2025-09-18"
 author: "Dogan Can Bakir"
+icon: "door"
 tags: []
 ---
 

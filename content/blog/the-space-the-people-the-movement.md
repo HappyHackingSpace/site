@@ -3,6 +3,7 @@ title: "The Space, The People, The Movement"
 summary: "Something is happening between two rivers. Tigris, Euphrates. Not a company. Not a project. A living, breathing movement. Happy Hacking Space is growing. Fast. In the past few weeks, we’ve built, cleaned, redesigned,…"
 publishedAt: "2025-10-28"
 author: "Dogan Can Bakir"
+icon: "rpentomino"
 tags: []
 ---
 

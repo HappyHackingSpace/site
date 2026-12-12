@@ -3,6 +3,7 @@ title: "PortSwigger “Offline password cracking” Lab — Çözüm & Walkt
 summary: "Authentication zafiyeti nedir? Authentication web güvenliğinin temellerindendir. Ancak brute-force’a karşı zayıf koruma ya da hatalı mantık doğrulamanın atlatmasına yol açabilir. Bu da sıradan hesaplardan yönetici…"
 publishedAt: "2025-09-25"
 author: "Mirac Kayikci"
+icon: "crack"
 tags: ["portswigger", "web-security", "walkthrough", "password-cracking", "authentication"]
 ---
 

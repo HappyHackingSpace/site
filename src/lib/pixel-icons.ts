@@ -172,6 +172,99 @@ function sprout(): Frame[] {
   return [...frames, last, last, last]
 }
 
+
+const put = (g: string[][], pts: [number, number][], c = '#') => { for (const [x, y] of pts) if (x >= 0 && x < N && y >= 0 && y < N) g[y][x] = c }
+const rect = (x0: number, y0: number, x1: number, y1: number): [number, number][] => {
+  const out: [number, number][] = []
+  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) out.push([x, y])
+  return out
+}
+const hold = (frames: Frame[], n = 3) => [...frames, ...Array(n).fill(frames[frames.length - 1])]
+
+// A padlock whose shackle lifts free: an authentication check bypassed.
+function unlock(): Frame[] {
+  return hold([3, 3, 2, 1].map(top => {
+    const g = blank()
+    put(g, rect(3, 8, 12, 14))
+    put(g, [[7, 10], [8, 10], [7, 11], [8, 11], [7, 12], [8, 12]], '.')
+    put(g, [...rect(5, top, 10, top), ...rect(4, top + 1, 4, 7), ...rect(11, top + 1, 11, top + 4)])
+    return rows(g)
+  }))
+}
+
+// A row of password dots giving way one by one to cracked characters.
+function crack(): Frame[] {
+  const frames: Frame[] = []
+  for (let k = 0; k <= 4; k++) {
+    const g = blank()
+    put(g, [...rect(0, 4, 15, 4), ...rect(0, 11, 15, 11), ...rect(0, 4, 0, 11), ...rect(15, 4, 15, 11)], '+')
+    for (let i = 0; i < 4; i++) {
+      const x = 2 + i * 3
+      if (i < k) put(g, [[x, 6], [x + 1, 6], [x, 7], [x + 1, 8], [x, 9], [x + 1, 9]])
+      else put(g, [[x, 7], [x + 1, 7], [x, 8], [x + 1, 8]], '+')
+    }
+    frames.push(rows(g))
+  }
+  return hold(frames)
+}
+
+// Nested folders, and a cursor climbing out of each with ../ until it is outside them all.
+function climb(): Frame[] {
+  const frames: Frame[] = []
+  for (let k = 0; k <= 4; k++) {
+    const g = blank()
+    for (let l = 0; l < 3; l++) {
+      const o = l * 2
+      put(g, [...rect(1 + o, 4 + o, 14 - o, 4 + o), ...rect(1 + o, 15 - o, 14 - o, 15 - o), ...rect(1 + o, 4 + o, 1 + o, 15 - o), ...rect(14 - o, 4 + o, 14 - o, 15 - o)], '+')
+    }
+    const y = [10, 8, 6, 4, 1][k]
+    put(g, [[7, y], [8, y], [7, y + 1], [8, y + 1]])
+    frames.push(rows(g))
+  }
+  return hold(frames)
+}
+
+// Angle brackets and a cursor typing a line.
+function code(): Frame[] {
+  const frames: Frame[] = []
+  for (let k = 0; k <= 6; k++) {
+    const g = blank()
+    put(g, [[3, 5], [2, 6], [1, 7], [1, 8], [2, 9], [3, 10], [12, 5], [13, 6], [14, 7], [14, 8], [13, 9], [12, 10]], '+')
+    for (let i = 0; i < k; i++) put(g, [[5 + i, 8]])
+    if (k % 2 === 0 || k === 6) put(g, rect(5 + k, 6, 5 + k, 9))
+    frames.push(rows(g))
+  }
+  return hold(frames)
+}
+
+// A door in its frame swinging open, light falling out of it.
+function door(): Frame[] {
+  return hold([8, 6, 4, 2].map(w => {
+    const g = blank()
+    put(g, [...rect(3, 1, 12, 1), ...rect(3, 1, 3, 14), ...rect(12, 1, 12, 14)], '+')
+    put(g, rect(4, 2, 3 + w, 14))
+    if (w < 8) put(g, rect(4 + w, 2, 11, 14), '.')
+    if (w < 8) for (let i = 0; i < 8 - w; i++) put(g, [[4 + w + i, 15]], '+')
+    if (w === 8) put(g, [[10, 8]], '.')
+    return rows(g)
+  }), 2)
+}
+
+// The Tigris, flowing.
+function river(): Frame[] {
+  const frames: Frame[] = []
+  for (let t = 0; t < 8; t++) {
+    const g = blank()
+    for (let x = 0; x < N; x++) {
+      const y = Math.round(7 + 2.5 * Math.sin(((x + t * 2) / 16) * Math.PI * 2))
+      put(g, [[x, y], [x, y + 1]])
+      put(g, [[x, y + 4]], '+')
+    }
+    frames.push(rows(g))
+  }
+  return frames
+}
+
 const GLIDER: [number, number][] = [[1, 0], [2, 1], [0, 2], [1, 2], [2, 2]]
 
 export const icons = {
@@ -186,7 +279,13 @@ export const icons = {
   network: network(),
   layers: layers(),
   features: features(),
-  sprout: sprout()
+  sprout: sprout(),
+  unlock: unlock(),
+  crack: crack(),
+  climb: climb(),
+  code: code(),
+  door: door(),
+  river: river()
 } satisfies Record<string, Frame[]>
 
 export const isIcon = (v: unknown): v is IconName => typeof v === 'string' && v in icons

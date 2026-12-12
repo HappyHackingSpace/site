@@ -3,6 +3,7 @@ title: "Pirêze Hayat Doxrî Yaşanmaz"
 summary: "Binlerce yıl önce, dünya ısınırken, Dicle ile Fırat arasındaki bu topraklarda insanlık tarihinin en büyük dönüşümlerinden biri yaşandı. İnsan, toprağı ilk kez bilinçli biçimde işlemeye başladı; tohum attı, bekledi ve…"
 publishedAt: "2026-01-26"
 author: "Dogan Can Bakir"
+icon: "spaceship"
 tags: ["diyarbakır"]
 ---
 

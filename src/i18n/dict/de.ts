@@ -687,6 +687,18 @@ const dict: PartialDict = {
       all: 'Alle',
       topics: 'Themen'
     },
+    post: {
+      author: "Autor",
+      topics: "Themen",
+      published: "Veröffentlicht",
+      minutes: "{n} Min. Lesezeit",
+      tree: "Inhalt",
+      newer: "Neuer",
+      older: "Älter",
+      writeTitle: "Für den Blog schreiben",
+      writeBody: "Jede und jeder kann einen Beitrag schicken: einen Bericht, eine Lab-Lösung, einen Vortrag, einen Essay. Füll das Formular auf GitHub aus; jemand aus dem Team liest ihn, dann erscheint er hier.",
+      writeCta: "Beitrag schicken"
+    },
     philosophy: {
       metaTitle: 'Philosophie',
       metaDescription: 'Am besten sind wir, wenn wir hacken, basteln, entdecken.',

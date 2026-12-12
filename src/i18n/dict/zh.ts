@@ -687,6 +687,18 @@ const dict: PartialDict = {
       all: '全部',
       topics: '主题'
     },
+    post: {
+      author: "作者",
+      topics: "主题",
+      published: "发布于",
+      minutes: "阅读约 {n} 分钟",
+      tree: "目录",
+      newer: "较新",
+      older: "较早",
+      writeTitle: "为博客写作",
+      writeBody: "任何人都可以投稿：报告、实验题解、演讲或随笔。在 GitHub 上填写表单，维护者阅读后会在这里发布。",
+      writeCta: "投稿"
+    },
     philosophy: {
       metaTitle: '理念',
       metaDescription: '我们在 hack、创作和探索的时候状态最好。',

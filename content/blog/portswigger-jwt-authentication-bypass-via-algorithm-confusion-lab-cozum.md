@@ -3,6 +3,7 @@ title: "PortSwigger “JWT authentication bypass via algorithm confusion” Lab 
 summary: "Algorithm confusion attacks nedir? Algorithm confusion saldırıları (key confusion attacks olarak da bilinir), saldırganın sunucuyu bir JWT’nin imzasını geliştiricilerin amaçladığından farklı bir algoritma ile…"
 publishedAt: "2026-04-20"
 author: "Mirac Kayikci"
+icon: "unlock"
 tags: ["portswigger", "jwt", "cybersecurity", "walkthrough", "hacking"]
 ---
 

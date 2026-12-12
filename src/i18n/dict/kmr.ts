@@ -689,6 +689,18 @@ const dict: PartialDict = {
       all: 'Hemû',
       topics: 'Mijar'
     },
+    post: {
+      author: "Nivîskar",
+      topics: "Mijar",
+      published: "Weşan",
+      minutes: "{n} deqîqe xwendin",
+      tree: "Naverok",
+      newer: "Nûtir",
+      older: "Kevntir",
+      writeTitle: "Ji blogê re binivîse",
+      writeBody: "Her kes dikare nivîsekê bişîne: raporek, çareseriya labekê, axaftinek an gotarek. Forma li ser GitHubê tije bike; berpirsek wê dixwîne û li vir tê weşandin.",
+      writeCta: "Nivîsê bişîne"
+    },
     philosophy: {
       metaTitle: 'Felsefe',
       metaDescription: 'Dema em hack dikin, çêdikin û keşf dikin, em di rewşa xwe ya herî baş de ne.',

@@ -689,6 +689,18 @@ const dict: PartialDict = {
       all: 'Pêro',
       topics: 'Mewzûyî'
     },
+    post: {
+      author: "Nuskar",
+      topics: "Mewzuyî",
+      published: "Weşan",
+      minutes: "{n} deqîqeyî wendiş",
+      tree: "Zerreyî",
+      newer: "Newetir",
+      older: "Kehantir",
+      writeTitle: "Blogî rê binuse",
+      writeBody: "Her kes eşkeno nuşteyêk bişawo. Formê GitHubî pirr bike; berpirsîyarêk waneno û tîya weşîyeno.",
+      writeCta: "Nuşte bişawe"
+    },
     philosophy: {
       metaTitle: 'Felsefe',
       metaDescription: 'Ma wexto ke hack kenê, virazenê û keşif kenê, tewr rind ê.',

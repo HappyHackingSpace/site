@@ -3,6 +3,7 @@ title: "Teknoloji Sermayesine Çağrı: Diyarbakır ve Bölge Meselesi"
 summary: "Teknoloji Sermayesine Çağrı: Diyarbakır ve Bölge Meselesi Teknoloji sermayesi coğrafi olarak dar bir alanda yoğunlaşmış durumda. İstanbul, Ankara, kısmen İzmir. Bu yoğunlaşma tesadüf değil. Ama çoktan sorgulanması…"
 publishedAt: "2026-01-22"
 author: "Dogan Can Bakir"
+icon: "river"
 tags: ["diyarbakır"]
 ---
 

@@ -3,6 +3,7 @@ title: "PortSwigger “Forced OAuth profile linking” Lab - Çözüm & Walkthro
 summary: "OAuth Zafiyeti Nedir? Kısacası OAuth , üçüncü taraf uygulamalara belirli kaynaklara erişim izni vermek için kullanılan bir yetkilendirme protokolüdür. Örneğin, bir web sitesine Google veya Facebook hesabınızla giriş…"
 publishedAt: "2025-09-07"
 author: "Mirac Kayikci"
+icon: "unlock"
 tags: ["walkthrough", "portswigger", "portswigger-lab", "web-security", "oauth"]
 ---
 

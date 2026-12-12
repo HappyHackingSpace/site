@@ -3,6 +3,7 @@ title: "Üç vazgeçilmez müsahip: Gençlik, fon ve vitrin"
 summary: "Kadim zamanlardan beri şehirler ya kendilerini üretir ya da başkalarının gözünde temsil edilir. Diyarbakır uzun süredir ikincisini yaşıyor. Temsilin hakikatin önüne geçtiği, vitrinin mekânın yerini aldığı bir çağ bu.…"
 publishedAt: "2026-01-17"
 author: "Dogan Can Bakir"
+icon: "blinker"
 tags: ["diyarbakır"]
 ---
 
