@@ -26,7 +26,7 @@ export const culture = {
     p4: 'Run the board. Then load the glider gun and watch the emblem being born.'
   },
   jazari: {
-    kicker: 'amid, 1206',
+    kicker: 'amed, 1206',
     title: 'The first programmable machine in this city.',
     p1: 'Ismail al-Jazari served the Artuqid court in Amed for about twenty-five years. His <em>Book of Knowledge of Ingenious Mechanical Devices</em> was finished there in 1206. It describes fifty machines, from water clocks to automata, each with instructions so that someone else could build it.',
     p2: 'One machine was a boat of automaton musicians. Pegs on a turning drum lifted levers that played them, so moving the pegs changed the rhythm. It is arguably one of the first programmable machines. Publishing how it worked is the part we recognise most.'
