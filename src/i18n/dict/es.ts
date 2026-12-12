@@ -557,6 +557,7 @@ const dict: PartialDict = {
     }
   },
   rules: {
+    zero: { meaning: "«Una vida de pirêze no se puede vivir derecha.» Pirêze es el rastrojo que queda en el campo tras la cosecha. En Amed también significa mentira.", body: "Mientras el rastrojo cubre la tierra, nada nuevo puede crecer. Límpialo primero: di lo que es verdad, sobre el código, sobre los demás y sobre esta ciudad. Las otras tres reglas se apoyan en ese suelo.", read: "Leer el ensayo" },
     items: {
       '1': {
         title: 'Sean excelentes los unos con los otros',

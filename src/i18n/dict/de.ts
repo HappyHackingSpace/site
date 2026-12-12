@@ -557,6 +557,7 @@ const dict: PartialDict = {
     }
   },
   rules: {
+    zero: { meaning: "„Ein Leben aus Pirêze lässt sich nicht aufrichtig leben.“ Pirêze sind die Stoppeln, die nach der Ernte auf dem Feld bleiben. In Amed heißt das Wort auch Lüge.", body: "Solange die Stoppeln den Boden bedecken, kann nichts Neues wachsen. Räum sie zuerst ab: Sag, was wahr ist, über den Code, übereinander und über diese Stadt. Die anderen drei Regeln stehen auf diesem Boden.", read: "Den Essay lesen" },
     items: {
       '1': {
         title: 'Seid exzellent zueinander',

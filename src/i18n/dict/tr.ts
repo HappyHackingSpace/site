@@ -556,6 +556,7 @@ const dict: PartialDict = {
     }
   },
   rules: {
+    zero: { meaning: "“Pirêze hayat doxrî yaşanmaz.” Pirêze, hasattan sonra tarlada kalan anızdır. Diyarbakır’da yalan anlamına da gelir.", body: "Anız toprağı örttükçe yeni bir şey filizlenmez. Önce onu temizle: kod hakkında, birbirimiz hakkında ve bu şehir hakkında doğruyu söyle. Diğer üç kural bu toprağın üzerinde durur.", read: "Yazıyı oku" },
     items: {
       '1': {
         title: 'Birbirinize harika davranın',

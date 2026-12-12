@@ -33,6 +33,25 @@ export default async function RulesPage() {
         title={r.title}
         lead={r.lead}
       />
+      {/* Rule zero is the ground the other three stand on, so it comes first and keeps its own band. */}
+      <section aria-labelledby="rule-0" className="border-b border-white/[0.08]">
+        <div className="mx-auto grid grid-cols-1 max-w-7xl items-end gap-8 px-5 py-20 md:grid-cols-[auto_1fr] md:gap-16 md:py-28">
+          <span aria-hidden className="font-dot text-[clamp(9rem,22vw,18rem)] font-black leading-[0.75] text-white/25">
+            0
+          </span>
+          <div className="pb-2">
+            <h2 id="rule-0" lang="ku" className="text-[clamp(2.5rem,6vw,5rem)] font-semibold leading-[0.95] tracking-[-0.045em]">
+              <span className="sr-only">{fmt(r.ruleLabel, { n: 0 })}</span>
+              Pirêze hayat doxrî yaşanmaz
+            </h2>
+            <p className="mt-6 max-w-xl text-xl leading-relaxed text-chalk">{t.rules.zero.meaning}</p>
+            <p className="mt-4 max-w-xl text-lg leading-relaxed text-dust">{t.rules.zero.body}</p>
+            <Link href="/blog/pireze-hayat-doxri-yasanmaz" className="mt-8 inline-block font-pixel text-[12px] text-ash underline decoration-white/20 underline-offset-4 hover:text-white">
+              {t.rules.zero.read}
+            </Link>
+          </div>
+        </div>
+      </section>
       <ol>
         {localRules(t).map((rule, i) => (
           <li
