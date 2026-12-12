@@ -1,3 +1,4 @@
+import { flag } from '@/lib/flags'
 type Info = { year: string; city: string; count: number; weekly: string; site: string; github: string }
 type Labels = { caption: string }
 
@@ -57,7 +58,7 @@ export function Wiki2007({ info, labels }: { info: Info; labels: Labels }) {
             Categories: <span className={LINK}>Hackerspaces</span> | <span className={LINK}>Mesopotamia</span> | <span className={LINK}>Active spaces</span>
           </div>
           {/* Left in the page source, as editors used to. Only view source finds it. */}
-          <div hidden dangerouslySetInnerHTML={{ __html: '<!-- editor note, remove before saving: HHS{v13w_s0urc3_2007} -->' }} />
+          <div hidden dangerouslySetInnerHTML={{ __html: `<!-- editor note, remove before saving: ${flag(6)} -->` }} />
         </div>
       </div>
       <figcaption className="mt-5 max-w-xl text-sm text-dust">{labels.caption}</figcaption>

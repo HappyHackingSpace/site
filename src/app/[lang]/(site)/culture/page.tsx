@@ -15,6 +15,7 @@ import { rules } from '@/lib/rules'
 import { Bbs } from '@/components/culture/bbs'
 import { NowLive } from '@/components/culture/now-live'
 import { PaperTape } from '@/components/culture/paper-tape'
+import { flag, tapeText } from '@/lib/flags'
 import { Wiki2007 } from '@/components/culture/wiki-2007'
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -94,7 +95,7 @@ export default async function CulturePage() {
         <p>{c.procedure.p2}</p>
       </Chapter>
 
-      <Chapter id="hack" kicker={c.hack.kicker} title={c.hack.title} aside={<PaperTape message={tape} hidden="T4P3 N3V3R L13S" labels={e.tape} />}>
+      <Chapter id="hack" kicker={c.hack.kicker} title={c.hack.title} aside={<PaperTape message={tape} hidden={tapeText(flag(4))} labels={e.tape} />}>
         <p>{c.hack.p1}</p>
         <p>{c.hack.p2}</p>
       </Chapter>

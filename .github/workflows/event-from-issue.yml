@@ -8,9 +8,11 @@ name: Event from issue
 #   - Admins/maintainers publish by adding the `approved` label (only users with
 #     write/triage access can apply labels), which commits the event to main.
 
+# Only label changes trigger it, so ordinary issues never start a run. The event
+# form adds the `event` label when the issue is created, which fires `labeled` too.
 on:
   issues:
-    types: [opened, edited, labeled]
+    types: [labeled]
 
 permissions:
   contents: write
@@ -22,8 +24,8 @@ concurrency:
 
 jobs:
   process:
-    # Only react to event submissions.
-    if: contains(github.event.issue.labels.*.name, 'event')
+    # A new submission, or a maintainer approving one.
+    if: github.event.label.name == 'event' || (github.event.label.name == 'approved' && contains(github.event.issue.labels.*.name, 'event'))
     runs-on: ubuntu-latest
     steps:
       - name: Evaluate gate
@@ -32,48 +34,27 @@ jobs:
         with:
           script: |
             const issue = context.payload.issue
-            const action = context.payload.action
-            const assoc = issue.author_association
-            const isMember = ['OWNER', 'MEMBER', 'COLLABORATOR'].includes(assoc)
+            const label = context.payload.label.name
+            const isMember = ['OWNER', 'MEMBER', 'COLLABORATOR'].includes(issue.author_association)
             const labels = issue.labels.map(l => l.name)
-            const isApproved = labels.includes('approved')
-            const isPublished = labels.includes('published')
-            // Only the act of approving publishes, once. An edit after approval would
-            // otherwise go live unreviewed, so it withdraws the approval instead.
-            const approvedNow = action === 'labeled' && context.payload.label?.name === 'approved'
+            // Publishing happens once, at the moment of approval, so later edits never go live.
+            core.setOutput('publish', String(label === 'approved' && isMember && !labels.includes('published')))
 
-            core.setOutput('publish', String(isMember && approvedNow && !isPublished))
-
-            if (action === 'edited' && (isApproved || isPublished)) {
-              if (isApproved) {
-                await github.rest.issues.removeLabel({ ...context.repo, issue_number: issue.number, name: 'approved' }).catch(() => {})
-              }
+            if (label !== 'event') return
+            if (!isMember) {
               await github.rest.issues.createComment({
                 ...context.repo, issue_number: issue.number,
-                body: isPublished
-                  ? 'This event is already published, so editing this issue changes nothing. To change or cancel it, open a new "Update / cancel event" issue.'
-                  : 'This issue changed after it was approved, so the approval was removed. A maintainer will review it again.'
+                body: '⛔ Only Happy Hacking Space org members can submit events, so this issue is being closed. If you are a member, ask a maintainer to add you to the org.'
+              })
+              await github.rest.issues.update({
+                ...context.repo, issue_number: issue.number, state: 'closed', state_reason: 'not_planned'
               })
               return
             }
-
-            if (!isMember) {
-              if (action === 'opened' || action === 'labeled') {
-                await github.rest.issues.createComment({
-                  ...context.repo, issue_number: issue.number,
-                  body: '⛔ Only Happy Hacking Space org members can submit events, so this issue is being closed. If you are a member, ask a maintainer to add you to the org.'
-                })
-                await github.rest.issues.update({
-                  ...context.repo, issue_number: issue.number, state: 'closed', state_reason: 'not_planned'
-                })
-              }
-              return
-            }
-
-            if (!isApproved && action === 'opened') {
+            if (!labels.includes('approved')) {
               await github.rest.issues.createComment({
                 ...context.repo, issue_number: issue.number,
-                body: '✅ Thanks! A maintainer will review this and add the `approved` label to publish it.'
+                body: '✅ Thanks! A maintainer will review this and add the `approved` label to publish it. To change it before then, edit this issue; after it is published, open an "Update / cancel event" issue.'
               })
             }
 

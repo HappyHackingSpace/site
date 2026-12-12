@@ -1,3 +1,4 @@
+import { flag } from '@/lib/flags'
 import type { MetadataRoute } from 'next'
 
 export default function robots(): MetadataRoute.Robots {
@@ -5,7 +6,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       { userAgent: '*', allow: '/', disallow: '/api/' },
       // Part of the site's capture-the-flag; see `ctf` in the terminal.
-      { userAgent: 'HHS{r0b0ts_r34d_c0mm3nts}', disallow: '/' }
+      { userAgent: flag(2), disallow: '/' }
     ],
     sitemap: 'https://happyhacking.space/sitemap.xml'
   }

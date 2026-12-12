@@ -6,7 +6,7 @@ import { useI18n, useRouter } from '@/i18n/client'
 import { intlOf } from '@/i18n/locales'
 import { fmt } from '@/i18n/rich'
 import { useLive } from '@/components/live/live'
-import { flags, markSolved, sha256, solved } from '@/lib/ctf'
+import { checkFlag, flags, markSolved, solved } from '@/lib/ctf'
 
 export type TerminalData = {
   events: { title: string; when: string; place: string; href: string }[]
@@ -191,8 +191,7 @@ export function Terminal({ data }: { data: TerminalData }) {
           const flag = args.join(' ').trim()
           if (!flag) return print({ kind: 'err', text: tt.submit.usage })
           if (!globalThis.crypto?.subtle) return print({ kind: 'err', text: tt.submit.https })
-          void sha256(flag).then(h => {
-            const i = flags.findIndex(f => f.hash === h)
+          void checkFlag(flag).then(i => {
             if (i < 0) return print({ kind: 'err', text: tt.submit.wrong })
             markSolved(i)
             const n = solved().length
