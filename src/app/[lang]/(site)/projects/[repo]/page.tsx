@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from '@/i18n/link'
 import type { Dict } from '@/i18n/dict/en'
+import { readmeSummary } from '@/lib/summary'
 import { fmt } from '@/i18n/rich'
 import { getT, prebuild } from '@/i18n/server'
 import { notFound } from 'next/navigation'
@@ -24,7 +25,11 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { repo } = await params
   const r = (await getRepos()).find(x => x.name.toLowerCase() === repo.toLowerCase())
-  return r ? { title: r.name, description: r.description ?? undefined } : {}
+  if (!r) return {}
+  // Many repos have no GitHub description; the README's opening says what it is.
+  // With neither, the key is left out so the site's own description applies.
+  const description = r.description || readmeSummary((await getReadme(r.name)) ?? '')
+  return { title: r.name, ...(description ? { description } : {}) }
 }
 
 export default function RepoPage({ params }: Props) {
