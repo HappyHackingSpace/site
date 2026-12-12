@@ -1,26 +1,41 @@
 <p align="center"><img width="120" alt="Happy Hacking Space" src="public/flag.svg"></p>
 <h1 align="center"><a href="https://happyhacking.space">Happy Hacking Space</a></h1>
 
-The source for happyhacking.space: events, hackathons, workshops, projects, blog, rules, people and brand, all in one Next.js app.
+The source for [happyhacking.space](https://happyhacking.space): events, hackathons, workshops, projects, the blog, rules, people and brand of Happy Hacking Space, a hackerspace in Amed run by its community. One Next.js app, in 17 languages.
 
 ## Development
 
 ```sh
 npm install
-GITHUB_TOKEN=... npm run dev
+npm run dev
 ```
 
-`GITHUB_TOKEN` is optional but the anonymous GitHub API limit runs out quickly. Use a fine-grained token limited to public repositories; the code also filters out anything private. For the live door state, also set `SEAM_API_KEY` and `LOCK_DEVICE_ID`; for the newsletter signup, `LOOPS_API_KEY`.
+Everything works without configuration. These environment variables turn on the live parts:
+
+| Variable | What it enables |
+| --- | --- |
+| `GITHUB_TOKEN` | Projects, contributors and activity without hitting the anonymous rate limit. A fine-grained token for public repositories is enough. |
+| `LOOPS_API_KEY` | The newsletter signup. |
+| `AIRTABLE_LEDGER_PAT` | The donations ledger on the Philanthropy page (read-only). |
+| `SEAM_API_KEY`, `LOCK_DEVICE_ID` | The door state straight from the lock. Without them the site reads the hourly door-status file. |
+| `BANNED_GITHUB_USERS`, `BANNED_NAMES` | People left out of everything the site shows. Comma-separated, kept only in the environment. |
+
+Before sending a change: `npm run lint`, `npm run typecheck`, `npm test` and `npm run build`. CI runs the same.
 
 ## Adding content
 
-- Event: add a Markdown file to `content/events/`. See an existing file for the frontmatter.
-- Team member: add an entry to `content/team.json` and a photo to `public/team/`.
-- Blog post: add a Markdown file to `content/blog/`.
-- Project: every public repository already has a page; add an entry to `src/lib/projects.ts` to feature it.
+- **Event:** open an [event issue](../../issues/new?template=event.yml). A maintainer adds `approved` and it is published. To change or cancel one, use the [update form](../../issues/new?template=event-manage.yml).
+- **Blog post:** open a [blog post issue](../../issues/new?template=blog-post.yml). Once approved, a pull request with the post is opened for review.
+- **Team member:** add an entry to `content/team.json` and a photo to `public/team/`.
+- **Project:** every public repository already has a page. Add it to `src/lib/projects.ts` to feature it.
+- **Translations:** English is in `src/i18n/dict/en/`, every other language in `src/i18n/dict/<lang>.ts`. Tests check that each language has every string.
 
 See [AGENTS.md](AGENTS.md) for conventions, written for people and coding agents alike.
 
+## Security
+
+Report vulnerabilities as described on [happyhacking.space/security](https://happyhacking.space/security).
+
 ## License
 
-MIT
+Code under the [MIT License](LICENSE.md). The logo, the fox, photos and other brand assets are not covered: see [happyhacking.space/brand](https://happyhacking.space/brand).
