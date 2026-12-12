@@ -19,6 +19,10 @@ describe('readmeSummary', () => {
     expect(out).not.toMatch(/wor…$/)
   })
 
+  it('skips lists', () => {
+    expect(readmeSummary('- Organize Markdown files by category in folders.\n- Another long list item here.\n\nWritings by the community, organised by topic and kept in Markdown.')).toBe('Writings by the community, organised by topic and kept in Markdown.')
+  })
+
   it('returns null when there is no prose', () => {
     expect(readmeSummary('# Title\n\n![x](y.png)')).toBeNull()
   })

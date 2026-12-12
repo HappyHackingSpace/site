@@ -1,5 +1,5 @@
 // A description for search results and link previews, from a README: its first
-// paragraph of prose, skipping headings, badges, images, tables, code and HTML.
+// paragraph of prose, skipping headings, badges, images, tables, lists, code and HTML.
 export function readmeSummary(md: string, max = 160): string | null {
   let fence = false
   for (const block of md.replace(/\r/g, '').split(/\n\s*\n/)) {
@@ -9,6 +9,8 @@ export function readmeSummary(md: string, max = 160): string | null {
       continue
     }
     if (fence) continue
+    // Lists are features or steps, not a description of the project.
+    if (/^\s*([-*+]|\d+[.)])\s/.test(lines[0])) continue
     const text = lines
       .filter(l => !/^\s*(#|!\[|\[!\[|<|\||>|[-*_]{3,}\s*$)/.test(l))
       .join(' ')
