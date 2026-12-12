@@ -8,7 +8,7 @@ topic: "ideas"
 tags: ["diyarbakır"]
 ---
 
-![](/blog/pireze-hayat-doxri-yasanmaz/01.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/pireze-hayat-doxri-yasanmaz-01.webp)
 
 Binlerce yıl önce, dünya ısınırken, Dicle ile Fırat arasındaki bu topraklarda insanlık tarihinin en büyük dönüşümlerinden biri yaşandı. İnsan, toprağı ilk kez bilinçli biçimde işlemeye başladı; tohum attı, bekledi ve biçti. Ama her hasadın ardında bir kalıntı vardı. Pirêze. Anız. Kesilen sapların kökleri, toprağın yüzeyinde inatla direnen işlevsiz artıklar. Çiftçi bilirdi: Anız kaldıkça yeni ekim yapılmaz. Toprak anızla örtülüyken nefes alamaz, filiz süremez.
 

@@ -8,13 +8,13 @@ topic: "opensource"
 tags: ["success", "linux", "technology"]
 ---
 
-![](/blog/nasil-basardilar-1-linux-toplulugu/01.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/nasil-basardilar-1-linux-toplulugu-01.webp)
 
 Linux’un maskotu olan Tux (penguen), topluluğun açık ve dostane ruhunun bir simgesi haline gelmiştir. 1991 yılında Helsinki Üniversitesi’nde öğrenci olan Linus Torvalds, kişisel bilgisayarlar için ücretsiz bir işletim sistemi çekirdeği geliştirmeye başladı. 25 Ağustos 1991’de *Usenet* üzerindeki comp.os.minix haber grubuna gönderdiği ünlü mesajında, Linus bu projenin “sadece bir hobi” olduğunu ve “asla büyük ve profesyonel olmayacağını” özellikle belirtti. Ancak kısa süre içinde pek çok programcı Linus’un *Linux* adını verdiği bu çekirdeğe ilgi göstermeye ve katkı sunmaya başladı. Peki, mütevazı bir hobi olarak doğan Linux projesi, nasıl olup da bugün dünyayı sarsan bir başarı hikâyesine dönüştü? Bu makalede, Linux topluluğunun başarısının ardındaki tarihsel gelişimi, teknik yenilikleri, açık kaynaklı katkı modelini, dünya üzerindeki etkisini ve bundan çıkarılabilecek ilham verici dersleri ele alacağız.
 
 ### Tarihsel Gelişim Süreci
 
-![](/blog/nasil-basardilar-1-linux-toplulugu/02.webp)*Creation of Linux, 1990s*
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/nasil-basardilar-1-linux-toplulugu-02.webp)*Creation of Linux, 1990s*
 
 **Başlangıç ve 1990’lar**: Linus Torvalds, Nisan 1991’de Intel 80386 işlemcili bilgisayarlar için UNIX benzeri bir işletim sistemi çekirdeği üzerinde çalışmaya başladı. 17 Eylül 1991’de Linux’ün ilk kodunu (sürüm 0.01) FTP ile internet üzerinden paylaştı ve 5 Ekim 1991’de “resmi” olarak Linux 0.02 sürümünü duyurdu. İlk sürümler oldukça basitti ve Linus, henüz sadece hobi amaçlı bir proje yürüttüğünü vurguluyordu. **Ancak, açık şekilde paylaşılan kaynak kodu sayesinde dünyanın dört bir yanından gönüllü geliştiriciler projeye çekildi**. Daha 1992 yılına gelindiğinde Linux çekirdeğine katkı veren 100’ü aşkın geliştirici vardı. Bu erken dönemde önemli bir adım da Linux’un telif lisansının değiştirilmesiydi: Linus, ilk başta kendi hazırladığı kısıtlayıcı bir lisans kullansa da 1992’de tüm Linux kodunu GNU Genel Kamu Lisansı (GPLv2) ile lisansladı. GPL lisansı, **yazılımın özgürce kullanılmasını, dağıtılmasını ve değiştirilmesini garanti ediyor, ancak yapılan değişikliklerin de kaynak koduyla birlikte açılmasını şart koşuyordu. Bu sayede Linux, kısa sürede büyüyen bir özgür yazılım hareketinin kalbine yerleşti**. 1993 yılında en eski Linux dağıtımlarından Slackware yayınlandı ve kısa bir süre sonra toplum tabanlı Debian projesi başladı. Aynı dönemde ticari şirketler de Linux çekirdeği etrafında dağıtımlar oluşturmaya girişti; örneğin Red Hat ve SUSE firmaları 1994’te kendi Linux dağıtımlarının 1.0 sürümlerini piyasaya sürdüler. 1996’da Linux çekirdeği 2.0 sürümüne ulaştığında, birden fazla işlemciyi aynı anda kullanabilme (SMP) desteği kazanmıştı ve kurumsal kullanım için ciddi bir alternatif haline geliyordu. Aynı yıl Linux topluluğu, Linus’un Avustralya’da bir hayvanat bahçesinde bir penguen tarafından ısırılması anısından esinlenerek, resmi maskot olarak sevimli bir penguen olan Tux’u seçti
 
@@ -38,7 +38,7 @@ Son olarak, Linux ekosistemindeki yan projeler de teknik katkılar arasında say
 
 ### Topluluk Yapısı ve Katkı Modeli
 
-![](/blog/nasil-basardilar-1-linux-toplulugu/03.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/nasil-basardilar-1-linux-toplulugu-03.webp)
 
 Linux’un başarısını mümkün kılan belki de en önemli unsur, arkasındaki topluluk yapısı ve açık katkı modelidir. Linux, en başından beri açık kaynak bir proje olarak gelişti; kaynak kodu dünyadaki herkesin görmesine, kullanmasına ve katkı yapmasına açıktı. Bu açık model, “katedraller” içinde kapalı kapılar ardında yazılım geliştiren geleneksel yöntemin aksine, bir pazar yeri gibi herkesin katkı sunabildiği dinamik bir ortam yarattı. Sonuç olarak, dünyanın dört bir yanından binlerce yetenekli programcı, Linux’u geliştirmek için bir araya gelebildi. Topluluğun yapısı büyük ölçüde meritokrasiye dayanıyordu: En iyi kodu yazan, problemi çözen, yapıcı tartışmalar yürüten kişiler zamanla daha fazla sorumluluk alarak proje içinde yükseldiler.
 
@@ -54,7 +54,7 @@ Topluluk kültüründe, yeni katılanlara yol gösterme ve mentorluk da önemli 
 
 ### Linux’un Dünya Üzerindeki Etkisi
 
-![](/blog/nasil-basardilar-1-linux-toplulugu/04.avif)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/nasil-basardilar-1-linux-toplulugu-04.avif)
 
 Linux’un başarısı, teknolojik dünyanın neredeyse her köşesinde hissediliyor. Bir zamanlar “hobi projesi” diye nitelenen Linux çekirdeği, bugün gezegenimizin dijital altyapısının kalbinde yer alıyor. Sunucu pazarında, Linux açık ara lider konumda. İnternet üzerindeki web sunucularının ve veri merkezlerindeki sistemlerin büyük çoğunluğu Linux üzerinde çalışıyor. Öyle ki bulut bilişim devleri Amazon, Google, Microsoft’un altyapılarında Linux omurgası hakim durumda. 2017 yılı itibarıyla kamusal bulut iş yüklerinin %90’ının Linux üzerinde çalıştığı tahmin edilmiştir. Süperbilgisayarlar alanında ise Linux tartışmasız tek tercih haline gelmiştir: 2017’den bu yana dünyanın en hızlı 500 süperbilgisayarının tamamı Linux çalıştırıyor. Bu noktaya gelene dek Linux, 1990’larda süperbilgisayar işletim sistemlerinin çoğunluğunu oluşturan tescilli UNIX türevlerinin yerini kademeli olarak aldı. 2010’ların sonunda Linux’un TOP500 listesindeki payı %100’e ulaştı. Bunun temel nedeni, süperbilgisayar tasarımcılarının Linux’un kaynak kodunu istedikleri gibi özelleştirip optimize edebilmesi ve lisans maliyetlerinin olmamasıdır. Yani dünyanın en güçlü bilgisayarları, esnekliği ve performansı sayesinde Linux’u seçmiş durumdalar.
 

@@ -10,13 +10,13 @@ tags: ["hh", "burpsuite", "burp"]
 
 ### Hackers Love This Tool… But Developers and Testers Should Too!
 
-![A Happy Hacking Space Hacker’s doing security testing with Burp](/blog/learn-how-http-requests-work-in-the-background-with-burp-suite/01.webp)*HHS Ninja doing security testing with Burp*
+![A Happy Hacking Space Hacker’s doing security testing with Burp](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/learn-how-http-requests-work-in-the-background-with-burp-suite-01.webp)*HHS Ninja doing security testing with Burp*
 
 Beyond web application security testing, Burp Suite is an excellent tool for learning the intricacies of the HTTP protocol and understanding the processes that take place in the background of web systems. In this article, we will explore how Burp Suite is a valuable resource not only for security professionals, but for anyone interested in web technologies.
 
 ### What is Burp Suite and Who is it Designed for?
 
-![](/blog/learn-how-http-requests-work-in-the-background-with-burp-suite/02.webp)*A view from the Burp*
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/learn-how-http-requests-work-in-the-background-with-burp-suite-02.webp)*A view from the Burp*
 
 Burp Suite, developed by PortSwigger, is a comprehensive set of tools designed to perform security testing of web applications. However, this powerful tool should not be limited to penetration testers and bug bounty hunters. Burp Suite is also for:
 
@@ -35,7 +35,7 @@ For example, if you are curious about how a web form is processed, with Burp Pro
 
 ### Bypassing Client-Side Validations: A Practical Example
 
-![](/blog/learn-how-http-requests-work-in-the-background-with-burp-suite/03.webp)*As seen in this picture, there is Client Control but there may not be Server Side control*
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/learn-how-http-requests-work-in-the-background-with-burp-suite-03.webp)*As seen in this picture, there is Client Control but there may not be Server Side control*
 
 Client-side (browser-side) authentications are widely used to improve the user experience but lack security. Burp Suite is the perfect tool to analyze and circumvent such validations.
 

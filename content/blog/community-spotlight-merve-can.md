@@ -8,7 +8,7 @@ topic: "community"
 tags: ["community-spotlight", "happyhackingspace"]
 ---
 
-![](/blog/community-spotlight-merve-can/01.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/community-spotlight-merve-can-01.webp)
 
 “Bazen doğru yerde olduğunuzu hissedersiniz.”
 

@@ -8,7 +8,7 @@ topic: "ideas"
 tags: ["diyarbakır"]
 ---
 
-![](/blog/teknoloji-sermayesine-cagri-diyarbakir-ve-bolge-meselesi/01.webp)*Teknoloji Sermayesine Çağrı: Diyarbakır ve Bölge Meselesi*
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/teknoloji-sermayesine-cagri-diyarbakir-ve-bolge-meselesi-01.webp)*Teknoloji Sermayesine Çağrı: Diyarbakır ve Bölge Meselesi*
 
 Teknoloji sermayesi coğrafi olarak dar bir alanda yoğunlaşmış durumda. İstanbul, Ankara, kısmen İzmir. Bu yoğunlaşma tesadüf değil. Ama çoktan sorgulanması gereken bir noktaya geldi.
 

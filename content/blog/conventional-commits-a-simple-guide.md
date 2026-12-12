@@ -10,7 +10,7 @@ tags: ["commit-messages", "version-control"]
 
 #### **Clear Commit Messages for Better Project Management**
 
-![](/blog/conventional-commits-a-simple-guide/01.webp)*[Happy Hacking Space Community](https://happyhacking.space/)*
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/conventional-commits-a-simple-guide-01.webp)*[Happy Hacking Space Community](https://happyhacking.space/)*
 
 ### Table of Contents
 

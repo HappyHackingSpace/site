@@ -8,17 +8,17 @@ topic: "opensource"
 tags: ["closed-source", "hybrid-model", "open-source", "differences-between"]
 ---
 
-![](/blog/open-source-and-closed-source-software-world-definitions-and/01.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/open-source-and-closed-source-software-world-definitions-and-01.webp)
 
 **Introduction** In this article, I’ll explain what open-source and closed-source are, and discuss their differences.
 
 **Open Source:** Source code that is shared publicly on a specific platform, allowing everyone to access, use, modify, and redistribute it. Open source unites individuals and communities around a common purpose, facilitating project contributions and bringing people together to encourage collaboration.
 
-![](/blog/open-source-and-closed-source-software-world-definitions-and/02.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/open-source-and-closed-source-software-world-definitions-and-02.webp)
 
 **Closed Source:** Closed Source refers to software source code that only software developers can access, correct, and improve. The main reason for keeping it closed is the pursuit of profit.
 
-![](/blog/open-source-and-closed-source-software-world-definitions-and/03.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/open-source-and-closed-source-software-world-definitions-and-03.webp)
 
 **Version Control Systems**
 
@@ -38,7 +38,7 @@ Developers who are new to the software world might think Git and GitHub are the 
 
 · **Bitbucket:** Developed by Atlassian, it is a Git-based code hosting and collaboration platform preferred for corporate use, especially due to its integration with Jira and other Atlassian products. It is known for offering free private repository options for small teams.
 
-![](/blog/open-source-and-closed-source-software-world-definitions-and/04.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/open-source-and-closed-source-software-world-definitions-and-04.webp)
 
 ### Differences Between Open Source and Closed Source
 
@@ -70,7 +70,7 @@ Since open source is used and developed by everyone, the speed of detecting erro
 
 As the name suggests, a hybrid is a mixed model developed by combining the advantages of both. In this model, some components of the software are shared as open source, while other components are protected as closed source. I’ve listed examples below.
 
-![](/blog/open-source-and-closed-source-software-world-definitions-and/05.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/open-source-and-closed-source-software-world-definitions-and-05.webp)
 
 - **Open Core Model:** The basic functionality of the software is offered as open source, but enterprise or advanced features are closed source and paid. MongoDB, Elastic, and GitLab are examples of this model.
 - **Dual Licensing:** The same software is offered with both open-source and commercial licenses. MySQL and Qt Framework can be given as examples.

@@ -12,7 +12,7 @@ tags: ["success", "hugging-face"]
 
 Hugging Face, birkaç yıl içinde eğlenceli bir sohbet botu girişiminden küresel bir yapay zeka platformuna dönüşerek dikkat çekici bir başarı hikayesi yazdı. Peki Hugging Face bunu nasıl başardı? Bu yazıda şirketin tarihsel gelişiminden teknik katkılarına, topluluk yaklaşımından yarattığı etkiye ve ilham verici yönlerine kadar tüm yönleriyle Hugging Face’in başarısını inceleyeceğiz.
 
-![](/blog/nasil-basardilar-2-hugging-face/01.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/nasil-basardilar-2-hugging-face-01.webp)
 
 ### Tarihsel Gelişim Süreci
 

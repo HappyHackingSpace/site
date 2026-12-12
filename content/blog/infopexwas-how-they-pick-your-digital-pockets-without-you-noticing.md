@@ -8,7 +8,7 @@ topic: "security"
 tags: ["cybersecurity", "technology"]
 ---
 
-![](/blog/infopexwas-how-they-pick-your-digital-pockets-without-you-noticing/01.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/infopexwas-how-they-pick-your-digital-pockets-without-you-noticing-01.webp)
 
 Let’s suppose you’re sitting at your computer, minding your own business. You type in a password, maybe check your crypto wallet, or download that “free” software everyone on Reddit says is great. Seems harmless, right?
 

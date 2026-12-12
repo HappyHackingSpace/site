@@ -10,13 +10,13 @@ tags: ["ai", "dlp", "cybersecurity", "data-science", "veri-güvenliği"]
 
 DLP (Data Loss Prevention); Bir ağ yöneticisi tarafından kullanıldığında- hassas verilere yetkisiz kullanıcılar tarafından erişilmesini, bu verilerin kötüye kullanılmasını ve kaybedilmesini önlemek için kullanılan araç veya stratejiler bütünüdür.
 
-![](/blog/yapay-zeka-ve-dlp-sistemleri/01.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/yapay-zeka-ve-dlp-sistemleri-01.webp)
 
 DLP ile kullanıcılar hassas veya kritik bilgileri kuruluşun ağının dışına göndermezler. Ağ kullanıcıları, ağın ait olduğu kuruluşa zarar verebilecek verileri yanlışlıkla veya kötü niyetle paylaşma olasılığına sahiptir. Örnek olarak, iş e-postalarını kurumsal etki alanının dışına iletmek veya hassas dosyaları Dropbox gibi ticari bir bulut depolama hizmetine yüklemek verilebilir. Şirket içi ulaşılmak istenen verilerin kim tarafından, hangi amaçla ve yetki ile ulaşılabilirliğini sorgulayarak verilerin sızdırılmasını önler. DLP yazılımı, ister iş açısından kritik, ister gizli veya yasal düzenlemelere tabi olsun, hassas verileri kategorize eder ve korur.
 
 Günümüzde veri ihlalleri giderek yaygınlaşmakta ve büyük bir tehdit oluşturmaktadır. Bu noktada, Veri Kaybı Önleme (DLP — Data Loss Prevention) sistemleri, kurumsal bilgi güvenliğinin temel taşı haline gelmiştir. Son yıllarda Yapay Zeka (AI — Artificial Intelligence) teknolojilerinin bu sistemlere entegre edilmesi, DLP’nin çok daha etkili ve esnek bir yapıya kavuşmasını sağlamıştır. Özellikle AI destekli veri sınıflandırma teknikleri, hassas bilgilerin korunmasında devrim niteliğinde ilerlemeler sunmaktadır. Bu makalede, DLP ve AI’nın DLP sistemlerine entegrasyonuna veri sınıflandırmalarına ve bu teknolojinin getirdiği yeniliklere değineceğiz
 
-![](/blog/yapay-zeka-ve-dlp-sistemleri/02.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/yapay-zeka-ve-dlp-sistemleri-02.webp)
 
 **DLP’de Veri Sınıflandırmanın Temel Rolü**
 
@@ -26,7 +26,7 @@ DLP sistemleri, hassas verileri belirlemek, korumak ve yetkisiz erişimi önleme
 
 Belirli anahtar kelimeler, düzenli ifadeler (regex) veya veri desenleri kullanılarak veri sınıflandırılır. Belgelerin ve e-postaların içerikleri analiz edilerek hassas veri içeriği tespit edilir. Hassas verilere yetkisiz erişimi tespit etmek ve engellemek için fingerprinting kullanılır.
 
-![](/blog/yapay-zeka-ve-dlp-sistemleri/03.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/yapay-zeka-ve-dlp-sistemleri-03.webp)
 
 **Kontekst Tabanlı Sınıflandırma**
 
@@ -73,7 +73,7 @@ Makine öğrenimi modelleri, büyük veri setleri üzerinde eğitilerek farklı 
 - Kurumlar büyüdükçe veri miktarı da artar. Yapay zeka, artan veri hacimlerini verimli bir şekilde işleyebilir.
 - Kaynak kullanımını optimize ederek performans kaybı yaşamaz.
 
-![](/blog/yapay-zeka-ve-dlp-sistemleri/04.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/yapay-zeka-ve-dlp-sistemleri-04.webp)
 
 **PARMAK İZİ**
 
@@ -93,7 +93,7 @@ SHA-1 (Secure Hash Algorithm 1) Ta: SHA-1: Bir veri parçasından 160-bitlik (20
 
 SHA-256 (Secure Hash Algorithm 256-bit): 256-bitlik (32 byte) bir hash değeri üreten bir hash fonksiyonudur. Veri bütünlüğü kontrolleri, dijital imzalar, sertifika otoriteleri, kripto para birimleri (örneğin Bitcoin) gibi birçok alanda kullanılabilir. SHA-256, günümüzde güvenli kabul edilmektedir ve geniş çapta kullanılmaktadır. SHA-1 ve MD5'e kıyasla çok daha güçlüdür.
 
-![](/blog/yapay-zeka-ve-dlp-sistemleri/05.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/yapay-zeka-ve-dlp-sistemleri-05.webp)
 
 **Dinamik Parmak İzi**
 

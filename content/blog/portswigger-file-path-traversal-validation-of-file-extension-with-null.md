@@ -8,7 +8,7 @@ topic: "security"
 tags: ["path-traversal", "web-security", "portswigger-lab", "walkthrough", "portswigger"]
 ---
 
-![](/blog/portswigger-file-path-traversal-validation-of-file-extension-with-null/01.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/portswigger-file-path-traversal-validation-of-file-extension-with-null-01.webp)
 
 ### PortSwigger “File path traversal, validation of file extension with null byte bypass” Lab — Çözüm & Walkthrough
 
@@ -20,29 +20,29 @@ Path Traversal, uygulamada kullanılan dosya veya görsellere erişim sırasınd
 
 ### PortSwigger Web Security Academy üzerinden laboratuvarımızı incelemeye başlayalım.
 
-![](/blog/portswigger-file-path-traversal-validation-of-file-extension-with-null/02.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/portswigger-file-path-traversal-validation-of-file-extension-with-null-02.webp)
 
 Bu laboratuvar, ürün görsellerinin görüntülenmesinde bir **path traversal** zafiyeti içermektedir. **Uygulama, kullanıcı tarafından sağlanan dosya adının beklenen dosya uzantısı ile bitip bitmediğini kontrol etmektedir.** Lab’ı çözmek için ***/etc/passwd*** dosyasının içeriğini elde etmemiz gerekiyor.
 
 Lab’a başlamak için önce **ACCESS THE LAB** butonuna basıyoruz.
 
-![](/blog/portswigger-file-path-traversal-validation-of-file-extension-with-null/03.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/portswigger-file-path-traversal-validation-of-file-extension-with-null-03.webp)
 
 WE LIKE TO SHOP sayfasına geldik. Hedefimiz ürün görselleri olduğu için herhangi bir ürün görselinin üzerine gelip sağ tıklayıp **Resmi yeni sekmede aç** diyebiliriz. Harici olarak, sayfa içerisindeki görsel yoluna ulaşabileceğiniz farklı yöntemler de kullanılabilir.
 
-![](/blog/portswigger-file-path-traversal-validation-of-file-extension-with-null/04.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/portswigger-file-path-traversal-validation-of-file-extension-with-null-04.webp)
 
 Ardından karşımıza görsele ait bir URL çıkıyor.
 
-![](/blog/portswigger-file-path-traversal-validation-of-file-extension-with-null/05.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/portswigger-file-path-traversal-validation-of-file-extension-with-null-05.webp)
 
 URL içerisindeki **filename** parametresini hedef alıyoruz. Bu noktada Burp Suite aracını açarak sayfa isteğini yakalıyoruz.
 
-![](/blog/portswigger-file-path-traversal-validation-of-file-extension-with-null/06.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/portswigger-file-path-traversal-validation-of-file-extension-with-null-06.webp)
 
 Sayfanın GET isteğini yakaladıktan Repeater sekmesine gönderebiliriz.
 
-![](/blog/portswigger-file-path-traversal-validation-of-file-extension-with-null/07.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/portswigger-file-path-traversal-validation-of-file-extension-with-null-07.webp)
 
 Şimdi labın asıl kısmına geldik. Lab açıklamasında belirtildiği gibi, uygulama kullanıcı tarafından sağlanan dosya adının beklenen dosya uzantısı ile bitip bitmediğini kontrol ediyor. Yani dosya uzantısının geçerli bir görsel uzantısı olması gerekiyor. Bu nedenle doğrudan ***../../../etc/passwd*** göndererek sonuca ulaşamıyoruz. ***../../../etc/passwd.jpg*** kullanmamız da mantıklı değil. Bu kontrolü **bypass** etmek için **null byte (%00)** kullanacağız.
 
@@ -58,11 +58,11 @@ Bu şekilde uygulama beklediği **.jpg** uzantısını görmüş olacak, ancak 
 
 Ardından isteği **Send** diyerek gönderdiğimizde, response içerisinde ***/etc/passwd*** dosyasının içeriği dönecektir.
 
-![](/blog/portswigger-file-path-traversal-validation-of-file-extension-with-null/08.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/portswigger-file-path-traversal-validation-of-file-extension-with-null-08.webp)
 
 Bu aşamada laboratuvarı çözmüş olduk. Lab’ın ana ekranına dönüp sayfayı yenilediğinizde ***Congratulations, you solved the lab!*** mesajını göreceksiniz
 
-![](/blog/portswigger-file-path-traversal-validation-of-file-extension-with-null/09.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/portswigger-file-path-traversal-validation-of-file-extension-with-null-09.webp)
 
 ### Peki ne oldu?
 

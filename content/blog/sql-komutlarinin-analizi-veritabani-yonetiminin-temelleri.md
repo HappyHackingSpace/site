@@ -8,7 +8,7 @@ topic: "code"
 tags: ["database", "sql"]
 ---
 
-![](/blog/sql-komutlarinin-analizi-veritabani-yonetiminin-temelleri/01.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/sql-komutlarinin-analizi-veritabani-yonetiminin-temelleri-01.webp)
 
 Günümüz dijital dünyasında veri, organizasyonların en değerli varlıklarından biridir ancak veriyi depolamak tek başına yeterli değildir; asıl önemli olan, o veriye doğru ve hızlı şekilde ulaşabilmektir. İşte tam da bu noktada **SQL komutları** devreye girer.
 
@@ -18,7 +18,7 @@ SQL (Structured Query Language), veritabanlarıyla etkileşim kurmanın evrensel
 
 SQL komutları, işlevlerine göre üç ana kategoriye ayrılır: DDL, DML ve DCL. Her kategori, veritabanı yönetiminin farklı bir boyutunu ele alır ve birlikte kapsamlı bir veri yönetim ekosistemi oluşturur.
 
-![](/blog/sql-komutlarinin-analizi-veritabani-yonetiminin-temelleri/02.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/sql-komutlarinin-analizi-veritabani-yonetiminin-temelleri-02.webp)
 
 ### DDL — Data Definition Language (Veri Tanımlama Dili)
 
@@ -63,7 +63,7 @@ SQL komutlarının bu üç kategorisi, modern veritabanı yönetiminin omurgası
 
 SQL komutlarının yanı sıra, veritabanında veri bütünlüğünü sağlayan en önemli araçlardan biri de **constraints** (kısıtlamalar)dır. Bu yapılar, veri girişi sırasında belirli kuralları zorunlu kılar ve veritabanının tutarlılığını korur.
 
-![](/blog/sql-komutlarinin-analizi-veritabani-yonetiminin-temelleri/03.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/sql-komutlarinin-analizi-veritabani-yonetiminin-temelleri-03.webp)
 
 ### Yaygın Constraint Türleri
 

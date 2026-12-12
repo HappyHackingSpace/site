@@ -8,7 +8,7 @@ topic: "opensource"
 tags: ["why-is-it-important", "history", "open-source", "example"]
 ---
 
-![](/blog/the-revolution-of-open-source-in-technology/01.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/the-revolution-of-open-source-in-technology-01.webp)
 
 **What is Open Source?**
 

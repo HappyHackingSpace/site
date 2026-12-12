@@ -8,7 +8,7 @@ topic: "security"
 tags: ["walkthrough", "portswigger", "portswigger-lab", "web-security", "oauth"]
 ---
 
-![](/blog/portswigger-forced-oauth-profile-linking-lab-cozum-walkthrough/01.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/portswigger-forced-oauth-profile-linking-lab-cozum-walkthrough-01.webp)
 
 ### OAuth Zafiyeti Nedir?
 
@@ -20,7 +20,7 @@ Bir **OAuth zafiyeti**, uygulamanın bu yetkilendirme sürecini doğru şekilde 
 
 ### Şimdi, **PortSwigger Web Security Academy** üzerinden laboratuvarımızı incelemeye başlayalım.
 
-![](/blog/portswigger-forced-oauth-profile-linking-lab-cozum-walkthrough/02.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/portswigger-forced-oauth-profile-linking-lab-cozum-walkthrough-02.webp)
 
 Bu lab’da hatalı OAuth flow nedeniyle CSRF kullanarak kendi sosyal medya profilimizi admin hesabına bağlıyoruz. Ardından admin paneline erişip *carlos* kullanıcısını siliyoruz. Admin, exploit server’dan gönderilen her şeyi açar ve blog sitesinde her zaman oturumu aktiftir.
 
@@ -32,35 +32,35 @@ Giriş Bilgileri
 Öncelikle **ACCESS THE LAB** butonuna basarak zafiyet bulunduran web sitesine giriş yapıyoruz.  
 Sağ üst köşede yer alan **My Account** → **Login** kısmına geliyoruz.
 
-![](/blog/portswigger-forced-oauth-profile-linking-lab-cozum-walkthrough/03.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/portswigger-forced-oauth-profile-linking-lab-cozum-walkthrough-03.webp)
 
 Blog hesabı bilgilerini (wiener : peter) kullanarak gerekli alanları dolduruyoruz ve **Log in** butonuna basıyoruz. Başarılı girişten sonra **My Account** sayfasına yönlendiriliyoruz.
 
-![](/blog/portswigger-forced-oauth-profile-linking-lab-cozum-walkthrough/04.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/portswigger-forced-oauth-profile-linking-lab-cozum-walkthrough-04.webp)
 
 Hesap detaylarında henüz bir **social profile username** bulunmadığını ve rolümüzün **normal user** olduğunu görüyoruz.
 
 **Attach a Social Profile** seçeneğine tıklayarak OAuth sürecini başlatıyoruz.
 
-![](/blog/portswigger-forced-oauth-profile-linking-lab-cozum-walkthrough/05.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/portswigger-forced-oauth-profile-linking-lab-cozum-walkthrough-05.webp)
 
 Karşımıza çıkan sayfada bir **Social account Sign-in** ekranı yer almakta. Burada verilen sosyal medya profili bilgileri (peter.wiener : hotdog) ile giriş yapıyoruz.
 
-![](/blog/portswigger-forced-oauth-profile-linking-lab-cozum-walkthrough/06.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/portswigger-forced-oauth-profile-linking-lab-cozum-walkthrough-06.webp)
 
 Login sonrası karşımıza çıkan **Authorize** sayfası oldukça kritik bir noktadır. Burada uygulamanın sosyal medya hesabından almak istediği bilgileri görebiliriz ve normalde bu adımda onay vermemiz gerekir. Ancak bizim için önemli olan, OAuth sürecinde gönderilen isteği yakalayarak analiz etmektir.
 
 Bu aşamada **Burp Suite**’i açıyor ve **Intercept on** durumuna getiriyoruz. Ardından Authorize sayfasındaki **Continue** butonuna bastığımızda istekler yakalanmaya başlar. İstekleri tek tek forward ederken, içerisinde **code** parametresinin bulunduğu GET isteğini yakalarız. Bu özel **code** değeri bizim için kritik olduğu için saklamamız gerekir. Bunun için isteğin üzerinde sağ tıklayıp **Copy URL** diyerek tam URL’yi kopyalayabilir veya yalnızca code parametresini not edebilirsiniz.
 
-![](/blog/portswigger-forced-oauth-profile-linking-lab-cozum-walkthrough/07.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/portswigger-forced-oauth-profile-linking-lab-cozum-walkthrough-07.webp)
 
 Code değerini aldıktan sonra isteği **Drop** ederek bağlantının tamamlanmasını engelliyoruz. Böylece ilgili sosyal medya profili kendi hesabımıza bağlanmamış olur. Çünkü bu profili birazdan admin hesabına bağlamak için kullanacağız.
 
-![](/blog/portswigger-forced-oauth-profile-linking-lab-cozum-walkthrough/08.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/portswigger-forced-oauth-profile-linking-lab-cozum-walkthrough-08.webp)
 
 Ardından blog uygulamasının ana sayfasına dönüyor ve *Go to exploit server* butonuna tıklayarak exploit server’ı açıyoruz. Bu noktadan itibaren exploit hazırlama aşamasına geçiyoruz.
 
-![](/blog/portswigger-forced-oauth-profile-linking-lab-cozum-walkthrough/09.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/portswigger-forced-oauth-profile-linking-lab-cozum-walkthrough-09.webp)
 
 Exploit server’ın içindeki **Craft a response** bölümünde öncelikle **Head** kısmını düzenleyerek işe başlıyoruz. Varsayılan 200 OK durum kodunu 302olarak değiştiriyor ve ek olarak bir Location parametresi ekliyoruz. Bu parametreye, bir önceki aşamada elde ettiğimiz code değerini içeren URL’yi yerleştiriyoruz. Böylece yönlendirme istediğimiz şekilde gerçekleşmiş oluyor.
 
@@ -78,21 +78,21 @@ Sonrasında hazırladığımız response’u **Store** butonuna basarak kaydediy
 
 Ardından Access log kısmını kontrol edersek
 
-![](/blog/portswigger-forced-oauth-profile-linking-lab-cozum-walkthrough/10.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/portswigger-forced-oauth-profile-linking-lab-cozum-walkthrough-10.webp)
 
 10.0.4.73 gibi bir IP adresine sahip admin kullanıcısının hazırladığımız URL’i açtığını ve 302 durum kodu ile loglara düştüğünü görebiliriz.
 
 Bir sonraki adım admin olarak giriş yapmak. Bunun için önce **My Account** sayfasına gidip, daha önce wiener : peter ile giriş yaptığımız blog hesabından **Log out** butonuna basarak çıkış yapıyoruz. Ardından tekrar **My Account** sayfasına gelerek bu kez **Login with social media** seçeneğini kullanıyoruz. Böylece admin yetkileriyle giriş yapmış oluyoruz.
 
-![](/blog/portswigger-forced-oauth-profile-linking-lab-cozum-walkthrough/11.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/portswigger-forced-oauth-profile-linking-lab-cozum-walkthrough-11.webp)
 
 Artık bize verilen görevi tamamlamak için **Admin paneli**ni açıyoruz.
 
-![](/blog/portswigger-forced-oauth-profile-linking-lab-cozum-walkthrough/12.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/portswigger-forced-oauth-profile-linking-lab-cozum-walkthrough-12.webp)
 
 Buradaki **Users** tablosunda bulunan *carlos* isimli kullanıcıyı **Delete** diyerek siliyoruz.
 
-![](/blog/portswigger-forced-oauth-profile-linking-lab-cozum-walkthrough/13.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/portswigger-forced-oauth-profile-linking-lab-cozum-walkthrough-13.webp)
 
 Sonrasında ekranda **“Congratulations, you solved the lab!”** mesajını görerek lab’ı başarıyla tamamlamış oluyoruz.
 

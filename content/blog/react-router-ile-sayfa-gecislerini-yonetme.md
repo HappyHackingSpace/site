@@ -8,7 +8,7 @@ topic: "code"
 tags: []
 ---
 
-![](/blog/react-router-ile-sayfa-gecislerini-yonetme/01.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/react-router-ile-sayfa-gecislerini-yonetme-01.webp)
 
 ### Managing Page Transitions with React Router
 
@@ -20,7 +20,7 @@ Since React has a component-based structure, it is very easy to develop **single
 
 In order to use React Router, you first need to install the relevant package in your project.
 
-![](/blog/react-router-ile-sayfa-gecislerini-yonetme/02.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/react-router-ile-sayfa-gecislerini-yonetme-02.webp)
 
 Once the installation is complete, we can create the Router structure.
 
@@ -30,7 +30,7 @@ In order to do routing with React Router, we first need to put our application i
 
 **Example:**
 
-![](/blog/react-router-ile-sayfa-gecislerini-yonetme/03.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/react-router-ile-sayfa-gecislerini-yonetme-03.webp)
 
 Here, specific routing is defined for each page with **Route** elements in the **Routes** component.
 
@@ -46,7 +46,7 @@ React Router provides a performant experience by only changing the relevant comp
 
 **Example:**
 
-![](/blog/react-router-ile-sayfa-gecislerini-yonetme/04.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/react-router-ile-sayfa-gecislerini-yonetme-04.webp)
 
 With this method, only the required component is updated when users click on a link.
 
@@ -56,7 +56,7 @@ Sometimes it may be necessary to automatically redirect users to another page af
 
 **Example:**
 
-![](/blog/react-router-ile-sayfa-gecislerini-yonetme/05.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/react-router-ile-sayfa-gecislerini-yonetme-05.webp)
 
 Here, **useNavigate( )** is used to redirect to the home page when the login process is successful.
 
@@ -66,11 +66,11 @@ In some cases, dynamic URL parameters may be needed. For example, variable param
 
 **Example:**
 
-![](/blog/react-router-ile-sayfa-gecislerini-yonetme/06.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/react-router-ile-sayfa-gecislerini-yonetme-06.webp)
 
 Route Definition:
 
-![](/blog/react-router-ile-sayfa-gecislerini-yonetme/07.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/react-router-ile-sayfa-gecislerini-yonetme-07.webp)
 
 When the user navigates to a URL like **/blog/5**, the **id** value will be taken as **5** and the related content will be shown.
 
@@ -80,7 +80,7 @@ To show a special **404 page** when navigating to an undefined URL, a structure 
 
 **Example:**
 
-![](/blog/react-router-ile-sayfa-gecislerini-yonetme/08.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/react-router-ile-sayfa-gecislerini-yonetme-08.webp)
 
 Here path="\*" is used to display the **NotFound** component for all routes that are not defined.
 
@@ -92,11 +92,11 @@ Special redirects can be used to ensure that only authorized users can access so
 
 **Example:**
 
-![](/blog/react-router-ile-sayfa-gecislerini-yonetme/09.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/react-router-ile-sayfa-gecislerini-yonetme-09.webp)
 
 Using this component, we can make certain pages accessible only to logged-in users:
 
-![](/blog/react-router-ile-sayfa-gecislerini-yonetme/10.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/react-router-ile-sayfa-gecislerini-yonetme-10.webp)
 
 This structure redirects the user to the login page if the **userLoggedIn** variable is **false**.
 

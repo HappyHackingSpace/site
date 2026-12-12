@@ -12,7 +12,7 @@ tags: ["openai", "artificial-intelligence", "success"]
 
 *“Yapay genel zekâ insanlığın yararına olmalı.”* Bu vizyonla yola çıkan OpenAI, mütevazı bir araştırma laboratuvarından dünya yapay zekâ liderliğine uzanan sıra dışı bir başarı hikâyesi yazdı. 2015’te kâr amacı gütmeyen bir girişim olarak kurulan OpenAI, kısa sürede cesur hedefler koyup büyük sıçramalar gerçekleştirerek yapay zekâ alanında oyun değiştirici yeniliklere imza attı.
 
-![](/blog/nasil-basardilar-3-openai/01.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/nasil-basardilar-3-openai-01.webp)
 
 ### Kuruluş Süreci ve İlk Vizyon
 
@@ -20,7 +20,7 @@ tags: ["openai", "artificial-intelligence", "success"]
 
 **Misyon ve İlkeler:** OpenAI’ın kuruluş misyonu, *“yapay genel zekâyı (Artificial General Intelligence — AGI) tüm insanlığın faydasına olacak şekilde güvenli ve etik biçimde gerçekleştirmek”* olarak belirlendi. Kâr amacı gütmeyen bir araştırma enstitüsü olarak başlayan OpenAI, kısıtlı finansal beklentilerle **insan düzeyinde yapay zekâ** geliştirmeye odaklanacağını ve elde ettiği sonuçları toplumla “açık” olarak paylaşacağını ilan etti. Kurucular, kontrolsüz gelişebilecek bir süper zekânın yaratabileceği **varoluşsal riskler** konusunda endişeliydi. Bu nedenle OpenAI, yapay zekânın toplum üzerindeki etkilerini en baştan düşünerek, teknolojiyi *sorumlu bir şekilde yönlendirmek* ve “olası en iyi sonucun insanlığın ortak çıkarı doğrultusunda gerçekleşmesini sağlamak” idealiyle yola çıktı. Sam Altman bu hedefe ulaşmanın on yıllar sürecek bir serüven olacağını belirtirken, Elon Musk “yapay zekâ Skynet gibi kontrolden çıkmamalı” diyerek temkinli olunması gerektiğini vurguluyordu. OpenAI henüz ilk günlerinden itibaren özgün bir amaç birliği ile şekillenmiş; **şeffaflık, iş birliği ve insanlık yararını gözetme** ilkelerini temel alan bir kültür inşa etmişti.
 
-![](/blog/nasil-basardilar-3-openai/02.webp)*2016 yılında, Nvidia CEO’su Jensen Huang’ın OpenAI’a ilk DGX-1 AI sunucusunu bağışladığı an.*
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/nasil-basardilar-3-openai-02.webp)*2016 yılında, Nvidia CEO’su Jensen Huang’ın OpenAI’a ilk DGX-1 AI sunucusunu bağışladığı an.*
 
 ### Açık Kaynak Katkıları ve Erken Dönem Araştırmaları
 
@@ -111,11 +111,11 @@ OpenAI’ın teknolojileri, uzun süre geliştirici toplulukları ve uzman çevr
 
 **DALL-E ve Görsel Yaratıcılık:** OpenAI, Ocak 2021’de ilk olarak **DALL-E** adını verdiği bir görüntü oluşturma modelini duyurdu. İsmini sanatçı Salvador Dalí ve Pixar karakteri WALL-E’nin bir birleşiminden alan DALL-E, verilen metin tanımlamalarına göre özgün resimler çizebilen bir yapay zekâydı. İlk versiyon kapasitesi sınırlı olsa da, fikrin kendisi hayret uyandırıcıydı: *“İki ayaklı mavi kürklü bir kaplumbağa piyano çalıyor”* gibi fantastik bir cümle girdiğinizde, model bu sahneyi görselleştirebiliyordu. Asıl büyük ses getiren ise **Nisan 2022’de** tanıtılan **DALL-E 2** oldu. DALL-E 2, fotoğraf kalitesine yakın, son derece tutarlı ve estetik açıdan tatmin edici görüntüler üretebiliyordu. Üstelik sadece var olanı taklit etmekle kalmıyor, özgün sanatsal stiller oluşturabiliyor, soyut kavramları harmanlayabiliyordu. OpenAI, DALL-E 2’yi ilk başta kapalı bir beta ile sanatçılar ve tasarımcılardan oluşan sınırlı bir grupla test etti. Modelin güvenli kullanımını sağlamak için yoğun çaba harcandı; örneğin müstehcen ya da şiddet içerikli tanımlara izin verilmedi, belirli ünlü yüzlerini taklit etmesi engellendi. Aylar süren iyileştirmelerden sonra DALL-E 2, **yaz aylarında** halka açık olarak kullanıma sunuldu. Kısa sürede milyonlarca insan DALL-E’nin web arayüzüne akın ederek akıllarındaki imgeleri gerçeğe dönüştürmeye başladı. Sosyal medyada insanlar DALL-E ile yarattıkları resimleri paylaşıp birbirlerine ilham verdiler. Bu, dijital sanatta demokratikleşme yönünde önemli bir adımdı; çizim yapamayan biri bile yaratıcılığını konuşturup eşsiz görseller elde edebiliyordu. DALL-E, tasarım dünyasından reklama, eğitimden eğlenceye pek çok alanda yeni ufuklar açtı. Aynı zamanda “yapay zekâ sanatının” doğuşunu hızlandırdı, telif ve orijinallik tartışmalarını da beraberinde getirdi. OpenAI, DALL-E ile yaratıcılığın sınırlarını genişleterek yapay zekânın sadece metin değil, görsel alanda da ne denli dönüştürücü olabileceğini kitlesel ölçekte gösterdi.
 
-![](/blog/nasil-basardilar-3-openai/03.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/nasil-basardilar-3-openai-03.webp)
 
 **ChatGPT - Yapay Zekâ’nın Halkla Tanışması:** DALL-E’nin izleri henüz tazeyken, OpenAI **Kasım 2022’de** belki de tarihteki en hızlı benimsenen teknoloji ürününü piyasaya sürdü: **ChatGPT**. GPT-3.5 modelinin bir türevi olan ve diyalog için özel olarak ince ayar yapılmış haliyle çalışan ChatGPT, kullanıcıların günlük dilde sorular sormasına, komutlar vermesine ve sanki gerçek bir kişiyle sohbet ediyormuş gibi yanıtlar almasına olanak tanıyan bir *yapay zekâ sohbet robotuydu*. OpenAI, ChatGPT’yi ücretsiz olarak web üzerinden herkese açtı ve beklenmedik şekilde beş gün içinde **bir milyon kullanıcı** barajını aştı. İnsanlar merakla ChatGPT’ye akıllarına gelebilecek her türlü soruyu sordu, ondan şiirler yazmasını, kod hatalarını bulmasını, makale özetlemesini istedi. ChatGPT çoğu zaman şaşırtıcı derecede tutarlı ve faydalı cevaplar vererek kullanıcıları büyüledi. 2023’ün başlarına gelindiğinde ChatGPT’nin aylık aktif kullanıcı sayısının **100 milyonu** bulduğu tahmin edildi — bu, tarihte bir tüketici uygulaması için en hızlı büyüme olarak kayda geçti.
 
-![](/blog/nasil-basardilar-3-openai/04.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/nasil-basardilar-3-openai-04.webp)
 
 ChatGPT’nin bu inanılmaz popülaritesi, yapay zekâyı adeta bir **kültürel fenomene** dönüştürdü. Artık teknolojiye aşina olmayan insanlar bile ChatGPT’nin neler yapabildiğini konuşur hale geldi. Eğitim alanında öğrenciler ödevlerinde ChatGPT’den yardım alırken, öğretmenler bununla nasıl başa çıkacaklarını tartışmaya başladılar. İş dünyasında içerik üreticileri, pazarlamacılar, yazılım geliştiriciler ChatGPT’yi bir yardımcı araç olarak kullanarak verimliliklerini artırdıklarını fark ettiler. Örneğin, bir yazar tıkanma yaşadığında ChatGPT’den bir paragraf yazmasını isteyip ilham alabiliyor, bir müşteri temsilcisi sık sorulan sorulara otomatik yanıt oluşturup zaman kazanabiliyordu. ChatGPT bir nevi **genel amaçlı bir asistan** gibi her alana el attı: Kod yazdı, diyet listesi hazırladı, hukuk sorularını yanıtladı, tarihsel olayları açıkladı, hatta şakalar yapıp şiirler mırıldandı.
 
@@ -133,7 +133,7 @@ Büyük güç beraberinde büyük sorumluluk getirir misali, OpenAI büyüdükç
 
 **Elon Musk ile Ayrılık ve Dava:** OpenAI’ın kurucu ortaklarından Elon Musk, 2018 yılında şirketten ayrıldı ve yönetim kurulundaki görevini bıraktı. Resmi açıklamalarda Musk, Tesla’daki çıkar çatışmaları nedeniyle ayrıldığını söylese de, sonradan ortaya çıkan bilgiler aslında OpenAI’ın gidişatına dair derin görüş ayrılıklarını işaret etti. Musk’ın, Google gibi rakiplerin öne geçmesinden endişe ederek OpenAI’ı daha agresif yönetmek istediği; ancak Sam Altman ve ekibinin Musk’ın bazı önerilerine direnç gösterdiği konuşuldu. Her halükarda Musk’ın ayrılmasıyla OpenAI, en popüler destekçilerinden birini ve önemli bir finansal kaynağı yitirmiş oldu. Yine de Musk, kamuoyu önünde uzun süre OpenAI’a destekleyici bir tavır takınmaya devam etti… ta ki şirketin yönü tamamen ticari tarafa dönmeye başlayana kadar.
 
-![](/blog/nasil-basardilar-3-openai/05.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/nasil-basardilar-3-openai-05.webp)
 
 Yıllar ilerledikçe Musk, OpenAI’ın “kâr amacı gütmeyen” kimliğini kaybettiğini ve misyonundan saptığını yüksek sesle dile getirmeye başladı. Özellikle ChatGPT’nin başarısıyla 2023’te OpenAI değerinin katlanması ve Microsoft gibi devlerin ortak olması Musk’ı rahatsız etti. Eleştirilerini Twitter (X) üzerinden ve röportajlarda sıkça dile getirerek, “OpenAI ismine artık ironiyle yaklaşmak lazım, pek de ‘open’ (açık) değiller” gibisinden çıkışlar yaptı. Gerginlik öyle bir noktaya ulaştı ki, **Şubat 2024’te** Elon Musk hukuki yollara başvurdu: OpenAI ve CEO Sam Altman’a karşı *dava açtı*. Musk’ın iddiaları, OpenAI’ın ilk kurulurken belirlenen amacından sapıp kâr odaklı bir girişime dönüştüğü, bunun da kendisiyle yapılan bağış anlaşmalarına aykırı olduğu yönündeydi. Ayrıca Musk, OpenAI’ın Microsoft’la olan yakın ilişkisini eleştirerek burada antitröst (tekelcilik) ihlalleri olabileceğini öne sürdü. OpenAI yönetimi bu davaya sert tepki gösterdi; kamuoyuna Musk’ın iddialarını “asılsız ve mantık dışı” bulduklarını, şirketi yıpratma amaçlı bir hareket olarak değerlendirdiklerini açıkladılar. Nitekim Musk’ın davası ilk aşamada pek başarılı olamadı ve Haziran 2024’te düşme noktasına geldi. Fakat Elon Musk pes etmeyerek aynı yılın Ağustos ayında benzer iddialarla davayı yeniden canlandırmaya çalıştı, hatta Microsoft’u da suçlamalarına dahil etti. Bu hukuki çekişme, OpenAI ile Musk arasındaki bağın tamamen koptuğunu simgeliyordu. Bir zamanlar OpenAI’ın en büyük destekçisi olan Musk, artık onu en yüksek perdeden eleştiren bir rakibe dönüşmüştü (Musk bu süreçte kendi yapay zekâ girişimi **xAI**’ı kurarak doğrudan rekabete de girişti). OpenAI için Musk’ın eleştirileri önemli bir imaj sınavı anlamına geldi: Şirket, hem geçmiş destekçisine karşı kendini savunmak hem de kamuoyuna hala misyonuna bağlı olduğunu anlatmak durumunda kaldı.
 
@@ -165,7 +165,7 @@ Elbette her yeni güç gibi, yapay zekânın toplumsal etkileri de dikkatli yön
 
 ### 2023’teki Yönetim Kurulu Krizi: Sam Altman’ın Görevden Alınıp Geri Dönmesi
 
-![](/blog/nasil-basardilar-3-openai/06.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/nasil-basardilar-3-openai-06.webp)
 
 OpenAI tarihinin belki de en dramatik anı, **Kasım 2023’te** yaşanan beklenmedik yönetim krizi oldu. Yıllarca istikrarlı bir büyüme sergileyen şirket, bir anda zirvedeki isimlerin devre dışı kaldığı ve tüm dünyanın nefesini tutarak izlediği bir güç mücadelesine sahne oldu.
 
@@ -189,7 +189,7 @@ Bu yönetim kurulu krizi, OpenAI’ın başarı yolculuğunda bir **fırtına an
 
 ### Ayrılıklar ve Rekabet: Anthropic ve Sektörde Şekillenen Yarış
 
-![](/blog/nasil-basardilar-3-openai/07.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/nasil-basardilar-3-openai-07.webp)
 
 OpenAI’ın yükselişi, aynı zamanda yapay zekâ alanında yeni rekabet dinamiklerinin filizlenmesine yol açtı. Şirketin içinde veya yakın çevresinde yaşanan **ayrılıklar**, yeni rakip girişimlerin doğmasına ve sektörde bir çeşitlenmeye neden oldu. Bunların en dikkat çekici örneği **Anthropic**’in kuruluşudur.
 

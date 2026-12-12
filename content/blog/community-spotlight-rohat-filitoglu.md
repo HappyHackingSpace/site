@@ -8,7 +8,7 @@ topic: "community"
 tags: []
 ---
 
-![](/blog/community-spotlight-rohat-filitoglu/01.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/community-spotlight-rohat-filitoglu-01.webp)
 
 ### **Happy Hacking Space: Bir Topluluktan Daha Fazlası**
 

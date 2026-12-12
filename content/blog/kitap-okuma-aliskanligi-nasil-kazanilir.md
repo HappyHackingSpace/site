@@ -8,7 +8,7 @@ topic: "ideas"
 tags: ["kitap", "okuma", "alışkanlık"]
 ---
 
-![Photo by L’Odyssée Belle on Unsplash](/blog/kitap-okuma-aliskanligi-nasil-kazanilir/01.webp)*Photo by L’Odyssée Belle on Unsplash*
+![Photo by L’Odyssée Belle on Unsplash](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/kitap-okuma-aliskanligi-nasil-kazanilir-01.webp)*Photo by L’Odyssée Belle on Unsplash*
 
 Kitap okumak, hem kişisel gelişim hem de eğlence açısından oldukça önemlidir. Ancak, birçok kişi kitap okuma alışkanlığı kazanmakta zorlanır. Bu yazımızda, kitap okumayı alışkanlık haline getirmenin bazı yollarını anlatacağız. İşte size kitap okuma alışkanlığı kazanmak için önerilerimiz:
 

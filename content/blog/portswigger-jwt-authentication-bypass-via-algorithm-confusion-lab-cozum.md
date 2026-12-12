@@ -8,7 +8,7 @@ topic: "security"
 tags: ["portswigger", "jwt", "cybersecurity", "walkthrough", "hacking"]
 ---
 
-![](/blog/portswigger-jwt-authentication-bypass-via-algorithm-confusion-lab-cozum/01.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/portswigger-jwt-authentication-bypass-via-algorithm-confusion-lab-cozum-01.webp)
 
 ### Algorithm confusion attacks nedir?
 
@@ -23,7 +23,7 @@ Zafiyet, sunucunun doğrulama sırasında header’daki alg alanına körü kör
 
 ### PortSwigger Web Security Academy üzerinden laboratuvarımızı incelemeye başlayalım.
 
-![](/blog/portswigger-jwt-authentication-bypass-via-algorithm-confusion-lab-cozum/02.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/portswigger-jwt-authentication-bypass-via-algorithm-confusion-lab-cozum-02.webp)
 
 JWT tabanlı oturum mekanizması RSA anahtar çifti kullanır ancak implementasyon hatası nedeniyle algorithm confusion açığı vardır. Sunucunun public key’i elde edilip bu anahtar ile sahte bir JWT imzalanarak yetki yükseltilir (/admin erişimi) ve ardından carlos kullanıcısı silinir.
 
@@ -35,17 +35,17 @@ Verilen credentials: wiener:peter
 
 Lab ortamımızı açtıktan sonra “My Account” sayfasına gidip verilen credentials ile giriş yapalım.
 
-![](/blog/portswigger-jwt-authentication-bypass-via-algorithm-confusion-lab-cozum/03.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/portswigger-jwt-authentication-bypass-via-algorithm-confusion-lab-cozum-03.webp)
 
 Giriş yaptıktan sonra DevTools’un Storage sekmesi üzerinden set edilen cookie değerimize bakalım.
 
-![](/blog/portswigger-jwt-authentication-bypass-via-algorithm-confusion-lab-cozum/04.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/portswigger-jwt-authentication-bypass-via-algorithm-confusion-lab-cozum-04.webp)
 
 Sistemin kimlik doğrulamasının JWT üzerinden çalıştığını görüyoruz.
 
 [jwt.io](https://www.jwt.io/) üzerinden JWT’mizi decode edip inceleyelim.
 
-![](/blog/portswigger-jwt-authentication-bypass-via-algorithm-confusion-lab-cozum/05.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/portswigger-jwt-authentication-bypass-via-algorithm-confusion-lab-cozum-05.webp)
 
 Header’daki **alg** alanından token'ın RS256 ile imzalandığını, payload'daki **sub** alanından ise oturum açan hesabın kullanıcı adının tutulduğunu görüyoruz.
 
@@ -57,13 +57,13 @@ Header’daki **alg** alanından token'ın RS256 ile imzalandığını, payload'
 
 **/jwks.json** endpoint'ine gidip sunucunun JWKS'sını alalım.
 
-![](/blog/portswigger-jwt-authentication-bypass-via-algorithm-confusion-lab-cozum/06.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/portswigger-jwt-authentication-bypass-via-algorithm-confusion-lab-cozum-06.webp)
 
 Bu public key’i oluşturacağımız HS256 imzalı token’da kullanacağız. Bunun için önce JWK’yı PEM formatına dönüştürmemiz gerekiyor.
 
 [CyberChef](https://gchq.github.io/CyberChef/) üzerinden “JWK to PEM” işlemi ile PEM değerimizi alalım.
 
-![](/blog/portswigger-jwt-authentication-bypass-via-algorithm-confusion-lab-cozum/07.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/portswigger-jwt-authentication-bypass-via-algorithm-confusion-lab-cozum-07.webp)
 
 Bundan sonraki adımlar için jwt\_tool kullanacağım.
 
@@ -77,7 +77,7 @@ Açılan nano editörüne PEM değerimizi yapıştırıp kaydediyoruz.
 
 Ardından jwt\_tool'a geçeceğiz. Bunun için başa dönüp wiener hesabımıza set edilen JWT'yi alıyoruz ve aşağıdaki komutu hazırlıyoruz.
 
-![](/blog/portswigger-jwt-authentication-bypass-via-algorithm-confusion-lab-cozum/08.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/portswigger-jwt-authentication-bypass-via-algorithm-confusion-lab-cozum-08.webp)
 
 ```
 jwt_tool <JWT> -X k -pk key.pem -I -pc sub -pv administrator
@@ -94,23 +94,23 @@ Komutun parametrelerini açıklayalım:
 
 Bu komut, **sub** değeri **administrator** olan ve **public key** ile **HS256** imzalanmış yeni bir **JWT** üretir.
 
-![](/blog/portswigger-jwt-authentication-bypass-via-algorithm-confusion-lab-cozum/09.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/portswigger-jwt-authentication-bypass-via-algorithm-confusion-lab-cozum-09.webp)
 
 Yeni JWT oluştu. Şimdi bu token’ı laboratuvardaki oturumumuzun cookie değeri olarak girip sayfayı yenileyelim.
 
-![](/blog/portswigger-jwt-authentication-bypass-via-algorithm-confusion-lab-cozum/10.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/portswigger-jwt-authentication-bypass-via-algorithm-confusion-lab-cozum-10.webp)
 
 Sayfada yeni beliren “Admin Panel” bağlantısına tıklayıp admin panele erişelim.
 
-![](/blog/portswigger-jwt-authentication-bypass-via-algorithm-confusion-lab-cozum/11.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/portswigger-jwt-authentication-bypass-via-algorithm-confusion-lab-cozum-11.webp)
 
 Admin panele eriştikten sonra carlos kullanıcısını silelim.
 
-![](/blog/portswigger-jwt-authentication-bypass-via-algorithm-confusion-lab-cozum/12.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/portswigger-jwt-authentication-bypass-via-algorithm-confusion-lab-cozum-12.webp)
 
 Laboratuvarı başarıyla tamamladık.
 
-![](/blog/portswigger-jwt-authentication-bypass-via-algorithm-confusion-lab-cozum/13.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/portswigger-jwt-authentication-bypass-via-algorithm-confusion-lab-cozum-13.webp)
 
 Tüm bu adımları jwt\_tool yerine Burp Suite'in JWT Editor eklentisi üzerinden de birebir gerçekleştirebilirsiniz: <https://portswigger.net/burp/documentation/desktop/testing-workflow/vulnerabilities/session-management/jwts>
 

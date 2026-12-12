@@ -8,7 +8,7 @@ topic: "community"
 tags: []
 ---
 
-![](/blog/happy-hacking-space-hq-the-space-is-open-physically-really-open/01.webp)*Happy Hacking Space HQ*
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/happy-hacking-space-hq-the-space-is-open-physically-really-open-01.webp)*Happy Hacking Space HQ*
 
 Between two rivers, we started as an idea. Today we stand with four walls, a roof, and the tools to make things happen.
 

@@ -8,24 +8,24 @@ topic: "ideas"
 tags: ["mathematics", "math-history", "zero", "philosophy"]
 ---
 
-![](/blog/sifirin-tarihi-ve-matematiksel-onemi-burada-hicbir-sey-var/01.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/sifirin-tarihi-ve-matematiksel-onemi-burada-hicbir-sey-var-01.webp)
 
 İnsanlık tarihinde 0'ı ilk kimin kullandığını tespit etmek elbette imkansızdır. Ancak sayıların keşfinden itibaren ikinci ve sonraki basamaklardaki hiçlik için her medeniyetin bir yer tutucuya ihtiyaç duyduğu açıktır. Nitekim Sümerler bu boşluk için bir çift kama işareti yapıyordu. Çin medeniyetleri sıfır yerine boş basamak bırakıyor ve bu boş basamak için kong kelimesini kullanıyordu.  
 5. yüzyılda Hint gök bilimci ve matematikçi Aryabhatta, bu boşluğu sayı sistemine dâhil etti, sıfır   
 rakamını bir nokta kullanarak ifade etti.
 
-![](/blog/sifirin-tarihi-ve-matematiksel-onemi-burada-hicbir-sey-var/02.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/sifirin-tarihi-ve-matematiksel-onemi-burada-hicbir-sey-var-02.webp)
 
 7. yüzyılda Hintli gök bilimci ve matematikçi Brahmagupta (598–670), hiçlik ve boşluk hakkındaki Hint felsefi fikirlerini araştırdı ve sıfır kavramını tanımlayan bir inceleme ortaya koydu. Brahmagupta, toplama ve çıkarma gibi matematiksel işlemlerde kullanmak için sıfırın kurallarını tanımladı.  
 Daha sonra sıfır 9. yüzyılda Hârezmî tarafından kullanıldı. Hârezmî’nin 1’den 9’a kadar olan rakamların yanı sıra sıfır (0) sayısını da kullanması matematiğe getirdiği en büyük yenilik olarak kabul edilir. Hârezmî, çıkarma işleminde hiçbir şey kalmadığını ifade etmek için küçük bir yuvarlak yaptı. Ayrıca cebirsel işlemlerde sıfırın nasıl kullanıldığını gösteren bir kitap da yazdı. Böylece sıfır günümüzdeki anlamıyla kullanılmaya başladı.
 
-![](/blog/sifirin-tarihi-ve-matematiksel-onemi-burada-hicbir-sey-var/03.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/sifirin-tarihi-ve-matematiksel-onemi-burada-hicbir-sey-var-03.webp)
 
 Hristiyanlığın ortaya çıkışından sonra ise, Avrupa’daki dini liderler, Tanrı’nın her şeyde mevcut   
 olduğuna inandıkları için, “hiçlik” kavramını şeytani bir unsur olarak gördüler. İnsanı şeytandan   
 koruma adına sıfır kavramı yasaklandı. Ancak buna rağmen, tüccarlar sıfırı gizlice kullanmaya devam etti. Orta Çağ’da Avrupalılar hâlâ Roma rakamlarını kullanarak işlemlerini yürütüyordu. Ancak İpek Yolu gibi ticaret yolları sadece baharat ve kumaş taşımadı. Aynı zamanda bilgiyi de Batı’ya aktardı. İtalyan bir tüccarın oğlu olan Fibonacci, babasının işi nedeniyle sık sık seyahat etti. Kuzey Afrika’da bulunduğu sırada, Arap tüccarların 1’den 9’a kadar rakamlar ve sıfırla çalışan çok daha pratik bir muhasebe sistemi kullandıklarını keşfetti. 13. yüzyılda ise İtalyan matematikçi Fibonacci sıfırı Avrupa’ya tanıttı. Fibonacci ayrıca Hint-Arap rakamlarının matematiksel işlemlerde Roma rakamlarına göre daha kolay olduğunu görüp bu sayı sistemini Liber Abaci isimli eseriyle Avrupa’ya tanıttı.
 
-![](/blog/sifirin-tarihi-ve-matematiksel-onemi-burada-hicbir-sey-var/04.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/sifirin-tarihi-ve-matematiksel-onemi-burada-hicbir-sey-var-04.webp)
 
 Sıfırın icadı, kesirleri tanımlamak için yeni ve çok daha hassas bir yöntem de sağladı. Bir sayının sonuna sıfır eklemek, büyüklüğünü artırırken; ondalık noktasının soluna sıfır eklemek, büyüklüğünü azaltır. Ondalık noktasının sağına sonsuz sayıda basamak eklemek ise sonsuz bir hassasiyet sağlar.Bu tür bir hassasiyet, 17. yüzyılda Isaac Newton ve Gottfried Leibniz’in sürekli değişimi inceleyen kalkülüsü geliştirmeleri için tam da ihtiyaç duydukları şeydi. Sonuç olarak, modern matematiğin temelleri, aslında “hiçlik” için geliştirilmiş bir gösterim biçiminin ürünüdür.  
 Sıfır, matematikte sıradan bir sayıdan çok daha fazlasıdır. Basit işlemlerle bile derin tartışmalara yol açabilir. İşte bazı temel sıfır işlemleri ve açıklamaları:
@@ -55,7 +55,7 @@ Bunu biraz somut bir örnekle açıklamaya çalışırsak eğer faktöriyel işl
 
 Çin mitolojisinde Fuxi ve Nüwa, insanlığın ataları olarak kabul edilir. Fuxi, insanlara avcılığı, balıkçılığı, ağ örmeyi ve yazıyı öğreten ilk kültürel kahramanlardan biridir. Aynı zamanda evrenin işleyişini düzenleyen kozmik düzenin temsilcisidir. Nüwa ise yaratıcı dişi figürdür; insanları yaratmış ve dünyadaki bozulmaları onarmıştır. Bu ikili, hem eril (yang) hem dişil (yin) ilkeleri sembolize eder.
 
-![](/blog/sifirin-tarihi-ve-matematiksel-onemi-burada-hicbir-sey-var/05.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/sifirin-tarihi-ve-matematiksel-onemi-burada-hicbir-sey-var-05.webp)
 
 Fuxi’ye atfedilen en önemli katkılardan biri, evrenin yapısını açıklamak için sekiz temel trigramdan (üç çizgili sembol) oluşan **Ba Gua** sistemini geliştirmiş olmasıdır. Bu trigramlar, kesikli çizgiler (⚋ = yin) ve düz çizgiler (⚊ = yang) kullanılarak oluşturulur. Bu çizgiler daha sonra “I Ching” adlı metnin temelini oluşturur.
 

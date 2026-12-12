@@ -61,7 +61,7 @@ Hash fonksiyonları günlük hayatta sandığımızdan çok daha fazla yerde kar
 
 **a- Verilerin Hashlenme Süreci**
 
-![](/blog/hash-fonksiyonlari-tek-yonlu-biletle-guvenlik-yolculugu/01.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/hash-fonksiyonlari-tek-yonlu-biletle-guvenlik-yolculugu-01.webp)
 
 **b- Özetleme ve Tek Yönlülük: Hash Fonksiyonlarının Temelleri**
 
@@ -77,13 +77,13 @@ Salting aynı kullanıcının farklı platformlardaki hesaplarının şifreleri 
 
 **c- Hash İşlemleri**
 
-![](/blog/hash-fonksiyonlari-tek-yonlu-biletle-guvenlik-yolculugu/02.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/hash-fonksiyonlari-tek-yonlu-biletle-guvenlik-yolculugu-02.webp)
 
 Bu noktada HashCalc programı kullanılarak yapılan bir Hash işlemi görmektesiniz. Data format olarak Text girdiğimizde ‘Furkan.21’ yazısının ‘MD5’ ‘SHA1’ vb. formatlarına nasıl çevrildiğini görmekteyiz.
 
 Her hash türünde farklı bir dilde çevrilen ‘Furkan.21’ verisini daha güvenli kılmak için ‘Salting’ işlemi’ uygulayalım.
 
-![](/blog/hash-fonksiyonlari-tek-yonlu-biletle-guvenlik-yolculugu/03.webp)![](/blog/hash-fonksiyonlari-tek-yonlu-biletle-guvenlik-yolculugu/04.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/hash-fonksiyonlari-tek-yonlu-biletle-guvenlik-yolculugu-03.webp)![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/hash-fonksiyonlari-tek-yonlu-biletle-guvenlik-yolculugu-04.webp)
 
 Hashing(‘Furkan.21’) = f94b871bd6eaac42460cbc7ec08d3202
 
@@ -91,7 +91,7 @@ Hashing(‘Furkan.21’ + **‘AB2B3BA’**) = a89a880cf2cb460b689ddf6f2f09ef5c
 
 Görüldüğü gibi parolalara salt işlemi uygulandığında hash değerleri de değişecektir. Bu yüzden parolaları tahmin etme işlemi zorlaşacaktır.
 
-![](/blog/hash-fonksiyonlari-tek-yonlu-biletle-guvenlik-yolculugu/05.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/hash-fonksiyonlari-tek-yonlu-biletle-guvenlik-yolculugu-05.webp)
 
 Bu noktada aynı parolayı iki kere girdiğimizde farklı password hash değerleriyle karşılaşmaktayız.
 

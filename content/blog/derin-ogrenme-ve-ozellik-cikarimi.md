@@ -34,7 +34,7 @@ Sonuç olarak, makine öğrenmesi, yapay zekânın gerçek zekâ ve öğrenme ka
 
 Derin öğrenmeyi açıklayan bir makalede şöyle bir tanım vardır: Derin öğrenme, verilerin yüksek düzeyde soyutlamalarını modellemeye çalışan bir makine öğrenmesi dalıdır ve bu, karmaşık yapılar veya doğrusal olmayan dönüşümlerden oluşan çoklu sinir katmanları kullanarak yapılır [3]. Tanım biraz karmaşık gelmiş olabilir fakat daha açıklayıcı olmak gerekirsek Derin öğrenme, bilgisayarların insan gibi düşünmesini sağlamaya çalışan bir yapıdır. Bu yapı, bilgisayarların çok büyük veri yığınlarından, kendi başlarına öğrenmelerini ve çeşitli görevleri yerine getirebilmelerini sağlar.
 
-![](/blog/derin-ogrenme-ve-ozellik-cikarimi/01.webp)*Derin öğrenmenin verileri birden fazla katman aracılığıyla nasıl işlediğine dair bir örnek*
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/derin-ogrenme-ve-ozellik-cikarimi-01.webp)*Derin öğrenmenin verileri birden fazla katman aracılığıyla nasıl işlediğine dair bir örnek*
 
 Bir örnekle açıklayalım: Farz edelim ki bilgisayara çok sayıda fotoğraf gösteriyorsunuz. Bu fotoğrafların bazıları Kadın, bazıları ise Erkek. Başlangıçta bilgisayar hiçbir şey anlamaz, ama zamanla kadınlar ve erkekleri ayırt etmeyi öğrenir. Derin öğrenme sayesinde, bilgisayar, fotoğrafları tek tek inceleyerek, “bu bir kadın, bu bir erkek” gibi etiketler koymayı öğrenir. Her seferinde daha fazla veri gösterdikçe, bilgisayar daha doğru tahminler yapmaya başlar. Yani bu örnekten da anlaşıldığı üzere bilgisayara sunulan fotoğraflar bilgisayarın deneyim kazanmasına ve aslında spesifik ve onun hiç bilmediği bir durumu öğrenerek yorumlamasına zemin hazırlamış oluyor. Tabi bu durum verdiğim örnekteki kadar kolay bir şekilde gerçekleşmiyor.  
 Derin öğrenme, bilgisayarların önce basit özellikleri, sonra karmaşık nesneleri öğrenmesini sağlar. İlk aşamada kenar ve renk gibi temel öğeler öğrenilir. İleri aşamalarda ise daha karmaşık yapılar, örneğin nesneler veya kavramlar, tanınır.
@@ -67,7 +67,7 @@ Yine farklı bir çalışmada da şöyle bir açıklamaya yer verilmiştir: Yapa
 - **Çıktı Katmanı (Output Layer)**:  
   Modelin sınıflandırmalar, tahminler veya ilgili göreve dayalı diğer sonuçları ürettiği katmandır.
 
-![](/blog/derin-ogrenme-ve-ozellik-cikarimi/02.webp)**Basit bir yapay sinir ağının çizimi**
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/derin-ogrenme-ve-ozellik-cikarimi-02.webp)**Basit bir yapay sinir ağının çizimi**
 
 Yukarıda gördüğümüz görsel, basit bir yapay sinir ağını göstermektedir. Görselde giriş katmanı, gizli katman ve çıkış katmanı sırasıyla yer almaktadır. Bu yapıyı daha anlaşılır hale getirmek için bir örnek üzerinden inceleyebiliriz. Örneğimiz, derin öğrenmeye yeni başlayanların bilebileceği bir duruma dayanıyor: Kiralık bir ev arayan bir aileyi düşünelim. Bu ailenin evde aradığı bazı özellikler var; bunlar evin büyüklüğü, oda sayısı, evin yaşı ve konumu gibi kriterler olabilir. Bu özellikleri yapay sinir ağına giriş (girdi) olarak veriyoruz.  
 İlk olarak, bu özellikler giriş katmanında alınır ve bir sonraki katman olan gizli katmana iletilir. Giriş katmanı, verilerin sinir ağına giriş yaptığı yerdir. Gizli katman ise, bu özellikler arasındaki ilişkileri öğrenmeye başladığımız bölümdür. Gizli katmanda, her bir özellik diğer özelliklerle etkileşime girerek, evin fiyatını etkileyen ilişkileri öğrenir. Bu sayede, yeni özellikler ya da çıkarımlar elde edilebilir. Örneğin, x1 evin büyüklüğünü, x2 oda sayısını, x3 evin yaşını ve x4 evin konumunu temsil etsin. Gizli katmanda bu özellikler arasındaki ilişkiler analiz edilerek, örneğin evin sağlamlık durumu veya okul kalitesi gibi yeni bilgiler çıkarılabilir.  
@@ -92,7 +92,7 @@ Derin öğrenme modellerinin başarısı, büyük miktarda etiketlenmiş veriler
 
 Farklı bir örnek daha vererek anlattıklarımızın daha doğru bir şekilde anlaşılmasını sağlayabiliriz örneğimiz bir görsel olsun mesela: Elinizde 64x64 boyutlarında bir araba görseli olduğunu varsayalım. Bu görselde her bir piksel, belirli bir renk veya yoğunluk değeri taşır. Bu pikselleri giriş katmanına ileteceğiz. Her piksel, yapay sinir ağına veriyi tanıtmak için bir nöron gibi işlev görür. Bu durumda, ağın giriş katmanında toplam 4,096 nöron (64 x 64 piksel) olacaktır. Şimdi, teorik kısmı örneğinizle birleştirerek nasıl işlediğini açıklayalım.
 
-![](/blog/derin-ogrenme-ve-ozellik-cikarimi/03.webp)**Motosiklet örneği**![](/blog/derin-ogrenme-ve-ozellik-cikarimi/04.webp)**Araba örneği**
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/derin-ogrenme-ve-ozellik-cikarimi-03.webp)**Motosiklet örneği**![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/derin-ogrenme-ve-ozellik-cikarimi-04.webp)**Araba örneği**
 
 - **Giriş Katmanı**  
   Giriş katmanı, ham verilerin (piksel değerlerinin) doğrudan sinir ağına aktarıldığı ilk katmandır. Her piksel bir nöron gibi işlev görür. Bu katman, herhangi bir işlem yapmaz; sadece verileri bir sonraki katmana iletir. Bu noktada, her piksel model tarafından henüz “önemli” veya “önemsiz” olarak değerlendirilmez. Hepsi başlangıçta eşit derecede önemli kabul edilir.  
@@ -114,7 +114,7 @@ Bu süreç, derin öğrenme modellerindeki özellik çıkarımının ve otomatik
 - **Derin Öğrenmede Sinir Ağı Yapısı**  
   Derin öğrenme, çok katmanlı yapılar kullanarak özellikleri otomatik olarak çıkarma yeteneğine sahiptir. Derin Sinir Ağları (Deep Neural Networks — DNN) olarak bilinen bu yapılar, birden fazla gizli katmana sahip olduklarından daha fazla veri işleyebilir ve daha karmaşık ilişkileri öğrenebilir. Bu gizli katmanlar sayesinde sinir ağı, verideki özellikleri hiyerarşik olarak, yani temel özelliklerden karmaşık özelliklere doğru çıkarır. Örneğin, bir görüntü işleme probleminde ilk katmanlar kenarları tanırken, sonraki katmanlar daha karmaşık şekilleri ve nesneleri tanıyabilir. Aşağıda temel bir derin sinir ağı yapısı görülmektedir.
 
-![](/blog/derin-ogrenme-ve-ozellik-cikarimi/05.webp)**Derin Sinir Ağının Katmanlı Yapısının Görselleştirilmesi**
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/derin-ogrenme-ve-ozellik-cikarimi-05.webp)**Derin Sinir Ağının Katmanlı Yapısının Görselleştirilmesi**
 
 - **Makine Öğrenmesinde Sinir Ağı Yapısı**  
   Klasik makine öğrenmesinde genellikle Yapay Sinir Ağı (Artificial Neural Network — ANN) gibi daha basit yapılar kullanılır. Bu yapılar sınırlı sayıda gizli katmana sahip olup, veriy derinlemesine analiz edemez. Bu yüzden klasik makine öğrenmesi modellerinde özellik çıkarımının manuel olarak yapılması gerekir. Geliştiriciler, veriyi modelin daha iyi anlayabilmesi için özel özellikler çıkarmak zorundadır. Örneğin, metin analizinde, kelime sıklığı, uzunluk, ya da belirli anahtar kelimeler gibi elle çıkarılmış özellikler modele verilir.

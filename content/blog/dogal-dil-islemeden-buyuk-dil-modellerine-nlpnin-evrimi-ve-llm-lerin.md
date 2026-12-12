@@ -8,7 +8,7 @@ topic: "ai"
 tags: ["nlp", "transformer-model", "llm"]
 ---
 
-![](/blog/dogal-dil-islemeden-buyuk-dil-modellerine-nlpnin-evrimi-ve-llm-lerin/01.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/dogal-dil-islemeden-buyuk-dil-modellerine-nlpnin-evrimi-ve-llm-lerin-01.webp)
 
 **Özet**
 

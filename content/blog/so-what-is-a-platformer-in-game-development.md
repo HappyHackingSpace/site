@@ -8,13 +8,13 @@ topic: "code"
 tags: ["platformer", "indie-game", "unity", "games", "game-development"]
 ---
 
-![](/blog/so-what-is-a-platformer-in-game-development/01.webp)*Hollow Knight*
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/so-what-is-a-platformer-in-game-development-01.webp)*Hollow Knight*
 
 #### First of all… Why are we talking about the game genres?
 
 I want to discuss genres, particularly the challenge of selecting the right genre for developers’ game ideas. It’s an important topic that deserves our attention. It’s a very special topic that I wanted to discuss with people personally. So, shall we?
 
-![This is a scene from Super Mario Bros., a classic platformer game developed and published by Nintendo in 1985 for the Nintendo Entertainment System (NES).](/blog/so-what-is-a-platformer-in-game-development/02.webp)*Super Mario Bros*
+![This is a scene from Super Mario Bros., a classic platformer game developed and published by Nintendo in 1985 for the Nintendo Entertainment System (NES).](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/so-what-is-a-platformer-in-game-development-02.webp)*Super Mario Bros*
 
 #### What is the main mission of game developers?
 
@@ -30,7 +30,7 @@ Platformer is one of the great game genres where the player’s main priority is
 
 Platformers are fun because they have a mix of tiiiiight controls, increasing-difficult level designs, and satisfying movement mechanics. The challenge comes from precise timings, quick reflexes, and puzzle-type obstacles!
 
-![](/blog/so-what-is-a-platformer-in-game-development/03.webp)*Celeste*
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/so-what-is-a-platformer-in-game-development-03.webp)*Celeste*
 
 #### What are the keys of developing a good platformer game?
 

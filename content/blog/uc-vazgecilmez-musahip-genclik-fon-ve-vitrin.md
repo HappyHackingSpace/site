@@ -8,7 +8,7 @@ topic: "ideas"
 tags: ["diyarbakır"]
 ---
 
-![](/blog/uc-vazgecilmez-musahip-genclik-fon-ve-vitrin/01.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/uc-vazgecilmez-musahip-genclik-fon-ve-vitrin-01.webp)
 
 Kadim zamanlardan beri şehirler ya kendilerini üretir ya da başkalarının gözünde temsil edilir. Diyarbakır uzun süredir ikincisini yaşıyor. Temsilin hakikatin önüne geçtiği, vitrinin mekânın yerini aldığı bir çağ bu. Gençlik ise bu çağın en ucuz, en bol ve en çok harcanan hammaddesi.
 

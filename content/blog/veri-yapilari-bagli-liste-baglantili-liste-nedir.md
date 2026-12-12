@@ -12,7 +12,7 @@ Yazılım öğrenirken veri yapıları konusunu mutlaka öğrenmelisiniz. Bu *ya
  Bu yazıda, bağlı listenin ne olduğunu, neden ihtiyaç duyulduğunu ve nasıl çalıştığını adım adım, sade ve anlaşılır bir şekilde açıklayacağım. Ayrıca C# diliyle yazılmış basit bir örnek kodla konuyu pekiştireceğim.  
  Eğer veri yapılarına yeni başladıysan ya da bağlı listeleri anlamakta zorlanıyorsan, doğru yerdesin.*
 
-![](/blog/veri-yapilari-bagli-liste-baglantili-liste-nedir/01.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/veri-yapilari-bagli-liste-baglantili-liste-nedir-01.webp)
 
 #### Bağlı Liste Nedir?
 
@@ -39,25 +39,25 @@ Yazılım öğrenirken veri yapıları konusunu mutlaka öğrenmelisiniz. Bu *ya
 
 #### **1)*Tek Yönlü Bağlı Liste (Singly Linked List)***
 
-![](/blog/veri-yapilari-bagli-liste-baglantili-liste-nedir/02.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/veri-yapilari-bagli-liste-baglantili-liste-nedir-02.webp)
 
 *Bu, en temel bağlı liste türüdür. Düğüm içerisinde 2 adet değişken bulunur, bunlardan biri veri(veri) diğeri ise düğümün adresi(işaretçi) bir sonraki düğümün adresi tutar. Yani listeyi sadece ileriye doğru gezebilirsin geriye dönemezsin. Head adresi kaybedildiğinde bağlantılı liste yapısına erişim mümkün değildir. Görev listeleri, basit takibi yapılması gereken yapılar, kuyruk(sıra) uygulamaları gibi yapılarda kullanılır.*
 
 #### 2)***Çift Yönlü Bağlı Liste (Doubly Linked List)***
 
-![](/blog/veri-yapilari-bagli-liste-baglantili-liste-nedir/03.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/veri-yapilari-bagli-liste-baglantili-liste-nedir-03.webp)
 
 *Çift yönlü bağlı listede veri 2 pointer bulundurur. Önceki düğümün adresini tutan (prev) ve sonraki düğümün adresini tutan (next) pointerler bulunur . Bu sayede listeyi hem ileri hem de geriye doğru gezebilirsin. Linked list üzerinde head kaybedilse bile bir veri parçasını kullanarak head bulunabilir. Web tarayıcı geçmişi (geri/ileri tuşları), müzik çalar uygulamaları gibi yapılarda kullanılır.*
 
 #### 3)***Dairesel Tek Yönlü Bağlı Liste (Circular Singly Linked List)***
 
-![](/blog/veri-yapilari-bagli-liste-baglantili-liste-nedir/04.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/veri-yapilari-bagli-liste-baglantili-liste-nedir-04.webp)
 
 *Dairesel bağlı listede her veri tıpkı tek yönlü bağlı liste gibi davranır. Kendinden sonraki verileri gösteren bu yapıda son veri null değeri yerine head işaretçisini gösterir.Bu türde listenin* ***son düğümü ilk düğüme tekrar bağlanır.*** *Yani liste bir döngü oluşturur ve* ***başlangıç ile bitiş arasında kesinti olmaz.****Head kaybedilse bile bir veri parçasından tekrar head bulunabilir veya liste üzerinde iterasyon gerçekleştirilebilir.* Oyunlarda oyuncular sırayla hareket ettiğinde (örneğin Monopoly), döngüsel işlem yapan görevlerde, müzik listelerinde “tekrar çal” özelliği gibi yerlerde kullanılır.
 
 #### ***3)Dairesel Çift Yönlü Bağlı Liste (Circular Doubly Linked List)***
 
-![](/blog/veri-yapilari-bagli-liste-baglantili-liste-nedir/05.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/veri-yapilari-bagli-liste-baglantili-liste-nedir-05.webp)
 
 *Bu bağlı liste türü,* ***çift yönlü bağlı listenin dairesel bir versiyonudur.*** *Her düğüm hem bir önceki düğüme hem de bir sonraki düğüme bağlıdır. Ayrıca listenin* ***ilk düğümünün “önceki” bağlantısı son düğümü****,* ***son düğümünün “sonraki” bağlantısı da ilk düğümü gösterir.*** *Böylece liste uç uca bağlanmış bir çember gibi olur. Bu nedenle head kaybedilse bile bulunabilir.*
 

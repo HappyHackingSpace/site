@@ -58,7 +58,7 @@ Bu çalışma, kemik kırıklarını tespit etmek amacıyla derin öğrenme mode
 
 Bu çalışma için kullanılan veri seti, kemik kırığı tespiti amacıyla toplamda 5000 röntgen görüntüsünden oluşmaktadır. Görüntüler, kemik kırığı olan ve olmayan durumları içermekte olup, her bir röntgen görüntüsü etiketlenmiştir. Veri seti, eğitim ve test verileri olmak üzere iki bölüme ayrılmıştır. Derin öğrenme modeli için eğitim sürecinde kullanılan görüntüler, sınıflandırma algoritmalarının geliştirilmesi ve modelin doğruluğunun değerlendirilmesi amacıyla elde edilmiştir. Bu veri seti, kemik kırığı tespiti konusunda derin öğrenme modellerinin etkinliğini değerlendirmek üzere kullanılmıştır. Veri setinden bir görüntü aşağıda verilmiştir.
 
-![](/blog/goruntu-isleme-ile-kemik-kiriklarinin-hizli-ve-dogru-tanisi/01.webp)*Veri Seti Görüntüsü*
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/goruntu-isleme-ile-kemik-kiriklarinin-hizli-ve-dogru-tanisi-01.webp)*Veri Seti Görüntüsü*
 
 ### B. Kullanılan Teknolojiler
 
@@ -69,7 +69,7 @@ Bu çalışmada veri setleri üzerinde değerli sonuçlar elde edebilmek için b
 - **Early Stopping:** Eğitim sırasında modelin performansının belirli bir ölçüt üzerinden izlenmesini sağlayan bir tekniktir. Belirli bir noktada performansın artık iyileşmediği veya aşırı öğrenmeye yol açtığı durumda eğitimi durdurur[9].
 - **CNN:** Evrişimli Sinir Ağı (CNN), veriden doğrudan öğrenen derin öğrenme için bir ağ mimarisidir. CNN’ler, özellikle nesneleri tanımak için görsellerde desenleri bulma konusunda çok kullanışlıdır. Ayrıca, ses, zaman serisi ve sinyal verisi gibi görsel olmayan verileri sınıflandırmak için de oldukça etkili olabilirler. Aşağıda CNN mimarisini daha net anlamak için bir görsel verilmiştir[10].
 
-![](/blog/goruntu-isleme-ile-kemik-kiriklarinin-hizli-ve-dogru-tanisi/02.webp)*CNN ve Katmanları [11]*
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/goruntu-isleme-ile-kemik-kiriklarinin-hizli-ve-dogru-tanisi-02.webp)*CNN ve Katmanları [11]*
 
 Bu çalışmada, kırık kemikleri tespit etmek amacıyla bir derin öğrenme modeli geliştirildi. Model, evrişimli sinir ağı (Convolutional Neural Network — CNN) mimarisi kullanılarak inşa edildi. İlk katmanda, 3x3 boyutlu filtrelerle 32 adet evrişimli katman bulunmaktadır ve giriş görüntülerini işlemek için ReLU aktivasyon fonksiyonu kullanılmıştır. Ardından, Batch Normalization uygulanan ve ardından 2x2 boyutunda bir maksimum havuzlama (MaxPooling) katmanı eklenmiştir. Modelin karmaşıklığını artırmak amacıyla, 0.3 oranında dropout (bırakma) uygulandı.
 
@@ -88,17 +88,17 @@ Eğitim sırasında elde edilen kayıp, doğruluk, hassasiyet ve AUC metrikleri 
 
 Eğitimin sonucunda elde edilen başarı oranı aşağıda verilmiştir. Elde edilen %98 oranındaki başarı oranı eğitimin ne kadar kaliteli olduğunu göstermektedir.
 
-![](/blog/goruntu-isleme-ile-kemik-kiriklarinin-hizli-ve-dogru-tanisi/03.webp)*Eğitimdeki Başarı Oranı*![](/blog/goruntu-isleme-ile-kemik-kiriklarinin-hizli-ve-dogru-tanisi/04.webp)*Confusion Matrix*
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/goruntu-isleme-ile-kemik-kiriklarinin-hizli-ve-dogru-tanisi-03.webp)*Eğitimdeki Başarı Oranı*![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/goruntu-isleme-ile-kemik-kiriklarinin-hizli-ve-dogru-tanisi-04.webp)*Confusion Matrix*
 
 Eğitim sonucunda test veri setinden alınan fotolar aşağıda verilmiştir. Test veri setinde ki fotoğrafları büyük oranda tanıdığı görülmüştür.
 
-![](/blog/goruntu-isleme-ile-kemik-kiriklarinin-hizli-ve-dogru-tanisi/05.webp)*Test verilerinde Tanıma — 1*![](/blog/goruntu-isleme-ile-kemik-kiriklarinin-hizli-ve-dogru-tanisi/06.webp)*Test verilerinde Tanıma — 2*
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/goruntu-isleme-ile-kemik-kiriklarinin-hizli-ve-dogru-tanisi-05.webp)*Test verilerinde Tanıma — 1*![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/goruntu-isleme-ile-kemik-kiriklarinin-hizli-ve-dogru-tanisi-06.webp)*Test verilerinde Tanıma — 2*
 
 Bu çalışmadan gerçekleştirilen model eğitimin farklı çalışmalarda oluşturulan modellerle karşılaştırılmasını gösteren tablo aşağıda verilmiştir.
 
 ### Farklı Çalışmalardaki Modellerin Karşılaştırılması
 
-![](/blog/goruntu-isleme-ile-kemik-kiriklarinin-hizli-ve-dogru-tanisi/07.webp)*Farklı Çalışmalardaki Modellerin Karşılaştırılması*
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/goruntu-isleme-ile-kemik-kiriklarinin-hizli-ve-dogru-tanisi-07.webp)*Farklı Çalışmalardaki Modellerin Karşılaştırılması*
 
 ### III. TARTIŞMA VE SONUÇ
 

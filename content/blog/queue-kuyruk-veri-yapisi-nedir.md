@@ -14,7 +14,7 @@ tags: ["veri-yapıları", "queue", "programlama", "kuyruk", "bilgisayar-mühendi
 
 *Yani kuyruğa eklenen ilk eleman, en önce çıkarılır. Yeni eklenen elemanlar ise kuyruğun sonuna eklenir ve sıra bekler.*
 
-![](/blog/queue-kuyruk-veri-yapisi-nedir/01.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/queue-kuyruk-veri-yapisi-nedir-01.webp)
 
 *Queue(Kuyruk) yapısında kavramlar vardır.Bunları bilmek bizim için önemlidir.*
 

@@ -8,7 +8,7 @@ topic: "opensource"
 tags: ["community-building", "software-development", "open-source", "tech-journey"]
 ---
 
-![](/blog/muslime-kayarin-kod-dunyasina-ve-open-source-kulturu-seruveni/01.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/muslime-kayarin-kod-dunyasina-ve-open-source-kulturu-seruveni-01.webp)
 
 Merhaba, ben Müslime Kayar. Diyarbakır’ın Ziyaret köyünde doğmuş ve ortaokula kadar hayatımı köyde yaşamış, şimdi yazılım ve open source dünyasında devam eden hikâyemi sizlerle paylaşmak istiyorum.
 
@@ -16,7 +16,7 @@ Teknoloji ile ilk tanışmam ilkokul 4. sınıfta gerçekleşti. Klavye ve mouse
 
 Bu sebeple uzun süre teknolojiden uzak, farklı sektörlerde çalışmak zorunda kaldım. Fakat içimdeki teknoloji sevgisi hiç sönmedi. Kendimi geliştirmekten asla vazgeçmedim. Çeşitli kurs ve eğitimlere katılmaya devam ettim.
 
-![](/blog/muslime-kayarin-kod-dunyasina-ve-open-source-kulturu-seruveni/02.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/muslime-kayarin-kod-dunyasina-ve-open-source-kulturu-seruveni-02.webp)
 
 Yaklaşık 1.5 yıl süren kurslarımın sonunda, kursu düzenleyen kurum aracılığıyla bir yazılım topluluğu olan Happy Hacking Space ile tanışma fırsatı buldum. Topluluğun kurucusu Doğan Can Bakır ve diğer üyeler, memleketlerine aşık, kendilerine ciddi yatırım yapmış insanlardı. Benim gibi bir yerlerde eksik kalmış herkese, büyük küçük demeden, inançla yardım eli uzatmaya hazırdılar.  
  Happy Hacking Space’in ilkeleri ve Mezopotamya toplumunu canlandırmaya yönelik geniş misyonu, daha ilk tanışmada beni derinden etkilemişti. Sohbet edip muhabbet ederken, tanıştığımız ilk saat içinde kendi kendime, “İşte şu an başlamalısın” dedim: Her şeyi bırakıp, sevdiğim ve istediğim alana sil baştan başlamak.  

@@ -10,7 +10,7 @@ tags: []
 
 ***Stack****, Türkçede “yığın” olarak adlandırılan soyut bir veri yapısıdır ve gerçek hayattaki sandıklar ya da saklama kaplarına benzetilebilir. Bu yapıda veriler, üzerine üst üste konulan tabaklar gibi sıralanır; yani en son eklenen veri her zaman en üstte yer alır ve ilk erişilen eleman olur. Bu çalışma prensibine* ***LIFO (Last In, First Out)****, yani “son giren ilk çıkar” denir. Stack, temel olarak bir diziye (array) benzer şekilde sıralı veri tutabilir; ancak en önemli farkı, veri ekleme ve çıkarma işlemlerinin yalnızca yığının en üstünden yapılabilmesidir. Böylece Stack, programlamada sıralı verilerle çalışırken, verilerin eklenme ve çıkarılma düzenini kontrol etmek için sıkça kullanılır.*
 
-![](/blog/stack-yigin-veri-yapisi-nedir/01.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/stack-yigin-veri-yapisi-nedir-01.webp)
 
 *Stack veri yapısında bazı terimler vardır. Bu terimleri bilmek sizin için oldukça iyi olacaktır.*
 

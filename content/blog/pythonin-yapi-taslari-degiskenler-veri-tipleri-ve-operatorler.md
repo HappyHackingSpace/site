@@ -10,7 +10,7 @@ tags: ["programming-languages", "variables", "python"]
 
 Merhaba bu yazımda sizlere Python’ın temel konusu olan değişkenlerin, bazı özelliklerinden ve değişken isimlendirmelerinden bahsedeceğim.
 
-![](/blog/pythonin-yapi-taslari-degiskenler-veri-tipleri-ve-operatorler/01.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/pythonin-yapi-taslari-degiskenler-veri-tipleri-ve-operatorler-01.webp)
 
 #### DEĞİŞKENLER(VARIABLES)
 
@@ -20,7 +20,7 @@ Python, dinamik yapıda bir yazım modeline sahiptir. Bu model sayesinde, bir sa
 
 Python’da değişkenlerin ve ifadelerin tipleri kod yazılırken değil, **run-time** (çalışma esnasında) belirlenir. Böylece her işlem sırasında değişkenler farklı değerler ve türler alabilir.
 
-![](/blog/pythonin-yapi-taslari-degiskenler-veri-tipleri-ve-operatorler/02.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/pythonin-yapi-taslari-degiskenler-veri-tipleri-ve-operatorler-02.webp)
 
 ### Değişken Oluşturma Sözdizimi (Syntax)
 

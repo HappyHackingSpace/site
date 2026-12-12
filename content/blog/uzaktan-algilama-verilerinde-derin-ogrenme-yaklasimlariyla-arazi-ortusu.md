@@ -24,11 +24,11 @@ A. Literatür Taraması
 
 Uydu görüntülerinden arazi sahnesi sınıflandırması konusundaki literatürdeki çeşitli çalışmalar, farklı metodolojiler ve veri setleri kullanarak önemli katkılarda bulunmuştur. Bir çalışmada, karmaşık dokular, arka planlar ve küçük nesnelerle başa çıkabilen bir yöntem önerilmiştir. İki derin öğrenme modelinin içsel birleşimi ve özellik seçimi, Bayesian optimizasyon ile ayarlanan hiperparametrelerle eğitilerek elde edilen model, AID, UC-Merceds ve WHU-RS19 veri setlerinde state-of-the-art tekniklere göre daha iyi bir performans sergilemiştir [%96.3, %95.6 ve %97.8] [1]. Diğer bir çalışma, Tiangong-2 uzaktan algılama görüntülerinden oluşturulan geniş ölçekli “NaSC-TG2” veri setini sunmuştur. Bu veri seti, özellikle
 
-![](/blog/uzaktan-algilama-verilerinde-derin-ogrenme-yaklasimlariyla-arazi-ortusu/01.webp)*Çalışmanın Akış Şeması*
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/uzaktan-algilama-verilerinde-derin-ogrenme-yaklasimlariyla-arazi-ortusu-01.webp)*Çalışmanın Akış Şeması*
 
 doğal sahne sınıflandırma algoritmalarının gelişimine katkı sağlamak üzere tasarlanmış olup, 20,000 görüntüden oluşmaktadır. NaSC-TG2'nin büyük ölçekli olması, sınıflar arasında yüksek farklılık ve benzerlik içermesi, ve diğer veri setlerinden farklı bir uzaysal ölçek ve görüntüleme performansı sunması gibi avantajları bulunmaktadır [2]. Evrişimli sinir ağlarının zorluklarına çözüm getiren bir diğer çalışma, VGG-19 ağının son dört katmanını iyileştirerek sınıflandırma performansını artırmış ve model parametrelerini azaltarak etkinliği artırmıştır. Bu yöntemin başarısı, dört farklı genel veri seti üzerinde yapılan deneylerle doğrulanmıştır [3]. Uzaktan algılama sahne sınıflandırması için geliştirilmiş bir yöntem öne çıkaran bir diğer çalışmanın deneysel sonuçları, zaman serisi uydu görüntülerinden elde edilen mekânsal verileri kullanarak diğer sınıflandırma yöntemlerini %87 hedef doğrulukla aştığını göstermektedir [4]. Son olarak Sentinel-2 uydu görüntüleriyle yapılan bir çalışma, önerilen veri setiyle %98.57 başarı elde ederek yama tabanlı arazi sınıflandırma yöntemi geliştirdi. Bu sistem, yer gözlem uygulamalarına olanak tanımanın yanı sıra arazi kullanımı ve örtüsü değişikliklerini tespit etmede de kullanışlıdır [5]. Bu çalışmalar, uydu görüntüleri üzerinden yapılan arazi sahnesi sınıflandırmasının modern uzaktan algılama uygulamalarının geliştirilmesine ve çeşitli sektörlerdeki karar alıcılarına değerli bilgiler sunmaya yönelik önemli adımlar olduğunu vurgular. Ayrıca literatürde bu çalışmaya benzer birçok çalışma görüldüğünden farklı çalışmalardaki farklı veri setleri ve modellerdeki başarı oranları da aşağıda Tablo 1’de halinde verilmiştir NaSC-TG2 veri seti üzerinde farklı modellerle ulaşılan başarı oranları Tablo 2’ de verilmiştir.
 
-![](/blog/uzaktan-algilama-verilerinde-derin-ogrenme-yaklasimlariyla-arazi-ortusu/02.webp)*Tablo 1: Farklı Veri Setler ve Modelleri üzerinde İki Farklı Modelin Başarı oranı[6]*![](/blog/uzaktan-algilama-verilerinde-derin-ogrenme-yaklasimlariyla-arazi-ortusu/03.webp)*Tablo 2: NaSC-TG2 Veri Setinde Farklı Modellerin Başarı Oranları[2]*
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/uzaktan-algilama-verilerinde-derin-ogrenme-yaklasimlariyla-arazi-ortusu-02.webp)*Tablo 1: Farklı Veri Setler ve Modelleri üzerinde İki Farklı Modelin Başarı oranı[6]*![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/uzaktan-algilama-verilerinde-derin-ogrenme-yaklasimlariyla-arazi-ortusu-03.webp)*Tablo 2: NaSC-TG2 Veri Setinde Farklı Modellerin Başarı Oranları[2]*
 
 **II. METOT**
 
@@ -40,11 +40,11 @@ A. Veri Seti
 
 - NaSC-TG2 Tiangong-2 uzaktan algılanan görüntülerden oluşturulan NaSC-TG2 adlı yeni bir veri kümesinin doğal sahne sınıflandırması için kullanımı açıklanmaktadır. Bu veri kümesi, özellikle doğal sahne sınıflandırması için uzaktan algılama sınıflandırma algoritmalarını geliştirmeyi amaçlayarak açıklama verilerini genişletmek ve zenginleştirmek amacını taşımaktadır. NaSC-TG2, eşit olarak bölünmüş 10 farklı sahne sınıfına ait toplam 20,000 görüntü içermekte olup, her bir sahne sınıfına ait görüntüler 128x128 piksel boyutunda ve 100 m mekansal çözünürlüğe sahiptir. Google Earth’ten elde edilen diğer veri kümeleriyle karşılaştırıldığında, NaSC-TG2, yeni mekansal ölçeğe ve görüntüleme performansına sahip zengin doğal manzaralara odaklanmaktadır[2].
 
-![](/blog/uzaktan-algilama-verilerinde-derin-ogrenme-yaklasimlariyla-arazi-ortusu/04.webp)*NaSC-TG2 Veri setinden Bir Görüntü*
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/uzaktan-algilama-verilerinde-derin-ogrenme-yaklasimlariyla-arazi-ortusu-04.webp)*NaSC-TG2 Veri setinden Bir Görüntü*
 
 - EuroSAT Eurosat, arazi kullanımı ve arazi örtüsü sınıflandırması için bir veri kümesi ve derin öğrenme ölçütüdür. Veri seti, 13 spektral bandı kapsayan ve 10 sınıftan oluşan toplam 27.000 etiketli ve coğrafi referanslı görüntüden oluşan Sentinel-2 uydu görüntülerine dayanmaktadır[7][8].
 
-![](/blog/uzaktan-algilama-verilerinde-derin-ogrenme-yaklasimlariyla-arazi-ortusu/05.webp)*EuroSat Veri Seti*
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/uzaktan-algilama-verilerinde-derin-ogrenme-yaklasimlariyla-arazi-ortusu-05.webp)*EuroSat Veri Seti*
 
 B. Kullanılan Teknolojiler
 
@@ -63,7 +63,7 @@ Bu çalışmada, iki farklı önceden eğitilmiş model olan ResNet50 ve VGG19 d
 
 Veri setleri üzerinde her iki modeli içeren deneyler gerçekleştirildi ve elde edilen sonuçlara göre, VGG19 modeli daha iyi performans gösterdi. VGG19 modeli, özellikle eklenen özel katmanlar ve eğitim parametreleri ile birlikte kullanıldığında, veri seti üzerinde daha etkili sonuçlar elde etti. Bu sonuçlar, VGG19'un bu özel uygulama için daha uygun olduğunu göstermektedir. VGG19'un seçilmesi ayrıca, modelin eğitim sürecindeki hızlı prototip oluşturma yetenekleri ve kolay anlaşılır yapısı nedeniyle tercih edilmiştir. Keras kütüphanesinin sunduğu kullanıcı dostu arayüz, modelin özelleştirilmesi ve uyarlanması sürecini kolaylaştırmıştır. Sonuç olarak, bu çalışmanın hedeflerine en iyi uygunluğu gösteren ve en iyi performansı sağlayan model olarak VGG19'un seçilmesine karar verildi.
 
-![](/blog/uzaktan-algilama-verilerinde-derin-ogrenme-yaklasimlariyla-arazi-ortusu/06.webp)*Tablo 3: Modellerin Veri Setleri Üzerindeki Başarı Oranları*
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/uzaktan-algilama-verilerinde-derin-ogrenme-yaklasimlariyla-arazi-ortusu-06.webp)*Tablo 3: Modellerin Veri Setleri Üzerindeki Başarı Oranları*
 
 D. Eğitim
 
@@ -77,19 +77,19 @@ Eğitim sonunda test verilerinde elde edilen %99.32'lik başarı oranı, modelin
 
 Eğitimin sonucunda veri setinde buluna 10 sınıfı içeren test veri setinde yapılan denemelerde ulaşılan başarı oranı, F-Score değerleri ve tek tek sınıflardan elde edilen sonuçlar aşağıdaki gibidir.
 
-![](/blog/uzaktan-algilama-verilerinde-derin-ogrenme-yaklasimlariyla-arazi-ortusu/07.webp)*Test Verilerinden Elde Edilen Sonuçlar*
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/uzaktan-algilama-verilerinde-derin-ogrenme-yaklasimlariyla-arazi-ortusu-07.webp)*Test Verilerinden Elde Edilen Sonuçlar*
 
 Eğitim sonucunda, ayrıca elde edilen sonuçlara karşılık kayıp değerler ve her epochtaki başarı oranını gösteren grafikler ortaya çıkmıştır. Grafiklerde daha net şekilde de görülmüştür ki eğitimin artan bir başarı oranı ve buna karşılık azalan bir loss değer grafiği bulunmaktadır.
 
-![](/blog/uzaktan-algilama-verilerinde-derin-ogrenme-yaklasimlariyla-arazi-ortusu/08.webp)*Eğitim Başarı Oranı Grafiği*![](/blog/uzaktan-algilama-verilerinde-derin-ogrenme-yaklasimlariyla-arazi-ortusu/09.webp)*Eğitimdeki Loss Değer Grafiği*
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/uzaktan-algilama-verilerinde-derin-ogrenme-yaklasimlariyla-arazi-ortusu-08.webp)*Eğitim Başarı Oranı Grafiği*![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/uzaktan-algilama-verilerinde-derin-ogrenme-yaklasimlariyla-arazi-ortusu-09.webp)*Eğitimdeki Loss Değer Grafiği*
 
 Test veri setinde yapılan denemelerde oluşturulan modelin görüntüleri yüksek oranda tanıdığı ve sonuçların kayda değer bir yükseklikte olduğu somut şekilde kanıtlanmıştır.
 
-![](/blog/uzaktan-algilama-verilerinde-derin-ogrenme-yaklasimlariyla-arazi-ortusu/10.webp)*Test Verileri Sonuçları — 1*![](/blog/uzaktan-algilama-verilerinde-derin-ogrenme-yaklasimlariyla-arazi-ortusu/11.webp)*Test Verileri Sonuçları — 2*
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/uzaktan-algilama-verilerinde-derin-ogrenme-yaklasimlariyla-arazi-ortusu-10.webp)*Test Verileri Sonuçları — 1*![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/uzaktan-algilama-verilerinde-derin-ogrenme-yaklasimlariyla-arazi-ortusu-11.webp)*Test Verileri Sonuçları — 2*
 
 Ayrıca dışardan farklı verilerle denemeler yapılmış ve bu denemelerde de yüksek oranda doğru tahmin yapmıştır. Aşağıdaki görselde sınıflandırmada numarası belirtilen sınıfı doğru bilmiş ve çöl olduğu tahmini doğru yapmıştır.
 
-![](/blog/uzaktan-algilama-verilerinde-derin-ogrenme-yaklasimlariyla-arazi-ortusu/12.webp)*WHU-RS19 Veri Setinden Çöl Görseli[15][16]*
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/uzaktan-algilama-verilerinde-derin-ogrenme-yaklasimlariyla-arazi-ortusu-12.webp)*WHU-RS19 Veri Setinden Çöl Görseli[15][16]*
 
 **III. TARTIŞMA VE SONUÇ**
 

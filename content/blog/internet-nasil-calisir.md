@@ -8,7 +8,7 @@ topic: "code"
 tags: ["dns", "three-way-handshake", "nasıl-çalışır", "internet", "tcp"]
 ---
 
-![](/blog/internet-nasil-calisir/01.webp)
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/internet-nasil-calisir-01.webp)
 
 **Tarayıcıyı açtınız, www.google.com yazıp Enter’a bastınız. Arka planda neler olup bittiğini hiç merak ettiniz mi?!**  
  İnternette bir şey araştırırken — ya da tabiri caizse ‘internette sörf yaparken’ — çoğumuzun bir kez olsun merak ettiği bir konu bu. Bu yazıda, denizlerin ötesinden geçen ve zaman zaman köpek balıkları tarafından dişlenip koparılan internet kablolarından değil; bu sürecin bilgisayarımızda başlayan teknik ayrıntılarından bahsedeceğiz.
