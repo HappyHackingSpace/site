@@ -45,7 +45,7 @@ const dict: PartialDict = {
       help: {
         next: 'na hefte çi esto',
         tools: 'hacetê ke ma virazenê, yewî rê `man <tool>`',
-        rules: 'hîrê qaîdeyî, yan zî poster n ake',
+        rules: 'qaîdeyî, yan zî poster n ake',
         log: 'merdimî GitHub de çi kenê, zindî',
         ls: 'her pele; şiyayîş rê `open <page>`',
         grep: 'aktîvîte, nuşte, proje û merdiman de bigêre',
@@ -61,6 +61,7 @@ const dict: PartialDict = {
         fox: 'lûya ber keyberî bivîne'
       },
       log: { empty: 'Hema yew aktîvîte bar nêbîya. Hendêk dima reyna bicerebne.' },
+      rules: { missing: 'Qaîdeya {n} çin a. Qaîdeyî {first} ra heta {last} yê.' },
       man: {
         missing: '{name} rê pela manualî çin a. `tools` bicerebne.',
         ask: 'Kamcîn pela manualî wazena? `man vt` bicerebne.',

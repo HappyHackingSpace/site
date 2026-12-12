@@ -45,7 +45,7 @@ const dict: PartialDict = {
       help: {
         next: 'ce qui se passe cette semaine',
         tools: 'les outils qu’on construit, `man <tool>` pour un seul',
-        rules: 'les trois règles, ou ouvre l’affiche n',
+        rules: 'les règles, ou ouvre l’affiche n',
         log: 'ce que les gens font sur GitHub, en direct',
         ls: 'toutes les pages ; `open <page>` pour y aller',
         grep: 'cherche dans les événements, articles, projets et personnes',
@@ -61,6 +61,7 @@ const dict: PartialDict = {
         fox: 'trouve le renard à la porte'
       },
       log: { empty: 'Aucune activité chargée pour l’instant. Réessaie dans un moment.' },
+      rules: { missing: 'Pas de règle {n}. Les règles vont de {first} à {last}.' },
       man: {
         missing: 'Pas de page de manuel pour {name}. Essaie `tools`.',
         ask: 'Quelle page de manuel veux-tu ? Essaie `man vt`.',

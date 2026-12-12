@@ -45,7 +45,7 @@ const dict: PartialDict = {
       help: {
         next: 'bu hafta neler var',
         tools: 'yaptığımız araçlar; biri için `man <tool>`',
-        rules: 'üç kural, ya da poster n ile birini aç',
+        rules: 'kurallar, ya da poster n ile birini aç',
         log: 'insanlar GitHub’da ne yapıyor, canlı',
         ls: 'tüm sayfalar; gitmek için `open <page>`',
         grep: 'etkinliklerde, yazılarda, projelerde ve insanlarda ara',
@@ -61,6 +61,7 @@ const dict: PartialDict = {
         fox: 'kapıdaki tilkiyi bul'
       },
       log: { empty: 'Henüz hiçbir hareket yüklenmedi. Birazdan tekrar dene.' },
+      rules: { missing: '{n} diye bir kural yok. Kurallar {first} ile {last} arası.' },
       man: {
         missing: '{name} için kılavuz sayfası yok. `tools` dene.',
         ask: 'Hangi kılavuz sayfasını istiyorsun? `man vt` dene.',

@@ -45,7 +45,7 @@ const dict: PartialDict = {
       help: {
         next: '今週の予定',
         tools: '私たちが作るツール。個別は `man <tool>`',
-        rules: '3つのルール。open poster n でポスター',
+        rules: 'ルール。rules n でポスター',
         log: 'GitHub でのみんなの動き、リアルタイム',
         ls: '全ページ。`open <page>` で移動',
         grep: 'イベント、記事、プロジェクト、人を検索',
@@ -61,6 +61,7 @@ const dict: PartialDict = {
         fox: '門のキツネを探す'
       },
       log: { empty: 'アクティビティをまだ読み込めていない。少ししてから再試行。' },
+      rules: { missing: 'ルール {n} はない。ルールは {first} から {last} まで。' },
       man: {
         missing: '{name} のマニュアルはない。`tools` を試して。',
         ask: 'どのマニュアルページ？ `man vt` を試して。',

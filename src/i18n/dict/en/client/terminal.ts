@@ -7,7 +7,7 @@ export const terminal = {
   help: {
     next: 'what is on this week',
     tools: 'the tools we build, with `man <tool>` for one',
-    rules: 'the three rules, or open poster n',
+    rules: 'the rules, or open poster n',
     log: 'what people are doing on GitHub, live',
     ls: 'every page; `open <page>` to go',
     grep: 'search events, posts, projects and people',
@@ -23,6 +23,7 @@ export const terminal = {
     fox: 'find the fox at the gate'
   },
   log: { empty: 'No activity has loaded yet. Try again in a moment.' },
+  rules: { missing: 'No rule {n}. Rules go from {first} to {last}.' },
   man: {
     missing: 'No manual entry for {name}. Try `tools`.',
     ask: 'What manual page do you want? Try `man vt`.',
