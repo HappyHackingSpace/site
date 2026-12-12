@@ -21,7 +21,7 @@ export default async function AboutPage() {
   const identity = fmt(t.common.footer.identity, { publicName: org.publicName, legalName: org.legalName, registry })
   return (
     <>
-      <PageHeader path="/about" image={{ src: '/photos/outreach-group.jpg', alt: '', focus: [0.5, 0.45] }} title={a.header.title} lead={fmt(a.header.lead, { city })} />
+      <PageHeader path="/about" image={{ src: '/photos/hq-night.jpg', alt: '', focus: [0.5, 0.5] }} title={a.header.title} lead={fmt(a.header.lead, { city })} />
 
       <Section title={a.hacking.title} lead={a.hacking.body}>
         <Bullets items={Object.values(a.hacking.activities)} className="max-w-2xl" />
