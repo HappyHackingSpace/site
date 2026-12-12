@@ -123,13 +123,16 @@ export function Terminal({ data }: { data: TerminalData }) {
             out(`${tt.man.source.padEnd(10)}${t.repo}`, t.repo)
           )
         }
-        case 'rules':
-          if (/^[0-3]$/.test(arg)) {
+        case 'rules': {
+          const numbers = data.rules.map(r => r.number).sort((a, b) => a - b)
+          if (numbers.map(String).includes(arg)) {
             setOpen(false)
             router.push(`/rules/${arg}`)
             return
           }
+          if (arg) return print({ kind: 'err', text: fmt(tt.rules.missing, { n: arg, first: numbers[0], last: numbers[numbers.length - 1] }) })
           return print(...data.rules.flatMap(r => [out(`#${r.number} ${r.title}`), out(`   ${r.body}`)]))
+        }
         case 'join':
           print(out(fmt(tt.join.opening, { url: data.join }), data.join))
           window.open(data.join, '_blank', 'noopener')

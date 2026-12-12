@@ -45,7 +45,7 @@ const dict: PartialDict = {
       help: {
         next: 'vê hefteyê çi heye',
         tools: 'amûrên ku em çêdikin, ji bo yekê `man <tool>`',
-        rules: 'sê qayde, an posterê n veke',
+        rules: 'qayde, an posterê n veke',
         log: 'mirov li GitHubê çi dikin, zindî',
         ls: 'hemû rûpel; ji bo çûyînê `open <page>`',
         grep: 'li çalakî, nivîs, proje û mirovan bigere',
@@ -61,6 +61,7 @@ const dict: PartialDict = {
         fox: 'rovî li ber dergeh bibîne'
       },
       log: { empty: 'Hîn tu çalakî bar nebûye. Piştî kêliyekê dîsa biceribîne.' },
+      rules: { missing: 'Qaydeya {n} tune. Qayde ji {first} heta {last} ne.' },
       man: {
         missing: 'Ji bo {name} rûpela manualê tune. `tools` biceribîne.',
         ask: 'Tu kîjan rûpela manualê dixwazî? `man vt` biceribîne.',

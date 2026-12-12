@@ -45,7 +45,7 @@ const dict: PartialDict = {
       help: {
         next: 'o que rola esta semana',
         tools: 'as ferramentas que criamos, com `man <tool>` para uma',
-        rules: 'as três regras, ou abra o pôster n',
+        rules: 'as regras, ou abra o pôster n',
         log: 'o que o pessoal está fazendo no GitHub, ao vivo',
         ls: 'todas as páginas; `open <page>` para ir',
         grep: 'busca em eventos, posts, projetos e pessoas',
@@ -61,6 +61,7 @@ const dict: PartialDict = {
         fox: 'encontre a raposa no portão'
       },
       log: { empty: 'Nenhuma atividade carregou ainda. Tente de novo daqui a pouco.' },
+      rules: { missing: 'Não há regra {n}. As regras vão de {first} a {last}.' },
       man: {
         missing: 'Nenhuma entrada de manual para {name}. Tente `tools`.',
         ask: 'Qual página do manual você quer? Tente `man vt`.',

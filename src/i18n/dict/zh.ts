@@ -45,7 +45,7 @@ const dict: PartialDict = {
       help: {
         next: '本周有什么活动',
         tools: '我们做的工具，用 `man <tool>` 查看单个',
-        rules: '三条规则，或用 open poster n 打开海报',
+        rules: '规则，或用 rules n 打开海报',
         log: '大家在 GitHub 上正在做什么，实时',
         ls: '所有页面；用 `open <page>` 前往',
         grep: '搜索活动、文章、项目和成员',
@@ -61,6 +61,7 @@ const dict: PartialDict = {
         fox: '去城门找狐狸'
       },
       log: { empty: '还没有加载到动态，稍后再试。' },
+      rules: { missing: '没有规则 {n}。规则从 {first} 到 {last}。' },
       man: {
         missing: '没有 {name} 的手册条目。试试 `tools`。',
         ask: '你想看哪个手册页？试试 `man vt`。',
