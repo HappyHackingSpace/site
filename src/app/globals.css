@@ -113,6 +113,24 @@ body {
   padding: 0.1em 0.35em;
   border-radius: 3px;
 }
+.prose-hhs pre {
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  background: var(--color-wall);
+  border: 1px solid rgb(255 255 255 / 0.08);
+  border-left: 2px solid var(--color-flag);
+  border-radius: 6px;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  tab-size: 4;
+}
+.prose-hhs pre code {
+  padding: 0;
+  background: none;
+  border-radius: 0;
+  font-size: inherit;
+}
 .prose-hhs img {
   border-radius: 6px;
   margin: 1.5rem 0;
