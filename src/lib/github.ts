@@ -31,7 +31,6 @@ export class GitHubDown extends Error {
 const isDown = (e: unknown) => e instanceof GitHubDown || String((e as Error)?.message).startsWith(DOWN)
 // Read at call time: build workers get the phase after modules may have loaded.
 const building = () => process.env.NEXT_PHASE === 'phase-production-build'
-const sleep = (ms: number) => new Promise(r => setTimeout(r, ms))
 
 const authHeaders = (accept: string): HeadersInit => ({
   accept,
@@ -43,21 +42,14 @@ const authHeaders = (accept: string): HeadersInit => ({
 type Pass = { failed: boolean }
 
 // On the live site a failure throws, so the cache keeps the last good answer.
-// A build cannot prerender a page whose cached data threw, so there it waits out
-// rate limits and, failing that, marks the pass so its result is kept only briefly.
+// A build cannot prerender a page whose cached data threw (or waited out a rate
+// limit), so there it marks the pass and the result is kept only for minutes.
 async function request(path: string, pass: Pass, accept = 'application/vnd.github+json') {
-  for (let attempt = 0; ; attempt++) {
-    const res = await fetch(`${API}${path}`, { headers: authHeaders(accept) }).catch(() => null)
-    if (res && res.status !== 401 && res.status !== 403 && res.status !== 429 && res.status < 500) return res
-    if (!building()) throw new GitHubDown(path)
-    const reset = Number(res?.headers.get('x-ratelimit-reset')) * 1000 - Date.now()
-    const wait = Number(res?.headers.get('retry-after')) * 1000 || reset + 1000
-    if (attempt >= 3 || !(wait > 0 && wait <= 65_000)) {
-      pass.failed = true
-      return null
-    }
-    await sleep(wait)
-  }
+  const res = await fetch(`${API}${path}`, { headers: authHeaders(accept) }).catch(() => null)
+  if (res && res.status !== 401 && res.status !== 403 && res.status !== 429 && res.status < 500) return res
+  if (!building()) throw new GitHubDown(path)
+  pass.failed = true
+  return null
 }
 
 // Ends a cached function: a failed pass revalidates within minutes, a good one hourly.
