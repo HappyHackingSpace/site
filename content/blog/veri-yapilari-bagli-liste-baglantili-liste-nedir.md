@@ -4,6 +4,7 @@ summary: "Yazılım öğrenirken veri yapıları konusunu mutlaka öğrenmelisin
 publishedAt: "2025-07-09"
 author: "hevidar tekin"
 icon: "network"
+topic: "code"
 tags: []
 ---
 

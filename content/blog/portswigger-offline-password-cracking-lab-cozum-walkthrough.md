@@ -4,6 +4,7 @@ summary: "Authentication zafiyeti nedir? Authentication web güvenliğinin temel
 publishedAt: "2025-09-25"
 author: "Mirac Kayikci"
 icon: "crack"
+topic: "security"
 tags: ["portswigger", "web-security", "walkthrough", "password-cracking", "authentication"]
 ---
 

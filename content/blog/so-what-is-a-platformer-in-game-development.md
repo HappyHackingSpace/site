@@ -4,6 +4,7 @@ summary: "Hollow Knight First of all… Why are we talking about the game genres
 publishedAt: "2025-03-08"
 author: "Hazar Bakir"
 icon: "spaceship"
+topic: "code"
 tags: ["platformer", "indie-game", "unity", "games", "game-development"]
 ---
 

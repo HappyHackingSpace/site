@@ -4,6 +4,7 @@ summary: "Let’s suppose you’re sitting at your computer, minding your own bu
 publishedAt: "2025-06-20"
 author: "Dogan Can Bakir"
 icon: "crack"
+topic: "security"
 tags: ["cybersecurity", "technology"]
 ---
 

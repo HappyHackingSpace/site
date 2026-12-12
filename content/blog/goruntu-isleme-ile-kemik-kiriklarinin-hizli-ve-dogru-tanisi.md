@@ -4,6 +4,7 @@ summary: "Özet — Bu çalışma, 4900 kemik kırığı röntgen görüntüsü 
 publishedAt: "2025-03-06"
 author: "Muhammed ŞEN"
 icon: "bone"
+topic: "ai"
 tags: ["bone-fracture", "image-processing", "deep-learning", "image-classification"]
 ---
 

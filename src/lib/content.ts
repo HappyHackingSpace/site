@@ -3,10 +3,15 @@ import { join } from 'node:path'
 import { cacheLife } from 'next/cache'
 import { parseFrontmatter } from './event-schema.mjs'
 import { isIcon, tagIcons, type IconName } from './pixel-icons'
+import { langOf } from './events'
+
+export const TOPICS = ['security', 'ai', 'code', 'opensource', 'community', 'ideas'] as const
+export type Topic = (typeof TOPICS)[number]
+const isTopic = (v: unknown): v is Topic => TOPICS.includes(v as Topic)
 
 const DIR = join(process.cwd(), 'content')
 
-export type Post = { slug: string; title: string; subtitle: string; summary: string; date: string; author: string; tags: string[]; icon: IconName; body: string }
+export type Post = { slug: string; title: string; subtitle: string; summary: string; date: string; author: string; tags: string[]; topic: Topic; lang: string; icon: IconName; body: string }
 
 const str = (v: unknown) => (typeof v === 'string' ? v : '')
 const tags = (v: unknown) => {
@@ -32,6 +37,9 @@ export async function getPosts(): Promise<Post[]> {
         date: str(data.publishedAt),
         author: str(data.author),
         tags: tags(data.tags),
+        topic: isTopic(data.topic) ? data.topic : 'community',
+        // Set in the front matter when the guess is wrong; the guess only tells Turkish from English.
+        lang: str(data.lang) || (langOf(body) ?? 'en'),
         // A post's own icon, else its first topic's, else the glider.
         icon: isIcon(data.icon) ? data.icon : (tagIcons[tags(data.tags)[0]] ?? 'glider'),
         body

@@ -4,6 +4,7 @@ summary: "Matematiğin Doğuşu: İhtiyaç mı, Merak mı ? Tarihsel bir yolculu
 publishedAt: "2025-03-19"
 author: "Büşra Balıkçıoğlu"
 icon: "piheptomino"
+topic: "ideas"
 tags: ["algorithms", "mathematics", "math", "math-history", "matrix"]
 ---
 

@@ -347,7 +347,10 @@ const dict: PartialDict = {
         unavailable: 'न्यूज़लेटर अभी सेट अप नहीं हुआ है।',
         rateLimited: 'बहुत ज़्यादा कोशिशें। कुछ मिनट रुकें।',
         badEmail: 'यह ईमेल पता सही नहीं लगता।',
-        noName: 'कृपया अपना नाम लिखें।'
+        noName: 'कृपया अपना नाम लिखें।',
+        emailPlaceholder: "अपना ईमेल लिखें",
+        note: "महीने में एक बार। कभी भी सदस्यता छोड़ सकते हैं। हम आपके पते का क्या करते हैं: {privacy}।",
+        privacy: "गोपनीयता नीति"
       },
       video: {
         play: '{title} चलाएँ'
@@ -685,7 +688,13 @@ const dict: PartialDict = {
       newsletterLead: 'नई पोस्ट, आने वाले इवेंट और जो शिप हुआ, लगभग महीने में एक बार।',
       rss: 'या <a>RSS</a> से जुड़े रहिए।',
       all: 'सभी',
-      topics: 'विषय'
+      topics: 'विषय',
+      topicNames: { security: "सुरक्षा", ai: "AI और डेटा", code: "कोड", opensource: "ओपन सोर्स", community: "समुदाय", ideas: "विचार" },
+      search: "पोस्ट खोजें",
+      language: "भाषा",
+      page: "पृष्ठ {n} / {total}",
+      empty: "कोई पोस्ट नहीं मिली।",
+      clear: "फ़िल्टर हटाएँ"
     },
     post: {
       author: "लेखक",

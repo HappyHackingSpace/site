@@ -4,6 +4,7 @@ summary: "Tarayıcıyı açtınız, www.google.com yazıp Enter’a bastınız. 
 publishedAt: "2025-04-15"
 author: "Mirac Kayikci"
 icon: "network"
+topic: "code"
 tags: ["dns", "three-way-handshake", "nasıl-çalışır", "internet", "tcp"]
 ---
 

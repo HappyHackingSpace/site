@@ -347,7 +347,10 @@ const dict: PartialDict = {
         unavailable: 'Bülten henüz kurulmadı.',
         rateLimited: 'Çok fazla deneme. Birkaç dakika bekle.',
         badEmail: 'Bu e-posta adresi doğru görünmüyor.',
-        noName: 'Lütfen adını yaz.'
+        noName: 'Lütfen adını yaz.',
+        emailPlaceholder: "E-posta adresin",
+        note: "Ayda bir. İstediğin zaman ayrılabilirsin. Adresini nasıl kullandığımız: {privacy}.",
+        privacy: "gizlilik politikası"
       },
       video: {
         play: 'Oynat: {title}'
@@ -687,7 +690,13 @@ const dict: PartialDict = {
       newsletterLead: 'Yeni yazılar, yaklaşan etkinlikler ve yayına çıkanlar, yaklaşık ayda bir.',
       rss: 'Ya da <a>RSS</a> ile takip et.',
       all: 'Tümü',
-      topics: 'Konular'
+      topics: 'Konular',
+      topicNames: { security: "Güvenlik", ai: "Yapay zekâ ve veri", code: "Kod", opensource: "Açık kaynak", community: "Topluluk", ideas: "Fikirler" },
+      search: "Yazılarda ara",
+      language: "Dil",
+      page: "Sayfa {n} / {total}",
+      empty: "Eşleşen yazı yok.",
+      clear: "Filtreleri temizle"
     },
     post: {
       author: "Yazar",

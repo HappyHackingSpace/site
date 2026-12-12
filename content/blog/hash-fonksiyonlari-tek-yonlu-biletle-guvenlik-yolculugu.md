@@ -4,6 +4,7 @@ summary: "1- BİLETİNİZİ ALDINIZ MI? HASH NEDİR? a- Hash Fonksiyonlarının 
 publishedAt: "2025-03-14"
 author: "Furkan Özmen"
 icon: "crack"
+topic: "security"
 tags: ["siber-guvenlik"]
 ---
 

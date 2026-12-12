@@ -4,6 +4,7 @@ summary: "Clear Commit Messages for Better Project Management Happy Hacking Spac
 publishedAt: "2024-10-06"
 author: "Ozan Tekin"
 icon: "code"
+topic: "code"
 tags: ["commit-messages", "version-control"]
 ---
 

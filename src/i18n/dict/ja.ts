@@ -347,7 +347,10 @@ const dict: PartialDict = {
         unavailable: 'ニュースレターはまだ準備中です。',
         rateLimited: '試行回数が多すぎます。数分お待ちください。',
         badEmail: 'メールアドレスが正しくないようです。',
-        noName: 'お名前を入力してください。'
+        noName: 'お名前を入力してください。',
+        emailPlaceholder: "メールアドレス",
+        note: "月に一度。いつでも解除できます。アドレスの扱いについて：{privacy}。",
+        privacy: "プライバシーポリシー"
       },
       video: {
         play: '{title} を再生'
@@ -685,7 +688,13 @@ const dict: PartialDict = {
       newsletterLead: '新しい記事、今後のイベント、リリースしたもの。月に 1 回ほどお届けします。',
       rss: '<a>RSS</a> でも追えます。',
       all: 'すべて',
-      topics: 'トピック'
+      topics: 'トピック',
+      topicNames: { security: "セキュリティ", ai: "AIとデータ", code: "コード", opensource: "オープンソース", community: "コミュニティ", ideas: "アイデア" },
+      search: "記事を検索",
+      language: "言語",
+      page: "{total}ページ中{n}ページ",
+      empty: "該当する記事はありません。",
+      clear: "フィルターを解除"
     },
     post: {
       author: "著者",

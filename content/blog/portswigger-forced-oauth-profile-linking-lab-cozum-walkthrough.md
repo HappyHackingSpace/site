@@ -4,6 +4,7 @@ summary: "OAuth Zafiyeti Nedir? Kısacası OAuth , üçüncü taraf uygulamalara
 publishedAt: "2025-09-07"
 author: "Mirac Kayikci"
 icon: "unlock"
+topic: "security"
 tags: ["walkthrough", "portswigger", "portswigger-lab", "web-security", "oauth"]
 ---
 

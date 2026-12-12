@@ -4,6 +4,7 @@ summary: "PortSwigger “File path traversal, validation of file extension with 
 publishedAt: "2025-09-14"
 author: "Mirac Kayikci"
 icon: "climb"
+topic: "security"
 tags: ["path-traversal", "web-security", "portswigger-lab", "walkthrough", "portswigger"]
 ---
 

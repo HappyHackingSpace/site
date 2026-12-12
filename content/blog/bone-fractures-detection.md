@@ -5,6 +5,7 @@ summary: "Bu çalışma, 4900 kemik kırığı röntgen görüntüsü üzerinde 
 publishedAt: "2025-03-01"
 author: "Muhammed ŞEN"
 icon: "bone"
+topic: "ai"
 tags: ["machinelearning","deeplearning"]
 ---
 

@@ -347,7 +347,10 @@ const dict: PartialDict = {
         unavailable: 'Der Newsletter ist noch nicht eingerichtet.',
         rateLimited: 'Zu viele Versuche. Warte ein paar Minuten.',
         badEmail: 'Diese E-Mail-Adresse sieht nicht richtig aus.',
-        noName: 'Bitte schreib deinen Namen.'
+        noName: 'Bitte schreib deinen Namen.',
+        emailPlaceholder: "Deine E-Mail-Adresse",
+        note: "Einmal im Monat. Jederzeit abbestellbar. Wie wir mit deiner Adresse umgehen: {privacy}.",
+        privacy: "Datenschutzerklärung"
       },
       video: {
         play: '{title} abspielen'
@@ -685,7 +688,13 @@ const dict: PartialDict = {
       newsletterLead: 'Neue Beiträge, kommende Events und was erschienen ist, etwa einmal im Monat.',
       rss: 'Oder folge uns per <a>RSS</a>.',
       all: 'Alle',
-      topics: 'Themen'
+      topics: 'Themen',
+      topicNames: { security: "Sicherheit", ai: "KI und Daten", code: "Code", opensource: "Open Source", community: "Community", ideas: "Ideen" },
+      search: "Beiträge durchsuchen",
+      language: "Sprache",
+      page: "Seite {n} von {total}",
+      empty: "Keine passenden Beiträge.",
+      clear: "Filter zurücksetzen"
     },
     post: {
       author: "Autor",

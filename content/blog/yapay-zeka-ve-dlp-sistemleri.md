@@ -4,6 +4,7 @@ summary: "DLP (Data Loss Prevention); Bir ağ yöneticisi tarafından kullanıld
 publishedAt: "2025-03-07"
 author: "Sena Ekmen"
 icon: "network"
+topic: "security"
 tags: ["ai", "dlp", "cybersecurity", "data-science", "veri-güvenliği"]
 ---
 

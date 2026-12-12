@@ -4,6 +4,7 @@ summary: "Nasıl Başardılar? #2 — Hugging Face Hugging Face, birkaç yıl i�
 publishedAt: "2025-07-13"
 author: "Baran Yalçın"
 icon: "sprout"
+topic: "opensource"
 tags: ["success", "hugging-face"]
 ---
 

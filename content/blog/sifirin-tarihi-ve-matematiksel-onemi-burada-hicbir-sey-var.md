@@ -4,6 +4,7 @@ summary: "İnsanlık tarihinde 0'ı ilk kimin kullandığını tespit etmek elbe
 publishedAt: "2025-05-01"
 author: "Büşra Balıkçıoğlu"
 icon: "piheptomino"
+topic: "ideas"
 tags: ["mathematics", "math-history", "zero", "philosophy"]
 ---
 

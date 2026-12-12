@@ -347,7 +347,10 @@ const dict: PartialDict = {
         unavailable: 'النشرة البريدية غير مُعدّة بعد.',
         rateLimited: 'محاولات كثيرة. انتظر بضع دقائق.',
         badEmail: 'عنوان البريد هذا لا يبدو صحيحًا.',
-        noName: 'من فضلك اكتب اسمك.'
+        noName: 'من فضلك اكتب اسمك.',
+        emailPlaceholder: "أدخل بريدك الإلكتروني",
+        note: "مرة في الشهر. يمكنك إلغاء الاشتراك في أي وقت. كيف نتعامل مع عنوانك: {privacy}.",
+        privacy: "سياسة الخصوصية"
       },
       video: {
         play: 'شغّل {title}'
@@ -687,7 +690,13 @@ const dict: PartialDict = {
       newsletterLead: 'مقالات جديدة، وفعاليات قادمة، وما أُطلق، مرة في الشهر تقريبًا.',
       rss: 'أو تابعنا عبر <a>RSS</a>.',
       all: 'الكل',
-      topics: 'المواضيع'
+      topics: 'المواضيع',
+      topicNames: { security: "الأمن", ai: "الذكاء الاصطناعي والبيانات", code: "البرمجة", opensource: "المصادر المفتوحة", community: "المجتمع", ideas: "أفكار" },
+      search: "ابحث في التدوينات",
+      language: "اللغة",
+      page: "الصفحة {n} من {total}",
+      empty: "لا توجد تدوينات مطابقة.",
+      clear: "مسح عوامل التصفية"
     },
     post: {
       author: "الكاتب",

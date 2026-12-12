@@ -4,6 +4,7 @@ summary: "Happy Hacking Space HQ Between two rivers, we started as an idea. Toda
 publishedAt: "2025-09-18"
 author: "Dogan Can Bakir"
 icon: "door"
+topic: "community"
 tags: []
 ---
 

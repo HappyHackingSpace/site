@@ -4,6 +4,7 @@ summary: "Nasıl Başardılar? #3 — OpenAI “Yapay genel zekâ insanlığın 
 publishedAt: "2025-08-10"
 author: "Baran Yalçın"
 icon: "sprout"
+topic: "opensource"
 tags: ["openai", "artificial-intelligence", "success"]
 ---
 

@@ -4,6 +4,7 @@ summary: "Özet Derin öğrenmede otomatik özellik çıkarma yaklaşımı, teme
 publishedAt: "2025-03-06"
 author: "Muhammed ŞEN"
 icon: "features"
+topic: "ai"
 tags: ["artificial-intelligence", "deep-learning", "machine-learning"]
 ---
 

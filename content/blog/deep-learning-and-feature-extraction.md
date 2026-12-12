@@ -5,6 +5,7 @@ summary: "Derin öğrenmede otomatik özellik çıkarma yaklaşımı, temel ilke
 publishedAt: "2025-02-13"
 author: "Muhammed ŞEN"
 icon: "features"
+topic: "ai"
 tags: ["machinelearning","deeplearning"]
 ---
 # Makine Öğrenmesinden Derin Öğrenmeye Geçiş: Otomatik Özellik Çıkarma Avantajları ve Etkisi

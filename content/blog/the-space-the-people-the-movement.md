@@ -4,6 +4,7 @@ summary: "Something is happening between two rivers. Tigris, Euphrates. Not a co
 publishedAt: "2025-10-28"
 author: "Dogan Can Bakir"
 icon: "rpentomino"
+topic: "community"
 tags: []
 ---
 

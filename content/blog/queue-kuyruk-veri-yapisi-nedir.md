@@ -4,6 +4,7 @@ summary: "Düşün ki markettesin ve kasada ödeme sırasındasın. Sen sıraya 
 publishedAt: "2025-07-14"
 author: "hevidar tekin"
 icon: "blinker"
+topic: "code"
 tags: ["veri-yapıları", "queue", "programlama", "kuyruk", "bilgisayar-mühendisliği"]
 ---
 

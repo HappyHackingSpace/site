@@ -347,7 +347,10 @@ const dict: PartialDict = {
         unavailable: 'خەوەرنامە هێمان ئامادە نیە.',
         rateLimited: 'فرە هەوڵ دای. چەن دەقیقە سەور بکە.',
         badEmail: 'ئی ئادرەس ئیمەیڵە دروس نیە.',
-        noName: 'تکایە نامت بنۊس.'
+        noName: 'تکایە نامت بنۊس.',
+        emailPlaceholder: "ئیمەیڵەگەت بنویس",
+        note: "مانگێ جارێ. هەر وەختێ بتەوێ تیەنی دەرچی. چوین ناونیشانەگەت بەکار تیەرین: {privacy}.",
+        privacy: "سیاسەتی تایبەتی"
       },
       video: {
         play: '{title} پەخش بکە'
@@ -687,7 +690,13 @@ const dict: PartialDict = {
       newsletterLead: 'نۊسراوەیل تازە، بەرنامەیل نزیک و ئەوە کە ڕیلیز بیە، تەقریبەن مانگێ یەک جار.',
       rss: 'یا وە <a>RSS</a> دۊمای ئێمە بکەف.',
       all: 'گشت',
-      topics: 'مەوزووعەیل'
+      topics: 'مەوزووعەیل',
+      topicNames: { security: "ئاسایش", ai: "زیرەکی دەسکرد و داتا", code: "کۆد", opensource: "سەرچاوەی واز", community: "کۆمەڵگا", ideas: "بیرۆکەیل" },
+      search: "لە بابەتەیل بگەڕێ",
+      language: "زوان",
+      page: "پەڕەی {n} لە {total}",
+      empty: "هیچ بابەتێ نیەس.",
+      clear: "پاڵاوتنەیل پاک بکە"
     },
     post: {
       author: "نووسەر",

@@ -4,6 +4,7 @@ summary: "What is Open Source? Open Source, in its simplest definition, refers t
 publishedAt: "2025-03-11"
 author: "Müslime kayar"
 icon: "glider"
+topic: "opensource"
 tags: ["why-is-it-important", "history", "open-source", "example"]
 ---
 

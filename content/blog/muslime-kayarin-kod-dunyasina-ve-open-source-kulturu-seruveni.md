@@ -4,6 +4,7 @@ summary: "Merhaba, ben Müslime Kayar. Diyarbakır’ın Ziyaret köyünde doğm
 publishedAt: "2025-05-06"
 author: "Müslime kayar"
 icon: "sprout"
+topic: "opensource"
 tags: ["community-building", "software-development", "open-source", "tech-journey"]
 ---
 

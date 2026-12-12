@@ -4,6 +4,7 @@ summary: "Happy Hacking Space: Bir Topluluktan Daha Fazlası Yazılım dünyası
 publishedAt: "2025-03-17"
 author: "Rohat Filitoglu"
 icon: "glider"
+topic: "community"
 tags: []
 ---
 

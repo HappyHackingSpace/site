@@ -4,6 +4,7 @@ summary: "Managing Page Transitions with React Router What is React Router? Sinc
 publishedAt: "2025-03-12"
 author: "Rohat Filitoglu"
 icon: "code"
+topic: "code"
 tags: []
 ---
 

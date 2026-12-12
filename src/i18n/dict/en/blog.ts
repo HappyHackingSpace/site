@@ -7,7 +7,13 @@ export const blog = {
     newsletterLead: 'New posts, upcoming events and what shipped, about once a month.',
     rss: 'Or follow along with <a>RSS</a>.',
     all: 'All',
-    topics: 'Topics'
+    topics: 'Topics',
+    topicNames: { security: "Security", ai: "AI and data", code: "Code", opensource: "Open source", community: "Community", ideas: "Ideas" },
+    search: "Search posts",
+    language: "Language",
+    page: "Page {n} of {total}",
+    empty: "No posts match.",
+    clear: "Clear filters"
   },
   post: {
     author: "Author",

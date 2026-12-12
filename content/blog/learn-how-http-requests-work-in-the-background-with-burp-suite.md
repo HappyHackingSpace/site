@@ -4,6 +4,7 @@ summary: "Hackers Love This Tool… But Developers and Testers Should Too! HHS N
 publishedAt: "2025-03-19"
 author: "Omar Kurt"
 icon: "network"
+topic: "security"
 tags: ["hh", "burpsuite", "burp"]
 ---
 

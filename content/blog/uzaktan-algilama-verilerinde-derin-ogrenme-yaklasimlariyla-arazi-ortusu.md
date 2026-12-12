@@ -4,6 +4,7 @@ summary: "Özet — Bu araştırma, günümüzün öncelikli çevresel ve coğra
 publishedAt: "2025-07-21"
 author: "Muhammed ŞEN"
 icon: "layers"
+topic: "ai"
 tags: ["vgg19", "convolutional-neural-net", "deep-learning"]
 ---
 

@@ -4,6 +4,7 @@ summary: "Kadim zamanlardan beri şehirler ya kendilerini üretir ya da başkala
 publishedAt: "2026-01-17"
 author: "Dogan Can Bakir"
 icon: "blinker"
+topic: "ideas"
 tags: ["diyarbakır"]
 ---
 

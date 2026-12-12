@@ -347,7 +347,10 @@ const dict: PartialDict = {
         unavailable: '通讯还没有设置好。',
         rateLimited: '尝试次数太多。请等几分钟。',
         badEmail: '这个邮箱地址看起来不对。',
-        noName: '请填写你的名字。'
+        noName: '请填写你的名字。',
+        emailPlaceholder: "输入你的邮箱",
+        note: "每月一封，随时可退订。我们如何处理你的地址：{privacy}。",
+        privacy: "隐私政策"
       },
       video: {
         play: '播放 {title}'
@@ -685,7 +688,13 @@ const dict: PartialDict = {
       newsletterLead: '新文章、近期活动和新发布的东西，大约每月一次。',
       rss: '或者用 <a>RSS</a> 关注。',
       all: '全部',
-      topics: '主题'
+      topics: '主题',
+      topicNames: { security: "安全", ai: "AI 与数据", code: "代码", opensource: "开源", community: "社区", ideas: "想法" },
+      search: "搜索文章",
+      language: "语言",
+      page: "第 {n} 页，共 {total} 页",
+      empty: "没有匹配的文章。",
+      clear: "清除筛选"
     },
     post: {
       author: "作者",

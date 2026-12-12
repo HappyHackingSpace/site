@@ -6,7 +6,9 @@ import { fileURLToPath } from 'node:url'
 import { slugify } from '../../src/lib/event-schema.mjs'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..')
-const LABELS = ['title', 'author', 'summary', 'tags', 'post', 'before you send']
+const LABELS = ['title', 'author', 'summary', 'topic', 'tags', 'post', 'before you send']
+// The form's topic names, mapped to the keys the blog filters on.
+const TOPICS = { security: 'security', 'ai and data': 'ai', code: 'code', 'open source': 'opensource', community: 'community', ideas: 'ideas' }
 
 /** @param {string} body @returns {Record<string, string>} */
 // Splits only on the form's own headings, so "###" headings inside the post stay part of it.
@@ -25,7 +27,8 @@ export const parseForm = body => {
 
 export const toPost = (f, date) => {
   const tags = (f.tags || '').split(',').map(t => slugify(t.trim())).filter(t => t && t !== 'event')
-  const fm = { title: f.title, summary: f.summary, publishedAt: date, author: f.author, tags }
+  const topic = TOPICS[/** @type {keyof typeof TOPICS} */ ((f.topic || '').trim().toLowerCase())] ?? 'community'
+  const fm = { title: f.title, summary: f.summary, publishedAt: date, author: f.author, topic, tags }
   const head = Object.entries(fm).map(([k, v]) => `${k}: ${JSON.stringify(v)}`).join('\n')
   return `---\n${head}\n---\n\n${f.post.trim()}\n`
 }

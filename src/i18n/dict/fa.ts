@@ -347,7 +347,10 @@ const dict: PartialDict = {
         unavailable: 'خبرنامه هنوز راه‌اندازی نشده.',
         rateLimited: 'تلاش‌ها زیاد شد. چند دقیقه صبر کنید.',
         badEmail: 'این نشانی ایمیل درست به نظر نمی‌رسد.',
-        noName: 'لطفاً نامتان را بنویسید.'
+        noName: 'لطفاً نامتان را بنویسید.',
+        emailPlaceholder: "ایمیلت را وارد کن",
+        note: "ماهی یک بار. هر وقت بخواهی می‌توانی لغو کنی. نحوهٔ استفاده از نشانی‌ات: {privacy}.",
+        privacy: "سیاست حریم خصوصی"
       },
       video: {
         play: 'پخش {title}'
@@ -687,7 +690,13 @@ const dict: PartialDict = {
       newsletterLead: 'نوشته‌های تازه، رویدادهای پیش رو و آنچه منتشر شد، تقریباً ماهی یک بار.',
       rss: 'یا با <a>RSS</a> دنبال کنید.',
       all: 'همه',
-      topics: 'موضوع‌ها'
+      topics: 'موضوع‌ها',
+      topicNames: { security: "امنیت", ai: "هوش مصنوعی و داده", code: "کد", opensource: "متن‌باز", community: "جامعه", ideas: "ایده‌ها" },
+      search: "جست‌وجو در نوشته‌ها",
+      language: "زبان",
+      page: "صفحهٔ {n} از {total}",
+      empty: "نوشته‌ای پیدا نشد.",
+      clear: "پاک کردن فیلترها"
     },
     post: {
       author: "نویسنده",

@@ -4,6 +4,7 @@ summary: "Algorithm confusion attacks nedir? Algorithm confusion saldırıları 
 publishedAt: "2026-04-20"
 author: "Mirac Kayikci"
 icon: "unlock"
+topic: "security"
 tags: ["portswigger", "jwt", "cybersecurity", "walkthrough", "hacking"]
 ---
 

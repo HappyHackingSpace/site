@@ -347,7 +347,10 @@ const dict: PartialDict = {
         unavailable: 'Bulten hema eyar nêbîyo.',
         rateLimited: 'Zaf cerebnayîşî. Çend deqeyan vinde.',
         badEmail: 'Na adresa e-posteyî raşt nêasena.',
-        noName: 'Kerem ke nameyê xo binuse.'
+        noName: 'Kerem ke nameyê xo binuse.',
+        emailPlaceholder: "E-postaya xo binuse",
+        note: "Aşme de rey. Wexto ke biwazî eşkenî vejîyî. Ma adresa to senî gurenenê: {privacy}.",
+        privacy: "polîtîkaya nımıtişî"
       },
       video: {
         play: '{title} bixebitne'
@@ -687,7 +690,13 @@ const dict: PartialDict = {
       newsletterLead: 'Nuşteyê newey, aktîvîteyê ameyoxî û çîyo ke vejîya, aşme de kêmî-zêde yew rey.',
       rss: 'Yan zî bi <a>RSS</a> taqîb bike.',
       all: 'Pêro',
-      topics: 'Mewzûyî'
+      topics: 'Mewzûyî',
+      topicNames: { security: "Emnîyet", ai: "AI û dane", code: "Kod", opensource: "Çimeyo akerde", community: "Komel", ideas: "Fikrî" },
+      search: "Nuşteyan de bigêre",
+      language: "Ziwan",
+      page: "Pele {n} / {total}",
+      empty: "Nuşteyêko ke bîyo pê çin o.",
+      clear: "Filteran pak bike"
     },
     post: {
       author: "Nuskar",

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { Suspense } from 'react'
 import { PostList } from '@/components/blog/post-list'
 import { NewsletterForm } from '@/components/newsletter-form'
 import { PageHeader } from '@/components/page-header'
@@ -20,11 +21,13 @@ export default async function BlogPage() {
   return (
     <>
       <PageHeader path="/blog" title={tx.title} lead={tx.lead} />
-      <PostList
-        posts={posts.map(p => ({ slug: p.slug, title: p.title, subtitle: p.subtitle, summary: p.summary, author: p.author, tags: p.tags, icon: p.icon, date: date(p.date) }))}
-        all={tx.all}
-        topics={tx.topics}
-      />
+      {/* The list reads its filters from the URL, so it renders on the client. */}
+      <Suspense>
+        <PostList
+          posts={posts.map(p => ({ slug: p.slug, title: p.title, subtitle: p.subtitle, summary: p.summary, author: p.author, tags: p.tags, topic: p.topic, lang: p.lang, icon: p.icon, date: date(p.date) }))}
+          labels={{ all: tx.all, topics: tx.topics, topicNames: tx.topicNames, search: tx.search, language: tx.language, page: tx.page, empty: tx.empty, clear: tx.clear, newer: t.blog.post.newer, older: t.blog.post.older }}
+        />
+      </Suspense>
       {process.env.LOOPS_API_KEY && (
         <Section title={tx.newsletterTitle} lead={tx.newsletterLead}>
           <div className="max-w-3xl">

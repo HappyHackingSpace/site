@@ -5,6 +5,7 @@ summary: "Nestled between the historic Tigris and Euphrates rivers, Happy Hackin
 publishedAt: "2025-01-19"
 author: "Dogan Can Bakir"
 icon: "sprout"
+topic: "community"
 tags: ["happyhackingspace"]
 ---
 

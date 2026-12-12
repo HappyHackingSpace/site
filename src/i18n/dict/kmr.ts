@@ -347,7 +347,10 @@ const dict: PartialDict = {
         unavailable: 'Bulten hîn nehatiye sazkirin.',
         rateLimited: 'Gelek hewldan. Çend deqîqeyan li bendê bimîne.',
         badEmail: 'Ev navnîşana e-nameyê rast xuya nake.',
-        noName: 'Ji kerema xwe navê xwe binivîse.'
+        noName: 'Ji kerema xwe navê xwe binivîse.',
+        emailPlaceholder: "E-nameya xwe binivîse",
+        note: "Mehê carekê. Kengî bixwazî dikarî derkevî. Em navnîşana te çawa bi kar tînin: {privacy}.",
+        privacy: "siyaseta nepeniyê"
       },
       video: {
         play: '{title} bilîze'
@@ -687,7 +690,13 @@ const dict: PartialDict = {
       newsletterLead: 'Nivîsên nû, çalakiyên bê û tiştên ku derketin, nêzî mehê carekê.',
       rss: 'An jî bi <a>RSS</a> bişopîne.',
       all: 'Hemû',
-      topics: 'Mijar'
+      topics: 'Mijar',
+      topicNames: { security: "Ewlehî", ai: "AI û dane", code: "Kod", opensource: "Çavkaniya vekirî", community: "Civak", ideas: "Raman" },
+      search: "Di nivîsan de bigere",
+      language: "Ziman",
+      page: "Rûpel {n} ji {total}",
+      empty: "Tu nivîs li hev nayê.",
+      clear: "Parzûnan paqij bike"
     },
     post: {
       author: "Nivîskar",

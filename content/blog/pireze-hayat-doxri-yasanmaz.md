@@ -4,6 +4,7 @@ summary: "Binlerce yıl önce, dünya ısınırken, Dicle ile Fırat arasındaki
 publishedAt: "2026-01-26"
 author: "Dogan Can Bakir"
 icon: "spaceship"
+topic: "ideas"
 tags: ["diyarbakır"]
 ---
 

@@ -10,7 +10,10 @@ export const misc = {
     unavailable: 'The newsletter is not set up yet.',
     rateLimited: 'Too many tries. Wait a few minutes.',
     badEmail: 'That email address does not look right.',
-    noName: 'Please write your name.'
+    noName: 'Please write your name.',
+    emailPlaceholder: "Enter your email",
+    note: "Once a month. Unsubscribe any time. How we handle your address: {privacy}.",
+    privacy: "privacy policy"
   },
   video: {
     play: 'Play {title}'

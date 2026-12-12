@@ -4,6 +4,7 @@ summary: "Teknoloji Sermayesine Çağrı: Diyarbakır ve Bölge Meselesi Teknolo
 publishedAt: "2026-01-22"
 author: "Dogan Can Bakir"
 icon: "river"
+topic: "ideas"
 tags: ["diyarbakır"]
 ---
 

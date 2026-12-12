@@ -4,6 +4,7 @@ summary: "Özet Doğal Dil İşleme (Natural Language Processing — NLP), bilgi
 publishedAt: "2025-08-25"
 author: "Muhammed ŞEN"
 icon: "network"
+topic: "ai"
 tags: ["nlp", "transformer-model", "llm"]
 ---
 

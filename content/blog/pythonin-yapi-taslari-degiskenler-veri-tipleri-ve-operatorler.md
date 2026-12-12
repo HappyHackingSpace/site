@@ -4,6 +4,7 @@ summary: "Merhaba bu yazımda sizlere Python’ın temel konusu olan değişkenl
 publishedAt: "2025-11-21"
 author: "İbrahim Şahin"
 icon: "code"
+topic: "code"
 tags: ["programming-languages", "variables", "python"]
 ---
 

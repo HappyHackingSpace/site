@@ -4,6 +4,7 @@ summary: "Stack , Türkçede “yığın” olarak adlandırılan soyut bir veri
 publishedAt: "2025-07-14"
 author: "hevidar tekin"
 icon: "layers"
+topic: "code"
 tags: []
 ---
 

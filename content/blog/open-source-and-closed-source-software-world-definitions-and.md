@@ -4,6 +4,7 @@ summary: "Introduction In this article, I’ll explain what open-source and clos
 publishedAt: "2025-03-18"
 author: "Müslime kayar"
 icon: "unlock"
+topic: "opensource"
 tags: ["closed-source", "hybrid-model", "open-source", "differences-between"]
 ---
 

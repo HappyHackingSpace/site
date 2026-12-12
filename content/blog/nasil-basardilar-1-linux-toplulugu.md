@@ -4,6 +4,7 @@ summary: "Linux’un maskotu olan Tux (penguen), topluluğun açık ve dostane r
 publishedAt: "2025-07-02"
 author: "Baran Yalçın"
 icon: "sprout"
+topic: "opensource"
 tags: ["success", "linux", "technology"]
 ---
 

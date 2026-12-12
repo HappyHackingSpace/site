@@ -4,6 +4,7 @@ summary: "Günümüz dijital dünyasında veri, organizasyonların en değerli v
 publishedAt: "2025-06-11"
 author: "Rohat Filitoglu"
 icon: "code"
+topic: "code"
 tags: ["database", "sql"]
 ---
 
