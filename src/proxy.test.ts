@@ -21,3 +21,18 @@ describe('proxy canonical', () => {
     expect(res.headers.get('link')).toBeNull()
   })
 })
+
+describe('proxy share images', () => {
+  it('serves English share images at the /en address Next writes into the page', () => {
+    for (const path of ['/en/opengraph-image?a234bae9e9926545', '/en/blog/x/opengraph-image', '/en/twitter-image']) {
+      const res = run(path)
+      expect(res.status, path).toBe(200)
+      expect(res.headers.get('location'), path).toBeNull()
+    }
+  })
+
+  it('still sends other /en pages to the unprefixed address', () => {
+    expect(run('/en/blog/opengraph-imagery').headers.get('location')).toBe('https://happyhacking.space/blog/opengraph-imagery')
+  })
+})
+

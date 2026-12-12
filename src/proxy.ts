@@ -17,6 +17,9 @@ export function proxy(req: NextRequest) {
 
   // Collapse leading slashes so /en//example.com stays on this site.
   const to = (path: string) => NextResponse.redirect(new URL(path.replace(/^\/+/, '/') + search, req.url))
+  // Next writes share-image URLs from the internal route, /en included. Serve them
+  // as they are: link previews often do not follow a redirect to an image.
+  if (first === defaultLocale && /\/(opengraph|twitter)-image(\/|$)/.test(pathname)) return NextResponse.next()
   if (first === defaultLocale) return to(pathname.slice(3) || '/')
   if (first === 'ku') return to('/kmr' + pathname.slice(3))
 
