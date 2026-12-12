@@ -192,3 +192,27 @@ body {
   .fox-hop, .fox-breathe, .fox-say { animation: none; }
   .fox-z { animation: none; opacity: 0.8; }
 }
+
+/* Page-header photos resolve out of the 9px dot grid the footer sky is drawn on. */
+.dot-emerge {
+  --dot: radial-gradient(circle, #000 2.2px, transparent 2.6px) 0 0 / 9px 9px;
+  mask:
+    linear-gradient(to right, transparent 25%, #000 75%),
+    var(--dot);
+  mask-composite: add;
+}
+[dir='rtl'] .dot-emerge {
+  mask:
+    linear-gradient(to left, transparent 25%, #000 75%),
+    var(--dot);
+  mask-composite: add;
+}
+@media (max-width: 767px) {
+  .dot-emerge,
+  [dir='rtl'] .dot-emerge {
+    mask:
+      linear-gradient(to top, transparent 30%, #000 85%),
+      var(--dot);
+    mask-composite: add;
+  }
+}
