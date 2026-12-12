@@ -29,9 +29,9 @@ export default async function AboutPage() {
 
       <Section title={a.lineage.title} lead={a.lineage.hint} />
       {/* Bleeds past the Section's column so the line reads as running on off screen. */}
-      <ol className="relative mt-10 flex snap-x gap-px overflow-x-auto border-y border-white/[0.08] bg-white/[0.08] [scrollbar-width:thin] md:px-[max(1.25rem,calc((100vw_-_80rem)/2_+_1.25rem))]">
+      <ol className="relative mt-10 flex snap-x overflow-x-auto border-y border-white/[0.08] [scrollbar-width:thin] md:px-[max(1.25rem,calc((100vw_-_80rem)/2_+_1.25rem))]">
         {localLineage(t).map(l => (
-          <li key={l.when} className="w-72 shrink-0 snap-start bg-basalt md:w-80">
+          <li key={l.when} className="w-72 shrink-0 snap-start border-e border-white/[0.08] bg-basalt md:w-80">
             <Link href={`/culture#${l.id}`} className="group block h-full p-6">
               <Num>{l.when}</Num>
               <p className="mt-4 leading-relaxed text-chalk group-hover:text-white">{l.what}</p>
@@ -119,7 +119,7 @@ async function Milestones() {
   return (
     <>
       {items.map(([e, what], i) => (
-        <li key={`${e.slug}${i}`} className="w-72 shrink-0 snap-start bg-basalt md:w-80">
+        <li key={`${e.slug}${i}`} className="w-72 shrink-0 snap-start border-e border-white/[0.08] bg-basalt md:w-80">
           <Link href={`/events/${e.slug}`} className="group block h-full p-6">
             <Num>{formatDate(e.start, { year: 'numeric' }, lang)}</Num>
             <p className="mt-4 leading-relaxed text-chalk group-hover:text-white">{what}</p>
@@ -129,7 +129,7 @@ async function Milestones() {
           </Link>
         </li>
       ))}
-      <li className="w-72 shrink-0 snap-start bg-basalt md:w-80">
+      <li className="w-72 shrink-0 snap-start border-e border-white/[0.08] bg-basalt md:w-80">
         <Link href="/visit" className="group block h-full p-6">
           <Num>{t.about.lineage.next}</Num>
           <p className="mt-4 leading-relaxed text-chalk group-hover:text-white">{t.about.lineage.continues}</p>

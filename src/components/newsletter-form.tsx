@@ -29,14 +29,14 @@ export function NewsletterForm({ compact }: { compact?: boolean }) {
       <form action={submit} onFocus={() => (opened.current ||= Date.now())}>
         <div className="flex items-center border-b border-white/15 focus-within:border-flag">
           <label className="sr-only" htmlFor="nl-footer-email">{tx.email}</label>
-          <input id="nl-footer-email" name="email" type="email" required autoComplete="email" placeholder={tx.emailPlaceholder} className="min-w-0 flex-1 bg-transparent py-3 text-lg text-white placeholder:text-ash focus:outline-none" />
+          <input id="nl-footer-email" name="email" type="email" required autoComplete="email" placeholder={tx.emailPlaceholder} className="min-w-0 flex-1 bg-transparent py-2 text-sm text-white placeholder:text-ash focus:outline-none" />
           <input name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
-          <button disabled={state === 'sending'} aria-label={tx.submit} className="px-2 py-3 text-xl text-ash hover:text-flag disabled:opacity-60 rtl:-scale-x-100">
+          <button disabled={state === 'sending'} aria-label={tx.submit} className="ps-2 py-2 text-base text-ash hover:text-flag disabled:opacity-60 rtl:-scale-x-100">
             →
           </button>
         </div>
         {state !== 'idle' && state !== 'sending' && <p className="mt-2 text-sm text-stop">{state}</p>}
-        <p className="mt-3 text-[13px] leading-relaxed text-ash">
+        <p className="mt-2 text-[12px] leading-relaxed text-ash">
           {before}
           <Link href="/privacy" className="underline underline-offset-2 hover:text-white">
             {tx.privacy}

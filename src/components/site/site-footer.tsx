@@ -21,21 +21,8 @@ export async function SiteFooter() {
   const newsletter = Boolean(process.env.LOOPS_API_KEY) || process.env.NODE_ENV === "development";
   return (
     <footer>
-      {/* Only where the mailing list is set up, so the form never fails for a visitor; always on the dev server for previewing. */}
-      {newsletter && (
-        <div className="mx-auto mt-32 max-w-7xl border-t border-white/[0.08] px-5 py-14 lg:grid lg:grid-cols-[1.2fr_2fr]">
-          <div />
-          <div className="max-w-xl">
-            <p className="font-pixel text-[12px] text-ash">{t.blog.index.newsletterTitle}</p>
-            <p className="mt-3 text-xl leading-snug text-white">{t.blog.index.newsletterLead}</p>
-            <div className="mt-6">
-              <NewsletterForm compact />
-            </div>
-          </div>
-        </div>
-      )}
-      <div className={`mx-auto max-w-7xl border-t border-white/[0.08] px-5 pb-12 pt-12 text-sm text-ash ${newsletter ? "" : "mt-32"}`}>
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1.2fr_0.9fr_2.6fr_0.8fr_auto]">
+      <div className="mx-auto mt-32 max-w-7xl border-t border-white/[0.08] px-5 pb-12 pt-12 text-sm text-ash">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1.2fr_0.9fr_2.6fr_0.8fr_16rem]">
           <div>
             <Image
               src="/flag.svg"
@@ -110,7 +97,16 @@ export async function SiteFooter() {
               </li>
             ))}
           </ul>
-          <span className="font-pixel text-[11px]">{t.common.footer.signoff}</span>
+          {/* Only where the mailing list is set up, so the form never fails for a visitor; always on the dev server for previewing. */}
+          {newsletter && (
+            <div>
+              <p className="font-pixel text-[11px] text-flag">{t.blog.index.newsletterTitle}</p>
+              <p className="mt-3 leading-relaxed">{t.blog.index.newsletterLead}</p>
+              <div className="mt-3">
+                <NewsletterForm compact />
+              </div>
+            </div>
+          )}
         </div>
       </div>
       <NightScene />
