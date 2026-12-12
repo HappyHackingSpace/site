@@ -42,8 +42,12 @@ export async function generateMetadata(): Promise<Metadata> {
   }
 }
 
+// Built ahead: the languages most visitors use. The others render on first visit
+// and are cached from then on, which keeps builds from multiplying by 17.
+const PREBUILT = ['en', 'kmr', 'tr']
+
 export function generateStaticParams() {
-  return locales.map(l => ({ lang: l.code }))
+  return PREBUILT.map(lang => ({ lang }))
 }
 
 export default async function RootLayout({ children }: LayoutProps<'/[lang]'>) {
