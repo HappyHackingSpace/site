@@ -1,3 +1,4 @@
+import mediumPosts from './content/medium-posts.json'
 import type { NextConfig } from 'next'
 
 // The old events, hackathons and assets sites now live here. Their domains
@@ -10,6 +11,19 @@ const onHost = (host: string, routes: [string, string][]) =>
     has: [{ type: 'host' as const, value: `${host}.happyhacking.space` }],
     permanent: true
   }))
+// The blog used to be on Medium at happyhackingspace.blog. Medium post URLs end in
+// a post id, which maps to the same post here; anything else lands on the blog.
+const blogHosts = ['happyhackingspace.blog', 'www.happyhackingspace.blog']
+const fromMedium = blogHosts.flatMap(host => [
+  ...Object.entries(mediumPosts).map(([id, slug]) => ({
+    source: `/:post(.*-${id})`,
+    destination: `${SITE}/blog/${slug}`,
+    has: [{ type: 'host' as const, value: host }],
+    permanent: true
+  })),
+  { source: '/:path*', destination: `${SITE}/blog`, has: [{ type: 'host' as const, value: host }], permanent: true }
+])
+
 const oldSubdomains = [
   ...onHost('events', [
     ['/api/events.ics', '/events.ics'],
@@ -80,7 +94,7 @@ const nextConfig: NextConfig = {
       ['/bagis', '/philanthropy'],
       ['/github', 'https://github.com/HappyHackingSpace']
     ].map(([source, destination]) => ({ source, destination, permanent: true }))
-    return [...oldSubdomains, ...paths]
+    return [...fromMedium, ...oldSubdomains, ...paths]
   },
   images: {
     // 70 for the dithered photos, which are re-drawn in two colours anyway.
