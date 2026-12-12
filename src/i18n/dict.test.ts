@@ -20,7 +20,7 @@ describe.each(locales.filter(l => l.code !== 'en').map(l => l.code))('%s', code 
     expect(missing, 'untranslated keys').toEqual([])
     const broken = [...mine].filter(([k, v]) => tokens(v).join() !== tokens(source.get(k)!).join()).map(([k]) => k)
     expect(broken, 'placeholders or tags changed').toEqual([])
-    const dashes = [...mine].filter(([, v]) => v.includes('—')).map(([k]) => k)
+    const dashes = [...mine].filter(([, v]) => v.includes('\u2014')).map(([k]) => k)
     expect(dashes, 'em dashes').toEqual([])
   })
 })
