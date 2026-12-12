@@ -57,13 +57,15 @@ export function DepartureBoard({ rows }: { rows: Departure[] }) {
           <li key={r.href + i}>
             <Link
               href={r.href}
-              className="group grid grid-cols-[4.5rem_4rem_1fr] items-baseline gap-4 border-b border-white/[0.06] px-5 py-3.5 font-pixel text-[14px] uppercase text-mortar last:border-0 hover:bg-white/[0.03] md:grid-cols-[5rem_4.5rem_1fr_16rem_8rem]"
+              className="group grid grid-cols-[4.5rem_4rem_1fr] items-baseline gap-4 border-b border-white/[0.06] px-5 py-3.5 font-pixel text-[14px] text-mortar last:border-0 hover:bg-white/[0.03] md:grid-cols-[5rem_4.5rem_1fr_16rem_8rem]"
             >
-              <span className="text-dust"><Flap text={r.day} delay={i * 120} run={run} /></span>
+              {/* Only the board's own words are capitalised. Titles and places are names in
+                  several languages, and no one casing rule gets all of them right (FRİDAYS). */}
+              <span className="uppercase text-dust"><Flap text={r.day} delay={i * 120} run={run} /></span>
               <span className="text-flag"><Flap text={r.time} delay={i * 120 + 60} run={run} /></span>
               <span className="truncate group-hover:text-flag"><Flap text={r.title} delay={i * 120 + 120} run={run} /></span>
               <span className="hidden truncate text-dust md:block"><Flap text={r.place} delay={i * 120 + 180} run={run} /></span>
-              <span className={`hidden md:block ${r.soon ? 'text-flag' : 'text-ash'}`}>
+              <span className={`hidden uppercase md:block ${r.soon ? 'text-flag' : 'text-ash'}`}>
                 <Flap text={r.status} delay={i * 120 + 240} run={run} />
               </span>
             </Link>
