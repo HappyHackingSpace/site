@@ -13,7 +13,6 @@ type Props = { params: Promise<{ n: string }> }
 
 const SCENES = { 0: 'zero', 1: 'excellent', 2: 'doOcracy', 3: 'owing' } as const
 // Rule zero keeps its original words in every language.
-const ZERO = 'Pirêze hayat doxrî yaşanmaz'
 
 export function generateStaticParams() {
   return [{ n: '0' }, ...rules.map(r => ({ n: String(r.number) }))]
@@ -21,7 +20,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const [{ n }, { t }] = await Promise.all([params, getT()])
-  if (n === '0') return { title: fmt(t.rules.poster.metaTitle, { n: 0, title: ZERO }), description: t.rules.zero.meaning }
+  if (n === '0') return { title: fmt(t.rules.poster.metaTitle, { n: 0, title: t.rules.zero.title }), description: t.rules.zero.meaning }
   const r = localRules(t).find(x => String(x.number) === n)
   return r ? { title: fmt(t.rules.poster.metaTitle, { n: r.number, title: r.title }), description: r.body } : {}
 }
@@ -36,7 +35,7 @@ export default function RulePage({ params }: Props) {
 
 async function Rule({ params }: Props) {
   const [{ n }, { t }] = await Promise.all([params, getT()])
-  const zero = { number: 0 as const, title: ZERO, body: t.rules.zero.meaning, href: '/rules/0' }
+  const zero = { number: 0 as const, title: t.rules.zero.title, body: t.rules.zero.meaning, href: '/rules/0' }
   const all = [zero, ...localRules(t)]
   const r = all.find(x => String(x.number) === n)
   if (!r) notFound()

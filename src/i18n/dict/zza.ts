@@ -547,7 +547,7 @@ const dict: PartialDict = {
     }
   },
   rules: {
-    zero: { meaning: "“Cuya pirêze rast nêameyena ciwîyayene.” Pirêze qirşo ke dima çinitişî zewî de maneno. Amed de manaya zûrî zî dano.", body: "Heta ke qirş herrî bigîro, çîyêko newe nêroweyêno. Verî ey pak bike: derheqê kodî de, derheqê yewbînan de û derheqê na şaristanî de raştîye vace. Hîrê qaîdeyê bînî na herrî ser o vindenê.", read: "Nuştişî biwane" },
+    zero: { title: "Cuya pirêze rast nêameyena ciwîyayene", meaning: "“Pirêze hayat doxrî yaşanmaz.” Pirêze qirşo ke dima çinitişî zewî de maneno. Amed de manaya zûrî zî dano.", body: "Heta ke qirş herrî bigîro, çîyêko newe nêroweyêno. Verî ey pak bike: derheqê kodî de, derheqê yewbînan de û derheqê na şaristanî de raştîye vace. Hîrê qaîdeyê bînî na herrî ser o vindenê.", read: "Nuştişî biwane" },
     items: {
       '1': {
         title: 'Yewbînan rê zaf hol bê',

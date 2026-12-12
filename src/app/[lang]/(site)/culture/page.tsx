@@ -11,7 +11,8 @@ import { localLineage } from '@/lib/culture'
 import { currentTime, formatDate, getPast, getUpcoming, TIME_ZONE } from '@/lib/events'
 import { mergedSince } from '@/lib/github'
 import { links } from '@/lib/links'
-import { localRules } from '@/lib/rules'
+import { rules } from '@/lib/rules'
+import { rules as enRules } from '@/i18n/dict/en/rules'
 import { Bbs } from '@/components/culture/bbs'
 import { NowLive } from '@/components/culture/now-live'
 import { PaperTape } from '@/components/culture/paper-tape'
@@ -109,7 +110,8 @@ export default async function CulturePage() {
               year,
               join: links.join.replace(/^https?:\/\//, ''),
               events: upcoming.slice(0, 4).map(x => ({ date: when(x.start).slice(0, 10), title: plain(x.title) })),
-              rules: [{ n: 0, title: 'Pireze hayat doxri yasanmaz' }, ...localRules(t).map(r => ({ n: r.number, title: plain(r.title) }))]
+              // The BBS is a 1984 English-only machine, so its rules stay in English in every language.
+              rules: [{ n: 0, title: plain(enRules.zero.title) }, ...rules.map(r => ({ n: r.number, title: plain(r.title) }))]
             }}
           />
         }>

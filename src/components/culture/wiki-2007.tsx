@@ -52,7 +52,7 @@ export function Wiki2007({ info, labels }: { info: Info; labels: Labels }) {
             </li>
           </ul>
           <h4 className="mt-4 border-b border-[#aaa] font-[Georgia,serif] text-[16px]">Rules</h4>
-          <p className="mt-2">Be excellent to each other. Do-ocracy. Knowing is owing. Underneath them, rule 0: <i>pirêze hayat doxrî yaşanmaz</i>.</p>
+          <p className="mt-2">Be excellent to each other. Do-ocracy. Knowing is owing. Underneath them, rule 0: <i>pirêze hayat doxrî yaşanmaz</i>, a life of pirêze can’t be lived straight.</p>
           <div className="clear-both mt-5 border border-[#aaa] bg-[#f9f9f9] px-2 py-1 text-[11px]">
             Categories: <span className={LINK}>Hackerspaces</span> | <span className={LINK}>Mesopotamia</span> | <span className={LINK}>Active spaces</span>
           </div>

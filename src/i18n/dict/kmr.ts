@@ -547,7 +547,7 @@ const dict: PartialDict = {
     }
   },
   rules: {
-    zero: { meaning: "“Bi jiyana pirêze rast nayê jiyîn.” Pirêze ew qirş e ku piştî dirûnê li zeviyê dimîne. Li Amedê wateya derewê jî dide.", body: "Heta ku qirş axê bigire, tiştekî nû şîn nabe. Pêşî wê paqij bike: li ser kodê, li ser hev û li ser vî bajarî rastiyê bibêje. Sê qaîdeyên din li ser vê axê radiwestin.", read: "Nivîsê bixwîne" },
+    zero: { title: "Bi jiyana pirêze rast nayê jiyîn", meaning: "“Pirêze hayat doxrî yaşanmaz.” Pirêze ew qirş e ku piştî dirûnê li zeviyê dimîne. Li Amedê wateya derewê jî dide.", body: "Heta ku qirş axê bigire, tiştekî nû şîn nabe. Pêşî wê paqij bike: li ser kodê, li ser hev û li ser vî bajarî rastiyê bibêje. Sê qaîdeyên din li ser vê axê radiwestin.", read: "Nivîsê bixwîne" },
     items: {
       '1': {
         title: 'Ji hev re herî baş bin',

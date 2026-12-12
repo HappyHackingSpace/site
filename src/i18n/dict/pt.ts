@@ -548,7 +548,7 @@ const dict: PartialDict = {
     }
   },
   rules: {
-    zero: { meaning: "“Uma vida de pirêze não se vive direito.” Pirêze é o restolho que fica no campo depois da colheita. Em Amed, a palavra também quer dizer mentira.", body: "Enquanto o restolho cobre a terra, nada novo pode crescer. Limpe-o primeiro: diga o que é verdade, sobre o código, sobre os outros e sobre esta cidade. As outras três regras se apoiam nesse chão.", read: "Ler o ensaio" },
+    zero: { title: "Uma vida de pirêze não se vive direito", meaning: "“Pirêze hayat doxrî yaşanmaz.” Pirêze é o restolho que fica no campo depois da colheita. Em Amed, a palavra também quer dizer mentira.", body: "Enquanto o restolho cobre a terra, nada novo pode crescer. Limpe-o primeiro: diga o que é verdade, sobre o código, sobre os outros e sobre esta cidade. As outras três regras se apoiam nesse chão.", read: "Ler o ensaio" },
     items: {
       '1': {
         title: 'Sejam excelentes uns com os outros',

@@ -40,9 +40,9 @@ export default async function RulesPage() {
             0
           </span>
           <div className="pb-2">
-            <h2 id="rule-0" lang="ku" className="text-[clamp(2.5rem,6vw,5rem)] font-semibold leading-[0.95] tracking-[-0.045em]">
+            <h2 id="rule-0" className="text-[clamp(2.5rem,6vw,5rem)] font-semibold leading-[0.95] tracking-[-0.045em]">
               <span className="sr-only">{fmt(r.ruleLabel, { n: 0 })}</span>
-              Pirêze hayat doxrî yaşanmaz
+              {t.rules.zero.title}
             </h2>
             <p className="mt-6 max-w-xl text-xl leading-relaxed text-chalk">{t.rules.zero.meaning}</p>
             <p className="mt-4 max-w-xl text-lg leading-relaxed text-dust">{t.rules.zero.body}</p>

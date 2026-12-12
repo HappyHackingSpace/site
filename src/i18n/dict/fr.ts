@@ -548,7 +548,7 @@ const dict: PartialDict = {
     }
   },
   rules: {
-    zero: { meaning: "« Une vie de pirêze ne se vit pas droit. » Le pirêze, c’est le chaume qui reste dans le champ après la moisson. À Amed, le mot veut aussi dire mensonge.", body: "Tant que le chaume couvre la terre, rien de neuf ne pousse. Dégage-le d’abord : dis ce qui est vrai, sur le code, sur les autres et sur cette ville. Les trois autres règles reposent sur ce sol.", read: "Lire l’essai" },
+    zero: { title: "Une vie de pirêze ne se vit pas droit", meaning: "«Pirêze hayat doxrî yaşanmaz.» Le pirêze, c’est le chaume qui reste dans le champ après la moisson. À Amed, le mot veut aussi dire mensonge.", body: "Tant que le chaume couvre la terre, rien de neuf ne pousse. Dégage-le d’abord : dis ce qui est vrai, sur le code, sur les autres et sur cette ville. Les trois autres règles reposent sur ce sol.", read: "Lire l’essai" },
     items: {
       '1': {
         title: 'Soyez excellents les uns envers les autres',

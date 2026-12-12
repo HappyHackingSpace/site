@@ -1,7 +1,7 @@
 export const rules = {
   // The three rules, by number. Other pages (home, conduct, terminal) read them from here too.
   // Rule zero sits under the other three; its title stays in the original in every language.
-  zero: { meaning: "“A life of pirêze can’t be lived straight.” Pirêze is the stubble left in the field after the harvest. In Amed it also means a lie.", body: "While the stubble covers the soil, nothing new can grow. Clear it first: say what is true, about the code, about each other and about this city. The other three rules stand on that ground.", read: "Read the essay" },
+  zero: { title: "A life of pirêze can’t be lived straight", meaning: "“Pirêze hayat doxrî yaşanmaz.” Pirêze is the stubble left in the field after the harvest. In Amed it also means a lie.", body: "While the stubble covers the soil, nothing new can grow. Clear it first: say what is true, about the code, about each other and about this city. The other three rules stand on that ground.", read: "Read the essay" },
   items: {
     '1': {
       title: 'Be excellent to each other',
