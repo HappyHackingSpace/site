@@ -18,3 +18,6 @@ export const socials = [
 // The site's MCP server, and the one-liner to add it to Claude Code.
 export const mcpUrl = 'https://happyhacking.space/mcp'
 export const mcpInstall = `claude mcp add --transport http hhs ${mcpUrl}`
+
+// Videos live in a GitHub release so the repository stays small.
+export const media = (file: string) => `https://github.com/HappyHackingSpace/site/releases/download/media-assets/${file}`

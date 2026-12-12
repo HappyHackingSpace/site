@@ -6,7 +6,7 @@ import { PageHeader } from '@/components/page-header'
 import { Bullets, Label, Num, Panel, Section, text } from '@/components/ui'
 import { formatDate, getUpcoming } from '@/lib/events'
 import { directionsUrl, placeName } from '@/lib/places'
-import { links } from '@/lib/links'
+import { links, media } from '@/lib/links'
 import { org } from '@/lib/organization'
 import { getT } from '@/i18n/server'
 import { fmt, rich } from '@/i18n/rich'
@@ -29,7 +29,7 @@ export default async function VisitPage() {
   return (
     <>
       <PageHeader
-        path="/visit" image={{ src: '/photos/weekly.jpg', video: '/photos/weekly.mp4', alt: '', focus: [0.5, 0.5] }}
+        path="/visit" image={{ src: '/photos/weekly.jpg', video: media('weekly.mp4'), alt: '', focus: [0.5, 0.5] }}
         title={tx.title}
         lead={tx.lead}
       />

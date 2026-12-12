@@ -5,6 +5,7 @@ import { fmt, rich } from '@/i18n/rich'
 import { getT } from '@/i18n/server'
 import { Suspense } from 'react'
 import { Photo } from '@/components/photo'
+import { media } from '@/lib/links'
 import { PageHeader } from '@/components/page-header'
 import { EmptySeat, Label, Panel, Section, text } from '@/components/ui'
 import { getContributors } from '@/lib/github'
@@ -21,7 +22,7 @@ export default async function TeamPage() {
   const c = t.people.team
   return (
     <>
-      <PageHeader path="/team" title={c.title} lead={fmt(c.lead, { count: members.length })} image={{ src: '/photos/hq-night.jpg', alt: '', focus: [0.5, 0.5] }} />
+      <PageHeader path="/team" title={c.title} lead={fmt(c.lead, { count: members.length })} image={{ src: '/photos/film.jpg', video: media('film.mp4'), alt: '', focus: [0.5, 0.5] }} />
 
       <Section title={c.board.title}>
         <ul className="grid grid-cols-1 gap-4 md:grid-cols-2">

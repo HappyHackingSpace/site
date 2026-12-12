@@ -4,6 +4,7 @@ import Link from '@/i18n/link'
 import { fmt, rich } from '@/i18n/rich'
 import { getT } from '@/i18n/server'
 import { RulesList } from '@/components/care/rules-list'
+import { media } from '@/lib/links'
 import { PageHeader } from '@/components/page-header'
 import { Voices } from '@/components/voices'
 import { Bullets, Label, Num, Panel, Section, Statement, button, text } from '@/components/ui'
@@ -46,7 +47,7 @@ export default async function ParentsPage() {
   const mail = (c: ReactNode) => <a href={`mailto:${org.email}`} className={text.link}>{c}</a>
   return (
     <>
-      <PageHeader path="/parents" title={p.title} lead={p.lead} image={{ src: '/photos/weekly.jpg', video: '/photos/weekly.mp4', alt: '', focus: [0.5, 0.5] }} />
+      <PageHeader path="/parents" title={p.title} lead={p.lead} image={{ src: '/photos/weekly.jpg', video: media('weekly.mp4'), alt: '', focus: [0.5, 0.5] }} />
 
       <Section kicker={p.proof.label}>
         <dl className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
