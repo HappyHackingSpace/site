@@ -4,6 +4,7 @@ import rehypeRaw from 'rehype-raw'
 import rehypeSanitize from 'rehype-sanitize'
 import type { ReactNode } from 'react'
 import rehypeTidy from '@/lib/rehype-tidy'
+import rehypeDemote from '@/lib/rehype-demote'
 import { anchorIds } from '@/lib/headings'
 
 // Event bodies and READMEs mix Markdown with raw HTML, so it is parsed and
@@ -23,7 +24,7 @@ export function Markdown({ children, repo, anchors }: { children: string; repo?:
   }
   return (
     <div className="prose-hhs">
-      <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw, rehypeTidy, rehypeSanitize]} urlTransform={resolve}
+      <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw, rehypeTidy, rehypeSanitize, rehypeDemote]} urlTransform={resolve}
         components={{
           // READMEs can hold hundreds of badges. Lazy images load when scrolled to, and
           // React does not preload them when the page is only prefetched from a link.
