@@ -9,10 +9,9 @@ export function readmeSummary(md: string, max = 160): string | null {
       continue
     }
     if (fence) continue
-    // Lists are features or steps, not a description of the project.
-    if (/^\s*([-*+]|\d+[.)])\s/.test(lines[0])) continue
+    // List items are features or steps, not a description, so they are dropped below.
     const text = lines
-      .filter(l => !/^\s*(#|!\[|\[!\[|<|\||>|[-*_]{3,}\s*$)/.test(l))
+      .filter(l => !/^\s*(#|!\[|\[!\[|<|\||>|[-*_]{3,}\s*$|([-*+]|\d+[.)])\s)/.test(l))
       .join(' ')
       .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
       .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')

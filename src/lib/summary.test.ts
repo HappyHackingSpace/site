@@ -23,6 +23,10 @@ describe('readmeSummary', () => {
     expect(readmeSummary('- Organize Markdown files by category in folders.\n- Another long list item here.\n\nWritings by the community, organised by topic and kept in Markdown.')).toBe('Writings by the community, organised by topic and kept in Markdown.')
   })
 
+  it('skips a list under a heading with no blank line between', () => {
+    expect(readmeSummary('# Hub\n\n## Prepare repository\n - **Organize files by category** in folders here:\n    - Create one folder per category\n\nA place for articles by the community, written in Markdown.')).toBe('A place for articles by the community, written in Markdown.')
+  })
+
   it('returns null when there is no prose', () => {
     expect(readmeSummary('# Title\n\n![x](y.png)')).toBeNull()
   })
