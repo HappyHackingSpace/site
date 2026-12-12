@@ -1108,7 +1108,7 @@ const dict: PartialDict = {
         },
         write: {
           title: 'Escreva pra gente',
-          body: 'Conte qual é a sua escola, quem você é e o que quer fazer: <a>{email}</a>. A gente conversa sobre isso com você.'
+          body: 'Conte qual é a sua escola, quem você é e o que quer fazer: <a>{email}</a>. A gente conversa sobre isso com você. Para respostas mais rápidas, pergunte na nossa <wa>comunidade no WhatsApp</wa>.'
         },
         first: {
           title: 'Faça um primeiro encontro',

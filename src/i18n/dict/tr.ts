@@ -1159,7 +1159,7 @@ const dict: PartialDict = {
         },
         write: {
           title: 'Bize yaz',
-          body: 'Okulunu, kim olduğunu ve ne yapmak istediğini anlat: <a>{email}</a>. Seninle birlikte konuşup planlarız.'
+          body: 'Okulunu, kim olduğunu ve ne yapmak istediğini anlat: <a>{email}</a>. Seninle birlikte konuşup planlarız. Daha hızlı yanıt için <wa>WhatsApp topluluğumuzda</wa> sor.'
         },
         first: {
           title: 'İlk buluşmayı yap',

@@ -1111,7 +1111,7 @@ const dict: PartialDict = {
         },
         write: {
           title: 'Schreib uns',
-          body: 'Erzähl uns, an welcher Schule oder Uni du bist, wer du bist und was du vorhast: <a>{email}</a>. Wir besprechen es mit dir.'
+          body: 'Erzähl uns, an welcher Schule oder Uni du bist, wer du bist und was du vorhast: <a>{email}</a>. Wir besprechen es mit dir. Schneller geht es in unserer <wa>WhatsApp-Community</wa>.'
         },
         first: {
           title: 'Mach ein erstes Treffen',

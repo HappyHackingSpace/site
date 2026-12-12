@@ -1159,7 +1159,7 @@ const dict: PartialDict = {
         },
         write: {
           title: 'Ji me re binivîse',
-          body: 'Ji me re bibêje dibistana te kîjan e, tu kî yî û dixwazî çi bikî: <a>{email}</a>. Em ê bi te re li ser biaxivin.'
+          body: 'Ji me re bibêje dibistana te kîjan e, tu kî yî û dixwazî çi bikî: <a>{email}</a>. Em ê bi te re li ser biaxivin. Ji bo bersivên zûtir, di <wa>civaka me ya WhatsAppê</wa> de bipirse.'
         },
         first: {
           title: 'Hevdîtina pêşîn li dar bixe',

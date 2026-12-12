@@ -37,7 +37,7 @@ export const clubs = {
       },
       write: {
         title: 'Write to us',
-        body: 'Tell us your school, who you are and what you want to do: <a>{email}</a>. We will talk it through with you.'
+        body: 'Tell us your school, who you are and what you want to do: <a>{email}</a>. We will talk it through with you. For faster replies, ask in our <wa>WhatsApp community</wa>.'
       },
       first: {
         title: 'Hold a first meeting',

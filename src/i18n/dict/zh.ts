@@ -1113,7 +1113,7 @@ const dict: PartialDict = {
         },
         write: {
           title: '给我们写信',
-          body: '告诉我们你的学校、你是谁、你想做什么：<a>{email}</a>。我们会和你一起商量。'
+          body: '告诉我们你的学校、你是谁、你想做什么：<a>{email}</a>。我们会和你一起商量。想更快得到回复，可以在我们的 <wa>WhatsApp 社区</wa>里问。'
         },
         first: {
           title: '举行第一次聚会',

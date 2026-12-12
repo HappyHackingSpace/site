@@ -1106,7 +1106,7 @@ const dict: PartialDict = {
           title: 'Encuentra a dos o tres amigos',
           body: 'Compañeros de clase, alguien del laboratorio, alguien de otra facultad. Un club empieza con unas pocas personas que quieren aprender juntas.'
         },
-        write: { title: 'Escríbenos', body: 'Cuéntanos tu escuela, quién eres y qué quieres hacer: <a>{email}</a>. Lo hablamos contigo.' },
+        write: { title: 'Escríbenos', body: 'Cuéntanos tu escuela, quién eres y qué quieres hacer: <a>{email}</a>. Lo hablamos contigo. Para respuestas más rápidas, pregunta en nuestra <wa>comunidad de WhatsApp</wa>.' },
         first: {
           title: 'Haz una primera reunión',
           body: 'Reserva una sala, trae laptops, elige una cosa para aprender o construir. Empezar en pequeño está bien.'

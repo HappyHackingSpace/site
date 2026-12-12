@@ -10,6 +10,7 @@ import { Bullets, button, EmptySeat, Label, Num, Panel, Section, text } from '@/
 import { clubEvents, clubPeople, clubs, highSchoolLeads, type Club } from '@/lib/clubs'
 import { formatDate, getEvents, type HHSEvent } from '@/lib/events'
 import { org } from '@/lib/organization'
+import { links } from '@/lib/links'
 import { localRules } from '@/lib/rules'
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -22,6 +23,12 @@ const offers = ['firstEvent', 'speakers', 'playbook', 'stickers'] as const
 
 const mail = (chunk: ReactNode) => (
   <a href={`mailto:${org.email}`} className={text.link}>
+    {chunk}
+  </a>
+)
+
+const whatsapp = (chunk: ReactNode) => (
+  <a href={links.join} className={text.link}>
     {chunk}
   </a>
 )
@@ -49,7 +56,7 @@ export default async function ClubsPage() {
             <Panel key={key} as="li">
               <Num>{i + 1}</Num>
               <h3 className={`mt-4 ${text.h3}`}>{c.start.steps[key].title}</h3>
-              <p className={`mt-2 ${text.body}`}>{rich(c.start.steps[key].body, { a: mail }, { email: org.email })}</p>
+              <p className={`mt-2 ${text.body}`}>{rich(c.start.steps[key].body, { a: mail, wa: whatsapp }, { email: org.email })}</p>
             </Panel>
           ))}
         </ol>

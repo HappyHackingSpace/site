@@ -1159,7 +1159,7 @@ const dict: PartialDict = {
         },
         write: {
           title: 'Ma rê binuse',
-          body: 'Mektebê xo, ti kam a û çi wazena bikerê ma rê vaje: <a>{email}</a>. Ma do to reyde qisey bikerê.'
+          body: 'Mektebê xo, ti kam a û çi wazena bikerê ma rê vaje: <a>{email}</a>. Ma do to reyde qisey bikerê. Seba cewabanê lezan, <wa>komelê ma yê WhatsAppî</wa> de bipers.'
         },
         first: {
           title: 'Kombîyayîşo verên bike',
