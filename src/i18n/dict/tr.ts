@@ -1197,7 +1197,44 @@ const dict: PartialDict = {
         description: 'Happy Hacking Space nedir, gençler orada ne yapar, ücreti nedir ve yürütenlere nasıl ulaşılır.'
       },
       title: 'Veliler için',
-      lead: 'Çocuğunuz bir hackerspace’ten bahsetti. HHS’te bunun ne anlama geldiği, burayı kimin yürüttüğü ve her türlü sorunuz için bize nasıl ulaşacağınız burada.',
+      lead: 'Çocuğunuz bir hackerspace’e gelmek istiyor. Orada neler olduğu, kimlerin bulunduğu, eve neler götüreceği ve gelip kendi gözünüzle nasıl görebileceğiniz burada.',
+      proof: {
+        label: 'şimdiye kadar',
+        events: '{year} yılından beri etkinlik',
+        workshops: 'atölye ve konuşma',
+        people: 'kişi açık kaynağımıza katkı verdi',
+        cost: 'lira katılım ücreti'
+      },
+      evening: {
+        label: 'hhs’te bir akşam',
+        title: 'Haftalık buluşma nasıl geçiyor',
+        lead: 'Her {day}, aynı saatte, aynı yerde. Akşam şöyle geçiyor.',
+        steps: {
+          arrive: { title: 'Gel', body: 'Kapılar açılır. Yeni gelenler karşılanır ve yanına oturacakları birini bulur.' },
+          hello: { title: 'Merhaba de', body: 'Kısa bir tur: kimsin ve ne üzerinde çalışıyorsun. “Henüz bir şey yok” demek de olur.' },
+          work: { title: 'Bir şeyler yap', body: 'İnsanlar eşleşir, birbirine yardım eder; kod, elektronik ya da merak ettikleri her neyse onun üzerinde çalışır.' },
+          share: { title: 'Yaptığını göster', body: 'İsteyen yaptığını gösterir. Küçük şeyler de sayılır.' },
+          home: { title: 'Eve dön', body: 'Buluşma, etkinlik sayfasında yazan saatte biter.' }
+        }
+      },
+      gain: {
+        label: 'eve ne götürüyorlar',
+        title: 'Görünen beceriler',
+        items: {
+          portfolio: { title: 'Herkese açık bir portfolyo', body: 'Çalışmaları kendi adlarıyla GitHub’da yer alır. Üniversiteler ve işverenler yalnızca ne okuduklarını değil, ne yaptıklarını da görebilir.' },
+          speak: { title: 'Konuşma özgüveni', body: 'Önce bir projeyi bir salona anlatmak, sonra bir atölye yürütmek: çekingen yeni başlayanlar burada böyle öğretmen olur.' },
+          team: { title: 'Başkalarıyla çalışmak', body: 'Gerçek projeler; kod incelemeleri, teslim tarihleri ve takılan birine yardım etmek demek.' },
+          network: { title: 'Öğrenebilecekleri insanlar', body: 'Mühendisler, araştırmacılar ve birkaç yıl önden giden öğrenciler, her hafta aynı odada, kendi şehirlerinde.' }
+        }
+      },
+      visit: {
+        title: 'İlk seferinde onunla gelin',
+        body: 'Veliler her buluşmaya gelebilir. Oturun, düzenleyicilerle tanışın, aklınıza takılan her şeyi sorun.',
+        next: 'Sıradaki buluşma: {when}, {place}',
+        none: 'Sıradaki buluşma etkinlikler sayfasında yer alacak.',
+        cta: 'Nasıl gelineceğini görün',
+        write: 'Ya da önce bize yazın'
+      },
       what: {
         label: 'nedir',
         title: 'Bir şeyler yaparak öğrenilen bir yer',
@@ -1240,7 +1277,7 @@ const dict: PartialDict = {
       safety: {
         label: 'güvenlik',
         title: 'Temel ilkeler',
-        rules: 'Herkes aynı üç kurala uyar:',
+        rules: 'Herkes aynı kurallara uyar:',
         conduct: 'Her etkinlikte ve çevrimiçi alanlarımızda <conduct>davranış kuralları</conduct> geçerlidir.',
         more: 'Etkinliklerde ve çevrimiçinde güvenliği nasıl sağladığımız ve bir sorunu nasıl bildireceğiniz: <safety>Güvenli ortam</safety>.'
       },
@@ -1258,6 +1295,14 @@ const dict: PartialDict = {
           experience: {
             q: 'Çocuğumun kod yazmayı bilmesi gerekiyor mu?',
             a: 'Hayır. Yeni başlayanlar her zaman hoş karşılanır ve çoğumuz hiçbir şey bilmeden başladık. Merak yeterli.'
+          },
+          age: {
+            q: 'Çocuğumun kaç yaşında olması gerekiyor?',
+            a: '{email} adresine çocuğunuzun yaşını yazın, hangi etkinliklerin ona uygun olduğunu söyleyelim. Gençler için Lise Birimi var, üniversite öğrencilerinin de kendi kulüpleri.'
+          },
+          adults: {
+            q: 'Etkinlikte sorumlu kim?',
+            a: 'Her etkinliği ekipten gönüllü düzenleyiciler yürütür. Herhangi birine istediğiniz an her şeyi sorabilir ya da önce ekip sayfasında onlarla tanışabilirsiniz.'
           },
           come: {
             q: 'Ben de gelebilir miyim?',
@@ -1292,7 +1337,7 @@ const dict: PartialDict = {
       principles: {
         label: 'ilkeler',
         title: 'Beklentilerimiz',
-        rules: 'Her yerde üç kural geçerli:',
+        rules: 'Her yerde aynı kurallar geçerli:',
         conduct: '<conduct>Davranış kurallarımız</conduct> neyin kabul edilemez olduğunu açıkça yazar. Her etkinlikte ve her çevrimiçi alanda geçerlidir.'
       },
       events: {

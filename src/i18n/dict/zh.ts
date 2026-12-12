@@ -1151,7 +1151,44 @@ const dict: PartialDict = {
         description: 'Happy Hacking Space 是什么，年轻人在这里做什么，要花多少钱，以及如何联系运营它的人。'
       },
       title: '给家长',
-      lead: '你的孩子提到了一个黑客空间。这里说明它在 HHS 意味着什么，由谁运营，以及有任何问题时如何联系我们。',
+      lead: '你的孩子想来黑客空间。这里说明那里会发生什么，现场有哪些人，孩子能收获什么，以及你怎样亲自来看看。',
+      proof: {
+        label: '至今',
+        events: '{year} 年以来的活动',
+        workshops: '场工作坊和讲座',
+        people: '人为我们的开源项目出过力',
+        cost: '里拉参与费'
+      },
+      evening: {
+        label: 'hhs 的一个晚上',
+        title: '每周聚会是什么样的',
+        lead: '每{day}，同一时间，同一地点。一个晚上是这样度过的。',
+        steps: {
+          arrive: { title: '到场', body: '门开了。新来的人会受到欢迎，也会有人陪着一起坐。' },
+          hello: { title: '打个招呼', body: '简短地轮流介绍：你是谁，在做什么。说“还没有”也完全可以。' },
+          work: { title: '动手做', body: '大家结对，互相帮忙，做代码、电子或任何感兴趣的东西。' },
+          share: { title: '展示成果', body: '愿意的人展示自己做的东西。小东西也算数。' },
+          home: { title: '回家', body: '聚会在活动页面上写明的时间结束。' }
+        }
+      },
+      gain: {
+        label: '他们能带走什么',
+        title: '看得见的能力',
+        items: {
+          portfolio: { title: '公开的作品集', body: '他们的作品以自己的名字发布在 GitHub 上。大学和雇主能看到他们做出了什么，而不只是学过什么。' },
+          speak: { title: '敢于表达', body: '先向一屋子人讲解项目，再主持一场工作坊：害羞的新手就是这样在这里成为老师的。' },
+          team: { title: '与人合作', body: '真正的项目意味着代码审查、截止日期，还有帮卡住的人走出来。' },
+          network: { title: '可以学习的人', body: '工程师、研究人员和比他们高几届的学生，每周都在同一个房间，就在自己的城市。' }
+        }
+      },
+      visit: {
+        title: '第一次陪孩子一起来',
+        body: '每次聚会都欢迎家长。坐下来，认识组织者，有什么都可以问。',
+        next: '下一次聚会：{when}，{place}',
+        none: '下一次聚会将公布在活动页面上。',
+        cta: '查看怎么过来',
+        write: '或者先给我们写信'
+      },
       what: {
         // Small monospace label, lowercase by design
         label: '这是什么',
@@ -1196,7 +1233,7 @@ const dict: PartialDict = {
       safety: {
         label: '安全',
         title: '基本原则',
-        rules: '每个人都遵守同样的三条规则：',
+        rules: '每个人都遵守同样的规则：',
         conduct: '<conduct>行为准则</conduct>适用于每一场活动和我们的所有线上空间。',
         more: '我们如何保障活动和线上的安全，以及如何报告问题：<safety>安全保障</safety>。'
       },
@@ -1214,6 +1251,14 @@ const dict: PartialDict = {
           experience: {
             q: '我的孩子需要会编程吗？',
             a: '不需要。欢迎初学者，大多数人开始时什么都不会。有好奇心就够了。'
+          },
+          age: {
+            q: '孩子需要多大？',
+            a: '把孩子的年龄写信告诉 {email}，我们会告诉你哪些活动适合。青少年有高中分部，大学生有自己的俱乐部。'
+          },
+          adults: {
+            q: '活动现场由谁负责？',
+            a: '每场活动都由团队中的志愿组织者负责。随时可以向他们任何一位提问，也可以先在成员页面上认识他们。'
           },
           come: {
             q: '我可以一起来吗？',
@@ -1248,7 +1293,7 @@ const dict: PartialDict = {
       principles: {
         label: '原则',
         title: '我们的期望',
-        rules: '三条规则处处适用：',
+        rules: '同样的规则处处适用：',
         conduct: '我们的<conduct>行为准则</conduct>写明了哪些行为不可接受。它适用于每一场活动和每一个线上空间。'
       },
       events: {

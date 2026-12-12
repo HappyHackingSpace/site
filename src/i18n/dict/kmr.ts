@@ -1197,7 +1197,44 @@ const dict: PartialDict = {
         description: 'Happy Hacking Space çi ye, ciwan li wir çi dikin, bihayê wê çi ye û meriv çawa digihîje kesên ku wê birêve dibin.'
       },
       title: 'Ji bo dêûbavan',
-      lead: 'Zarokê te behsa hackerspaceekê kir. Li vir e ka ev li HHSê tê çi wateyê, kî wê birêve dibe, û tu çawa dikarî bi her pirsê bigihîjî me.',
+      lead: 'Zarokê te dixwaze were hackerspaceekê. Li vir e ka li wir çi diqewime, kî li wir in, ew ê çi bi xwe re bibe malê, û tu çawa dikarî were û bi çavên xwe bibînî.',
+      proof: {
+        label: 'heta niha',
+        events: 'çalakî ji {year} ve',
+        workshops: 'atolye û axaftin',
+        people: 'kes beşdarî çavkaniya me ya vekirî bûn',
+        cost: 'lîre ji bo tevlêbûnê'
+      },
+      evening: {
+        label: 'êvarek li hhsê',
+        title: 'Hevdîtina heftane çawa derbas dibe',
+        lead: 'Her {day}, heman saet, heman cih. Êvar wiha derbas dibe.',
+        steps: {
+          arrive: { title: 'Were', body: 'Derî vedibin. Kesên nû bi xêrhatinê tên pêşwazîkirin û kesekî dibînin ku li cem rûnin.' },
+          hello: { title: 'Silav bide', body: 'Gerek kurt: tu kî yî û li ser çi dixebitî. Gotina “hê tiştek tune” jî baş e.' },
+          work: { title: 'Tiştan çêke', body: 'Mirov dibin cot, alîkariya hev dikin, û li ser kod, elektronîk an her tiştê ku meraq dikin dixebitin.' },
+          share: { title: 'Nîşan bide', body: 'Kî bixwaze, tiştê ku çêkiriye nîşan dide. Tiştên biçûk jî tên hesibandin.' },
+          home: { title: 'Biçe malê', body: 'Hevdîtin di wê saetê de diqede ku li rûpela çalakiyê hatiye nivîsandin.' }
+        }
+      },
+      gain: {
+        label: 'ew çi bi xwe re dibin',
+        title: 'Jêhatiyên ku xuya dibin',
+        items: {
+          portfolio: { title: 'Portfolyoyeke vekirî', body: 'Karê wan bi navê wan bi xwe li GitHubê ye. Zanîngeh û kardêr dikarin bibînin ka wan çi çêkiriye, ne tenê çi xwendiye.' },
+          speak: { title: 'Wêrekiya axaftinê', body: 'Pêşî projeyekê ji odeyeke tije re rave dikin, paşê atolyeyekê birêve dibin: li vir destpêkerên şermok bi vî awayî dibin mamoste.' },
+          team: { title: 'Bi kesên din re xebat', body: 'Projeyên rastîn tê wateya nirxandin, demên dawî û alîkariya kesekî ku asê maye.' },
+          network: { title: 'Kesên ku jê hîn bibin', body: 'Endezyar, lêkolîner û xwendekarên çend sal li pêş, her hefte di heman odeyê de, li bajarê xwe.' }
+        }
+      },
+      visit: {
+        title: 'Cara yekem bi zarokê xwe re were',
+        body: 'Dêûbav li her hevdîtinê bi xêr hatin. Rûne, organîzatoran nas bike, çi bixwazî bipirse.',
+        next: 'Hevdîtina bê: {when}, {place}',
+        none: 'Hevdîtina bê dê li rûpela çalakiyan were nivîsandin.',
+        cta: 'Binêre ka meriv çawa tê',
+        write: 'An berê ji me re binivîse'
+      },
       what: {
         label: 'çi ye',
         title: 'Cihek ji bo hînbûnê bi çêkirina tiştan',
@@ -1240,7 +1277,7 @@ const dict: PartialDict = {
       safety: {
         label: 'parastin',
         title: 'Bingeh',
-        rules: 'Her kes heman sê qaydeyan dişopîne:',
+        rules: 'Her kes heman qaydeyan dişopîne:',
         conduct: '<conduct>Rêziknameya tevgerê</conduct> li her çalakiyê û di cihên me yên li ser înternetê de derbasdar e.',
         more: 'Em parastinê li çalakiyan û li ser înternetê çawa birêve dibin, û meriv çawa pirsgirêkekê ragihîne: <safety>Parastin</safety>.'
       },
@@ -1258,6 +1295,14 @@ const dict: PartialDict = {
           experience: {
             q: 'Ma divê zarokê min kodkirinê bizane?',
             a: 'Na. Destpêker bi xêr hatin, û piraniya mirovan bêyî ku tiştekî bizanin dest pê kirin. Meraq bes e.'
+          },
+          age: {
+            q: 'Divê zarokê min çend salî be?',
+            a: 'Temenê zarokê xwe ji {email} re binivîse, em ê ji te re bibêjin kîjan çalakî guncav in. Ji bo ciwanan Beşa Lîseyê heye, û xwendekarên zanîngehê klûbên xwe hene.'
+          },
+          adults: {
+            q: 'Di çalakiyê de kî berpirsiyar e?',
+            a: 'Her çalakî ji aliyê organîzatorên dilxwaz ên tîmê ve tê birêvebirin. Kengê bixwazî çi bixwazî ji wan bipirse, an berê li rûpela tîmê wan nas bike.'
           },
           come: {
             q: 'Ez jî dikarim bêm?',
@@ -1292,7 +1337,7 @@ const dict: PartialDict = {
       principles: {
         label: 'prensîb',
         title: 'Em çi hêvî dikin',
-        rules: 'Sê qayde li her derê derbasdar in:',
+        rules: 'Heman qayde li her derê derbasdar in:',
         conduct: '<conduct>Rêziknameya tevgerê</conduct> ya me eşkere dike ka çi nayê qebûlkirin. Li her çalakiyê û li her cihê li ser înternetê derbasdar e.'
       },
       events: {

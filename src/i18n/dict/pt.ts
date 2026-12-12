@@ -1140,8 +1140,44 @@ const dict: PartialDict = {
         description: 'O que é o Happy Hacking Space, o que os jovens fazem lá, quanto custa e como falar com as pessoas que tocam o espaço.'
       },
       title: 'Para pais e mães',
-      lead:
-        'Seu filho ou sua filha falou de um hackerspace. Aqui explicamos o que isso significa no HHS, quem toca o espaço e como falar com a gente sobre qualquer dúvida.',
+      lead: 'Seu filho ou sua filha quer ir a um hackerspace. Aqui explicamos o que acontece lá, quem está na sala, o que eles levam para casa e como você pode ir ver com seus próprios olhos.',
+      proof: {
+        label: 'até agora',
+        events: 'eventos desde {year}',
+        workshops: 'oficinas e palestras',
+        people: 'pessoas construíram nosso código aberto',
+        cost: 'liras para participar'
+      },
+      evening: {
+        label: 'uma noite no hhs',
+        title: 'Como é um meetup semanal',
+        lead: 'Dia de encontro: {day}. Mesmo horário, mesmo lugar, toda semana. A noite funciona assim.',
+        steps: {
+          arrive: { title: 'Chegar', body: 'As portas abrem. Quem é novo recebe um oi e alguém para sentar junto.' },
+          hello: { title: 'Dizer oi', body: 'Uma rodada rápida: quem você é e no que está trabalhando. Tudo bem dizer “nada ainda”.' },
+          work: { title: 'Fazer coisas', body: 'O pessoal forma duplas, um ajuda o outro, e todo mundo mexe com código, eletrônica ou o que despertar a curiosidade.' },
+          share: { title: 'Mostrar o que fez', body: 'Quem quiser mostra o que fez. Coisas pequenas também contam.' },
+          home: { title: 'Voltar para casa', body: 'O meetup termina no horário que está na página do evento.' }
+        }
+      },
+      gain: {
+        label: 'o que eles levam',
+        title: 'Habilidades que aparecem',
+        items: {
+          portfolio: { title: 'Um portfólio público', body: 'O trabalho deles fica no GitHub, com o próprio nome. Universidades e empregadores podem ver o que construíram, não só o que estudaram.' },
+          speak: { title: 'Confiança para falar', body: 'Explicar um projeto para uma sala e depois conduzir uma oficina: é assim que iniciantes tímidos viram professores aqui.' },
+          team: { title: 'Trabalhar em equipe', body: 'Projetos de verdade envolvem revisões, prazos e ajudar alguém que travou.' },
+          network: { title: 'Gente com quem aprender', body: 'Engenheiros, pesquisadores e estudantes alguns anos à frente, todos na mesma sala toda semana, na própria cidade.' }
+        }
+      },
+      visit: {
+        title: 'Venha junto na primeira vez',
+        body: 'Pais e mães são bem-vindos em todos os meetups. Sente com a gente, conheça quem organiza, pergunte o que quiser.',
+        next: 'Próximo meetup: {when}, {place}',
+        none: 'O próximo meetup vai aparecer na página de eventos.',
+        cta: 'Veja como chegar',
+        write: 'Ou escreva para a gente antes'
+      },
       what: {
         label: 'o que é',
         title: 'Um lugar para aprender fazendo coisas',
@@ -1188,7 +1224,7 @@ const dict: PartialDict = {
       safety: {
         label: 'segurança',
         title: 'O básico',
-        rules: 'Todo mundo segue as mesmas três regras:',
+        rules: 'Todo mundo segue as mesmas regras:',
         conduct: 'Um <conduct>código de conduta</conduct> vale em todo evento e nos nossos espaços online.',
         more: 'Como cuidamos da segurança nos eventos e online, e como relatar um problema: <safety>Segurança pessoal</safety>.'
       },
@@ -1203,6 +1239,14 @@ const dict: PartialDict = {
           experience: {
             q: 'Meu filho ou minha filha precisa saber programar?',
             a: 'Não. Iniciantes são bem-vindos, e a maioria começou sem saber nada. Curiosidade basta.'
+          },
+          age: {
+            q: 'Qual idade meu filho ou minha filha precisa ter?',
+            a: 'Escreva para {email} contando a idade, e a gente diz quais eventos combinam. Adolescentes têm a Divisão do Ensino Médio, e universitários têm os próprios clubes.'
+          },
+          adults: {
+            q: 'Quem é responsável num evento?',
+            a: 'Todo evento é conduzido por voluntários da equipe de organização. Pergunte qualquer coisa a qualquer um deles, a qualquer momento, ou conheça a equipe antes na página da equipe.'
           },
           come: { q: 'Posso ir junto?', a: 'Pode. Os eventos são abertos, e ir junto é um bom jeito de conhecer o lugar pessoalmente.' },
           where: {
@@ -1228,7 +1272,7 @@ const dict: PartialDict = {
       principles: {
         label: 'princípios',
         title: 'O que esperamos',
-        rules: 'Três regras valem em todo lugar:',
+        rules: 'As mesmas regras valem em todo lugar:',
         conduct: 'Nosso <conduct>código de conduta</conduct> detalha o que não é aceitável. Ele vale em todo evento e em todo espaço online.'
       },
       events: {

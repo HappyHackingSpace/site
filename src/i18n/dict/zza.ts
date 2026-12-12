@@ -1197,7 +1197,44 @@ const dict: PartialDict = {
         description: 'Happy Hacking Space çi yo, ciwanî uca çi kenê, fîyatê ey çend o û merdimanê ke ey îdare kenê rê senî resenê.'
       },
       title: 'Seba maye û pîyan',
-      lead: 'Domanê to behsê yew hackerspace kerd. Tîya de vajîyeno ke no HHS de çi yo, kam îdare keno, û ti senî eşkena persanê xo ma rê biresnê.',
+      lead: 'Domanê to wazeno ke yew hackerspace bêro. Tîya de vajîyeno ke uca çi beno, kam uca yo, o do çi xo reyde bero keye, û ti senî eşkena bêrê û çimanê xo bivînê.',
+      proof: {
+        label: 'heta nika',
+        events: 'aktîvîteyî {year} ra nat',
+        workshops: 'atolye û qiseykerdişî',
+        people: 'merdimî çimeyo akerde yê ma rê xebitîyay',
+        cost: 'lîre seba beşdarbîyayîşî'
+      },
+      evening: {
+        label: 'yew şan hhs de',
+        title: 'Kombîyayîşo hefteyî senî vîyereno',
+        lead: 'Her {day}, eynî saete, eynî ca. Şan wina vîyereno.',
+        steps: {
+          arrive: { title: 'Bê', body: 'Berî akerdîyenê. Merdimê neweyî silam genê û yew merdim vînenê ke pîya roşê.' },
+          hello: { title: 'Silam bide', body: 'Yew geyrayîşo kilm: ti kam a û ti ser çi xebitîyena. Vatişê “hema çîyê çin o” zî beno.' },
+          work: { title: 'Çîyan virazê', body: 'Merdimî benê cite, yewbînan rê ardim kenê, û kod, elektronîk yan çîyo ke meraq kenê ser o xebitîyenê.' },
+          share: { title: 'Bimocne', body: 'Kam ke biwazo, çîyo ke viraşto mocneno. Çîyê qijkekî zî hesibîyenê.' },
+          home: { title: 'Şo keye', body: 'Kombîyayîş saeta ke pela aktîvîte de nusîyaya, a saete qedîyeno.' }
+        }
+      },
+      gain: {
+        label: 'çi xo reyde benê',
+        title: 'Hunerê ke asenê',
+        items: {
+          portfolio: { title: 'Yew portfolyoyo akerde', body: 'Xebata înan bi nameyê înan GitHub de ya. Unîversîteyî û karberî eşkenê bivînê ke înan çi viraşto, ney tena çi wendo.' },
+          speak: { title: 'Cesaretê qiseykerdişî', body: 'Verê cû yew oda rê yew proje îzah kerdiş, dima yew atolye îdare kerdiş: tîya destpêkerê şermokî winî benê mamoste.' },
+          team: { title: 'Bînan reyde xebitîyayîş', body: 'Projeyê raştikênî yanî çimşanayîş, wextê qedîyayîşî û ardimdayîşê yewna merdimî ke ca de mendo.' },
+          network: { title: 'Merdimê ke ci ra bimusê', body: 'Muhendisî, cigêrayoxî û wendekarê ke çend serrî ver de yê, her hefte eynî oda de, şaristanê xo de.' }
+        }
+      },
+      visit: {
+        title: 'Reya verêne domanê xo reyde bê',
+        body: 'Maye û pî her kombîyayîş rê xeyr ameyî. Roşe, organîzatoran nas bike, çi biwazê biperse.',
+        next: 'Kombîyayîşo bîn: {when}, {place}',
+        none: 'Kombîyayîşo bîn do pela aktîvîteyan de bivejîyo.',
+        cta: 'Bivîne senî yeno uca',
+        write: 'Yan verê cû ma rê binuse'
+      },
       what: {
         label: 'çi yo',
         title: 'Yew ca ke tede bi viraştişê çîyan musîyeno',
@@ -1240,7 +1277,7 @@ const dict: PartialDict = {
       safety: {
         label: 'emnîyet',
         title: 'Esasî',
-        rules: 'Her kes eynî hîrê qaîdeyan taqîb keno:',
+        rules: 'Her kes eynî qaîdeyan taqîb keno:',
         conduct: 'Yew <conduct>kodê exlaqî</conduct> her aktîvîte de û cayanê ma yê onlîneyan de derbasdar o.',
         more: 'Ma aktîvîteyan de û onlîne emnîyetî senî idare kenê, û yew problem senî rapor beno: <safety>Emnîyet</safety>.'
       },
@@ -1258,6 +1295,14 @@ const dict: PartialDict = {
           experience: {
             q: 'Ganî domanê mi kodkerdiş bizano?',
             a: 'Nê. Destpêkerdoxî xêr ameyî, û zafê merdiman bê ke çîyêk bizanê dest pêkerd. Meraq bes o.'
+          },
+          age: {
+            q: 'Ganî domanê mi çend serre bo?',
+            a: 'Serranê domanê xo {email} rê binuse, ma do to rê vajîme ke kamcîn aktîvîteyî ey rê weş ê. Ciwanan rê Beşê Lîseyî esto, wendekaranê unîversîteyî zî klubê xo estê.'
+          },
+          adults: {
+            q: 'Aktîvîte de kam berpirsîyar o?',
+            a: 'Her aktîvîte organîzatoranê dilxwazanê ekîbî ra îdare beno. Her wext her çî înan ra biperse, yan verê cû pela ekîbî de înan nas bike.'
           },
           come: {
             q: 'Ez zî eşkena bêrî?',
@@ -1292,7 +1337,7 @@ const dict: PartialDict = {
       principles: {
         label: 'prensîbî',
         title: 'Ma çi pawenê',
-        rules: 'Hîrê qaîdeyî her ca de derbasdar ê:',
+        rules: 'Eynî qaîdeyî her ca de derbasdar ê:',
         conduct: '<conduct>Kodê exlaqî</conduct> yê ma vano ke çi qebul nêbeno. Her aktîvîte de û her cayê onlîneyî de derbasdar o.'
       },
       events: {
