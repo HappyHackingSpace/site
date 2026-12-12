@@ -55,6 +55,8 @@ async function Page() {
   const mergeDays = await getMergeDays(new Date(now - WEEKS * 7 * DAY).toISOString().slice(0, 10))
 
   const status = (diff: number) => (diff === 0 ? t.status.today : diff === 1 ? t.status.tomorrow : fmt(t.status.inDays, { n: diff }))
+  const live = liveProjects(dict, repos, 16, now)
+  const ownRepos = repos.filter(r => !r.fork && !r.archived).length
   const departures: Departure[] = upcoming.slice(0, 6).map(e => {
     const diff = Math.round((localDay(e.start.getTime()) - localDay(now)) / DAY)
     return {
@@ -142,13 +144,21 @@ async function Page() {
         </div>
 
         <ul className="mt-16 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {liveProjects(dict, repos, 11, now).map(p => (
+          {live.slice(0, 11).map(p => (
             <ToolCard key={p.repo} name={p.name} meaning={p.meaning} summary={p.summary} repo={p.repo} stars={p.stars} />
           ))}
           <li className="group relative flex rounded-xl border border-dashed border-white/15 transition-colors hover:border-flag">
-            <a href={links.github} className="flex w-full flex-col justify-end p-6">
-              <span className={`group-hover:text-flag ${text.h3}`}>{fmt(t.tools.more, { count: repos.filter(r => !r.fork && !r.archived).length })}</span>
-              <span className="mt-2 font-pixel text-[12px] text-ash">github.com/HappyHackingSpace</span>
+            <a href={links.github} className="flex w-full flex-col p-6">
+              <Num className="text-6xl">{ownRepos}</Num>
+              {/* The next ones down the list, fading out: there is more than the eleven above. */}
+              <ul aria-hidden className="mt-4 space-y-1 font-pixel text-[12px] text-ash">
+                {live.slice(11, 16).map((p, i) => (
+                  <li key={p.repo} style={{ opacity: 1 - i * 0.18 }}>
+                    {p.name}
+                  </li>
+                ))}
+              </ul>
+              <span className={`mt-auto pt-5 group-hover:text-flag ${text.h3}`}>{fmt(t.tools.more, { count: ownRepos })}</span>
             </a>
           </li>
         </ul>
