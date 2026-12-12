@@ -19,6 +19,20 @@ export function anchorIds() {
   }
 }
 
+/**
+ * Ids the way GitHub writes them for README headings, so a README's own contents
+ * links work here too: punctuation dropped, each space a hyphen ("A & B" is "a--b").
+ */
+export function githubIds() {
+  const seen = new Map<string, number>()
+  return (text: string) => {
+    const base = text.toLowerCase().replace(/[^\p{L}\p{M}\p{N}\p{Pc} -]/gu, '').replace(/ /g, '-')
+    const n = seen.get(base) ?? 0
+    seen.set(base, n + 1)
+    return n ? `${base}-${n}` : base
+  }
+}
+
 const plain = (s: string) => s.replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[*_`~]/g, '').trim()
 
 /** The post's ## and ### headings, skipping fenced code. */
