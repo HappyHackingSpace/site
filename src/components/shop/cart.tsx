@@ -1,6 +1,5 @@
 'use client'
 
-import Image from 'next/image'
 import { useState } from 'react'
 import { useI18n } from '@/i18n/client'
 import Link from '@/i18n/link'
@@ -9,6 +8,7 @@ import { button, text } from '@/components/ui'
 import { org } from '@/lib/organization'
 import { cartTotal, findProduct, formatPrice, MAX_QTY, type ProductId } from '@/lib/shop'
 import { clearCart, count, setQty, useCart } from './cart-store'
+import { ProductArt } from './product-art'
 
 type Checkout = Exclude<keyof ReturnType<typeof useI18n>['t']['shop']['checkout'], 'button' | 'sending'>
 
@@ -73,7 +73,7 @@ export function Cart() {
         <ul className="mt-5 divide-y divide-white/[0.08] border-y border-white/[0.08]">
           {lines.map(({ id, qty, product, name }) => (
             <li key={id} className="flex items-center gap-3 py-3">
-              <Image src={product.image} alt="" width={48} height={48} className="size-12 shrink-0 object-contain" />
+              <ProductArt product={product} name="" px={48} className="size-12 shrink-0" />
               <div className="min-w-0 flex-1">
                 <p className="truncate font-medium">{name}</p>
                 <p className={text.label}>{product.price === null ? tx.priceSoon : formatPrice(product.price, lang)}</p>
