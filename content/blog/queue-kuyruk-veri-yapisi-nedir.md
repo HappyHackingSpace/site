@@ -10,7 +10,7 @@ tags: ["veri-yapıları", "queue", "programlama", "kuyruk", "bilgisayar-mühendi
 
 *Düşün ki markettesin ve kasada ödeme sırasındasın. Sen sıraya ilk girdin, senin önünde kimse yok. Kasaya ulaşan ilk kişi sen olacaksın, çünkü sırada* ***ilk gelen ilk çıkar*** *prensibi vardır.*
 
-*İşte Queue, yani “Kuyruk” veri yapısı tam da bu mantıkla çalışır:* ***FIFO (First In, First Out)****— “İlk Giren İlk Çıkar”.*
+*İşte Queue, yani “Kuyruk” veri yapısı tam da bu mantıkla çalışır:* ***FIFO (First In, First Out)****: “İlk Giren İlk Çıkar”.*
 
 *Yani kuyruğa eklenen ilk eleman, en önce çıkarılır. Yeni eklenen elemanlar ise kuyruğun sonuna eklenir ve sıra bekler.*
 

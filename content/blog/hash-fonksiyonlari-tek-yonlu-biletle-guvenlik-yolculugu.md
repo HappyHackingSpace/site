@@ -113,11 +113,11 @@ Herkese iyi okumalar :)
 
 **Kaynakça:**
 
-[Hashcat ile Hash’ler Nasıl Kırılır — Pratik Bir Sızma Testi Kılavuzu](https://www.freecodecamp.org/news/hacking-with-hashcat-a-practical-guide/)
+[Hashcat ile Hash’ler Nasıl Kırılır: Pratik Bir Sızma Testi Kılavuzu](https://www.freecodecamp.org/news/hacking-with-hashcat-a-practical-guide/)
 
-[Hashcat nedir? — Siber olarak](https://www.cyberly.org/en/what-is-hashcat/index.html)
+[Hashcat nedir?, Siber olarak](https://www.cyberly.org/en/what-is-hashcat/index.html)
 
-[Introduction to Hashing — GeeksforGeeks](https://www.geeksforgeeks.org/introduction-to-hashing-2/)
+[Introduction to Hashing: GeeksforGeeks](https://www.geeksforgeeks.org/introduction-to-hashing-2/)
 
 [Hashing ve Salting Kavramları Nedir? Azure AD Parola Güvenliği Nasıl Sağlanır? | Blog Arksoft](https://blog.arksoft.com.tr/mayis-2023/hashing-ve-salting-kavramlari-nedir-azure-ad-parola-guvenligi-nasil-saglanir)
 

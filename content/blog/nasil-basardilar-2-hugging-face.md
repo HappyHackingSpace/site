@@ -1,6 +1,6 @@
 ---
-title: "Nasıl Başardılar? #2 — Hugging Face"
-summary: "Nasıl Başardılar? #2 — Hugging Face Hugging Face, birkaç yıl içinde eğlenceli bir sohbet botu girişiminden küresel bir yapay zeka platformuna dönüşerek dikkat çekici bir başarı hikayesi yazdı. Peki Hugging Face bunu…"
+title: "Nasıl Başardılar? #2: Hugging Face"
+summary: "Nasıl Başardılar? #2: Hugging Face Hugging Face, birkaç yıl içinde eğlenceli bir sohbet botu girişiminden küresel bir yapay zeka platformuna dönüşerek dikkat çekici bir başarı hikayesi yazdı. Peki Hugging Face bunu…"
 publishedAt: "2025-07-13"
 author: "Baran Yalçın"
 icon: "sprout"
@@ -8,7 +8,7 @@ topic: "opensource"
 tags: ["success", "hugging-face"]
 ---
 
-### Nasıl Başardılar? #2 — Hugging Face
+### Nasıl Başardılar? #2, Hugging Face
 
 Hugging Face, birkaç yıl içinde eğlenceli bir sohbet botu girişiminden küresel bir yapay zeka platformuna dönüşerek dikkat çekici bir başarı hikayesi yazdı. Peki Hugging Face bunu nasıl başardı? Bu yazıda şirketin tarihsel gelişiminden teknik katkılarına, topluluk yaklaşımından yarattığı etkiye ve ilham verici yönlerine kadar tüm yönleriyle Hugging Face’in başarısını inceleyeceğiz.
 

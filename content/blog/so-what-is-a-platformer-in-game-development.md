@@ -42,19 +42,19 @@ To make your game enjoyable, every moment should make the player feel some chall
 
 1. Precise & Responsive Controls
 
-🔹 Example: Super Mario Bros. — Mario’s movement relies on momentum, but he’s still easy to steer mid-jump.
+🔹 Example: Super Mario Bros. Mario’s movement relies on momentum, but he’s still easy to steer mid-jump.
 
 2. Thoughtful Level Design
 
-🔹 Example: Celeste — Each level presents a new challenge that builds on previous ones, keeping things fresh.
+🔹 Example: Celeste. Each level presents a new challenge that builds on previous ones, keeping things fresh.
 
 3. Fair & Engaging Difficulty
 
-🔹 Example: Super Meat Boy — Instant respawns make retrying sections feel fast and rewarding.
+🔹 Example: Super Meat Boy. Instant respawns make retrying sections feel fast and rewarding.
 
 4. Unique Movement Abilities
 
-🔹 Example: Hollow Knight — The player starts with basic jumps but earns new mobility options as they progress.
+🔹 Example: Hollow Knight. The player starts with basic jumps but earns new mobility options as they progress.
 
 ### Your Vision?
 
@@ -62,7 +62,7 @@ Are you considering new movement mechanics, puzzle-based platforming, or narrati
 
 ### The Game I’m Developing 🎮
 
-I’ve taken my passion for platformers and turned it into a project of my own — **Skybound Quest**! It’s a **retro-inspired pixel art platformer** that blends classic movement mechanics with puzzle-solving and adventure.
+I’ve taken my passion for platformers and turned it into a project of my own, **Skybound Quest**! It’s a **retro-inspired pixel art platformer** that blends classic movement mechanics with puzzle-solving and adventure.
 
 In this game, you play as **Zephyr**, a young inventor on a journey to **reassemble a shattered ancient core** and restore balance to a world of floating islands. Along the way, you’ll **run, jump, solve intricate puzzles, and battle quirky enemies**, all while uncovering the mysteries of this skybound world.
 

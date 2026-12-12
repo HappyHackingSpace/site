@@ -85,12 +85,12 @@ jwt_tool <JWT> -X k -pk key.pem -I -pc sub -pv administrator
 
 Komutun parametrelerini açıklayalım:
 
-- <JWT> — wiener hesabımızdan aldığımız orijinal token
-- -X k — exploit türü olarak key confusion saldırısını seçiyoruz
-- -pk key.pem — imzalama için kullanacağımız public key dosyasını belirtiyoruz
-- -I — payload'a claim enjekte edeceğimizi belirtiyoruz
-- -pc sub — değiştireceğimiz claim'i belirtiyoruz
-- -pv administrator — sub claim'ine atayacağımız değeri belirtiyoruz
+- <JWT>: wiener hesabımızdan aldığımız orijinal token
+- -X k: exploit türü olarak key confusion saldırısını seçiyoruz
+- -pk key.pem: imzalama için kullanacağımız public key dosyasını belirtiyoruz
+- -I: payload'a claim enjekte edeceğimizi belirtiyoruz
+- -pc sub: değiştireceğimiz claim'i belirtiyoruz
+- -pv administrator: sub claim'ine atayacağımız değeri belirtiyoruz
 
 Bu komut, **sub** değeri **administrator** olan ve **public key** ile **HS256** imzalanmış yeni bir **JWT** üretir.
 

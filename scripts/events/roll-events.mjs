@@ -105,7 +105,7 @@ const main = async () => {
       next = advance(next, data.cadence)
       changed = true
       // Bounded series: once the next occurrence would fall after `until`,
-      // the series is over — stop advancing and retire the definition below.
+      // the series is over, so stop advancing and retire the definition below.
       if (data.until && String(next).slice(0, 10) > data.until) {
         ended = true
         break

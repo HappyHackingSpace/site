@@ -446,7 +446,7 @@ newNode.next=head;
 }
 ```
 
-**Search for a Node by Value — Değere Göre Eleman Arama**
+**Search for a Node by Value: Değere Göre Eleman Arama**
 
 ```
 public bool Search(int target)  

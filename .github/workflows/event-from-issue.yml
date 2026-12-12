@@ -98,7 +98,7 @@ jobs:
             const path = '${{ steps.commit.outputs.path }}'
             await github.rest.issues.createComment({
               ...context.repo, issue_number: context.payload.issue.number,
-              body: `🚀 ${summary} — \`${path}\`. Live after the next Vercel build.`
+              body: `🚀 ${summary}: \`${path}\`. Live after the next Vercel build.`
             })
             try {
               await github.rest.issues.addLabels({

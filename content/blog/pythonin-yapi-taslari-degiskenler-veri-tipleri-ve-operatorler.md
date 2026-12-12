@@ -82,7 +82,7 @@ Medium yazınızın devamı niteliğinde, int, float ve str kavramlarını net v
 
 Değişkenleri birer kutu olarak hayal etmiştik. Peki, bu kutuların içine ne tür eşyalar koyabiliriz? Python’da en sık kullanacağınız üç temel “eşya” (veri) tipi vardır. Python dinamik bir dil olduğu için bu tipleri ezberlemenize gerek yoktur, ancak ne olduklarını bilmek hayati önem taşır.
 
-### 1.Tamsayılar (Integer — int)
+### 1.Tamsayılar (Integer, int)
 
 Matematikte bildiğimiz, kesirli kısmı olmayan sayılardır. Pozitif, negatif veya sıfır olabilirler.
 
@@ -90,14 +90,14 @@ Matematikte bildiğimiz, kesirli kısmı olmayan sayılardır. Pozitif, negatif 
 
 - **Örnek:** 5, -12, 2000
 
-### 2. Ondalıklı Sayılar (Float — float)
+### 2. Ondalıklı Sayılar (Float, float)
 
 İçerisinde küsurat barındıran sayılardır. Python’da ondalık kısmı ayırmak için **virgül değil, nokta (.)** kullanılır.
 
 - **Kullanım Alanı:** Para birimleri, ölçümler (kilo, boy), ortalamalar veya hassas matematiksel hesaplamalarda kullanılır.
 - **Örnek:** 3.14, 19.99, 0.005
 
-### 3. Metinsel İfadeler (String — str)
+### 3. Metinsel İfadeler (String, str)
 
 Yazı, karakter veya sembol dizileridir. Python’un bir veriyi string olarak algılaması için o verinin mutlaka **tırnak işaretleri** (“ “ veya ‘ ‘) içine yazılması gerekir.
 

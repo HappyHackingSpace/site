@@ -1,6 +1,6 @@
 ---
 slug: "hhs-screen-01-the-internet-s-own-boy"
-title: "HHS/screen 01 — The Internet's Own Boy"
+title: "HHS/screen 01: The Internet's Own Boy"
 start: "2026-06-05 20:00:00"
 end: "2026-06-05 22:00:00"
 leader: "Happy Hacking Space"

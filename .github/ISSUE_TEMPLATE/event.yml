@@ -7,7 +7,7 @@ body:
     attributes:
       value: |
         Fill this in to add an event to the site. A maintainer reviews it and adds
-        the **`approved`** label to publish — only then is the event committed.
+        the **`approved`** label to publish; only then is the event committed.
 
         Only Happy Hacking Space org members can submit events; other submissions
         are closed automatically.
@@ -24,7 +24,7 @@ body:
       label: Repeats
       description: One-time event, or a recurring series? For a series, Start is the first occurrence; it then rolls forward automatically.
       options:
-        - "No — one-time event"
+        - "No, one-time event"
         - "Weekly"
         - "Biweekly"
         - "Every 3 weeks"
@@ -86,7 +86,7 @@ body:
       label: Cover image
       description: |
         Drag & drop the event poster here. GitHub uploads it and inserts a
-        `https://github.com/user-attachments/...` link — that link is used as-is.
+        `https://github.com/user-attachments/...` link; that link is used as-is.
       placeholder: Drop an image here…
     validations:
       required: false
@@ -104,7 +104,7 @@ body:
     id: youtube
     attributes:
       label: YouTube URL
-      description: Optional — recording/stream link, shown on past AMA pages.
+      description: Optional. Recording/stream link, shown on past AMA pages.
       placeholder: https://youtube.com/watch?v=…
     validations:
       required: false

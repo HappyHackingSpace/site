@@ -143,7 +143,7 @@ const create = async f => {
   const title = (f['event title'] || process.env.ISSUE_TITLE || '').trim()
   if (!title) fail('Missing required field: Event title')
   const start = normalizeDateTime(f['start'])
-  if (!start) fail('Missing/invalid Start — expected "YYYY-MM-DD HH:MM" (Europe/Istanbul)')
+  if (!start) fail('Missing/invalid Start: expected "YYYY-MM-DD HH:MM" (Europe/Istanbul)')
   const end = normalizeDateTime(f['end']) || start
 
   const body = f['description'] || ''

@@ -15,4 +15,4 @@ cal: null
 recurringId: null
 ---
 
-<p>Our software devs, cybersecurity experts, game creators, and data scientists from Happy Hacking Space are gathering for another co-working hangout! No agenda, no strict plans—just a chance to work in a good company, share ideas, and make connections. If you’re in the area, swing by, grab a coffee, and join the vibe! 👨‍💻👩‍💻<br><br>Date: Friday, November 15<br>Time: 10:00 AM - 6:30 PM<br>Location: Valinor Coffee, Diyarbakir</p>
+<p>Our software devs, cybersecurity experts, game creators, and data scientists from Happy Hacking Space are gathering for another co-working hangout! No agenda, no strict plans, just a chance to work in a good company, share ideas, and make connections. If you’re in the area, swing by, grab a coffee, and join the vibe! 👨‍💻👩‍💻<br><br>Date: Friday, November 15<br>Time: 10:00 AM - 6:30 PM<br>Location: Valinor Coffee, Diyarbakir</p>

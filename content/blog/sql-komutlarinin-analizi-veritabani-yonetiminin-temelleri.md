@@ -20,7 +20,7 @@ SQL komutları, işlevlerine göre üç ana kategoriye ayrılır: DDL, DML ve DC
 
 ![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/sql-komutlarinin-analizi-veritabani-yonetiminin-temelleri-02.webp)
 
-### DDL — Data Definition Language (Veri Tanımlama Dili)
+### DDL: Data Definition Language (Veri Tanımlama Dili)
 
 DDL, verinin kendisiyle değil, verinin nerede ve nasıl tutulacağıyla ilgilenir. Bu komut grubu, veritabanının yapısal iskeletini oluşturur.
 
@@ -32,7 +32,7 @@ DDL, verinin kendisiyle değil, verinin nerede ve nasıl tutulacağıyla ilgilen
 
 DDL komutları, veritabanının mimarisini belirler ve veri bütünlüğünün temelini atar. Bu komutlar dikkatli kullanılmalıdır çünkü yapısal değişiklikler tüm sistemin performansını etkileyebilir.
 
-### DML — Data Manipulation Language (Veri İşleme Dili)
+### DML: Data Manipulation Language (Veri İşleme Dili)
 
 DML, veritabanında tutulan veriler üzerinde işlem yapar. Bu komutlar, günlük veri operasyonlarının kalbini oluşturur.
 
@@ -45,7 +45,7 @@ DML, veritabanında tutulan veriler üzerinde işlem yapar. Bu komutlar, günlü
 
 SELECT komutu, muhtemelen en sık kullanılan SQL komutudur. Karmaşık sorgular, birleştirmeler (JOIN) ve filtreleme işlemleri bu komut aracılığıyla gerçekleştirilir.
 
-### DCL — Data Control Language (Veri Kontrol Dili)
+### DCL: Data Control Language (Veri Kontrol Dili)
 
 DCL, veritabanı üzerindeki verilere erişim yetkilerini düzenler. Güvenlik ve yetkilendirme konularında kritik rol oynar.
 

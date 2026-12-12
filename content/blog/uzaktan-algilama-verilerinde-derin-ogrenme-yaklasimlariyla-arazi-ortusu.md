@@ -1,6 +1,6 @@
 ---
 title: "Uzaktan Algılama Verilerinde Derin Öğrenme Yaklaşımlarıyla Arazi Örtüsü Tanıma"
-summary: "Özet — Bu araştırma, günümüzün öncelikli çevresel ve coğrafi sorunlarına çözüm getirmeyi hedefleyen bir perspektifle uydu görüntü analizine odaklanmaktadır. İklim değişikliği, sürdürülebilir kaynak yönetimi, orman…"
+summary: "Özet: Bu araştırma, günümüzün öncelikli çevresel ve coğrafi sorunlarına çözüm getirmeyi hedefleyen bir perspektifle uydu görüntü analizine odaklanmaktadır. İklim değişikliği, sürdürülebilir kaynak yönetimi, orman…"
 publishedAt: "2025-07-21"
 author: "Muhammed ŞEN"
 icon: "layers"
@@ -8,13 +8,13 @@ topic: "ai"
 tags: ["vgg19", "convolutional-neural-net", "deep-learning"]
 ---
 
-**Özet — Bu araştırma, günümüzün öncelikli çevresel ve coğrafi sorunlarına çözüm getirmeyi hedefleyen bir perspektifle uydu görüntü analizine odaklanmaktadır. İklim değişikliği, sürdürülebilir kaynak yönetimi, orman takibi ve kentsel genişleme gibi kritik konulara yönelik çözümler arayışındaki bu çalışma, NaSC-TG2 ve Eurosat veri setleri üzerinde VGG19 ve ResNet50 modelleri kullanılarak gerçekleştirilmiştir. Özellikle NaSC-TG2 veri setinde VGG19 modeli ile elde edilen %99.32 gibi çarpıcı bir başarı oranı dikkat çekmektedir. Bu başarı, özellikle çevresel sorunlara odaklanan veri setlerinde VGG19 modelinin etkinliğini vurgulamaktadır.**
+**Özet: Bu araştırma, günümüzün öncelikli çevresel ve coğrafi sorunlarına çözüm getirmeyi hedefleyen bir perspektifle uydu görüntü analizine odaklanmaktadır. İklim değişikliği, sürdürülebilir kaynak yönetimi, orman takibi ve kentsel genişleme gibi kritik konulara yönelik çözümler arayışındaki bu çalışma, NaSC-TG2 ve Eurosat veri setleri üzerinde VGG19 ve ResNet50 modelleri kullanılarak gerçekleştirilmiştir. Özellikle NaSC-TG2 veri setinde VGG19 modeli ile elde edilen %99.32 gibi çarpıcı bir başarı oranı dikkat çekmektedir. Bu başarı, özellikle çevresel sorunlara odaklanan veri setlerinde VGG19 modelinin etkinliğini vurgulamaktadır.**
 
-**Anahtar Kelimeler — Uydu Görüntüleri, Arazi Sınıflandırma, Derin Öğrenme, Sınıflandırma**
+**Anahtar Kelimeler: Uydu Görüntüleri, Arazi Sınıflandırma, Derin Öğrenme, Sınıflandırma**
 
-**Abstract — This research focuses on satellite image analysis with a perspective aimed at addressing contemporary environmental and geographical challenges. In the pursuit of solutions for critical issues such as climate change, sustainable resource management, forest monitoring, and urban expansion, the study utilized VGG19 and ResNet50 models on the NaSC-TG2 and Eurosat datasets. Particularly noteworthy is the striking success rate of 99.32% achieved with the VGG19 model on the NaSC-TG2 dataset. This achievement underscores the effectiveness of the VGG19 model, especially when applied to datasets concentrating on environmental issues.**
+**Abstract: This research focuses on satellite image analysis with a perspective aimed at addressing contemporary environmental and geographical challenges. In the pursuit of solutions for critical issues such as climate change, sustainable resource management, forest monitoring, and urban expansion, the study utilized VGG19 and ResNet50 models on the NaSC-TG2 and Eurosat datasets. Particularly noteworthy is the striking success rate of 99.32% achieved with the VGG19 model on the NaSC-TG2 dataset. This achievement underscores the effectiveness of the VGG19 model, especially when applied to datasets concentrating on environmental issues.**
 
-**Keywords — Satellite Images, Land Classification, Deep Learning, Classification**
+**Keywords: Satellite Images, Land Classification, Deep Learning, Classification**
 
 ### I. GİRİŞ
 
@@ -85,7 +85,7 @@ Eğitim sonucunda, ayrıca elde edilen sonuçlara karşılık kayıp değerler v
 
 Test veri setinde yapılan denemelerde oluşturulan modelin görüntüleri yüksek oranda tanıdığı ve sonuçların kayda değer bir yükseklikte olduğu somut şekilde kanıtlanmıştır.
 
-![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/uzaktan-algilama-verilerinde-derin-ogrenme-yaklasimlariyla-arazi-ortusu-10.webp)*Test Verileri Sonuçları — 1*![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/uzaktan-algilama-verilerinde-derin-ogrenme-yaklasimlariyla-arazi-ortusu-11.webp)*Test Verileri Sonuçları — 2*
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/uzaktan-algilama-verilerinde-derin-ogrenme-yaklasimlariyla-arazi-ortusu-10.webp)*Test Verileri Sonuçları 1*![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/uzaktan-algilama-verilerinde-derin-ogrenme-yaklasimlariyla-arazi-ortusu-11.webp)*Test Verileri Sonuçları 2*
 
 Ayrıca dışardan farklı verilerle denemeler yapılmış ve bu denemelerde de yüksek oranda doğru tahmin yapmıştır. Aşağıdaki görselde sınıflandırmada numarası belirtilen sınıfı doğru bilmiş ve çöl olduğu tahmini doğru yapmıştır.
 
@@ -133,7 +133,7 @@ Ayrıca ileride yapılacak benzer çalışmalarda daha çok sınıfa sahip daha 
 
 [14]. NVIDIA. (n.d.). NVIDIA V100 Tensor Core. Retrieved April 20, 1993, from <https://www.nvidia.com/>
 
-[15]. Xia, G.-S., Yang, W., Delon, J., Gousseau, Y., Sun, H., & MaÎtre, H. (2010). Structural high-resolution satellite image indexing. In Symposium: 100 Years ISPRS — Advancing Remote Sensing Science. Vienna, Austria.
+[15]. Xia, G.-S., Yang, W., Delon, J., Gousseau, Y., Sun, H., & MaÎtre, H. (2010). Structural high-resolution satellite image indexing. In Symposium: 100 Years ISPRS, Advancing Remote Sensing Science. Vienna, Austria.
 
 [16]. Dai, D., & Yang, W. (2011). Satellite Image Classification via Two-Layer Sparse Coding With Biased Image Representation. IEEE Transactions on Geoscience and Remote Sensing, 8(1), 173–176
 

@@ -112,12 +112,12 @@ Bu süreç, derin öğrenme modellerindeki özellik çıkarımının ve otomatik
 ### 2.2. Makine Öğrenmesi ve Derin Öğrenmede Sinir Ağı Yapısı
 
 - **Derin Öğrenmede Sinir Ağı Yapısı**  
-  Derin öğrenme, çok katmanlı yapılar kullanarak özellikleri otomatik olarak çıkarma yeteneğine sahiptir. Derin Sinir Ağları (Deep Neural Networks — DNN) olarak bilinen bu yapılar, birden fazla gizli katmana sahip olduklarından daha fazla veri işleyebilir ve daha karmaşık ilişkileri öğrenebilir. Bu gizli katmanlar sayesinde sinir ağı, verideki özellikleri hiyerarşik olarak, yani temel özelliklerden karmaşık özelliklere doğru çıkarır. Örneğin, bir görüntü işleme probleminde ilk katmanlar kenarları tanırken, sonraki katmanlar daha karmaşık şekilleri ve nesneleri tanıyabilir. Aşağıda temel bir derin sinir ağı yapısı görülmektedir.
+  Derin öğrenme, çok katmanlı yapılar kullanarak özellikleri otomatik olarak çıkarma yeteneğine sahiptir. Derin Sinir Ağları (Deep Neural Networks, DNN) olarak bilinen bu yapılar, birden fazla gizli katmana sahip olduklarından daha fazla veri işleyebilir ve daha karmaşık ilişkileri öğrenebilir. Bu gizli katmanlar sayesinde sinir ağı, verideki özellikleri hiyerarşik olarak, yani temel özelliklerden karmaşık özelliklere doğru çıkarır. Örneğin, bir görüntü işleme probleminde ilk katmanlar kenarları tanırken, sonraki katmanlar daha karmaşık şekilleri ve nesneleri tanıyabilir. Aşağıda temel bir derin sinir ağı yapısı görülmektedir.
 
 ![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/derin-ogrenme-ve-ozellik-cikarimi-05.webp)**Derin Sinir Ağının Katmanlı Yapısının Görselleştirilmesi**
 
 - **Makine Öğrenmesinde Sinir Ağı Yapısı**  
-  Klasik makine öğrenmesinde genellikle Yapay Sinir Ağı (Artificial Neural Network — ANN) gibi daha basit yapılar kullanılır. Bu yapılar sınırlı sayıda gizli katmana sahip olup, veriy derinlemesine analiz edemez. Bu yüzden klasik makine öğrenmesi modellerinde özellik çıkarımının manuel olarak yapılması gerekir. Geliştiriciler, veriyi modelin daha iyi anlayabilmesi için özel özellikler çıkarmak zorundadır. Örneğin, metin analizinde, kelime sıklığı, uzunluk, ya da belirli anahtar kelimeler gibi elle çıkarılmış özellikler modele verilir.
+  Klasik makine öğrenmesinde genellikle Yapay Sinir Ağı (Artificial Neural Network, ANN) gibi daha basit yapılar kullanılır. Bu yapılar sınırlı sayıda gizli katmana sahip olup, veriy derinlemesine analiz edemez. Bu yüzden klasik makine öğrenmesi modellerinde özellik çıkarımının manuel olarak yapılması gerekir. Geliştiriciler, veriyi modelin daha iyi anlayabilmesi için özel özellikler çıkarmak zorundadır. Örneğin, metin analizinde, kelime sıklığı, uzunluk, ya da belirli anahtar kelimeler gibi elle çıkarılmış özellikler modele verilir.
 
 ### 2.3. Özellik Çıkarımında: Makine Öğrenmesi ve Derin Öğrenmenin Farkı
 

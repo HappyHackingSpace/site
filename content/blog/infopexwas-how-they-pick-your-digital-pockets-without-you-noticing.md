@@ -14,7 +14,7 @@ Let’s suppose you’re sitting at your computer, minding your own business. Yo
 
 But now imagine that someone’s watching everything you do. Not just in the creepy metaphorical sense. I mean literally: they’re collecting your keystrokes, scraping your files, taking screenshots, and copying your browser cookies. They’re siphoning off your digital life while you browse memes.
 
-Welcome to the world of *infostealers* — silent, sneaky bits of software designed not to destroy, but to steal. Well, I call them InfoPêxwas (Pêxwas, a Kurdish word used by the people of Diyarbakır, meaning “barefoot,” used to describe cunning or desperate thieves who steal quietly and slip away unseen).
+Welcome to the world of *infostealers*: silent, sneaky bits of software designed not to destroy, but to steal. Well, I call them InfoPêxwas (Pêxwas, a Kurdish word used by the people of Diyarbakır, meaning “barefoot,” used to describe cunning or desperate thieves who steal quietly and slip away unseen).
 
 ### What Are InfoPêxwas, Anyway?
 
@@ -38,9 +38,9 @@ Think of them as *pêxwas* who moved into the digital world and learned how to a
 
 ### Why Are They Getting Worse?
 
-InfoPêxwas aren’t new. But now, they’re easier to get and use. You no longer need to be a tech wizard to run one. Today, almost anyone can subscribe to malware-as-a-service — yes, that’s a thing — for the price of a gym membership.
+InfoPêxwas aren’t new. But now, they’re easier to get and use. You no longer need to be a tech wizard to run one. Today, almost anyone can subscribe to malware-as-a-service (yes, that’s a thing) for the price of a gym membership.
 
-In the past, writing malware meant writing code. Now it’s plug-and-play. For around 120 dollars a month, crooks can lease ready-made software that handles the dirty work for them. They don’t need to know how it works — just what it gets them.
+In the past, writing malware meant writing code. Now it’s plug-and-play. For around 120 dollars a month, crooks can lease ready-made software that handles the dirty work for them. They don’t need to know how it works, just what it gets them.
 
 The infopêxwas economy is booming. One report found that more than 500 million devices were infected in 2023 alone, leaking nearly 2 billion records. That’s usernames, passwords, credit cards, and everything else you’d rather keep private.
 
@@ -57,7 +57,7 @@ InfoPêxwas usually hitch a ride through:
 
 Sometimes they even take over social media accounts to spread themselves around. Ever seen a verified account post a shady giveaway? That’s your cue to walk away.
 
-Once on your machine, the malware goes to work. It sniffs out passwords, copies clipboard data, and maybe even gives remote access to your computer. Some versions go as far as snapping screenshots or hijacking your browser sessions so attackers can log in as you — no password needed.
+Once on your machine, the malware goes to work. It sniffs out passwords, copies clipboard data, and maybe even gives remote access to your computer. Some versions go as far as snapping screenshots or hijacking your browser sessions so attackers can log in as you, no password needed.
 
 ### What Happens to the Stolen Data?
 
@@ -113,7 +113,7 @@ Here’s the good news: you can fight back.
 
 ### Final Thoughts: Think Like a Hacker
 
-InfoPêxwas are sneaky. They don’t announce themselves. They just sit quietly and collect what you type, what you click, and what you store. That’s what makes them dangerous — and fascinating.
+InfoPêxwas are sneaky. They don’t announce themselves. They just sit quietly and collect what you type, what you click, and what you store. That’s what makes them dangerous, and fascinating.
 
 But like anything, the key is understanding. If you know how they work, you can spot the signs and build defenses. No need for panic. Just awareness, curiosity, and good habits.
 

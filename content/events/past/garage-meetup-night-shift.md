@@ -30,5 +30,5 @@ Happy Hacking!
 **📍 Location:** Happy Hacking Space HQ
 **📅 Date:** Saturday, July 4, 2026
 **🕖 Schedule:**
-- **19:00** — Doors open: ideas, planning, crews
-- **23:00** — Lights down, deep-work build begins
+- **19:00** Doors open: ideas, planning, crews
+- **23:00** Lights down, deep-work build begins

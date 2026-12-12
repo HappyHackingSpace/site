@@ -16,7 +16,7 @@ Kısacası **OAuth**, üçüncü taraf uygulamalara belirli kaynaklara erişim i
 
 Bir **OAuth zafiyeti**, uygulamanın bu yetkilendirme sürecini doğru şekilde uygulamamasıyla ortaya çıkar. Böyle durumlarda, örneğin **yetkisiz hesap erişimi** gerçekleşebilir. Bu da kullanıcının hesabının başka bir hesaba bağlanmasına olanak tanıyabilir. Bu yazıda inceleyeceğimiz senaryo da tam olarak bu tip bir durumdur: **Forced OAuth Linking**
 
-*Daha detaylı bilgi için:* [*PortSwigger — W*hat is OAuth?](https://portswigger.net/web-security/oauth#what-is-oauth)
+*Daha detaylı bilgi için:* [*PortSwigger: W*hat is OAuth?](https://portswigger.net/web-security/oauth#what-is-oauth)
 
 ### Şimdi, **PortSwigger Web Security Academy** üzerinden laboratuvarımızı incelemeye başlayalım.
 

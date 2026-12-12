@@ -1,6 +1,6 @@
 ---
 title: "Doğal Dil İşlemeden Büyük Dil Modellerine: NLP’nin Evrimi ve LLM’lerin Ortaya Çıkışı"
-summary: "Özet Doğal Dil İşleme (Natural Language Processing — NLP), bilgisayarların insan dilini anlaması, yorumlaması ve üretmesini sağlayan yapay zekâ alt disiplinlerinden biridir. Dilin karmaşık yapısı ve bağlama duyarlılığı,…"
+summary: "Özet Doğal Dil İşleme (Natural Language Processing, NLP), bilgisayarların insan dilini anlaması, yorumlaması ve üretmesini sağlayan yapay zekâ alt disiplinlerinden biridir. Dilin karmaşık yapısı ve bağlama duyarlılığı,…"
 publishedAt: "2025-08-25"
 author: "Muhammed ŞEN"
 icon: "network"
@@ -12,15 +12,15 @@ tags: ["nlp", "transformer-model", "llm"]
 
 **Özet**
 
-Doğal Dil İşleme (Natural Language Processing — NLP), bilgisayarların insan dilini anlaması, yorumlaması ve üretmesini sağlayan yapay zekâ alt disiplinlerinden biridir. Dilin karmaşık yapısı ve bağlama duyarlılığı, bilgisayarların dil verilerini doğrudan işleyememesine yol açmakta; bu nedenle veri ön işleme, özellik çıkarımı ve modelleme teknikleri büyük önem taşımaktadır. Geleneksel NLP yöntemleri (Word2Vec, LSTM, GRU vb.), belirli görevlerde başarı sağlasa da uzun metinlerde bağlamı kaybetme sorunuyla karşılaşmıştır. 2017’de tanıtılan Transformer mimarisi, self-attention mekanizması sayesinde bu sınırlılıkları aşmış ve hem metin anlama hem de metin üretiminde güçlü sonuçlar vermiştir. Transformer tabanlı BERT (encoder-only), GPT (decoder-only) ve T5 (encoder–decoder) gibi modeller, farklı görevler için özel çözümler sunarken, Büyük Dil Modelleri (LLM — Large Language Models) bu yapıları daha da ölçeklendirerek tek bir çatı altında birleştirmiştir. LLM’ler, devasa veri kümeleriyle ön eğitim alarak bağlama duyarlı özel vektör temsilleri üretir; bu sayede yalnızca anlama değil aynı zamanda yaratıcı metin üretme konusunda da üstün performans gösterir. Sonuç olarak, LLM’ler yalnızca NLP’nin doğal bir uzantısı değil, aynı zamanda bu disiplinin evrimsel doruk noktası olarak görülmektedir.
+Doğal Dil İşleme (Natural Language Processing, NLP), bilgisayarların insan dilini anlaması, yorumlaması ve üretmesini sağlayan yapay zekâ alt disiplinlerinden biridir. Dilin karmaşık yapısı ve bağlama duyarlılığı, bilgisayarların dil verilerini doğrudan işleyememesine yol açmakta; bu nedenle veri ön işleme, özellik çıkarımı ve modelleme teknikleri büyük önem taşımaktadır. Geleneksel NLP yöntemleri (Word2Vec, LSTM, GRU vb.), belirli görevlerde başarı sağlasa da uzun metinlerde bağlamı kaybetme sorunuyla karşılaşmıştır. 2017’de tanıtılan Transformer mimarisi, self-attention mekanizması sayesinde bu sınırlılıkları aşmış ve hem metin anlama hem de metin üretiminde güçlü sonuçlar vermiştir. Transformer tabanlı BERT (encoder-only), GPT (decoder-only) ve T5 (encoder–decoder) gibi modeller, farklı görevler için özel çözümler sunarken, Büyük Dil Modelleri (LLM, Large Language Models) bu yapıları daha da ölçeklendirerek tek bir çatı altında birleştirmiştir. LLM’ler, devasa veri kümeleriyle ön eğitim alarak bağlama duyarlı özel vektör temsilleri üretir; bu sayede yalnızca anlama değil aynı zamanda yaratıcı metin üretme konusunda da üstün performans gösterir. Sonuç olarak, LLM’ler yalnızca NLP’nin doğal bir uzantısı değil, aynı zamanda bu disiplinin evrimsel doruk noktası olarak görülmektedir.
 
 **Anahtar Kelimeler:** Doğal Dil İşleme (NLP), Büyük Dil Modelleri (LLM), Transformer
 
 ### 1. Giriş
 
-Doğal Dil İşleme (Natural Language Processing — NLP), bilgisayarların insan dilini anlaması, yorumlaması ve üretmesi üzerine odaklanan yapay zekâ disiplinlerinden biridir. İnsan dili yapısal açıdan karmaşık, bağlama duyarlı ve çok katmanlıdır. Bu nedenle dilin bilgisayarlar tarafından işlenebilmesi, yalnızca sözcükleri değil; onların anlamlarını, bağlamlarını ve kullanım biçimlerini de dikkate alan yöntemler gerektirir. NLP, bu zorlukları aşmayı hedefleyen teknikler bütünü olarak tanımlanabilir.
+Doğal Dil İşleme (Natural Language Processing, NLP), bilgisayarların insan dilini anlaması, yorumlaması ve üretmesi üzerine odaklanan yapay zekâ disiplinlerinden biridir. İnsan dili yapısal açıdan karmaşık, bağlama duyarlı ve çok katmanlıdır. Bu nedenle dilin bilgisayarlar tarafından işlenebilmesi, yalnızca sözcükleri değil; onların anlamlarını, bağlamlarını ve kullanım biçimlerini de dikkate alan yöntemler gerektirir. NLP, bu zorlukları aşmayı hedefleyen teknikler bütünü olarak tanımlanabilir.
 
-Genel yapay zekâ (Artificial Intelligence — AI) çerçevesinde yer alan NLP, insan ile makine arasındaki iletişimi daha doğal ve sezgisel hâle getirir. Bu sayede kullanıcıların bilgisayarla etkileşimi yalnızca komut satırları veya butonlarla sınırlı kalmaz, günlük hayatta kullandığımız doğal dil aracılığıyla da gerçekleşebilir.
+Genel yapay zekâ (Artificial Intelligence, AI) çerçevesinde yer alan NLP, insan ile makine arasındaki iletişimi daha doğal ve sezgisel hâle getirir. Bu sayede kullanıcıların bilgisayarla etkileşimi yalnızca komut satırları veya butonlarla sınırlı kalmaz, günlük hayatta kullandığımız doğal dil aracılığıyla da gerçekleşebilir.
 
 NLP’nin pratik hayattaki kullanım alanları oldukça geniştir:
 
@@ -43,10 +43,10 @@ NLP’nin işlevlerini daha somut hale getirmek için başlıca uygulama alanlar
 
 NLP’nin daha iyi anlaşılması için işlevleri iki ana kategori altında değerlendirilebilir:
 
-- **Doğal Dil Anlama (Natural Language Understanding — NLU):** Makinenin, insan dilindeki sözcükleri ve cümleleri yalnızca yüzeysel biçimde değil, anlam ve bağlam düzeyinde yorumlamasıdır. Örneğin, “Bugün hava çok sıcak” cümlesini yalnızca kelimeler olarak değil, bir durum bildirimi olarak algılamak NLU kapsamındadır.
-- **Doğal Dil Üretimi (Natural Language Generation — NLG):** Makinenin, dil bilgisi kurallarına uygun, akıcı ve bağlama duyarlı yeni cümleler üretmesidir. Örneğin, bir özet çıkarma sistemi veya sohbet robotu tarafından verilen yanıtlar NLG sürecinin ürünüdür.
+- **Doğal Dil Anlama (Natural Language Understanding, NLU):** Makinenin, insan dilindeki sözcükleri ve cümleleri yalnızca yüzeysel biçimde değil, anlam ve bağlam düzeyinde yorumlamasıdır. Örneğin, “Bugün hava çok sıcak” cümlesini yalnızca kelimeler olarak değil, bir durum bildirimi olarak algılamak NLU kapsamındadır.
+- **Doğal Dil Üretimi (Natural Language Generation, NLG):** Makinenin, dil bilgisi kurallarına uygun, akıcı ve bağlama duyarlı yeni cümleler üretmesidir. Örneğin, bir özet çıkarma sistemi veya sohbet robotu tarafından verilen yanıtlar NLG sürecinin ürünüdür.
 
-Sonuç olarak NLP, yalnızca dil verilerinin işlenmesiyle sınırlı olmayan, insan-makine etkileşimini dönüştüren temel bir yapay zekâ alanıdır. Hem teorik açıdan dilin yapısal özelliklerini modellemekte hem de pratik açıdan günlük hayatta kullandığımız birçok teknolojinin merkezinde yer almaktadır. Bu nedenle, LLM’lerin (Large Language Models — Büyük Dil Modelleri) ortaya çıkışını anlayabilmek için öncelikle NLP’nin tanımı, amaçları ve işlevleri üzerinde durmak gerekmektedir.
+Sonuç olarak NLP, yalnızca dil verilerinin işlenmesiyle sınırlı olmayan, insan-makine etkileşimini dönüştüren temel bir yapay zekâ alanıdır. Hem teorik açıdan dilin yapısal özelliklerini modellemekte hem de pratik açıdan günlük hayatta kullandığımız birçok teknolojinin merkezinde yer almaktadır. Bu nedenle, LLM’lerin (Large Language Models, Büyük Dil Modelleri) ortaya çıkışını anlayabilmek için öncelikle NLP’nin tanımı, amaçları ve işlevleri üzerinde durmak gerekmektedir.
 
 **1.1. NLP Nasıl Çalışır?**
 
@@ -68,9 +68,9 @@ Veri ön işleme, ham metinlerin makinenin anlayabileceği hale dönüştürülm
 Bilgisayarların metinleri anlayabilmesi için kelimelerin sayısal temsillere dönüştürülmesi gerekir. Bu aşama, metinlerin matematiksel vektörler haline getirilmesi sürecidir.
 
 - **Bag of Words (BoW):** Kelimeleri sıklıklarına göre temsil eden basit yöntem. Örn: *“kedi uyuyor”* ve *“köpek uyuyor”* → [“kedi”:1, “köpek”:1, “uyuyor”:2].
-- **TF-IDF (Term Frequency — Inverse Document Frequency):** Kelimelerin önemini hem cümle içinde hem de tüm belgeler arasında ölçer. Sık kullanılan ama ayırt edici olmayan kelimelerin etkisini azaltır.
+- **TF-IDF (Term Frequency, Inverse Document Frequency):** Kelimelerin önemini hem cümle içinde hem de tüm belgeler arasında ölçer. Sık kullanılan ama ayırt edici olmayan kelimelerin etkisini azaltır.
 - **Word Embeddings:** Kelimeleri yüksek boyutlu vektörlerde temsil eden yöntemlerdir.
-- **Word2Vec:** Kelimeleri bağlama göre vektörlere dönüştürür. “kral — erkek + kadın ≈ kraliçe” gibi ilişkiler kurabilir.
+- **Word2Vec:** Kelimeleri bağlama göre vektörlere dönüştürür. “kral − erkek + kadın ≈ kraliçe” gibi ilişkiler kurabilir.
 - **GloVe (Global Vectors):** Kelime ilişkilerini daha geniş bağlamda öğrenir.
 - **FastText:** Alt-kelimelerden (subword) özellikler çıkararak yeni kelimelere de anlam verebilir.
 
@@ -94,7 +94,7 @@ Bu aşama, aslında daha sonra LLM’lerin (Large Language Models) güçlü hale
 
 ### 2. NLP ve LLM Bağlantısı
 
-NLP, Büyük Dil Modelleri’nin (LLM — Large Language Models) doğuşunun temelini oluşturur. Önceki bölümlerde belirtildiği gibi NLP, dilin bilgisayar tarafından işlenebilmesi için ön işleme, özellik çıkarımı ve modelleme yöntemlerini geliştirmiştir. Ancak NLP’nin geleneksel modelleri (örneğin Word2Vec, LSTM, GRU gibi yapılar) uzun metinlerde bağlamı kaybetme sorunuyla karşılaşmıştır. İşte bu noktada Transformer mimarisi devreye girmiş ve LLM’lerin yolunu açmıştır.
+NLP, Büyük Dil Modelleri’nin (LLM, Large Language Models) doğuşunun temelini oluşturur. Önceki bölümlerde belirtildiği gibi NLP, dilin bilgisayar tarafından işlenebilmesi için ön işleme, özellik çıkarımı ve modelleme yöntemlerini geliştirmiştir. Ancak NLP’nin geleneksel modelleri (örneğin Word2Vec, LSTM, GRU gibi yapılar) uzun metinlerde bağlamı kaybetme sorunuyla karşılaşmıştır. İşte bu noktada Transformer mimarisi devreye girmiş ve LLM’lerin yolunu açmıştır.
 
 ### 2.1. NLP’de Transformer ve BERT’in Katkısı
 
@@ -104,7 +104,7 @@ NLP, Büyük Dil Modelleri’nin (LLM — Large Language Models) doğuşunun
 - **GPT Serisi (Generative Pre-trained Transformer):** Yalnızca decoder kısmını kullanır. Bu nedenle “metin üretme” konusunda çok başarılıdır. Soruya cevap verme, öykü yazma, kod üretme gibi görevlerde GPT modelleri öne çıkar.
 - T5 (Text-to-Text Transfer Transformer) gibi modeller: Hem encoder hem de decoder yapısını kullanır. Bu sayede bir metni anlama ve başka bir metin üretme görevlerini birlikte gerçekleştirebilir (örneğin makine çevirisi veya özetleme).
 
-Burada görüldüğü gibi, NLP’nin önceki modellerinde “tek görev — tek model” yaklaşımı hâkimken, Transformer tabanlı yapıların getirdiği encoder–decoder çeşitliliği LLM’lerin çok yönlü hale gelmesini sağlamıştır.
+Burada görüldüğü gibi, NLP’nin önceki modellerinde “tek görev, tek model” yaklaşımı hâkimken, Transformer tabanlı yapıların getirdiği encoder–decoder çeşitliliği LLM’lerin çok yönlü hale gelmesini sağlamıştır.
 
 ### 2.2. Encoder, Decoder ve Encoder–Decoder Yapıları
 

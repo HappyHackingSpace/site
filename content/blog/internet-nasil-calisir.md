@@ -1,6 +1,6 @@
 ---
 title: "İnternet Nasıl Çalışır?"
-summary: "Tarayıcıyı açtınız, www.google.com yazıp Enter’a bastınız. Arka planda neler olup bittiğini hiç merak ettiniz mi?! İnternette bir şey araştırırken — ya da tabiri caizse ‘internette sörf yaparken’ — çoğumuzun bir kez…"
+summary: "Tarayıcıyı açtınız, www.google.com yazıp Enter’a bastınız. Arka planda neler olup bittiğini hiç merak ettiniz mi?! İnternette bir şey araştırırken, ya da tabiri caizse ‘internette sörf yaparken’, çoğumuzun bir kez…"
 publishedAt: "2025-04-15"
 author: "Mirac Kayikci"
 icon: "network"
@@ -11,7 +11,7 @@ tags: ["dns", "three-way-handshake", "nasıl-çalışır", "internet", "tcp"]
 ![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/internet-nasil-calisir-01.webp)
 
 **Tarayıcıyı açtınız, www.google.com yazıp Enter’a bastınız. Arka planda neler olup bittiğini hiç merak ettiniz mi?!**  
- İnternette bir şey araştırırken — ya da tabiri caizse ‘internette sörf yaparken’ — çoğumuzun bir kez olsun merak ettiği bir konu bu. Bu yazıda, denizlerin ötesinden geçen ve zaman zaman köpek balıkları tarafından dişlenip koparılan internet kablolarından değil; bu sürecin bilgisayarımızda başlayan teknik ayrıntılarından bahsedeceğiz.
+ İnternette bir şey araştırırken, ya da tabiri caizse ‘internette sörf yaparken’, çoğumuzun bir kez olsun merak ettiği bir konu bu. Bu yazıda, denizlerin ötesinden geçen ve zaman zaman köpek balıkları tarafından dişlenip koparılan internet kablolarından değil; bu sürecin bilgisayarımızda başlayan teknik ayrıntılarından bahsedeceğiz.
 
 **Biraz daha geriye alalım:**
 
@@ -59,7 +59,7 @@ Bu noktada oluşturulan veri iletişiminde hem **IP paketi** hem de **TCP segmen
 - **Source Port (SPort):** Bilgisayar tarafından rastgele seçilen bir port (örneğin 49152)
 - **Destination Port (DPort):** Web sunucusu için genellikle 80 (HTTP) veya 443 (HTTPS)
 
-Bu IP paketi, bilgisayarın yerel ağ geçidi olan modem/router üzerinden internete çıkarken **Network Address Translation (NAT)** işlemine tabi tutulur. Modem, iç ağdaki IP adresini (örneğin 192.168.1.10) kendi WAN IP adresiyle (örneğin 198.51.100.17) değiştirerek paketi dış ağa iletir. Bu işlem NAT (Network Address Translation) olarak adlandırılır. Kullanılan NAT türüne bağlı olarak, yalnızca kaynak IP adresi değiştirilebilir (**SNAT**), ya da hem kaynak IP adresi hem de kaynak port numarası değiştirilebilir (**PAT — Port Address Translation**).
+Bu IP paketi, bilgisayarın yerel ağ geçidi olan modem/router üzerinden internete çıkarken **Network Address Translation (NAT)** işlemine tabi tutulur. Modem, iç ağdaki IP adresini (örneğin 192.168.1.10) kendi WAN IP adresiyle (örneğin 198.51.100.17) değiştirerek paketi dış ağa iletir. Bu işlem NAT (Network Address Translation) olarak adlandırılır. Kullanılan NAT türüne bağlı olarak, yalnızca kaynak IP adresi değiştirilebilir (**SNAT**), ya da hem kaynak IP adresi hem de kaynak port numarası değiştirilebilir (**PAT, Port Address Translation**).
 
 Modem, NAT tablosuna iç IP ve port ile WAN IP ve port eşlemesini kaydeder (örneğin NAT tablosuna: **192.168.1.10:49152 →** 198.51.100.17**:62000** gibi).
 

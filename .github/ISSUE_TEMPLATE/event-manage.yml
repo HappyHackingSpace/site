@@ -29,7 +29,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        For **Update**, fill in only the fields you want to change — blank fields
+        For **Update**, fill in only the fields you want to change; blank fields
         are left as-is. (For a recurring series, **Start** sets the next occurrence
         and **Repeats** changes the cadence.) For **Cancel**, the fields below are ignored.
   - type: input
@@ -43,7 +43,7 @@ body:
     attributes:
       label: Repeats
       options:
-        - "No — one-time event"
+        - "No, one-time event"
         - "Weekly"
         - "Biweekly"
         - "Every 3 weeks"

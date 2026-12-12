@@ -24,7 +24,7 @@ Her sistem kendi pirêze’sini üretir.
 
 Merkez, çevreyi yönetmek için pirêze’ye ihtiyaç duyar. Çünkü hakikat tehlikelidir. Hakikat, ezilenlerin kendi durumlarını görmesini sağlar. Hakikat, “başka bir yol yok” yalanını çürütür. Bu yüzden hakikatin önüne pirêze örülür, anız gibi, toprağı örten, nefes aldırmayan bir örtü.
 
-Pirêze, çevrenin kendi potansiyelini görmesini engeller. “Buradan bir şey çıkmaz” denir — pirêze. “Zaten herkes gidiyor, sen de git” denir — pirêze. “Sistem böyle, yapacak bir şey yok” denir — pirêze. “Benim beklentim şu” denir, beklemekten öteye geçilmez — pirêze. “Bu işi biliyorum” denir, bilgi paylaşmaya değil engellemeye harcanır — pirêze.
+Pirêze, çevrenin kendi potansiyelini görmesini engeller. “Buradan bir şey çıkmaz” denir: pirêze. “Zaten herkes gidiyor, sen de git” denir: pirêze. “Sistem böyle, yapacak bir şey yok” denir: pirêze. “Benim beklentim şu” denir, beklemekten öteye geçilmez: pirêze. “Bu işi biliyorum” denir, bilgi paylaşmaya değil engellemeye harcanır: pirêze.
 
 Alternatifin düşünülemez hale getirilmesi. Pirêze tam da budur. Başka bir yaşamın, başka bir üretim biçiminin, başka bir varoluşun mümkün olmadığına dair kolektif bir hipnoz.
 

@@ -1,6 +1,6 @@
 ---
 title: "Görüntü İşleme ile Kemik Kırıklarının Hızlı ve Doğru Tanısı"
-summary: "Özet — Bu çalışma, 4900 kemik kırığı röntgen görüntüsü üzerinde gerçekleştirilen derin öğrenme tabanlı sınıflandırma modelinin eğitimini ve performans analizini inceler. Model, evrişimli sinir ağı (CNN) mimarisi…"
+summary: "Özet: Bu çalışma, 4900 kemik kırığı röntgen görüntüsü üzerinde gerçekleştirilen derin öğrenme tabanlı sınıflandırma modelinin eğitimini ve performans analizini inceler. Model, evrişimli sinir ağı (CNN) mimarisi…"
 publishedAt: "2025-03-06"
 author: "Muhammed ŞEN"
 icon: "bone"
@@ -8,9 +8,9 @@ topic: "ai"
 tags: ["bone-fracture", "image-processing", "deep-learning", "image-classification"]
 ---
 
-**Özet** — Bu çalışma, 4900 kemik kırığı röntgen görüntüsü üzerinde gerçekleştirilen derin öğrenme tabanlı sınıflandırma modelinin eğitimini ve performans analizini inceler. Model, evrişimli sinir ağı (CNN) mimarisi kullanılarak geliştirilmiş ve transfer öğrenme prensipleriyle desteklenmiştir. Eğitim sürecinde doğruluk, hassasiyet, geri çağırma ve F1 skoru gibi metrikler kullanılmıştır. Veri seti, 4900 kemik kırığı röntgen görüntüsünden oluşmakta ve eğitim, test ve doğrulama alt kümelerine ayrılmıştır. Modelin başarı oranı %94’tür. Ayrıca, eğitim sürecindeki metriklerin kemik kırığı sınıflarına özgü performansları detaylı bir şekilde incelenmiştir. Sonuçlar, modelin kemik kırıklarını yüksek doğruluk oranıyla başarılı bir şekilde sınıflandırdığını ve genelleme yeteneğini gösterdiğini ortaya koymaktadır. Alan altı eğri (AUC) değerleri, modelin sınıflandırma yeteneğini güvenilir bir şekilde değerlendirmiştir. Geliştirilen modelin, tıbbi görüntüleme alanında etkili bir kullanım potansiyeline sahip olduğu görülmüştür.
+**Özet**: Bu çalışma, 4900 kemik kırığı röntgen görüntüsü üzerinde gerçekleştirilen derin öğrenme tabanlı sınıflandırma modelinin eğitimini ve performans analizini inceler. Model, evrişimli sinir ağı (CNN) mimarisi kullanılarak geliştirilmiş ve transfer öğrenme prensipleriyle desteklenmiştir. Eğitim sürecinde doğruluk, hassasiyet, geri çağırma ve F1 skoru gibi metrikler kullanılmıştır. Veri seti, 4900 kemik kırığı röntgen görüntüsünden oluşmakta ve eğitim, test ve doğrulama alt kümelerine ayrılmıştır. Modelin başarı oranı %94’tür. Ayrıca, eğitim sürecindeki metriklerin kemik kırığı sınıflarına özgü performansları detaylı bir şekilde incelenmiştir. Sonuçlar, modelin kemik kırıklarını yüksek doğruluk oranıyla başarılı bir şekilde sınıflandırdığını ve genelleme yeteneğini gösterdiğini ortaya koymaktadır. Alan altı eğri (AUC) değerleri, modelin sınıflandırma yeteneğini güvenilir bir şekilde değerlendirmiştir. Geliştirilen modelin, tıbbi görüntüleme alanında etkili bir kullanım potansiyeline sahip olduğu görülmüştür.
 
-**Anahtar Kelimeler** — Kemik Kırığı, Derin Öğrenme, Sınıflandırma, Röntgen Görüntüleri
+**Anahtar Kelimeler**: Kemik Kırığı, Derin Öğrenme, Sınıflandırma, Röntgen Görüntüleri
 
 ### Abstract
 
@@ -71,7 +71,7 @@ Bu çalışmada veri setleri üzerinde değerli sonuçlar elde edebilmek için b
 
 ![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/goruntu-isleme-ile-kemik-kiriklarinin-hizli-ve-dogru-tanisi-02.webp)*CNN ve Katmanları [11]*
 
-Bu çalışmada, kırık kemikleri tespit etmek amacıyla bir derin öğrenme modeli geliştirildi. Model, evrişimli sinir ağı (Convolutional Neural Network — CNN) mimarisi kullanılarak inşa edildi. İlk katmanda, 3x3 boyutlu filtrelerle 32 adet evrişimli katman bulunmaktadır ve giriş görüntülerini işlemek için ReLU aktivasyon fonksiyonu kullanılmıştır. Ardından, Batch Normalization uygulanan ve ardından 2x2 boyutunda bir maksimum havuzlama (MaxPooling) katmanı eklenmiştir. Modelin karmaşıklığını artırmak amacıyla, 0.3 oranında dropout (bırakma) uygulandı.
+Bu çalışmada, kırık kemikleri tespit etmek amacıyla bir derin öğrenme modeli geliştirildi. Model, evrişimli sinir ağı (Convolutional Neural Network, CNN) mimarisi kullanılarak inşa edildi. İlk katmanda, 3x3 boyutlu filtrelerle 32 adet evrişimli katman bulunmaktadır ve giriş görüntülerini işlemek için ReLU aktivasyon fonksiyonu kullanılmıştır. Ardından, Batch Normalization uygulanan ve ardından 2x2 boyutunda bir maksimum havuzlama (MaxPooling) katmanı eklenmiştir. Modelin karmaşıklığını artırmak amacıyla, 0.3 oranında dropout (bırakma) uygulandı.
 
 İkinci bir evrişimli katman daha eklenmiş olup, bu katmanda 64 adet 3x3 boyutlu filtre kullanıldı ve yine ReLU aktivasyon fonksiyonu ile işlendi. Benzer şekilde, Batch Normalization ve MaxPooling katmanları eklenmiştir ve modelin aşırı uyuma karşı daha dirençli olması için dropout kullanılmıştır.
 
@@ -92,7 +92,7 @@ Eğitimin sonucunda elde edilen başarı oranı aşağıda verilmiştir. Elde ed
 
 Eğitim sonucunda test veri setinden alınan fotolar aşağıda verilmiştir. Test veri setinde ki fotoğrafları büyük oranda tanıdığı görülmüştür.
 
-![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/goruntu-isleme-ile-kemik-kiriklarinin-hizli-ve-dogru-tanisi-05.webp)*Test verilerinde Tanıma — 1*![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/goruntu-isleme-ile-kemik-kiriklarinin-hizli-ve-dogru-tanisi-06.webp)*Test verilerinde Tanıma — 2*
+![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/goruntu-isleme-ile-kemik-kiriklarinin-hizli-ve-dogru-tanisi-05.webp)*Test verilerinde Tanıma 1*![](https://github.com/HappyHackingSpace/site/releases/download/blog-image-assets/goruntu-isleme-ile-kemik-kiriklarinin-hizli-ve-dogru-tanisi-06.webp)*Test verilerinde Tanıma 2*
 
 Bu çalışmadan gerçekleştirilen model eğitimin farklı çalışmalarda oluşturulan modellerle karşılaştırılmasını gösteren tablo aşağıda verilmiştir.
 
@@ -128,8 +128,8 @@ Bu çalışma, kemik kırığı tespiti alanında derin öğrenme modellerinin p
 
 [9] Prechelt, Lutz. “Early stopping-but when?.” *Neural Networks: Tricks of the Trade.* Berlin, Heidelberg: Springer Berlin Heidelberg, 2002. 55–69.
 
-[10] *Convolutional Neural Networks (CNN) — Architecture Explained,* Jun. 1, 2022. [Online]. Available: [Link]([https://medium.com/@draj0718/convolutional-neural-networks-cnn-architectures-explained-716fb197b243#:~:text=A convolutional neural network (CNN,time series%2C and signal data)](https://medium.com/@draj0718/convolutional-neural-networks-cnn-architectures-explained-716fb197b243#:~:text=A%20convolutional%20neural%20network%20(CNN,time%20series%2C%20and%20signal%20data)).
+[10] *Convolutional Neural Networks (CNN): Architecture Explained,* Jun. 1, 2022. [Online]. Available: [Link]([https://medium.com/@draj0718/convolutional-neural-networks-cnn-architectures-explained-716fb197b243#:~:text=A convolutional neural network (CNN,time series%2C and signal data)](https://medium.com/@draj0718/convolutional-neural-networks-cnn-architectures-explained-716fb197b243#:~:text=A%20convolutional%20neural%20network%20(CNN,time%20series%2C%20and%20signal%20data)).
 
-[11] *Understanding of Convolutional Neural Network (CNN) — Deep Learning.* [Link](https://medium.com/@RaghavPrabhu/understanding-of-convolutional-neural-network-cnn-deep-learning-99760835f148). Accessed 7 Dec 2018.
+[11] *Understanding of Convolutional Neural Network (CNN), Deep Learning.* [Link](https://medium.com/@RaghavPrabhu/understanding-of-convolutional-neural-network-cnn-deep-learning-99760835f148). Accessed 7 Dec 2018.
 
 ---
