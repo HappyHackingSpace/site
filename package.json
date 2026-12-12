@@ -21,6 +21,7 @@
     "@fontsource/departure-mono": "^5.2.2",
     "@modelcontextprotocol/sdk": "^1.32.2",
     "@types/three": "^0.187.0",
+    "@vercel/functions": "^4.0.0",
     "clsx": "^2.1.1",
     "geist": "^1.10.0",
     "lucide-react": "^1.91.0",

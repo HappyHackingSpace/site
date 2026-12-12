@@ -1,3 +1,4 @@
+import { getCache } from '@vercel/functions'
 import { bannedGithubUsers, scrubBanned } from '@/lib/banned'
 import { intlOf } from '@/i18n/locales'
 import { cacheLife } from 'next/cache'
@@ -36,6 +37,19 @@ async function request(path: string, pass: Pass, accept = 'application/vnd.githu
 }
 
 // Ends a cached function: a failed pass revalidates within minutes, a good one hourly.
+// When GitHub refuses or fails, the last good answer beats an empty page. Kept
+// in Vercel's runtime cache (in memory elsewhere) for 30 days, and read only when
+// the live call failed. Cache errors are ignored: this is a fallback, never a gate.
+const lastGoodStore = () => getCache({ namespace: 'github-last-good' })
+async function lastGood<T>(key: string, pass: Pass, value: T): Promise<T> {
+  const store = lastGoodStore()
+  if (!pass.failed) {
+    await store.set(key, value, { ttl: 30 * 24 * 3600 }).catch(() => {})
+    return value
+  }
+  return ((await store.get(key).catch(() => null)) as T | null) ?? value
+}
+
 function settle(pass: Pass, life: 'github' | 'githubLive' = 'github') {
   if (pass.failed) cacheLife('minutes')
   else if (life === 'githubLive') cacheLife('githubLive')
@@ -86,7 +100,7 @@ async function repos(): Promise<Repo[]> {
   // A token can see private repositories; the site must never list them.
   // Forks and archived repositories still get pages; lists decide what to show.
   settle(pass)
-  return all
+  return (await lastGood(`repos`, pass, all))
     .filter(r => !r.private)
     .map(r => ({
       name: r.name,
@@ -127,7 +141,7 @@ async function recentMerges(limit: number): Promise<{ total: number; items: Merg
     `/search/issues?q=${encodeURIComponent(q)}&sort=updated&order=desc&per_page=${limit}`, pass
   )
   settle(pass)
-  return {
+  return lastGood(`recentMerges:${limit}`, pass, {
     total: data?.total_count ?? 0,
     items: (data?.items ?? []).map(i => ({
       repo: i.repository_url.split('/').pop() ?? '',
@@ -136,7 +150,7 @@ async function recentMerges(limit: number): Promise<{ total: number; items: Merg
       at: i.closed_at,
       url: i.html_url
     }))
-  }
+  })
 }
 
 // Intl knows how every language says "3 days ago", so no dictionary entry is needed.
@@ -176,7 +190,7 @@ async function merged(since: string): Promise<Merged[]> {
     }
   }
   settle(pass)
-  return out
+  return lastGood(`merged:${since}`, pass, out)
 }
 
 export async function getMergeDays(since: string): Promise<Record<string, number>> {
@@ -215,7 +229,7 @@ async function contributors(): Promise<Contributor[]> {
       by.set(c.login, cur)
     }
   settle(pass)
-  return [...by.values()].sort((a, b) => b.commits - a.commits)
+  return lastGood(`contributors`, pass, [...by.values()].sort((a, b) => b.commits - a.commits))
 }
 
 export type ActivityKind = 'pushed' | 'mergedPr' | 'openedPr' | 'reviewedPr' | 'openedIssue' | 'closedIssue' | 'commented' | 'starred' | 'forked' | 'released' | 'created'
@@ -274,7 +288,7 @@ async function activity(limit: number): Promise<Activity[]> {
   const events = (await gh<OrgEvent[]>(`/orgs/${ORG}/events?per_page=100`, pass)) ?? []
   const banned = bannedGithubUsers()
   settle(pass, 'githubLive')
-  return events
+  return (await lastGood(`activity:${limit}`, pass, events))
     // A member's token can be shown private activity; only public work belongs on the site.
     .filter(e => e.public !== false && !e.actor.login.endsWith('[bot]') && !banned.has(e.actor.login.toLowerCase()))
     .flatMap(e => {
@@ -295,7 +309,7 @@ async function readme(repo: string): Promise<string | null> {
   const res = await request(`/repos/${ORG}/${repo}/readme`, pass, 'application/vnd.github.raw+json')
   const text = res?.ok ? scrubBanned(await res.text()) : null
   settle(pass)
-  return text
+  return lastGood(`readme:${repo}`, pass, text)
 }
 
 // Activity for one repository, newest first: merged pull requests by people.
@@ -307,7 +321,7 @@ async function repoMerges(repo: string, limit: number): Promise<Merge[]> {
   const q = `repo:${ORG}/${repo} is:public is:pr is:merged -author:app/dependabot -author:app/github-actions${notBanned()}`
   const data = await gh<SearchResult>(`/search/issues?q=${encodeURIComponent(q)}&sort=updated&order=desc&per_page=${limit}`, pass)
   settle(pass)
-  return (data?.items ?? []).map(i => ({ repo, title: i.title, author: i.user.login, at: i.closed_at, url: i.html_url }))
+  return lastGood(`repoMerges:${repo}:${limit}`, pass, (data?.items ?? []).map(i => ({ repo, title: i.title, author: i.user.login, at: i.closed_at, url: i.html_url })))
 }
 
 export const repoUrl = (repo: string) => `https://github.com/${ORG}/${repo}`
@@ -321,7 +335,7 @@ async function repoFile(repo: string, path: string): Promise<string | null> {
   const res = await request(`/repos/${ORG}/${repo}/contents/${path}`, pass, 'application/vnd.github.raw+json')
   const text = res?.ok ? scrubBanned(await res.text()) : null
   settle(pass)
-  return text
+  return lastGood(`repoFile:${repo}:${path}`, pass, text)
 }
 
 // Commits per week for the last 52 weeks. GitHub answers 202 while it computes
@@ -375,5 +389,5 @@ async function openIssues(limit: number): Promise<{ total: number; items: OpenIs
       at: i.created_at
     }))
   settle(pass, 'githubLive')
-  return { total: rest?.total_count ?? 0, items }
+  return lastGood(`openIssues:${limit}`, pass, { total: rest?.total_count ?? 0, items })
 }
