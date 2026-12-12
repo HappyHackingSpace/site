@@ -6,10 +6,14 @@ export const isValidEmail = (email: unknown): email is string => typeof email ==
 export function isGibberishName(name: unknown) {
   if (typeof name !== 'string') return true
   const t = name.trim()
-  if (t.length < 2 || !/[aeiouy]/i.test(t)) return true
-  const letters = t.replace(/[^a-z]/gi, '')
-  if (letters.length >= 6 && (letters.match(/[aeiouy]/gi)?.length ?? 0) / letters.length < 0.15) return true
+  if ([...t].length < 2) return true
   if (t.length > 30 && !t.includes(' ')) return true
+  // The vowel checks read Latin letters with accents removed, so Rêbîn and Şîlan
+  // pass. Names written in another script, like Sorani or Arabic, skip them.
+  const letters = t.normalize('NFD').replace(/\p{M}/gu, '').replace(/ı/g, 'i').replace(/[^a-z]/gi, '')
+  if (!letters) return !/\p{L}/u.test(t)
+  if (!/[aeiouy]/i.test(letters)) return true
+  if (letters.length >= 6 && (letters.match(/[aeiouy]/gi)?.length ?? 0) / letters.length < 0.15) return true
   const mid = letters.slice(1, -1)
   return letters.length >= 4 && (mid.match(/[A-Z]/g)?.length ?? 0) / mid.length > 0.5
 }

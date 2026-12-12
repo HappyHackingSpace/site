@@ -8,6 +8,14 @@ describe('newsletter signup checks', () => {
     expect(isGibberishName('a')).toBe(true)
   })
 
+  it('accepts Kurdish and other names that plain-ASCII vowels miss', () => {
+    for (const name of ['Rêbîn', 'Şîlan', 'Ümit Öztürk', 'Dılşad', 'ئاراس', 'هێمن ئەحمەد', '李明']) expect(isGibberishName(name)).toBe(false)
+  })
+
+  it('still rejects symbols and mash', () => {
+    for (const name of ['!!!', '12345', 'qwrtzpsdfg', 'aBCDeFGH']) expect(isGibberishName(name)).toBe(true)
+  })
+
   it('validates email addresses', () => {
     expect(isValidEmail('hi@happyhacking.space')).toBe(true)
     expect(isValidEmail('not an email')).toBe(false)
