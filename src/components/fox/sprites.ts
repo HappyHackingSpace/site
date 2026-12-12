@@ -118,9 +118,9 @@ export function idleFace(ms: number, seed = 0): Face & { bob: boolean } {
 // one animal everywhere. The helmet is a glass bubble around its head: the
 // outline of a squarish ellipse whose lower rim crosses in front of the fox,
 // like the helmet on claude.dev's astronaut. H is the rim, G the glint.
-const TOP = 5
-const SIDE = 3
-export const HELMET = { cx: 7 + SIDE, cy: 3 + TOP, rx: 9.4, ry: 6.4, p: 2.6 }
+export const TOP = 3
+export const SIDE = 1
+export const HELMET = { cx: 7 + SIDE, cy: 4.6 + TOP, rx: 7.6, ry: 5.8, p: 2.6 }
 
 function helmeted(rows: string[]) {
   const w = rows[0].length + SIDE * 2

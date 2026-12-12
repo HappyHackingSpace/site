@@ -1,6 +1,6 @@
 // The sky over Amed: a field of round dots on a 9px grid. Star dust streams
-// slowly through it, a crescent moon hangs top left and a ringed planet sinks
-// into the bottom right. The dust thickens as you scroll into it and clears
+// slowly through it, a crescent moon hangs top left and a ringed planet floats
+// low on the right, whole. The dust thickens as you scroll into it and clears
 // around the fox.
 
 export const SPACING = 9
@@ -76,10 +76,10 @@ export function createSky() {
     const my = Math.max(0.3 * h, 1.1 * mr)
     const cutX = mx + 0.45 * mr
     const cutR = 0.92 * mr
-    // Planet: low on the right, half below the edge, its ring tilted.
+    // Planet: low on the right and fully in view, its ring tilted.
     const pr = Math.min(Math.max(60, 0.15 * H), 0.19 * H)
     const px = 0.8 * w
-    const py = h - 0.66 * pr
+    const py = h - 1.55 * pr
     const ra = 1.75 * pr
     const rb = 0.32 * pr
     const cos = 0.9492
@@ -123,7 +123,8 @@ export function createSky() {
         if (edge < 0.05 && hash(c, r, 18) > (edge / 0.05) ** 1.4) return 0
         if (pr - m < Math.max(0.1 * pr, 0.9 * k)) return 1
         const lit = 0.5 * (-(kx / pr) * 0.28 - (ky / pr) * 0.82) + 0.5 + (noise(c, r, 24, 3.1, 0) - 0.5) * 0.35
-        return lit < 0.18 ? 0 : lit > 0.82 ? 2 : 1
+        // The shadowed side keeps its small dots so the whole disc reads, not a bite.
+        return lit > 0.82 ? 2 : 1
       }
       if (onRing) {
         const s = ring()

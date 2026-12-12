@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react'
 import { createSky, type Rect } from './space-canvas'
 import { idleFace, PALETTE, SPACE_FOX, swim, SWIM_FPS, SWIM_FRAMES, TWINKLE_FPS, twinkles } from './sprites'
 
-const PX = 4.5
+const PX = 3.6
 const HOME = { x: 0.5, y: 0.58 }
 const LAUNCH = 2.2
 const SPIN = 0.8
