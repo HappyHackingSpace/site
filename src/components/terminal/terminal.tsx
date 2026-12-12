@@ -11,6 +11,8 @@ import { checkFlag, flags, markSolved, solved } from '@/lib/ctf'
 export type TerminalData = {
   events: { title: string; when: string; place: string; href: string }[]
   tools: { name: string; meaning?: string; summary: string; repo: string; install?: string }[]
+  // Every other public repo, so `man` works for any project the site lists.
+  repos: { name: string; summary: string; repo: string }[]
   rules: { number: number; title: string; body: string }[]
   join: string
   github: string
@@ -120,13 +122,14 @@ export function Terminal({ data }: { data: TerminalData }) {
             ...live.activity.slice(0, 10).map(a => out(`${lt.line.replace('<who/>', a.who.padEnd(18)).replace('<what/>', lt.activity[a.what]).replace('<repo/>', a.repo)}${a.detail ? `: ${a.detail}` : ''}`, `/projects/${a.repo}`))
           )
         case 'man': {
-          const t = data.tools.find(t => t.name.toLowerCase() === arg || t.repo.toLowerCase().endsWith(`/${arg}`))
+          const pages: TerminalData['tools'] = [...data.tools, ...data.repos]
+          const t = pages.find(t => t.name.toLowerCase() === arg || t.repo.toLowerCase().endsWith(`/${arg}`))
           if (!t) return print({ kind: 'err', text: arg ? fmt(tt.man.missing, { name: arg }) : tt.man.ask })
           return print(
             out(`${t.name.toUpperCase()}(1)`),
             out(''),
             out(`${tt.man.name.padEnd(10)}${t.name}${t.meaning ? fmt(tt.man.meaning, { meaning: t.meaning }) : ''}`),
-            out(`${tt.man.about.padEnd(10)}${t.summary}`),
+            ...(t.summary ? [out(`${tt.man.about.padEnd(10)}${t.summary}`)] : []),
             ...(t.install ? [out(`${tt.man.install.padEnd(10)}${t.install}`)] : []),
             out(`${tt.man.source.padEnd(10)}${t.repo}`, t.repo)
           )
