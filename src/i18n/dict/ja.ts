@@ -452,6 +452,7 @@ const dict: PartialDict = {
       title: '毎週のミートアップのほかに。',
       hackathons: { label: 'ハッカソン', body: '週末一つと、この街の課題一つ。' },
       workshops: { label: 'ワークショップ', body: 'AI、Git、3D プリント、電子工作。メンバーが教えます。' },
+      events: { label: 'イベント', body: 'クラブ、トーク、交流会、オープンソースの日。すべて記録に残っています。' },
       amas: { label: 'AMA', body: '聞いてみたかった人が、ライブで答えます。' },
       posts: { label: '記事', body: 'メンバーが作ったものと学んだことを書いています。' }
     },

@@ -451,6 +451,7 @@ const dict: PartialDict = {
       title: 'Haftalık buluşmaların dışında.',
       hackathons: { label: 'hackathonlar', body: 'Bir hafta sonu ve bu şehirden bir problem.' },
       workshops: { label: 'atölyeler', body: 'Yapay zekâ, Git, 3D baskı, elektronik; üyeler anlatıyor.' },
+      events: { label: 'etkinlik', body: 'Kulüpler, konuşmalar, buluşmalar ve açık kaynak günleri, hepsi kayıtlı.' },
       amas: { label: 'AMA’ler', body: 'Sormak istediğimiz insanlar canlı yanıtlıyor.' },
       posts: { label: 'yazılar', body: 'Üyelerin yaptıkları ve öğrendikleri, yazıya dökülmüş hali.' }
     },

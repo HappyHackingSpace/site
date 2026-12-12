@@ -452,6 +452,7 @@ const dict: PartialDict = {
       title: 'En plus des meetups hebdomadaires.',
       hackathons: { label: 'hackathons', body: 'Un week-end et un problème de cette ville.' },
       workshops: { label: 'ateliers', body: 'IA, Git, impression 3D, électronique, animés par des membres.' },
+      events: { label: 'événements', body: 'Clubs, conférences, rencontres et journées open source, tous archivés.' },
       amas: { label: 'AMA', body: 'Des gens qu’on voulait interroger, qui répondent en direct.' },
       posts: { label: 'articles', body: 'Ce que les membres ont construit et appris, mis par écrit.' }
     },

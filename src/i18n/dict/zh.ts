@@ -452,6 +452,7 @@ const dict: PartialDict = {
       title: '除了每周的聚会。',
       hackathons: { label: '黑客松', body: '一个周末，一个来自这座城市的问题。' },
       workshops: { label: '工作坊', body: 'AI、Git、3D 打印、电子，由成员来教。' },
+      events: { label: '活动', body: '俱乐部、讲座、聚会和开源日，全部有记录。' },
       amas: { label: 'AMA', body: '我们一直想请教的人，现场回答。' },
       posts: { label: '文章', body: '成员们把做了什么、学到了什么写下来。' }
     },

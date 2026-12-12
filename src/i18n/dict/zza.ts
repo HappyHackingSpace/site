@@ -451,6 +451,7 @@ const dict: PartialDict = {
       title: 'Kombîyayîşanê hefteyinan ra teber.',
       hackathons: { label: 'hackathonî', body: 'Yew peynîya hefteyî û na sûke ra yew problem.' },
       workshops: { label: 'atolyeyî', body: 'AI, Git, çapkerdişo 3D, elektronîk; endaman ra musnîyenê.' },
+      events: { label: 'event', body: 'Klubî, qiseykerdişî, piyerestişî û rojê çimeyê akerdeyî, pêro qeyd biyê.' },
       amas: { label: 'AMAyî', body: 'Merdimê ke ma wazayêne înan ra bipersê, zindî cewab danê.' },
       posts: { label: 'nuşteyî', body: 'Endaman çi viraşt û çi musa, nuşto.' }
     },

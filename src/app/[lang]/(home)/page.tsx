@@ -232,6 +232,7 @@ async function Kinds() {
   const [past, posts, { t: { home: { kinds: t } } }] = await Promise.all([getPast(), getPosts(), getT()])
   const count = (re: RegExp) => past.filter(e => re.test(e.title)).length
   const kinds = [
+    { href: '/events', n: past.filter(e => !/^HHS Weekly/i.test(e.title)).length, icon: 'blinker', ...t.events },
     { href: '/hackathons', n: count(eventKinds.hackathons) + partnered.length, icon: 'rpentomino', ...t.hackathons },
     { href: '/workshops', n: count(eventKinds.workshops), icon: 'spaceship', ...t.workshops },
     { href: '/amas', n: count(eventKinds.amas), icon: 'piheptomino', ...t.amas },
@@ -239,7 +240,7 @@ async function Kinds() {
   ] as const
   return (
     <Section title={t.title}>
-      <ul className="grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
+      <ul className="grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-5">
         {kinds.map(k => (
           <li key={k.href} className="bg-basalt">
             <Link href={k.href} className="group block h-full p-6">

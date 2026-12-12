@@ -40,6 +40,7 @@ export const home = {
     title: 'Besides the weekly meetups.',
     hackathons: { label: 'hackathons', body: 'A weekend and a problem from this city.' },
     workshops: { label: 'workshops', body: 'AI, Git, 3D printing, electronics, taught by members.' },
+    events: { label: 'events', body: 'Clubs, talks, socials and open-source days, all on record.' },
     amas: { label: 'AMAs', body: 'People we wanted to ask, answering live.' },
     posts: { label: 'posts', body: 'What members built and learned, written up.' }
   },

@@ -451,6 +451,7 @@ const dict: PartialDict = {
       title: 'Ji bilî hevdîtinên heftane.',
       hackathons: { label: 'hackathon', body: 'Dawiya hefteyekê û pirsgirêkeke ji vî bajarî.' },
       workshops: { label: 'kargeh', body: 'AI, Git, çapkirina 3D, elektronîk, ji aliyê endaman ve tên dayîn.' },
+      events: { label: 'bûyer', body: 'Klûb, axaftin, civîn û rojên çavkaniya vekirî, hemû hatine tomarkirin.' },
       amas: { label: 'AMA', body: 'Kesên ku me dixwest ji wan bipirsin, zindî bersiv didin.' },
       posts: { label: 'nivîs', body: 'Tiştên ku endaman çêkirin û hîn bûn, hatine nivîsandin.' }
     },
