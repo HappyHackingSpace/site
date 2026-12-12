@@ -5,7 +5,45 @@ export const care = {
       description: 'What Happy Hacking Space is, what young people do there, what it costs and how to reach the people who run it.'
     },
     title: 'For parents',
-    lead: 'Your child mentioned a hackerspace. Here is what that means at HHS, who runs it, and how to reach us with any question.',
+    lead: 'Your child wants to come to a hackerspace. Here is what happens there, who is in the room, what they will take home, and how to come and see it for yourself.',
+    // Live figures; the numbers come from the event archive and GitHub.
+    proof: {
+      label: 'so far',
+      events: 'events since {year}',
+      workshops: 'workshops and talks',
+      people: 'people who built our open source',
+      cost: 'lira to join'
+    },
+    evening: {
+      label: 'an evening at hhs',
+      title: 'What a weekly meetup looks like',
+      lead: 'Every {day}, same time, same place. Here is how the evening goes.',
+      steps: {
+        arrive: { title: 'Arrive', body: 'Doors open. Newcomers get a hello and someone to sit with.' },
+        hello: { title: 'Say hello', body: 'A quick round: who you are and what you are working on. Saying “nothing yet” is fine.' },
+        work: { title: 'Make things', body: 'People pair up, help each other, and work on code, electronics or whatever they are curious about.' },
+        share: { title: 'Show what you made', body: 'Anyone who wants to shows what they did. Small things count.' },
+        home: { title: 'Head home', body: 'The meetup wraps up at the time on the event page.' }
+      }
+    },
+    gain: {
+      label: 'what they take home',
+      title: 'Skills that show',
+      items: {
+        portfolio: { title: 'A public portfolio', body: 'Their work goes on GitHub under their own name. Universities and employers can see what they built, not just what they studied.' },
+        speak: { title: 'Confidence to speak', body: 'Explaining a project to a room, then running a workshop, is how shy beginners become teachers here.' },
+        team: { title: 'Working with others', body: 'Real projects mean reviews, deadlines and helping someone else get unstuck.' },
+        network: { title: 'People to learn from', body: 'Engineers, researchers and students a few years ahead, all in one room every week, in their own city.' }
+      }
+    },
+    visit: {
+      title: 'Come with them the first time',
+      body: 'Parents are welcome at every meetup. Sit in, meet the organizers, ask anything.',
+      next: 'Next meetup: {when}, {place}',
+      none: 'The next meetup will be listed on the events page.',
+      cta: 'See how to get there',
+      write: 'Or write to us first'
+    },
     what: {
       // Small monospace label, lowercase by design
       label: 'what it is',
@@ -50,7 +88,7 @@ export const care = {
     safety: {
       label: 'safety',
       title: 'The basics',
-      rules: 'Everyone follows the same three rules:',
+      rules: 'Everyone follows the same rules:',
       conduct: 'A <conduct>code of conduct</conduct> applies at every event and in our online spaces.',
       more: 'How we handle safety at events and online, and how to report a problem: <safety>Safety</safety>.'
     },
@@ -68,6 +106,14 @@ export const care = {
         experience: {
           q: 'Does my child need to know how to code?',
           a: 'No. Beginners are welcome and most people started knowing nothing. Curiosity is enough.'
+        },
+        age: {
+          q: 'How old does my child need to be?',
+          a: 'Write to {email} with their age and we will tell you which events suit them. Teenagers have the High School Division, and university students have their own clubs.'
+        },
+        adults: {
+          q: 'Who is in charge at an event?',
+          a: 'Every event is run by volunteer organizers from the team. Ask any of them anything, at any time, or meet them on the team page first.'
         },
         come: {
           q: 'Can I come along?',
@@ -102,7 +148,7 @@ export const care = {
     principles: {
       label: 'principles',
       title: 'What we expect',
-      rules: 'Three rules apply everywhere:',
+      rules: 'The same rules apply everywhere:',
       conduct: 'Our <conduct>code of conduct</conduct> spells out what is not acceptable. It applies at every event and in every online space.'
     },
     events: {
