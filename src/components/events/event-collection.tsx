@@ -3,11 +3,12 @@ import { Photo } from '@/components/photo'
 import { Label, Panel, Section, text } from '@/components/ui'
 import { formatDate, getPast, getUpcoming, type HHSEvent } from '@/lib/events'
 import { getT } from '@/i18n/server'
+import { placeName } from '@/lib/places'
 import type { Locale } from '@/i18n/locales'
 
 /** A filtered view of the events archive: upcoming first, then the past ones with their photos. */
 export async function EventCollection({ match, empty }: { match: RegExp; empty: string }) {
-  const [upcoming, past, { t, lang }] = await Promise.all([getUpcoming(), getPast(), getT()])
+  const [upcoming, past, { t, lang, city }] = await Promise.all([getUpcoming(), getPast(), getT()])
   const next = upcoming.filter(e => match.test(e.title))
   const done = past.filter(e => match.test(e.title))
   return (
@@ -16,7 +17,7 @@ export async function EventCollection({ match, empty }: { match: RegExp; empty: 
         {next.length ? (
           <ul className="grid grid-cols-1 gap-x-6 gap-y-10 md:grid-cols-2">
             {next.map(e => (
-              <Card key={e.slug} e={e} lang={lang} />
+              <Card key={e.slug} e={e} lang={lang} city={city} />
             ))}
           </ul>
         ) : (
@@ -28,7 +29,7 @@ export async function EventCollection({ match, empty }: { match: RegExp; empty: 
       <Section title={t.events.collection.past} count={done.length}>
         <ul className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
           {done.map(e => (
-            <Card key={e.slug} e={e} lang={lang} />
+            <Card key={e.slug} e={e} lang={lang} city={city} />
           ))}
         </ul>
       </Section>
@@ -36,7 +37,7 @@ export async function EventCollection({ match, empty }: { match: RegExp; empty: 
   )
 }
 
-function Card({ e, lang }: { e: HHSEvent; lang: Locale }) {
+function Card({ e, lang, city }: { e: HHSEvent; lang: Locale; city: string }) {
   return (
     <li>
       <Link href={`/events/${e.slug}`} className="group block">
@@ -47,7 +48,7 @@ function Card({ e, lang }: { e: HHSEvent; lang: Locale }) {
         )}
         <Label className="mt-3">{formatDate(e.start, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }, lang)}</Label>
         <p className="mt-1 text-lg font-medium leading-snug group-hover:text-flag">{e.title}</p>
-        <p className="text-sm text-ash">{e.location}</p>
+        <p className="text-sm text-ash">{placeName(e.location, city)}</p>
       </Link>
     </li>
   )

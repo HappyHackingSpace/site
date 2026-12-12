@@ -1,11 +1,11 @@
 @import "tailwindcss";
 
 /*
-  Palette is drawn from Diyarbakır's old city: black basalt walls, the pale
+  Palette is drawn from Amed's old city: black basalt walls, the pale
   lime mortar between the stones, and the HHS flag yellow.
 */
 @theme {
-  /* Diyarbakır is built of black basalt held together by pale lime mortar. */
+  /* Amed is built of black basalt held together by pale lime mortar. */
   --color-basalt: #0a0a0b;
   --color-void: #050506;
   --color-panel: #0c0c0d;

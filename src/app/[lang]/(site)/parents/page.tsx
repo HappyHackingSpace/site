@@ -9,6 +9,7 @@ import { Voices } from '@/components/voices'
 import { Bullets, Label, Num, Panel, Section, Statement, button, text } from '@/components/ui'
 import { eventKinds, formatDate, getPast, getUpcoming, TIME_ZONE } from '@/lib/events'
 import { getContributors } from '@/lib/github'
+import { placeName } from '@/lib/places'
 import { org, registry } from '@/lib/organization'
 
 const MIN = 60_000
@@ -154,7 +155,7 @@ export default async function ParentsPage() {
         <Statement title={p.visit.title}>
           <p>{p.visit.body}</p>
           <p className="mt-4 font-pixel text-[13px]">
-            {next ? fmt(p.visit.next, { when: formatDate(next.start, { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: TIME_ZONE }, lang), place: next.location }) : p.visit.none}
+            {next ? fmt(p.visit.next, { when: formatDate(next.start, { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: TIME_ZONE }, lang), place: placeName(next.location, city) }) : p.visit.none}
           </p>
           <div className="mt-8 flex flex-wrap gap-4">
             <Link href="/visit" className={button.onFlag}>
