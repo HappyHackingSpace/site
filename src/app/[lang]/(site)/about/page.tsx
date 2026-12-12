@@ -27,7 +27,7 @@ export default async function AboutPage() {
         <Bullets items={Object.values(a.hacking.activities)} className="max-w-2xl" />
       </Section>
 
-      <Section title={a.lineage.title} lead={a.lineage.hint} />
+      <Section id="lineage" title={a.lineage.title} lead={a.lineage.hint} />
       {/* Bleeds past the Section's column so the line reads as running on off screen. */}
       <ol className="relative mt-10 flex snap-x overflow-x-auto border-y border-white/[0.08] [scrollbar-width:thin] md:px-[max(1.25rem,calc((100vw_-_80rem)/2_+_1.25rem))]">
         {localLineage(t).map(l => (

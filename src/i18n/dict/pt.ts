@@ -501,7 +501,7 @@ const dict: PartialDict = {
       title: 'Cinco células que andam para sempre.',
       p1: 'Em 1970, a coluna de Martin Gardner na <em>Scientific American</em> apresentou o Jogo da Vida de John Conway: uma grade em que cada célula vive ou morre contando suas vizinhas. Duas regras, nenhum jogador, comportamento sem fim.',
       p2: 'Uma forma, o planador, anda uma célula na diagonal a cada quatro gerações, para sempre. Em 2003, Eric S. Raymond o propôs como emblema hacker: o Jogo da Vida nasceu mais ou menos na mesma época que a Internet e o Unix, e o planador é o que os hackers acham bonito nos três. Regras simples, resultados surpreendentes.',
-      p3: 'Ele não é de ninguém. Qualquer pessoa que compartilhe a cultura pode usá-lo, com uma condição que Raymond deixou clara: ele marca quem constrói, não quem invade. Você vai encontrá-lo no nosso rodapé e rodando atrás da nossa página inicial.',
+      p3: 'Ele não é de ninguém. Qualquer pessoa que compartilhe a cultura pode usá-lo, com uma condição que Raymond deixou clara: ele marca quem constrói, não quem invade. Você vai encontrá-lo no fim do título da nossa página inicial.',
       p4: 'Rode o tabuleiro. Depois carregue o canhão de planadores e veja o emblema nascer.'
     },
     jazari: {
@@ -533,6 +533,11 @@ const dict: PartialDict = {
       title: 'Hackerspaces, como padrão.',
       p1: 'No 24º Chaos Communication Congress, em Berlim, Jens Ohlig e Lars Weiler apresentaram os padrões de design de hackerspaces: como manter um espaço sustentável, independente, regular e criativamente caótico. Depois disso, espaços abriram pelo mundo todo.',
       p2: '“Sejam excelentes uns com os outros” e a do-ocracia vêm dessa mesma tradição, por meio de espaços como o Noisebridge. O HHS é o de {city}, e o <a>meetup semanal regular</a> é o padrão que mantemos.'
+    },
+    hhs: {
+      title: "Happy Hacking Space, entre dois rios.",
+      p1: "Nosso primeiro evento foi em {city}, em {year}. {count} eventos depois, os encontros, oficinas, AMAs e hackathons continuam sendo feitos por quem aparece para fazê-los.",
+      p2: "Nossa parte da linha, evento por evento, está na <a>página sobre</a>. A próxima entrada é sua."
     }
   },
   rules: {

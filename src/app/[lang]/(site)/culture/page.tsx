@@ -8,6 +8,7 @@ import { Label, Num, Section, text } from '@/components/ui'
 import { getT } from '@/i18n/server'
 import { fmt, rich } from '@/i18n/rich'
 import { localLineage } from '@/lib/culture'
+import { getPast } from '@/lib/events'
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getT()
@@ -28,15 +29,18 @@ function Chapter({ id, kicker, title, children, aside }: { id: string; kicker: s
 }
 
 export default async function CulturePage() {
-  const { t, city } = await getT()
+  const [{ t, city }, past] = await Promise.all([getT(), getPast()])
   const c = t.culture
+  // Our own chapter closes the line; its year comes from the event archive.
+  const year = String(Math.min(...past.map(e => e.start.getFullYear())))
+  const lineage = [...localLineage(t), { when: year, id: 'hhs', what: t.about.lineage.milestones.first }]
   return (
     <>
       <PageHeader path="/culture" title={c.title} lead={c.lead} />
 
       <nav aria-label={c.chapters} className="relative mx-auto max-w-7xl overflow-x-auto px-5 pt-10">
         <ol className="flex gap-px rounded-xl border border-white/10 bg-white/10">
-          {localLineage(t).map((l, i) => (
+          {lineage.map((l, i) => (
             <li key={l.when} className="min-w-44 flex-1 bg-basalt first:rounded-s-xl last:rounded-e-xl">
               <a href={`#${l.id}`} className="group block h-full p-4">
                 <Num className="text-2xl">{l.when}</Num>
@@ -97,6 +101,19 @@ export default async function CulturePage() {
             },
             { city }
           )}
+        </p>
+      </Chapter>
+
+      <Chapter id="hhs" kicker={year} title={c.hhs.title}>
+        <p>{fmt(c.hhs.p1, { city, year, count: past.length })}</p>
+        <p>
+          {rich(c.hhs.p2, {
+            a: chunk => (
+              <Link href="/about#lineage" className={text.link}>
+                {chunk}
+              </Link>
+            )
+          })}
         </p>
       </Chapter>
     </>

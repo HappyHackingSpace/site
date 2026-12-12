@@ -501,7 +501,7 @@ const dict: PartialDict = {
       title: 'Cinq cellules qui marchent pour toujours.',
       p1: 'En 1970, la chronique de Martin Gardner dans <em>Scientific American</em> présente le Jeu de la vie de John Conway : une grille où chaque cellule vit ou meurt en comptant ses voisines. Deux règles, aucun joueur, un comportement sans fin.',
       p2: 'Une forme, le planeur, avance d’une case en diagonale toutes les quatre générations, pour toujours. En 2003, Eric S. Raymond l’a proposé comme emblème hacker : le Jeu de la vie est né à peu près en même temps qu’Internet et Unix, et le planeur est ce que les hackers trouvent beau dans les trois. Des règles simples, des résultats surprenants.',
-      p3: 'Il n’appartient à personne. Quiconque partage la culture peut l’utiliser, avec une condition que Raymond a posée : il désigne celles et ceux qui construisent, pas celles et ceux qui s’introduisent. Tu le trouveras dans notre pied de page, et en mouvement derrière notre page d’accueil.',
+      p3: 'Il n’appartient à personne. Quiconque partage la culture peut l’utiliser, avec une condition que Raymond a posée : il désigne celles et ceux qui construisent, pas celles et ceux qui s’introduisent. Tu le trouveras à la fin du titre de notre page d’accueil.',
       p4: 'Lance la grille. Puis charge le canon à planeurs et regarde l’emblème naître.'
     },
     jazari: {
@@ -533,6 +533,11 @@ const dict: PartialDict = {
       title: 'Les hackerspaces, comme motif.',
       p1: 'Au 24e Chaos Communication Congress, à Berlin, Jens Ohlig et Lars Weiler ont présenté les design patterns des hackerspaces : comment garder un espace durable, indépendant, régulier et créativement chaotique. Des espaces ont ouvert partout dans le monde après ça.',
       p2: '« Soyez excellents les uns envers les autres » et la do-ocratie viennent de cette même tradition, par des espaces comme Noisebridge. HHS est celui de {city}, et le <a>meetup hebdomadaire régulier</a> est le motif qu’on garde.'
+    },
+    hhs: {
+      title: "Happy Hacking Space, entre deux fleuves.",
+      p1: "Notre premier événement a eu lieu à {city} en {year}. {count} événements plus tard, les rencontres, ateliers, AMA et hackathons sont toujours portés par celles et ceux qui viennent les faire.",
+      p2: "Notre part de la lignée, événement par événement, est sur la <a>page à propos</a>. La prochaine entrée, c’est toi."
     }
   },
   rules: {

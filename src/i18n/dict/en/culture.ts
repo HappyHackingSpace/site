@@ -22,7 +22,7 @@ export const culture = {
     title: 'Five cells that walk forever.',
     p1: 'In 1970 Martin Gardner’s column in <em>Scientific American</em> introduced John Conway’s Game of Life: a grid where each cell lives or dies by counting its neighbours. Two rules, no player, endless behaviour.',
     p2: 'One shape, the glider, moves one cell diagonally every four generations, forever. In 2003 Eric S. Raymond proposed it as the hacker emblem: Life was born around the same time as the Internet and Unix, and the glider is what hackers find beautiful about all three. Simple rules, surprising results.',
-    p3: 'Nobody owns it. Anyone who shares the culture can use it, with one condition Raymond spelled out: it marks people who build, not people who break in. You will find it in our footer and running behind our home page.',
+    p3: 'Nobody owns it. Anyone who shares the culture can use it, with one condition Raymond spelled out: it marks people who build, not people who break in. You will find it at the end of the headline on our home page.',
     p4: 'Run the board. Then load the glider gun and watch the emblem being born.'
   },
   jazari: {
@@ -54,5 +54,10 @@ export const culture = {
     title: 'Hackerspaces, as a pattern.',
     p1: 'At the 24th Chaos Communication Congress in Berlin, Jens Ohlig and Lars Weiler presented hackerspace design patterns: how to keep a space sustainable, independent, regular, and creatively chaotic. Spaces opened around the world after it.',
     p2: '“Be excellent to each other” and do-ocracy come from that same tradition, through spaces like Noisebridge. HHS is the one in {city}, and the <a>regular weekly meetup</a> is the pattern we keep.'
+  },
+  hhs: {
+    title: "Happy Hacking Space, between two rivers.",
+    p1: "Our first event was in {city} in {year}. {count} events later, the meetups, workshops, AMAs and hackathons are still run by whoever shows up to do them.",
+    p2: "Our part of the line, event by event, is on the <a>about page</a>. The next entry is yours."
   }
 }

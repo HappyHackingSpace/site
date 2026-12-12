@@ -500,7 +500,7 @@ const dict: PartialDict = {
       title: 'Sonsuza kadar yürüyen beş hücre.',
       p1: '1970’te Martin Gardner’ın <em>Scientific American</em> köşesi, John Conway’in Hayat Oyunu’nu tanıttı: her hücrenin komşularını sayarak yaşadığı ya da öldüğü bir ızgara. İki kural, oyuncu yok, bitmeyen davranış.',
       p2: 'Şekillerden biri olan planör, her dört nesilde bir hücre çapraz ilerler, sonsuza kadar. 2003’te Eric S. Raymond onu hacker amblemi olarak önerdi: Hayat Oyunu internet ve Unix ile aşağı yukarı aynı zamanda doğdu ve planör, hacker’ların bu üçünde güzel bulduğu şeyi taşır. Basit kurallar, şaşırtıcı sonuçlar.',
-      p3: 'Kimsenin malı değil. Bu kültürü paylaşan herkes kullanabilir, Raymond’ın açıkça yazdığı tek bir koşulla: inşa edenleri temsil eder, zorla içeri girenleri değil. Onu footer’ımızda ve ana sayfamızın arka planında çalışırken bulursun.',
+      p3: 'Kimsenin malı değil. Bu kültürü paylaşan herkes kullanabilir, Raymond’ın açıkça yazdığı tek bir koşulla: inşa edenleri temsil eder, zorla içeri girenleri değil. Onu ana sayfamızdaki başlığın sonunda bulursun.',
       p4: 'Tahtayı çalıştır. Sonra planör tabancasını yükle ve amblemin doğuşunu izle.'
     },
     jazari: {
@@ -532,6 +532,11 @@ const dict: PartialDict = {
       title: 'Bir desen olarak hackerspace’ler.',
       p1: 'Berlin’deki 24. Chaos Communication Congress’te Jens Ohlig ve Lars Weiler hackerspace tasarım desenlerini sundu: bir mekânı sürdürülebilir, bağımsız, düzenli ve yaratıcı biçimde kaotik tutmanın yolları. Ardından dünyanın dört bir yanında mekânlar açıldı.',
       p2: '“Birbirinize harika davranın” ve do-ocracy de aynı gelenekten, Noisebridge gibi mekânlar üzerinden geliyor. HHS, {city} şehrindeki karşılığı; <a>düzenli haftalık buluşma</a> da bizim sürdürdüğümüz desen.'
+    },
+    hhs: {
+      title: "Happy Hacking Space, iki nehir arasında.",
+      p1: "İlk etkinliğimiz {year} yılında {city}’da oldu. {count} etkinlik sonra buluşmaları, atölyeleri, AMA’ları ve hackathon’ları hâlâ gelip yapanlar yürütüyor.",
+      p2: "Çizginin bize düşen kısmı, etkinlik etkinlik, <a>hakkımızda sayfasında</a>. Sıradaki kayıt senin."
     }
   },
   rules: {

@@ -500,7 +500,7 @@ const dict: PartialDict = {
       title: 'Panc hucreyê ke heta ebed şonê.',
       p1: '1970 de, nuşteyê Martin Gardnerî yo ke <em>Scientific American</em> de bî, Game of Lifeê John Conwayî da naskerdene: torêk ke her hucreya ey bi hûmarnayîşê cîranan ciwîyena yan mirena. Di qaîdeyî, kaykerdox çin o, tevgerê bêpeynî.',
       p2: 'Yew şekil, glider, her çar neslan de yew hucre verîn şono, heta ebed. 2003 de Eric S. Raymondî ey sey nîşanê hackeran pêşnîyaz kerd: Life û Înternet û Unix kêmî-zêde heman wext de ameyî dinya, û glider çîyo ke hackerî her hîrêyan de rindek vînenê ey o. Qaîdeyê sadeyî, neticeyê ecêbî.',
-      p3: 'Wayîrê ey çin o. Her kesê ke na kultur reyde ciwîyeno eşkeno ey bişuxulno, bi yew şertê ke Raymondî vat: o merdimanê ke virazenê nîşan dano, ê ke dekewenê zere nê. Ti ey footerê ma de û pey pela ma ya verêne de vînena.',
+      p3: 'Wayîrê ey çin o. Her kesê ke na kultur reyde ciwîyeno eşkeno ey bişuxulno, bi yew şertê ke Raymondî vat: o merdimanê ke virazenê nîşan dano, ê ke dekewenê zere nê. Ti ey pela ma ya verêne de, peyê sernameyî de vînena.',
       p4: 'Torî bixebitne. Dima glider gunî bar ke û ewnîye ke nîşan senî beno.'
     },
     jazari: {
@@ -532,6 +532,11 @@ const dict: PartialDict = {
       title: 'Hackerspaceyî, sey yew şablon.',
       p1: 'Berlîn de, 24. Chaos Communication Congress de, Jens Ohlig û Lars Weilerî şablonê dizaynê hackerspaceyan pêşkêş kerdî: yew ca senî domdar, serbest, rêkûpêk û bi afernayîş kaotîk maneno. Dima ra dinya de cayê newey akerdîyayî.',
       p2: '“Yewbînan rê zaf hol bê” û do-ocracy heman kevneşopî ra yenê, cayanê sey Noisebridge ra. HHS ê {city} yo, û <a>kombîyayîşo hefteyino rêkûpêk</a> şablono ke ma pawenê yo.'
+    },
+    hhs: {
+      title: "Happy Hacking Space, mabênê di çeman de.",
+      p1: "Hadiseyê ma yo verên serra {year} de {city} de bi. {count} hadiseyan ra pey, kom bîyayîşî, atolyeyî, AMA û hackathonî hema zî hetê kesanê ke yenê û kenê ra virazîyenê.",
+      p2: "Parçeyê ma yê xetî, hadise bi hadise, <a>pela derheqê ma de</a> yo. Qeydo bîn yê to yo."
     }
   },
   rules: {

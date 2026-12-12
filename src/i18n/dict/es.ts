@@ -501,7 +501,7 @@ const dict: PartialDict = {
       title: 'Cinco celdas que caminan para siempre.',
       p1: 'En 1970, la columna de Martin Gardner en <em>Scientific American</em> presentó el Juego de la vida de John Conway: una cuadrícula donde cada celda vive o muere contando a sus vecinas. Dos reglas, ningún jugador, un comportamiento infinito.',
       p2: 'Una forma, el planeador, avanza una celda en diagonal cada cuatro generaciones, para siempre. En 2003 Eric S. Raymond lo propuso como emblema hacker: el Juego de la vida nació más o menos al mismo tiempo que Internet y Unix, y el planeador es lo que los hackers encuentran bello en los tres. Reglas simples, resultados sorprendentes.',
-      p3: 'No es de nadie. Cualquiera que comparta la cultura puede usarlo, con una condición que Raymond dejó clara: identifica a quienes construyen, no a quienes entran sin permiso. Lo encontrarás en nuestro pie de página y funcionando detrás de nuestra página de inicio.',
+      p3: 'No es de nadie. Cualquiera que comparta la cultura puede usarlo, con una condición que Raymond dejó clara: identifica a quienes construyen, no a quienes entran sin permiso. Lo encontrarás al final del titular de nuestra página de inicio.',
       p4: 'Pon en marcha el tablero. Luego carga el cañón de planeadores y mira nacer el emblema.'
     },
     jazari: {
@@ -533,6 +533,11 @@ const dict: PartialDict = {
       title: 'Los hackerspaces, como patrón.',
       p1: 'En el 24.º Chaos Communication Congress, en Berlín, Jens Ohlig y Lars Weiler presentaron los patrones de diseño de hackerspaces: cómo mantener un espacio sostenible, independiente, regular y creativamente caótico. Después se abrieron espacios en todo el mundo.',
       p2: '“Sean excelentes los unos con los otros” y la do-ocracia vienen de esa misma tradición, a través de espacios como Noisebridge. HHS es el de {city}, y el <a>meetup semanal regular</a> es el patrón que mantenemos.'
+    },
+    hhs: {
+      title: "Happy Hacking Space, entre dos ríos.",
+      p1: "Nuestro primer evento fue en {city} en {year}. {count} eventos después, los encuentros, talleres, AMAs y hackatones los siguen organizando quienes se presentan a hacerlos.",
+      p2: "Nuestra parte de la línea, evento a evento, está en la <a>página sobre nosotros</a>. La próxima entrada es tuya."
     }
   },
   rules: {

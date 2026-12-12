@@ -500,7 +500,7 @@ const dict: PartialDict = {
       title: 'Pênc xane ku her û her dimeşin.',
       p1: 'Di 1970an de stûna Martin Gardner a di <em>Scientific American</em> de Lîstika Jiyanê ya John Conway da nasîn: torek ku her xane li gorî hejmara cîranên xwe dijî an dimire. Du qayde, bê lîstikvan, tevgera bêdawî.',
       p2: 'Şêweyek, glider, her çar nifşan carekê xaneyekê bi xêza xwar diçe, her û her. Di 2003an de Eric S. Raymond ew wekî amblema hackeran pêşniyar kir: Jiyan bi Înternet û Unixê re di heman demê de çêbû, û glider ew e ku hacker di her sêyan de xweşik dibînin. Qaydeyên sade, encamên ecêb.',
-      p3: 'Ew ne milkê kesî ye. Her kesê ku vê çandê parve dike dikare wê bi kar bîne, bi şertekî ku Raymond eşkere kir: ew nîşana kesên ku çêdikin e, ne yên ku bi zorê dikevin hundir. Tu yê wê di footera me de bibînî, û li pişt rûpela me ya sereke dixebite.',
+      p3: 'Ew ne milkê kesî ye. Her kesê ku vê çandê parve dike dikare wê bi kar bîne, bi şertekî ku Raymond eşkere kir: ew nîşana kesên ku çêdikin e, ne yên ku bi zorê dikevin hundir. Tu yê wê di dawiya sernivîsa rûpela me ya sereke de bibînî.',
       p4: 'Tabloyê bixebitîne. Paşê topa glideran bar bike û li çêbûna amblemê temaşe bike.'
     },
     jazari: {
@@ -532,6 +532,11 @@ const dict: PartialDict = {
       title: 'Hackerspace, wekî şêweyek.',
       p1: 'Di 24em Chaos Communication Congressê de li Berlînê, Jens Ohlig û Lars Weiler şêweyên sêwirana hackerspaceyan pêşkêş kirin: meriv çawa cihekî domdar, serbixwe, birêkûpêk û bi afirînerî kaotîk dihêle. Piştî wê li seranserê cîhanê cih vebûn.',
       p2: '“Ji hev re herî baş bin” û do-ocracy ji heman kevneşopiyê tên, bi rêya cihên wekî Noisebridge. HHS ya li {city} ye, û <a>hevdîtina heftane ya birêkûpêk</a> ew şêwe ye ku em diparêzin.'
+    },
+    hhs: {
+      title: "Happy Hacking Space, di navbera du çeman de.",
+      p1: "Bûyera me ya yekem di sala {year} de li {city} bû. Piştî {count} bûyeran, civîn, atolye, AMA û hackathon hîn jî ji aliyê kesên ku tên û dikin ve têne meşandin.",
+      p2: "Para me ya rêzê, bûyer bi bûyer, li <a>rûpela derbarê me de</a> ye. Tomara din a te ye."
     }
   },
   rules: {

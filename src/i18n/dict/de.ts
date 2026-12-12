@@ -501,7 +501,7 @@ const dict: PartialDict = {
       title: 'Fünf Zellen, die ewig weiterlaufen.',
       p1: '1970 stellte Martin Gardners Kolumne im <em>Scientific American</em> John Conways Spiel des Lebens vor: ein Raster, in dem jede Zelle lebt oder stirbt, je nachdem, wie viele Nachbarn sie hat. Zwei Regeln, kein Spieler, endloses Verhalten.',
       p2: 'Eine Form, der Glider, bewegt sich alle vier Generationen eine Zelle diagonal, für immer. 2003 schlug Eric S. Raymond ihn als Hacker-Emblem vor: Das Spiel des Lebens entstand etwa zur selben Zeit wie das Internet und Unix, und der Glider steht für das, was Hacker an allen dreien schön finden. Einfache Regeln, überraschende Ergebnisse.',
-      p3: 'Er gehört niemandem. Jeder, der die Kultur teilt, darf ihn benutzen, mit einer Bedingung, die Raymond klar formuliert hat: Er steht für Menschen, die bauen, nicht für Menschen, die einbrechen. Du findest ihn in unserem Footer und im Hintergrund unserer Startseite.',
+      p3: 'Er gehört niemandem. Jeder, der die Kultur teilt, darf ihn benutzen, mit einer Bedingung, die Raymond klar formuliert hat: Er steht für Menschen, die bauen, nicht für Menschen, die einbrechen. Du findest ihn am Ende der Überschrift unserer Startseite.',
       p4: 'Lass das Spielfeld laufen. Dann lade die Glider-Kanone und sieh zu, wie das Emblem geboren wird.'
     },
     jazari: {
@@ -533,6 +533,11 @@ const dict: PartialDict = {
       title: 'Hackerspaces als Muster.',
       p1: 'Auf dem 24. Chaos Communication Congress in Berlin stellten Jens Ohlig und Lars Weiler die Hackerspace Design Patterns vor: wie man einen Space nachhaltig, unabhängig, regelmäßig und kreativ chaotisch hält. Danach eröffneten Spaces auf der ganzen Welt.',
       p2: '„Be excellent to each other“ und Do-ocracy stammen aus derselben Tradition, über Spaces wie Noisebridge. HHS ist der Space in {city}, und das <a>regelmäßige wöchentliche Treffen</a> ist das Muster, an das wir uns halten.'
+    },
+    hhs: {
+      title: "Happy Hacking Space, zwischen zwei Flüssen.",
+      p1: "Unser erstes Event fand {year} in {city} statt. {count} Events später machen immer noch die Meetups, Workshops, AMAs und Hackathons, die auftauchen und anpacken.",
+      p2: "Unser Teil der Linie, Event für Event, steht auf der <a>Über-uns-Seite</a>. Der nächste Eintrag gehört dir."
     }
   },
   rules: {
