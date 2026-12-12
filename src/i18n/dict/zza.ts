@@ -55,7 +55,7 @@ const dict: PartialDict = {
         fortune: 'yew rêze, merdimanê verênan ra',
         glider: 'nîşanê hackeran',
         jazari: 'tîya de kamî verê makîneyî program kerdî',
-        ctf: 'na keyepel de hîrê alayî nimite yê',
+        ctf: 'na keyepel de şeş alayî nimite yê',
         mcp: 'ajanê xo yê AIyî na keyepel rê girê de',
         finger: 'velgê yew merdimî dara berûye de roşn ke',
         fox: 'lûya ber keyberî bivîne'
@@ -87,13 +87,13 @@ const dict: PartialDict = {
       },
       mcp: { intro: 'Ajanê xo na keyepel rê girê de:', then: 'Dima ey ra bipers ke na hefte çi esto.' },
       ctf: {
-        intro: 'Na keyepel de hîrê alayî nimite yê. Format: HHS{...}. {total} ra {found} dîyayî.',
+        intro: 'Na keyepel de şeş alayî nimite yê. Format: HHS{...}. {total} ra {found} dîyayî.',
         hints: {
           '1': 'Wendekarî hacetanê xo akerde verdanê. Ti zî winî bike.',
           '2': 'Robotan rê vajîyeno ke koti nêşêrê. Ê çîyê ke înan rê vajîyeno biwane.',
           '3': 'Cayî ra bipers ke akerde yo yan nê, dima vîyarê bedenî ra ewnîye.'
         },
-        submit: 'Yewe bi `submit HHS{...}` bişirawe. Her hîrêyê înan to dî? Kombîyayîşêk de bimusne.'
+        submit: 'Yewe bi `submit HHS{...}` bişirawe. Her şeşê înan to dî? Kombîyayîşêk de bimusne.'
       },
       submit: {
         usage: 'Şuxulnayîş: submit HHS{...}',
@@ -215,6 +215,7 @@ const dict: PartialDict = {
         waningCrescent: 'hîlalo ke beno qij'
       },
       rules: {
+        zero: "Dima çinitişî zewî qirş ra girewte ya. Yew lûye yew parçe pak keno û herra akerde de yew şîlan vejîyeno.",
         excellent: 'Yew lûye şona lewê yew newe ameyoxî ke tena nişto, û lewê ey de nişena.',
         doOcracy: 'Yew sûr ra yew kerpîç kewto. Yew lûye yena û bê persayîşê kesî ey ca de nana.',
         owing: 'Yew lûye Game of Life ra yew keştîya asmênî tor ser ra şirawena yew lûya qijkeke, û a wexto ke ameye roşn bena.'
@@ -538,11 +539,11 @@ const dict: PartialDict = {
       p1: "Hadiseyê ma yo verên serra {year} de {city} de bi. {count} hadiseyan ra pey, kom bîyayîşî, atolyeyî, AMA û hackathonî hema zî hetê kesanê ke yenê û kenê ra virazîyenê.",
       p2: "Parçeyê ma yê xetî, hadise bi hadise, <a>pela derheqê ma de</a> yo. Qeydo bîn yê to yo."
     },
-    visuals: {
-      xray: { on: "Na pele vaje", off: "Reyna têser ke", hint: "Seba dîyayîşê ke çi ra virazîyaya, her çî nîşan bide. Esc ey peyser keno.", count: "Na pele {n} hêmanan ra virazîyaya.", caption: "1955 de hack, seba dîyayîşê xebitîyayîşî vatişê yew çî bi kerdene bi. Na bişkoke no karî pela ke ti wanena de kena." },
-      declassify: { caption: "Şeş rêzê Levyî û di yê Chaos Computer Clubî, siyakerdeyî. Melumat gere serbest bo: seba serbestkerdişê yew rêze bitikne.", all: "Pêrine ake", record: "Qeydê endamî", protected: "Girewte maneno. Rêza 08: daneyanê taybetan bipawe.", stamp: "NIMITE" },
-      spaceapi: { caption: "Hackerspaceyî bi yew formatê hevpariye, SpaceAPI, dinya rê vanê ke berê înan akerde yo ya nê. No yê ma yo, na sita ra rasterast yeno antiş.", noState: "raporê berî yo newe çin o, coka rewş texmîn nêbeno, veng verdîyeno" },
-      strip: { caption: "Hadiseyo verên ra nat her hadise yew hucre, kanî ra newe ser. Seba dîyayîşî yewî nîşan bide ya zî bixebitne: tarîxê ma sey textê Kayê Cuye.", weekly: "kombîyayîşê heftane", play: "Tarîxê ma bixebitne", pause: "Vindarne", reset: "Arşîw ra peyser şo", generation: "nesil {n}" }
+    eras: {
+      tape: { read: "Şerîdo qulkerde, aliyêk ser ra bikişe", chart: "Qulî çiturî yenê wendiş", caption: "Eke HHS 1955 de bibîyêne, yew teleprinter do kombîyayîş hinî îlan bikerdêne: her herfe rê panc qulî. Seba wendişî şerîdî nîşan bide. Şerîd peyê mesajî de zî dewam keno; seba bînan tablo bes o." },
+      bbs: { dial: "Grê bide", hangup: "Biqedne", mute: "Bê veng", caption: "1984 de ti do bi telefonî HHS rê grê bidayêne. Grê bide ser bitikne, dima HELP binuse.", prompt: ">" },
+      wiki: { caption: "Pela ma 2007 de yew wîkîya hackerspace ser o hinî bîyêne. Çiyo ke tede yo pêro raşt o. Wîkîyan çîyê ke pele nêmusnayêne zî pawitêne." },
+      now: { door: "Ber", open: "akerde", closed: "girewte", unknown: "sînyal çin o", next: "Hadiseyo ke yeno", none: "çîyêk plan nêbîyo", merges: "Na hefte de yew bîyî", flag: "Ala ewroyêne pele ser o niya. Berî ra bipers, bi formato ke her hackerspace pê qisey keno.", caption: "Û ewro, rasterast. Hewcedarîya demêk çin a." }
     }
   },
   rules: {

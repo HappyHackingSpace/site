@@ -8,16 +8,28 @@ import { Label, Num, Section, text } from '@/components/ui'
 import { getT } from '@/i18n/server'
 import { fmt, rich } from '@/i18n/rich'
 import { localLineage } from '@/lib/culture'
-import { eventKinds, formatDate, getPast } from '@/lib/events'
-import { EventStrip, type StripEvent } from '@/components/culture/event-strip'
-import { Declassify } from '@/components/culture/declassify'
-import { PageXray } from '@/components/culture/page-xray'
-import { SpaceApiTerminal } from '@/components/culture/spaceapi-terminal'
+import { currentTime, formatDate, getPast, getUpcoming, TIME_ZONE } from '@/lib/events'
+import { mergedSince } from '@/lib/github'
+import { links } from '@/lib/links'
+import { localRules } from '@/lib/rules'
+import { Bbs } from '@/components/culture/bbs'
+import { NowLive } from '@/components/culture/now-live'
+import { PaperTape } from '@/components/culture/paper-tape'
+import { Wiki2007 } from '@/components/culture/wiki-2007'
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getT()
   return { title: t.culture.metaTitle, description: t.culture.metaDescription }
 }
+
+// Teleprinters and 1984 terminals only had plain capitals: drop accents and dotless i.
+const plain = (s: string) =>
+  s
+    .replace(/ı/g, 'i')
+    .normalize('NFD')
+    .replace(/[^\x20-\x7e]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
 
 const em = (chunk: React.ReactNode) => <em>{chunk}</em>
 
@@ -37,12 +49,15 @@ export default async function CulturePage() {
   const c = t.culture
   // Our own chapter closes the line; its year comes from the event archive.
   const year = String(Math.min(...past.map(e => e.start.getFullYear())))
-  const v = c.visuals
-  const kindOf = (title: string): StripEvent['kind'] =>
-    eventKinds.hackathons.test(title) ? 'hackathons' : eventKinds.workshops.test(title) ? 'workshops' : eventKinds.amas.test(title) ? 'amas' : /weekly/i.test(title) ? 'weekly' : 'events'
-  const strip: StripEvent[] = [...past]
-    .sort((x, y) => x.start.getTime() - y.start.getTime())
-    .map(e => ({ slug: e.slug, title: e.title, year: e.start.getFullYear(), date: formatDate(e.start, { day: 'numeric', month: 'short', year: 'numeric' }, lang), kind: kindOf(e.title) }))
+  // A day-granular start keeps the merge count cacheable.
+  const weekAgo = new Date((await currentTime()) - 7 * 864e5).toISOString().slice(0, 10)
+  const [upcoming, merged] = await Promise.all([getUpcoming(), mergedSince(weekAgo).catch(() => [])])
+  const e = c.eras
+  const when = (d: Date) => formatDate(d, { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: TIME_ZONE }, 'de').replace(',', '')
+  const next = upcoming[0]
+  const tape = `HAPPY HACKING SPACE ${plain(city)}. ${next ? `NEXT: ${plain(next.title).slice(0, 40)} ${when(next.start)}. ` : ''}ALL WELCOME.`
+  const weekly = upcoming.find(x => /weekly/i.test(x.title))
+  const weeklyWhen = weekly ? formatDate(weekly.start, { weekday: 'long', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: TIME_ZONE }, 'en') : 'every week'
   const lineage = [...localLineage(t), { when: year, id: 'hhs', what: t.about.lineage.milestones.first }]
   return (
     <>
@@ -79,12 +94,25 @@ export default async function CulturePage() {
         <p>{c.procedure.p2}</p>
       </Chapter>
 
-      <Chapter id="hack" kicker={c.hack.kicker} title={c.hack.title} aside={<PageXray labels={v.xray} />}>
+      <Chapter id="hack" kicker={c.hack.kicker} title={c.hack.title} aside={<PaperTape message={tape} hidden="T4P3 N3V3R L13S" labels={e.tape} />}>
         <p>{c.hack.p1}</p>
         <p>{c.hack.p2}</p>
       </Chapter>
 
-      <Chapter id="ethic" kicker={c.ethic.kicker} title={c.ethic.title} aside={<Declassify lines={Object.values(t.rules.ethic)} labels={v.declassify} />}>
+      <Chapter id="ethic" kicker={c.ethic.kicker} title={c.ethic.title}
+        aside={
+          <Bbs
+            labels={e.bbs}
+            data={{
+              city: plain(city),
+              count: past.length,
+              year,
+              join: links.join.replace(/^https?:\/\//, ''),
+              events: upcoming.slice(0, 4).map(x => ({ date: when(x.start).slice(0, 10), title: plain(x.title) })),
+              rules: [{ n: 0, title: 'Pireze hayat doxri yasanmaz' }, ...localRules(t).map(r => ({ n: r.number, title: plain(r.title) }))]
+            }}
+          />
+        }>
         <p>{c.ethic.p1}</p>
         <p>
           {rich(c.ethic.p2, {
@@ -97,7 +125,7 @@ export default async function CulturePage() {
         </p>
       </Chapter>
 
-      <Chapter id="spaces" kicker={c.spaces.kicker} title={c.spaces.title} aside={<SpaceApiTerminal labels={v.spaceapi} />}>
+      <Chapter id="spaces" kicker={c.spaces.kicker} title={c.spaces.title} aside={<Wiki2007 labels={e.wiki} info={{ year, city, count: past.length, weekly: weeklyWhen, site: 'happyhacking.space', github: 'github.com/happyhackingspace' }} />}>
         <p>{c.spaces.p1}</p>
         <p>
           {rich(
@@ -114,7 +142,7 @@ export default async function CulturePage() {
         </p>
       </Chapter>
 
-      <Chapter id="hhs" kicker={year} title={c.hhs.title} aside={<EventStrip events={strip} labels={{ ...v.strip, events: t.home.kinds.events.label, workshops: t.home.kinds.workshops.label, amas: t.home.kinds.amas.label, hackathons: t.home.kinds.hackathons.label }} />}>
+      <Chapter id="hhs" kicker={year} title={c.hhs.title} aside={<NowLive merges={merged.length} labels={e.now} />}>
         <p>{fmt(c.hhs.p1, { city, year, count: past.length })}</p>
         <p>
           {rich(c.hhs.p2, {

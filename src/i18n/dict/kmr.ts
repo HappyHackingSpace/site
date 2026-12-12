@@ -55,7 +55,7 @@ const dict: PartialDict = {
         fortune: 'gotinek ji yên berî me',
         glider: 'amblema hackeran',
         jazari: 'li vir kê pêşî makîne bername kir',
-        ctf: 'di vê malperê de sê ala veşartî ne',
+        ctf: 'di vê malperê de şeş ala veşartî ne',
         mcp: 'ajanê xwe yê AIyê bi vê malperê ve girê bide',
         finger: 'pelên kesekî di dara berûyê de geş bike',
         fox: 'rovî li ber dergeh bibîne'
@@ -87,13 +87,13 @@ const dict: PartialDict = {
       },
       mcp: { intro: 'Ajanê xwe bi vê malperê ve girê bide:', then: 'Paşê jê bipirse ka vê hefteyê çi heye.' },
       ctf: {
-        intro: 'Di vê malperê de sê ala veşartî ne. Format: HHS{...}. {found} ji {total} hatine dîtin.',
+        intro: 'Di vê malperê de şeş ala veşartî ne. Format: HHS{...}. {found} ji {total} hatine dîtin.',
         hints: {
           '1': 'Pêşdebir amûrên xwe vekirî dihêlin. Tu jî wisa bike.',
           '2': 'Ji robotan re tê gotin ku neçin ku derê. Ya ku ji wan re tê gotin bixwîne.',
           '3': 'Ji cih bipirse ka vekirî ye, paşê ji laşê bersivê wêdetir binêre.'
         },
-        submit: 'Yekê bi `submit HHS{...}` bişîne. Te her sê dîtin? Li hevdîtinekê nîşan bide.'
+        submit: 'Yekê bi `submit HHS{...}` bişîne. Te her şeş dîtin? Li hevdîtinekê nîşan bide.'
       },
       submit: {
         usage: 'Bikaranîn: submit HHS{...}',
@@ -215,6 +215,7 @@ const dict: PartialDict = {
         waningCrescent: 'hilala ku kêm dibe'
       },
       rules: {
+        zero: "Piştî dirûnê zevî bi qirşê girtî ye. Rovîyek perçeyekê paqij dike û li ser axa vekirî şînek derdikeve.",
         excellent: 'Rovîyek diçe ba nûhatiyekî ku bi tenê rûniştiye û li kêleka wî rûdine.',
         doOcracy: 'Kevirek ji dîwarekî kêm e. Rovîyek tê û bêyî ku ji kesî bipirse, wî dîsa datîne cihê wî.',
         owing: 'Rovîyek keştiyeke fezayê ji Lîstika Jiyanê di ser tabloyê re ji rovîyekî ciwantir re dişîne, û dema digihêje, ew geş dibe.'
@@ -538,11 +539,11 @@ const dict: PartialDict = {
       p1: "Bûyera me ya yekem di sala {year} de li {city} bû. Piştî {count} bûyeran, civîn, atolye, AMA û hackathon hîn jî ji aliyê kesên ku tên û dikin ve têne meşandin.",
       p2: "Para me ya rêzê, bûyer bi bûyer, li <a>rûpela derbarê me de</a> ye. Tomara din a te ye."
     },
-    visuals: {
-      xray: { on: "Vê rûpelê veqetîne", off: "Dîsa bi hev ve bike", hint: "Ji bo dîtina ji çi pêk tê, nîşanî her tiştî bide. Esc wê vedigerîne.", count: "Ev rûpel ji {n} hêmanan pêk tê.", caption: "Di 1955an de hack tê wateya veqetandina tiştekî da ku bê dîtin ka çawa dixebite. Ev bişkok vê yekê bi rûpela ku tu dixwînî dike." },
-      declassify: { caption: "Şeş rêzên Levy û duyên Chaos Computer Clubê, reşkirî. Agahî divê azad be: ji bo azadkirina rêzekê lê bitikîne.", all: "Hemûyan veke", record: "Tomara endam", protected: "Girtî dimîne. Rêz 08: daneyên taybet biparêze.", stamp: "NEPENÎ" },
-      spaceapi: { caption: "Hackerspace bi formateke hevpar, SpaceAPI, ji cîhanê re dibêjin ka deriyê wan vekirî ye an na. Ev ya me ye, rasterast ji vê malperê tê kişandin.", noState: "raporeke deriyê ya nû tune, ji ber vê rewş li şûna texmînê vala tê hiştin" },
-      strip: { caption: "Her bûyer ji ya yekem û pê ve, her yek xaneyek, ji kevn ber bi nû. Ji bo dîtinê nîşanî yekê bide, an jî bixebitîne: dîroka me wekî tabloya Lîstika Jiyanê.", weekly: "civînên heftane", play: "Dîroka me bixebitîne", pause: "Rawestîne", reset: "Vegere arşîvê", generation: "nifş {n}" }
+    eras: {
+      tape: { read: "Şerîda qulkirî, ber bi aliyekî ve bikişîne", chart: "Qul çawa têne xwendin", caption: "Heke HHS di 1955an de hebûya, teleprinterekê dê hevdîtin wiha ragihanda: ji bo her tîpekê pênc qul. Ji bo xwendinê nîşanî şerîdê bide. Şerîd piştî peyamê jî didome; ji bo yên din tablo bes e." },
+      bbs: { dial: "Girê bide", hangup: "Biqedîne", mute: "Bê deng", caption: "Di 1984an de tu dê bi telefonê bi HHSê ve girê bidayî. Li girê bide bitikîne, paşê HELP binivîse.", prompt: ">" },
+      wiki: { caption: "Rûpela me dê di 2007an de li ser wîkiya hackerspaceekê wiha xuya bikira. Her tiştê tê de rast e. Wîkiyan tiştên ku rûpel nîşan nedida jî diparastin." },
+      now: { door: "Derî", open: "vekirî", closed: "girtî", unknown: "sînyal tune", next: "Bûyera bê", none: "tiştek nehatiye plankirin", merges: "Vê heftiyê hatin yekkirin", flag: "Ala îro ne li ser rûpelê ye. Ji deriyê bipirse, bi formata ku her hackerspace pê diaxive.", caption: "Û îro, rasterast. Pêdivî bi serdemekê nîne." }
     }
   },
   rules: {

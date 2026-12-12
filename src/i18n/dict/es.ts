@@ -55,7 +55,7 @@ const dict: PartialDict = {
         fortune: 'una frase de quienes vinieron antes',
         glider: 'el emblema hacker',
         jazari: 'quién programó máquinas aquí primero',
-        ctf: 'hay tres flags escondidas en este sitio',
+        ctf: 'hay seis flags escondidas en este sitio',
         mcp: 'conecta tu agente de IA a este sitio',
         finger: 'ilumina las hojas de una persona en el roble',
         fox: 'encuentra al zorro en la puerta'
@@ -87,13 +87,13 @@ const dict: PartialDict = {
       },
       mcp: { intro: 'Conecta tu agente a este sitio:', then: 'Luego pregúntale qué hay esta semana.' },
       ctf: {
-        intro: 'Hay tres flags escondidas en este sitio web. Formato: HHS{...}. Encontradas {found} de {total}.',
+        intro: 'Hay seis flags escondidas en este sitio web. Formato: HHS{...}. Encontradas {found} de {total}.',
         hints: {
           '1': 'Los desarrolladores tienen sus herramientas abiertas. Tú también deberías.',
           '2': 'A los robots se les dice adónde no ir. Lee lo que se les dice.',
           '3': 'Pregúntale al espacio si está abierto y luego mira más allá del body.'
         },
-        submit: 'Envía una con `submit HHS{...}`. ¿Encontraste las tres? Enséñalo en un meetup.'
+        submit: 'Envía una con `submit HHS{...}`. ¿Encontraste las seis? Enséñalo en un meetup.'
       },
       submit: {
         usage: 'Uso: submit HHS{...}',
@@ -215,6 +215,7 @@ const dict: PartialDict = {
         waningCrescent: 'luna menguante'
       },
       rules: {
+        zero: "Tras la cosecha, el campo está cubierto de rastrojo. Un zorro limpia un trozo y en la tierra despejada brota un tallo.",
         excellent: 'Un zorro se acerca a alguien nuevo que está sentado solo y se sienta a su lado.',
         doOcracy: 'Falta un ladrillo en un muro. Un zorro se acerca y lo vuelve a poner sin preguntar a nadie.',
         owing: 'Un zorro envía una nave del Juego de la vida por un tablero hacia un zorro más joven, que se ilumina cuando le llega.'
@@ -539,11 +540,11 @@ const dict: PartialDict = {
       p1: "Nuestro primer evento fue en {city} en {year}. {count} eventos después, los encuentros, talleres, AMAs y hackatones los siguen organizando quienes se presentan a hacerlos.",
       p2: "Nuestra parte de la línea, evento a evento, está en la <a>página sobre nosotros</a>. La próxima entrada es tuya."
     },
-    visuals: {
-      xray: { on: "Desmontar esta página", off: "Volver a montarla", hint: "Señala cualquier cosa para ver de qué está hecha. Esc la vuelve a montar.", count: "Esta página tiene {n} elementos.", caption: "En 1955, un hack era desmontar algo para ver cómo funciona. Este interruptor le hace eso a la página que estás leyendo." },
-      declassify: { caption: "Las seis líneas de Levy y las dos del Chaos Computer Club, tachadas. La información debe ser libre: haz clic en una línea para liberarla.", all: "Desclasificar todo", record: "Ficha de miembro", protected: "Sigue tachada. Línea 08: protege los datos privados.", stamp: "CLASIFICADO" },
-      spaceapi: { caption: "Los hackerspaces cuentan al mundo si su puerta está abierta con un formato común, SpaceAPI. Este es el nuestro, cargado en directo desde este sitio.", noState: "no hay un aviso reciente de la puerta, así que el estado se omite en vez de adivinarlo" },
-      strip: { caption: "Cada evento desde el primero, una celda cada uno, del más antiguo al más reciente. Señala uno para verlo o ejecútalo: nuestra historia como tablero del Juego de la Vida.", weekly: "encuentros semanales", play: "Ejecutar nuestra historia", pause: "Pausa", reset: "Volver al archivo", generation: "generación {n}" }
+    eras: {
+      tape: { read: "Cinta perforada, desplázate a los lados", chart: "Cómo leer los agujeros", caption: "Si HHS hubiera existido en 1955, un teleimpresor habría anunciado el encuentro así: cinco agujeros por letra. Señala la cinta para leerla. La cinta sigue después del mensaje, y para el resto basta la tabla." },
+      bbs: { dial: "Marcar", hangup: "Colgar", mute: "Sin sonido", caption: "En 1984 habrías llamado a HHS por módem. Pulsa marcar y luego escribe HELP.", prompt: ">" },
+      wiki: { caption: "Nuestra página tal como habría aparecido en una wiki de hackerspaces en 2007. Todo lo que dice es cierto. Las wikis también guardaban cosas que la página no mostraba." },
+      now: { door: "Puerta", open: "abierta", closed: "cerrada", unknown: "sin señal", next: "Próximo evento", none: "nada programado", merges: "Fusionado esta semana", flag: "La flag de hoy no está en la página. Pregúntale a la puerta, en el formato que hablan todos los hackerspaces.", caption: "Y hoy, en directo. Sin época." }
     }
   },
   rules: {

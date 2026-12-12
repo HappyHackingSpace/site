@@ -60,10 +60,11 @@ export const culture = {
     p1: "Our first event was in {city} in {year}. {count} events later, the meetups, workshops, AMAs and hackathons are still run by whoever shows up to do them.",
     p2: "Our part of the line, event by event, is on the <a>about page</a>. The next entry is yours."
   },
-  visuals: {
-    xray: { on: "Take this page apart", off: "Put it back together", hint: "Point at anything to see what it’s made of. Esc puts it back.", count: "This page is {n} elements.", caption: "In 1955 a hack meant taking something apart to see how it works. This switch does that to the page you’re reading." },
-    declassify: { caption: "Levy’s six lines and the Chaos Computer Club’s two, redacted. Information should be free: click a line to free it.", all: "Declassify all", record: "Member record", protected: "Stays redacted. Line 08: protect private data.", stamp: "CLASSIFIED" },
-    spaceapi: { caption: "Hackerspaces tell the world whether their door is open in one shared format, SpaceAPI. This is ours, fetched live from this site.", noState: "no fresh door report, so the state is left out instead of guessed" },
-    strip: { caption: "Every event since the first, one cell each, oldest first. Point at one to see it, or run it: our history as a Game of Life board.", weekly: "weekly meetups", play: "Run our history", pause: "Pause", reset: "Back to the archive", generation: "generation {n}" }
+  // What HHS would have been in each era, beside the chapters for 1955, 1984, 2007 and today.
+  eras: {
+    tape: { read: "Paper tape, scroll sideways", chart: "How to read the holes", caption: "If HHS had existed in 1955, this is how a teleprinter would have announced the meetup: five holes a letter. Point at the tape to read it. The tape keeps going after the message, and the chart is all you need for the rest." },
+    bbs: { dial: "Dial in", hangup: "Hang up", mute: "No sound", caption: "In 1984 you would have dialled in to HHS. Press dial, then type HELP.", prompt: ">" },
+    wiki: { caption: "Our page as it would have looked on a 2007 hackerspace wiki. Everything in it is true. Wikis also kept things the page didn’t show." },
+    now: { door: "Door", open: "open", closed: "closed", unknown: "no signal", next: "Next event", none: "nothing scheduled", merges: "Merged this week", flag: "Today’s flag isn’t on the page. Ask the door, in the format every hackerspace speaks.", caption: "And today, live. No era needed." }
   }
 }

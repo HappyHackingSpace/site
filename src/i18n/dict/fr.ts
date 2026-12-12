@@ -55,7 +55,7 @@ const dict: PartialDict = {
         fortune: 'une phrase de celles et ceux venus avant',
         glider: 'l’emblème hacker',
         jazari: 'qui a programmé des machines ici en premier',
-        ctf: 'trois flags sont cachés dans ce site',
+        ctf: 'six flags sont cachés dans ce site',
         mcp: 'connecte ton agent IA à ce site',
         finger: 'allume les feuilles d’une personne dans le chêne',
         fox: 'trouve le renard à la porte'
@@ -87,13 +87,13 @@ const dict: PartialDict = {
       },
       mcp: { intro: 'Connecte ton agent à ce site :', then: 'Puis demande-lui ce qui se passe cette semaine.' },
       ctf: {
-        intro: 'Trois flags sont cachés dans ce site. Format : HHS{...}. Trouvés : {found} sur {total}.',
+        intro: 'Six flags sont cachés dans ce site. Format : HHS{...}. Trouvés : {found} sur {total}.',
         hints: {
           '1': 'Les développeurs gardent leurs outils ouverts. Toi aussi.',
           '2': 'On dit aux robots où ne pas aller. Lis ce qu’on leur dit.',
           '3': 'Demande à l’espace s’il est ouvert, puis regarde au-delà du body.'
         },
-        submit: 'Soumets-en un avec `submit HHS{...}`. Tu as trouvé les trois ? Montre-le à un meetup.'
+        submit: 'Soumets-en un avec `submit HHS{...}`. Tu as trouvé les six ? Montre-le à un meetup.'
       },
       submit: {
         usage: 'Usage : submit HHS{...}',
@@ -215,6 +215,7 @@ const dict: PartialDict = {
         waningCrescent: 'dernier croissant'
       },
       rules: {
+        zero: "Après la moisson, le champ est couvert de chaume. Un renard en dégage un coin, et une pousse sort de la terre libérée.",
         excellent: 'Un renard s’approche d’une personne nouvelle assise seule et s’assoit à côté d’elle.',
         doOcracy: 'Il manque une brique dans un mur. Un renard arrive et la remet sans demander à personne.',
         owing: 'Un renard envoie un vaisseau du Jeu de la vie à travers une grille vers un renard plus jeune, qui s’illumine quand il arrive.'
@@ -539,11 +540,11 @@ const dict: PartialDict = {
       p1: "Notre premier événement a eu lieu à {city} en {year}. {count} événements plus tard, les rencontres, ateliers, AMA et hackathons sont toujours portés par celles et ceux qui viennent les faire.",
       p2: "Notre part de la lignée, événement par événement, est sur la <a>page à propos</a>. La prochaine entrée, c’est toi."
     },
-    visuals: {
-      xray: { on: "Démonter cette page", off: "La remonter", hint: "Pointe n’importe quoi pour voir de quoi c’est fait. Échap la remonte.", count: "Cette page compte {n} éléments.", caption: "En 1955, un hack, c’était démonter quelque chose pour voir comment ça marche. Cet interrupteur le fait à la page que tu lis." },
-      declassify: { caption: "Les six lignes de Levy et les deux du Chaos Computer Club, caviardées. L’information doit être libre : clique sur une ligne pour la libérer.", all: "Tout déclassifier", record: "Fiche membre", protected: "Reste caviardée. Ligne 08 : protéger les données privées.", stamp: "CLASSIFIÉ" },
-      spaceapi: { caption: "Les hackerspaces disent au monde si leur porte est ouverte dans un format commun, SpaceAPI. Voici le nôtre, chargé en direct depuis ce site.", noState: "pas de relevé récent de la porte, donc l’état est omis plutôt que deviné" },
-      strip: { caption: "Chaque événement depuis le premier, une cellule chacun, du plus ancien au plus récent. Pointe-en un pour le voir, ou lance-le : notre histoire en plateau du Jeu de la vie.", weekly: "rencontres hebdomadaires", play: "Lancer notre histoire", pause: "Pause", reset: "Retour aux archives", generation: "génération {n}" }
+    eras: {
+      tape: { read: "Bande perforée, fais défiler de côté", chart: "Comment lire les trous", caption: "Si HHS avait existé en 1955, un téléscripteur aurait annoncé la rencontre ainsi : cinq trous par lettre. Pointe la bande pour la lire. La bande continue après le message, et pour la suite, le tableau suffit." },
+      bbs: { dial: "Composer", hangup: "Raccrocher", mute: "Sans son", caption: "En 1984, tu aurais appelé HHS par modem. Appuie sur composer, puis tape HELP.", prompt: ">" },
+      wiki: { caption: "Notre page telle qu’elle aurait été sur un wiki de hackerspaces en 2007. Tout y est vrai. Les wikis gardaient aussi des choses que la page ne montrait pas." },
+      now: { door: "Porte", open: "ouverte", closed: "fermée", unknown: "pas de signal", next: "Prochain événement", none: "rien de prévu", merges: "Fusionné cette semaine", flag: "Le flag du jour n’est pas sur la page. Demande à la porte, dans le format que parlent tous les hackerspaces.", caption: "Et aujourd’hui, en direct. Sans époque." }
     }
   },
   rules: {

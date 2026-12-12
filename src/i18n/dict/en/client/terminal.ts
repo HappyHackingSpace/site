@@ -17,7 +17,7 @@ export const terminal = {
     fortune: 'a line from the people who came before',
     glider: 'the hacker emblem',
     jazari: 'who programmed machines here first',
-    ctf: 'three flags are hidden in this site',
+    ctf: 'six flags are hidden in this site',
     mcp: 'connect your AI agent to this site',
     finger: "light up one person's leaves in the oak",
     fox: 'find the fox at the gate'
@@ -51,14 +51,14 @@ export const terminal = {
   },
   mcp: { intro: 'Connect your agent to this site:', then: 'Then ask it what is on this week.' },
   ctf: {
-    intro: 'Three flags are hidden in this website. Format: HHS{...}. Found {found} of {total}.',
+    intro: 'Six flags are hidden in this website. Format: HHS{...}. Found {found} of {total}.',
     // One hint per hidden flag, in the order the flags are listed in src/lib/ctf.ts.
     hints: {
       '1': 'Developers keep their tools open. So should you.',
       '2': 'Robots are told where not to go. Read what they are told.',
       '3': 'Ask the space whether it is open, then look past the body.'
     },
-    submit: 'Submit one with `submit HHS{...}`. Found all three? Show this at a meetup.'
+    submit: 'Submit one with `submit HHS{...}`. Found all six? Show this at a meetup.'
   },
   submit: {
     usage: 'Usage: submit HHS{...}',

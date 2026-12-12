@@ -55,7 +55,7 @@ const dict: PartialDict = {
         fortune: 'senden önce gelenlerden bir söz',
         glider: 'hacker amblemi',
         jazari: 'burada makineleri ilk kim programladı',
-        ctf: 'bu sitede üç bayrak saklı',
+        ctf: 'bu sitede altı bayrak saklı',
         mcp: 'AI ajanını bu siteye bağla',
         finger: 'bir kişinin meşedeki yapraklarını yak',
         fox: 'kapıdaki tilkiyi bul'
@@ -87,13 +87,13 @@ const dict: PartialDict = {
       },
       mcp: { intro: 'Ajanını bu siteye bağla:', then: 'Sonra ona bu hafta neler olduğunu sor.' },
       ctf: {
-        intro: 'Bu sitede üç bayrak saklı. Biçim: HHS{...}. Bulunan: {found}/{total}.',
+        intro: 'Bu sitede altı bayrak saklı. Biçim: HHS{...}. Bulunan: {found}/{total}.',
         hints: {
           '1': 'Geliştiriciler araçlarını açık tutar. Sen de tut.',
           '2': 'Robotlara nereye gitmemeleri gerektiği söylenir. Onlara ne söylendiğini oku.',
           '3': 'Mekâna açık olup olmadığını sor, sonra gövdenin ötesine bak.'
         },
-        submit: '`submit HHS{...}` ile birini gönder. Üçünü de buldun mu? Bir buluşmada göster.'
+        submit: '`submit HHS{...}` ile birini gönder. Altısını da buldun mu? Bir buluşmada göster.'
       },
       submit: {
         usage: 'Kullanım: submit HHS{...}',
@@ -215,6 +215,7 @@ const dict: PartialDict = {
         waningCrescent: 'küçülen hilal'
       },
       rules: {
+        zero: "Hasattan sonra tarla anızla kaplı. Bir tilki bir parçasını temizliyor ve açılan toprakta bir filiz çıkıyor.",
         excellent: 'Bir tilki, tek başına oturan yeni gelen birinin yanına gidip oturur.',
         doOcracy: 'Bir duvardan bir tuğla eksik. Bir tilki gelir ve kimseye sormadan onu yerine koyar.',
         owing: 'Bir tilki, Hayat Oyunu’ndan bir uzay gemisini tahtanın öbür ucundaki genç bir tilkiye yollar; gemi varınca gencin yüzü aydınlanır.'
@@ -538,15 +539,15 @@ const dict: PartialDict = {
       p1: "İlk etkinliğimiz {year} yılında {city}’da oldu. {count} etkinlik sonra buluşmaları, atölyeleri, AMA’ları ve hackathon’ları hâlâ gelip yapanlar yürütüyor.",
       p2: "Çizginin bize düşen kısmı, etkinlik etkinlik, <a>hakkımızda sayfasında</a>. Sıradaki kayıt senin."
     },
-    visuals: {
-      xray: { on: "Bu sayfayı sök", off: "Geri topla", hint: "Neden yapıldığını görmek için herhangi bir şeyin üzerine gel. Esc geri toplar.", count: "Bu sayfa {n} öğeden oluşuyor.", caption: "1955’te hack, bir şeyin nasıl çalıştığını görmek için onu sökmek demekti. Bu düğme okuduğun sayfaya bunu yapar." },
-      declassify: { caption: "Levy’nin altı satırı ve Chaos Computer Club’ın iki satırı, karartılmış. Bilgi özgür olmalı: bir satırı serbest bırakmak için tıkla.", all: "Hepsini aç", record: "Üye kaydı", protected: "Kapalı kalır. Satır 08: özel veriyi koru.", stamp: "GİZLİ" },
-      spaceapi: { caption: "Hackerspace’ler kapılarının açık olup olmadığını tek bir ortak formatla, SpaceAPI ile duyurur. Bu bizimki, bu siteden canlı çekiliyor.", noState: "güncel kapı bilgisi yok, bu yüzden durum tahmin edilmek yerine boş bırakılıyor" },
-      strip: { caption: "İlk etkinlikten bu yana her etkinlik bir hücre, eskiden yeniye. Görmek için birinin üzerine gel ya da çalıştır: tarihimiz bir Hayat Oyunu tahtası olarak.", weekly: "haftalık buluşmalar", play: "Tarihimizi çalıştır", pause: "Duraklat", reset: "Arşive dön", generation: "nesil {n}" }
+    eras: {
+      tape: { read: "Delikli şerit, yana kaydır", chart: "Delikler nasıl okunur", caption: "HHS 1955’te var olsaydı, buluşmayı bir teleprinter böyle duyururdu: her harf için beş delik. Okumak için şeridin üzerine gel. Şerit mesajdan sonra da devam ediyor; gerisi için tablo yeterli." },
+      bbs: { dial: "Bağlan", hangup: "Kapat", mute: "Ses yok", caption: "1984’te HHS’ye telefonla bağlanırdın. Bağlan’a bas, sonra HELP yaz.", prompt: ">" },
+      wiki: { caption: "2007’de bir hackerspace wiki’sinde sayfamız böyle görünürdü. İçindeki her şey doğru. Wiki’ler sayfada görünmeyen şeyleri de saklardı." },
+      now: { door: "Kapı", open: "açık", closed: "kapalı", unknown: "sinyal yok", next: "Sıradaki etkinlik", none: "planlanmış bir şey yok", merges: "Bu hafta birleşen", flag: "Bugünün bayrağı sayfada değil. Kapıya sor, her hackerspace’in konuştuğu formatta.", caption: "Ve bugün, canlı. Çağa gerek yok." }
     }
   },
   rules: {
-    zero: { meaning: "“Pirêze hayat doxrî yaşanmaz.” Pirêze, hasattan sonra tarlada kalan anızdır. Diyarbakır’da yalan anlamına da gelir.", body: "Anız toprağı örttükçe yeni bir şey filizlenmez. Önce onu temizle: kod hakkında, birbirimiz hakkında ve bu şehir hakkında doğruyu söyle. Diğer üç kural bu toprağın üzerinde durur.", read: "Yazıyı oku" },
+    zero: { meaning: "“Pirêze hayat doxrî yaşanmaz.” Pirêze, hasattan sonra tarlada kalan anızdır. Amed’de yalan anlamına da gelir.", body: "Anız toprağı örttükçe yeni bir şey filizlenmez. Önce onu temizle: kod hakkında, birbirimiz hakkında ve bu şehir hakkında doğruyu söyle. Diğer üç kural bu toprağın üzerinde durur.", read: "Yazıyı oku" },
     items: {
       '1': {
         title: 'Birbirinize harika davranın',

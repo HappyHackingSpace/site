@@ -55,7 +55,7 @@ const dict: PartialDict = {
         fortune: 'ein Satz von denen, die vor uns da waren',
         glider: 'das Hacker-Emblem',
         jazari: 'wer hier zuerst Maschinen programmiert hat',
-        ctf: 'auf dieser Seite sind drei Flags versteckt',
+        ctf: 'auf dieser Seite sind sechs Flags versteckt',
         mcp: 'verbinde deinen KI-Agenten mit dieser Seite',
         finger: 'die Blätter einer Person in der Eiche aufleuchten lassen',
         fox: 'finde den Fuchs am Tor'
@@ -87,13 +87,13 @@ const dict: PartialDict = {
       },
       mcp: { intro: 'Verbinde deinen Agenten mit dieser Seite:', then: 'Dann frag ihn, was diese Woche los ist.' },
       ctf: {
-        intro: 'Auf dieser Website sind drei Flags versteckt. Format: HHS{...}. Gefunden: {found} von {total}.',
+        intro: 'Auf dieser Website sind sechs Flags versteckt. Format: HHS{...}. Gefunden: {found} von {total}.',
         hints: {
           '1': 'Entwickler haben ihre Werkzeuge immer offen. Du solltest das auch.',
           '2': 'Robotern wird gesagt, wo sie nicht hindürfen. Lies, was man ihnen sagt.',
           '3': 'Frag den Space, ob er offen ist, und schau dann hinter den Body.'
         },
-        submit: 'Reich eine mit `submit HHS{...}` ein. Alle drei gefunden? Zeig es bei einem Treffen.'
+        submit: 'Reich eine mit `submit HHS{...}` ein. Alle sechs gefunden? Zeig es bei einem Treffen.'
       },
       submit: {
         usage: 'Aufruf: submit HHS{...}',
@@ -215,6 +215,7 @@ const dict: PartialDict = {
         waningCrescent: 'abnehmende Sichel'
       },
       rules: {
+        zero: "Nach der Ernte ist das Feld voller Stoppeln. Ein Fuchs räumt ein Stück frei, und auf dem freien Boden kommt ein Trieb heraus.",
         excellent: 'Ein Fuchs geht zu einem Neuling, der allein sitzt, und setzt sich neben ihn.',
         doOcracy: 'In einer Mauer fehlt ein Stein. Ein Fuchs kommt und setzt ihn wieder ein, ohne jemanden zu fragen.',
         owing: 'Ein Fuchs schickt ein Raumschiff aus dem Spiel des Lebens über ein Spielfeld zu einem jüngeren Fuchs, der aufleuchtet, als es ankommt.'
@@ -539,11 +540,11 @@ const dict: PartialDict = {
       p1: "Unser erstes Event fand {year} in {city} statt. {count} Events später machen immer noch die Meetups, Workshops, AMAs und Hackathons, die auftauchen und anpacken.",
       p2: "Unser Teil der Linie, Event für Event, steht auf der <a>Über-uns-Seite</a>. Der nächste Eintrag gehört dir."
     },
-    visuals: {
-      xray: { on: "Diese Seite zerlegen", off: "Wieder zusammensetzen", hint: "Zeig auf irgendetwas, um zu sehen, woraus es besteht. Esc setzt sie wieder zusammen.", count: "Diese Seite besteht aus {n} Elementen.", caption: "1955 hieß ein Hack, etwas auseinanderzunehmen, um zu sehen, wie es funktioniert. Dieser Schalter macht das mit der Seite, die du gerade liest." },
-      declassify: { caption: "Levys sechs Zeilen und die zwei des Chaos Computer Club, geschwärzt. Informationen sollten frei sein: Klick auf eine Zeile, um sie freizugeben.", all: "Alles freigeben", record: "Mitgliederdaten", protected: "Bleibt geschwärzt. Zeile 08: private Daten schützen.", stamp: "GEHEIM" },
-      spaceapi: { caption: "Hackerspaces teilen der Welt in einem gemeinsamen Format, SpaceAPI, mit, ob ihre Tür offen ist. Das ist unseres, live von dieser Seite geladen.", noState: "keine aktuelle Türmeldung, deshalb fehlt der Status statt geraten zu werden" },
-      strip: { caption: "Jedes Event seit dem ersten als eine Zelle, das älteste zuerst. Zeig auf eine, um sie zu sehen, oder lass es laufen: unsere Geschichte als Game-of-Life-Feld.", weekly: "wöchentliche Treffen", play: "Unsere Geschichte laufen lassen", pause: "Pause", reset: "Zurück zum Archiv", generation: "Generation {n}" }
+    eras: {
+      tape: { read: "Lochstreifen, seitlich scrollen", chart: "So liest man die Löcher", caption: "Hätte es HHS 1955 gegeben, hätte ein Fernschreiber das Treffen so angekündigt: fünf Löcher pro Buchstabe. Zeig auf den Streifen, um ihn zu lesen. Nach der Nachricht geht der Streifen weiter, und für den Rest reicht die Tabelle." },
+      bbs: { dial: "Einwählen", hangup: "Auflegen", mute: "Ohne Ton", caption: "1984 hättest du dich bei HHS eingewählt. Drück auf Einwählen und tipp dann HELP.", prompt: ">" },
+      wiki: { caption: "Unsere Seite, wie sie 2007 in einem Hackerspace-Wiki ausgesehen hätte. Alles darin stimmt. Wikis haben auch Dinge aufbewahrt, die die Seite nicht zeigte." },
+      now: { door: "Tür", open: "offen", closed: "zu", unknown: "kein Signal", next: "Nächstes Event", none: "nichts geplant", merges: "Diese Woche gemergt", flag: "Die heutige Flag steht nicht auf der Seite. Frag die Tür, im Format, das jeder Hackerspace spricht.", caption: "Und heute, live. Ganz ohne Epoche." }
     }
   },
   rules: {

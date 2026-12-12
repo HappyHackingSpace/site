@@ -55,7 +55,7 @@ const dict: PartialDict = {
         fortune: '前人留下的一句话',
         glider: '黑客徽标',
         jazari: '谁最早在这里给机器编程',
-        ctf: '本站藏着三个 flag',
+        ctf: '本站藏着六个 flag',
         mcp: '把你的 AI 智能体连到本站',
         finger: '在橡树上点亮某个人的叶子',
         fox: '去城门找狐狸'
@@ -87,13 +87,13 @@ const dict: PartialDict = {
       },
       mcp: { intro: '把你的智能体连到本站：', then: '然后问它本周有什么活动。' },
       ctf: {
-        intro: '本站藏着三个 flag。格式：HHS{...}。已找到 {found}/{total}。',
+        intro: '本站藏着六个 flag。格式：HHS{...}。已找到 {found}/{total}。',
         hints: {
           '1': '开发者总是开着工具。你也应该这样。',
           '2': '机器人会被告知哪里不能去。读读它们被告知了什么。',
           '3': '问问这个空间开没开门，然后看看正文之外的东西。'
         },
-        submit: '用 `submit HHS{...}` 提交。三个都找到了？在聚会上给我们看看。'
+        submit: '用 `submit HHS{...}` 提交。六个都找到了？在聚会上给我们看看。'
       },
       submit: {
         usage: '用法：submit HHS{...}',
@@ -215,6 +215,7 @@ const dict: PartialDict = {
         waningCrescent: '残月'
       },
       rules: {
+        zero: "收割之后，田里满是残茬。一只狐狸清出一小块地，一株嫩芽从清好的土里冒了出来。",
         excellent: '一只狐狸走到独自坐着的新人身边，在旁边坐下。',
         doOcracy: '墙上少了一块砖。一只狐狸走过去，没问任何人就把它补上了。',
         owing: '一只狐狸把生命游戏里的一艘飞船穿过棋盘送给一只小狐狸，飞船到达时小狐狸亮了起来。'
@@ -539,11 +540,11 @@ const dict: PartialDict = {
       p1: "我们的第一场活动于 {year} 年在 {city} 举办。{count} 场活动之后，聚会、工作坊、AMA 和黑客松依然由愿意来动手的人来办。",
       p2: "我们在这条线上的部分，一场接一场，都在<a>关于页面</a>上。下一条，由你来写。"
     },
-    visuals: {
-      xray: { on: "拆开这个页面", off: "装回去", hint: "指向任何东西，看看它由什么构成。按 Esc 装回去。", count: "这个页面由 {n} 个元素组成。", caption: "1955 年，hack 的意思是把东西拆开，看看它怎么运作。这个开关就对你正在读的页面这么做。" },
-      declassify: { caption: "Levy 的六条和 Chaos Computer Club 的两条，被涂黑了。信息应当自由：点击一行就能让它重见天日。", all: "全部解密", record: "成员记录", protected: "保持涂黑。第 08 条：保护私人数据。", stamp: "机密" },
-      spaceapi: { caption: "黑客空间用同一种通用格式 SpaceAPI 告诉世界自己的门开着没有。这是我们的，直接从本站实时读取。", noState: "没有最新的门状态报告，所以状态留空，而不是去猜" },
-      strip: { caption: "从第一场起的每一场活动，一场一个格子，从旧到新。指向一个即可查看，或者运行它：把我们的历史变成生命游戏的棋盘。", weekly: "每周聚会", play: "运行我们的历史", pause: "暂停", reset: "回到档案", generation: "第 {n} 代" }
+    eras: {
+      tape: { read: "穿孔纸带，左右滑动", chart: "怎么读这些孔", caption: "如果 HHS 在 1955 年就存在，电传打字机会这样宣布聚会：每个字母五个孔。指向纸带就能读出来。纸带在消息之后还在继续，剩下的部分看对照表就够了。" },
+      bbs: { dial: "拨号", hangup: "挂断", mute: "静音", caption: "1984 年，你会用调制解调器拨入 HHS。点拨号，然后输入 HELP。", prompt: ">" },
+      wiki: { caption: "我们的页面在 2007 年黑客空间维基上会是这个样子。里面的一切都是真的。维基也会保存页面上不显示的东西。" },
+      now: { door: "门", open: "开着", closed: "关着", unknown: "没有信号", next: "下一场活动", none: "暂无安排", merges: "本周合并", flag: "今天的 flag 不在页面上。去问门，用每个黑客空间都通用的格式。", caption: "还有今天，实时的。不需要年代。" }
     }
   },
   rules: {

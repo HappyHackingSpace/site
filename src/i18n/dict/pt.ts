@@ -55,7 +55,7 @@ const dict: PartialDict = {
         fortune: 'uma frase de quem veio antes',
         glider: 'o emblema hacker',
         jazari: 'quem programou máquinas aqui primeiro',
-        ctf: 'há três flags escondidas neste site',
+        ctf: 'há seis flags escondidas neste site',
         mcp: 'conecte seu agente de IA a este site',
         finger: 'acende as folhas de uma pessoa no carvalho',
         fox: 'encontre a raposa no portão'
@@ -87,13 +87,13 @@ const dict: PartialDict = {
       },
       mcp: { intro: 'Conecte seu agente a este site:', then: 'Depois pergunte o que rola esta semana.' },
       ctf: {
-        intro: 'Há três flags escondidas neste site. Formato: HHS{...}. Encontradas {found} de {total}.',
+        intro: 'Há seis flags escondidas neste site. Formato: HHS{...}. Encontradas {found} de {total}.',
         hints: {
           '1': 'Desenvolvedores deixam suas ferramentas abertas. Você também deveria.',
           '2': 'Os robôs ouvem aonde não ir. Leia o que dizem a eles.',
           '3': 'Pergunte ao espaço se ele está aberto e depois olhe além do body.'
         },
-        submit: 'Envie uma com `submit HHS{...}`. Achou as três? Mostre isso num meetup.'
+        submit: 'Envie uma com `submit HHS{...}`. Achou as seis? Mostre isso num meetup.'
       },
       submit: {
         usage: 'Uso: submit HHS{...}',
@@ -215,6 +215,7 @@ const dict: PartialDict = {
         waningCrescent: 'lua minguante'
       },
       rules: {
+        zero: "Depois da colheita, o campo está coberto de restolho. Uma raposa limpa um pedaço, e um broto nasce na terra livre.",
         excellent: 'Uma raposa vai até alguém novo sentado sozinho e se senta ao lado.',
         doOcracy: 'Falta um tijolo num muro. Uma raposa chega e o coloca de volta sem pedir a ninguém.',
         owing: 'Uma raposa manda uma nave do Jogo da Vida por um tabuleiro até uma raposa mais nova, que se ilumina quando ela chega.'
@@ -539,11 +540,11 @@ const dict: PartialDict = {
       p1: "Nosso primeiro evento foi em {city}, em {year}. {count} eventos depois, os encontros, oficinas, AMAs e hackathons continuam sendo feitos por quem aparece para fazê-los.",
       p2: "Nossa parte da linha, evento por evento, está na <a>página sobre</a>. A próxima entrada é sua."
     },
-    visuals: {
-      xray: { on: "Desmontar esta página", off: "Montar de novo", hint: "Aponte para qualquer coisa para ver do que é feita. Esc monta de novo.", count: "Esta página tem {n} elementos.", caption: "Em 1955, um hack era desmontar algo para ver como funciona. Este botão faz isso com a página que você está lendo." },
-      declassify: { caption: "As seis linhas de Levy e as duas do Chaos Computer Club, tarjadas. A informação deve ser livre: clique numa linha para liberá-la.", all: "Liberar tudo", record: "Ficha de membro", protected: "Continua tarjada. Linha 08: proteja dados privados.", stamp: "CONFIDENCIAL" },
-      spaceapi: { caption: "Os hackerspaces contam ao mundo se a porta está aberta num formato comum, o SpaceAPI. Este é o nosso, carregado ao vivo deste site.", noState: "não há aviso recente da porta, então o estado fica de fora em vez de ser adivinhado" },
-      strip: { caption: "Cada evento desde o primeiro, uma célula cada, do mais antigo ao mais recente. Aponte para um para vê-lo ou rode: nossa história como tabuleiro do Jogo da Vida.", weekly: "encontros semanais", play: "Rodar nossa história", pause: "Pausar", reset: "Voltar ao arquivo", generation: "geração {n}" }
+    eras: {
+      tape: { read: "Fita perfurada, role para o lado", chart: "Como ler os furos", caption: "Se o HHS existisse em 1955, um teleimpressor teria anunciado o encontro assim: cinco furos por letra. Aponte para a fita para ler. A fita continua depois da mensagem, e para o resto basta a tabela." },
+      bbs: { dial: "Discar", hangup: "Desligar", mute: "Sem som", caption: "Em 1984 você teria discado para o HHS. Clique em discar e depois digite HELP.", prompt: ">" },
+      wiki: { caption: "Nossa página como teria ficado num wiki de hackerspaces em 2007. Tudo nela é verdade. Os wikis também guardavam coisas que a página não mostrava." },
+      now: { door: "Porta", open: "aberta", closed: "fechada", unknown: "sem sinal", next: "Próximo evento", none: "nada marcado", merges: "Mesclado nesta semana", flag: "A flag de hoje não está na página. Pergunte à porta, no formato que todo hackerspace fala.", caption: "E hoje, ao vivo. Sem época." }
     }
   },
   rules: {
