@@ -45,7 +45,8 @@ const featured = new Set(projects.map(p => p.repo.split('/').pop()!.toLowerCase(
 
 /** Repositories the community actually builds: not template forks. Archived ones included. */
 export async function getOwnRepos(): Promise<Repo[]> {
-  return (await getRepos()).filter(r => !r.fork || featured.has(r.name.toLowerCase()))
+  // Dot repos (.github) hold org settings, not projects, and their URLs read as files.
+  return (await getRepos()).filter(r => !r.name.startsWith('.') && (!r.fork || featured.has(r.name.toLowerCase())))
 }
 
 export async function getRepos(): Promise<Repo[]> {

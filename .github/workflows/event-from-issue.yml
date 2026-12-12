@@ -37,8 +37,25 @@ jobs:
             const isMember = ['OWNER', 'MEMBER', 'COLLABORATOR'].includes(assoc)
             const labels = issue.labels.map(l => l.name)
             const isApproved = labels.includes('approved')
+            const isPublished = labels.includes('published')
+            // Only the act of approving publishes, once. An edit after approval would
+            // otherwise go live unreviewed, so it withdraws the approval instead.
+            const approvedNow = action === 'labeled' && context.payload.label?.name === 'approved'
 
-            core.setOutput('publish', String(isMember && isApproved))
+            core.setOutput('publish', String(isMember && approvedNow && !isPublished))
+
+            if (action === 'edited' && (isApproved || isPublished)) {
+              if (isApproved) {
+                await github.rest.issues.removeLabel({ ...context.repo, issue_number: issue.number, name: 'approved' }).catch(() => {})
+              }
+              await github.rest.issues.createComment({
+                ...context.repo, issue_number: issue.number,
+                body: isPublished
+                  ? 'This event is already published, so editing this issue changes nothing. To change or cancel it, open a new "Update / cancel event" issue.'
+                  : 'This issue changed after it was approved, so the approval was removed. A maintainer will review it again.'
+              })
+              return
+            }
 
             if (!isMember) {
               if (action === 'opened' || action === 'labeled') {

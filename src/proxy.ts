@@ -8,7 +8,8 @@ export function proxy(req: NextRequest) {
   const first = pathname.split('/')[1]
   if (isLocale(first) && first !== defaultLocale) return NextResponse.next()
 
-  const to = (path: string) => NextResponse.redirect(new URL(path + search, req.url))
+  // Collapse leading slashes so /en//example.com stays on this site.
+  const to = (path: string) => NextResponse.redirect(new URL(path.replace(/^\/+/, '/') + search, req.url))
   if (first === defaultLocale) return to(pathname.slice(3) || '/')
   if (first === 'ku') return to('/kmr' + pathname.slice(3))
 
