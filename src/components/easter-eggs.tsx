@@ -12,7 +12,7 @@ const signature = (first: string) => String.raw`
    ooo      You opened the console. Good instinct.
 
    Flag 1 of 6: ${first}
-   Type ctf here for the hints, and submit("HHS{...}") to check a flag.
+   Type ctf here (no slash) for the hints, and submit("HHS{...}") to check a flag.
    Or press / on the page for the terminal. The Konami code works too.
 `
 
