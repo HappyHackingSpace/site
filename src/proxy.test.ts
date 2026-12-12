@@ -24,7 +24,7 @@ describe('proxy canonical', () => {
 
 describe('proxy share images', () => {
   it('serves English share images at the /en address Next writes into the page', () => {
-    for (const path of ['/en/opengraph-image?a234bae9e9926545', '/en/blog/x/opengraph-image', '/en/twitter-image']) {
+    for (const path of ['/en/opengraph-image?a234bae9e9926545', '/en/blog/x/opengraph-image-pwwwzc?fb94d8de5c86ad6b', '/en/twitter-image']) {
       const res = run(path)
       expect(res.status, path).toBe(200)
       expect(res.headers.get('location'), path).toBeNull()
