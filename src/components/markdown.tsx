@@ -24,7 +24,13 @@ export function Markdown({ children, repo, anchors }: { children: string; repo?:
   return (
     <div className="prose-hhs">
       <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw, rehypeTidy, rehypeSanitize]} urlTransform={resolve}
-        components={anchors ? { h2: ({ children: c }) => <h2 id={id(text(c))}>{c}</h2>, h3: ({ children: c }) => <h3 id={id(text(c))}>{c}</h3> } : undefined}>
+        components={{
+          // READMEs can hold hundreds of badges. Lazy images load when scrolled to, and
+          // React does not preload them when the page is only prefetched from a link.
+          // eslint-disable-next-line @next/next/no-img-element
+          img: ({ src, alt, title, width, height }) => <img src={src} alt={alt ?? ''} title={title} width={width} height={height} loading="lazy" decoding="async" />,
+          ...(anchors && { h2: ({ children: c }) => <h2 id={id(text(c))}>{c}</h2>, h3: ({ children: c }) => <h3 id={id(text(c))}>{c}</h3> })
+        }}>
         {children}
       </ReactMarkdown>
     </div>
