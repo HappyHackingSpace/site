@@ -12,7 +12,7 @@ export const misc = {
     badEmail: 'That email address does not look right.',
     noName: 'Please write your name.',
     emailPlaceholder: "Enter your email",
-    note: "Once a month. Unsubscribe any time. How we handle your address: {privacy}.",
+    note: "Unsubscribe any time. How we handle your address: {privacy}.",
     privacy: "privacy policy"
   },
   video: {

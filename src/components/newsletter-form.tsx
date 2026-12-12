@@ -1,9 +1,11 @@
 'use client'
 
 import { useRef, useState } from 'react'
+import Link from '@/i18n/link'
 import { useI18n } from '@/i18n/client'
 
-export function NewsletterForm() {
+// `compact` is the footer's version: email only, an arrow to send, and the privacy note under it.
+export function NewsletterForm({ compact }: { compact?: boolean }) {
   const { t } = useI18n()
   const tx = t.misc.newsletter
   const [state, setState] = useState<'idle' | 'sending' | 'done' | string>('idle')
@@ -21,6 +23,29 @@ export function NewsletterForm() {
   }
 
   if (state === 'done') return <p className="font-pixel text-[13px] text-flag">{tx.done}</p>
+  if (compact) {
+    const [before, after] = tx.note.split('{privacy}')
+    return (
+      <form action={submit} onFocus={() => (opened.current ||= Date.now())}>
+        <div className="flex items-center border-b border-white/15 focus-within:border-flag">
+          <label className="sr-only" htmlFor="nl-footer-email">{tx.email}</label>
+          <input id="nl-footer-email" name="email" type="email" required autoComplete="email" placeholder={tx.emailPlaceholder} className="min-w-0 flex-1 bg-transparent py-3 text-lg text-white placeholder:text-ash focus:outline-none" />
+          <input name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
+          <button disabled={state === 'sending'} aria-label={tx.submit} className="px-2 py-3 text-xl text-ash hover:text-flag disabled:opacity-60 rtl:-scale-x-100">
+            →
+          </button>
+        </div>
+        {state !== 'idle' && state !== 'sending' && <p className="mt-2 text-sm text-stop">{state}</p>}
+        <p className="mt-3 text-[13px] leading-relaxed text-ash">
+          {before}
+          <Link href="/privacy" className="underline underline-offset-2 hover:text-white">
+            {tx.privacy}
+          </Link>
+          {after}
+        </p>
+      </form>
+    )
+  }
   return (
     <form action={submit} onFocus={() => (opened.current ||= Date.now())} className="grid grid-cols-1 gap-3 sm:grid-cols-[1fr_1.4fr_auto]">
       <label className="sr-only" htmlFor="nl-name">{tx.name}</label>

@@ -13,9 +13,11 @@ export async function POST(req: Request) {
   // Bots fill the hidden field or submit instantly; tell them it worked.
   if (website || (typeof ts === 'number' && Date.now() - ts < 2000)) return Response.json({ ok: true })
   if (!isValidEmail(email)) return Response.json({ error: 'badEmail' }, { status: 400 })
-  if (isGibberishName(name)) return Response.json({ error: 'noName' }, { status: 400 })
+  // The footer form asks only for an email, so a name is optional; when one is given it must look real.
+  const named = typeof name === 'string' && name.trim() !== ''
+  if (named && isGibberishName(name)) return Response.json({ error: 'noName' }, { status: 400 })
 
-  const contact = { email: normalizeEmail(email), firstName: String(name).trim(), source: 'website', userGroup: 'Newsletter' }
+  const contact = { email: normalizeEmail(email), ...(named && { firstName: String(name).trim() }), source: 'website', userGroup: 'Newsletter' }
   const headers = { authorization: `Bearer ${key}`, 'content-type': 'application/json' }
   const created = await fetch(`${LOOPS}/create`, { method: 'POST', headers, body: JSON.stringify(contact) })
   if (created.ok) return Response.json({ ok: true })

@@ -349,7 +349,7 @@ const dict: PartialDict = {
         badEmail: '这个邮箱地址看起来不对。',
         noName: '请填写你的名字。',
         emailPlaceholder: "输入你的邮箱",
-        note: "每月一封，随时可退订。我们如何处理你的地址：{privacy}。",
+        note: "我们如何处理你的地址：{privacy}。",
         privacy: "隐私政策"
       },
       video: {

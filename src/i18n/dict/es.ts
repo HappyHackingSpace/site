@@ -349,7 +349,7 @@ const dict: PartialDict = {
         badEmail: 'Esa dirección de correo no parece correcta.',
         noName: 'Escribe tu nombre, por favor.',
         emailPlaceholder: "Tu correo electrónico",
-        note: "Una vez al mes. Puedes darte de baja cuando quieras. Cómo tratamos tu dirección: {privacy}.",
+        note: "Puedes darte de baja cuando quieras. Cómo tratamos tu dirección: {privacy}.",
         privacy: "política de privacidad"
       },
       video: {
