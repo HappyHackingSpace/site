@@ -1,5 +1,27 @@
 import type { NextConfig } from 'next'
 
+// The old events, hackathons and assets sites now live here. Their domains
+// point at this project, and their old links land on the matching page.
+const SITE = 'https://happyhacking.space'
+const onHost = (host: string, routes: [string, string][]) =>
+  routes.map(([source, destination]) => ({
+    source,
+    destination: SITE + destination,
+    has: [{ type: 'host' as const, value: `${host}.happyhacking.space` }],
+    permanent: true
+  }))
+const oldSubdomains = [
+  ...onHost('events', [
+    ['/api/events.ics', '/events.ics'],
+    ['/:page(past|data|ama-success|events)', '/events'],
+    ['/api/:path*', '/events'],
+    ['/:slug', '/events/:slug'],
+    ['/', '/events']
+  ]),
+  ...onHost('hackathons', [['/:path*', '/hackathons']]),
+  ...onHost('assets', [['/:path*', '/brand']])
+]
+
 const nextConfig: NextConfig = {
   cacheComponents: true,
   // GitHub data: refreshed hourly (or every minute for live activity), and the
@@ -36,7 +58,8 @@ const nextConfig: NextConfig = {
     ]
   },
   async redirects() {
-    return [
+    // Host rules first: the old subdomains reuse paths like /past that also redirect here.
+    const paths = [
       ['/donate', '/philanthropy'],
       ['/jobs', '/support#volunteer'],
       ['/legal', '/about#legal'],
@@ -53,8 +76,11 @@ const nextConfig: NextConfig = {
       ['/community', '/visit'],
       ['/newsletters', '/blog'],
       ['/past', '/events'],
-      ['/manifesto', '/philosophy']
+      ['/manifesto', '/philosophy'],
+      ['/bagis', '/philanthropy'],
+      ['/github', 'https://github.com/HappyHackingSpace']
     ].map(([source, destination]) => ({ source, destination, permanent: true }))
+    return [...oldSubdomains, ...paths]
   },
   images: {
     // 70 for the dithered photos, which are re-drawn in two colours anyway.
