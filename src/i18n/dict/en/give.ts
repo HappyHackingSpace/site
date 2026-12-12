@@ -10,6 +10,41 @@ export const give = {
     title: 'We do not accept monetary donations.',
     body: 'Not by transfer, not by card, not in cash. What we ask for instead is in kind: a room, a laptop, a catering bill you pay directly, an evening of your engineers’ time. It keeps the books simple and every bit of support visible.'
   },
+  ledger: {
+    title: 'What we were given, and what we spent',
+    lead: 'Every gift and every lira the association spends, from the same list we keep for ourselves. It updates as we add to it.',
+    stats: {
+      given: 'given, in things and in money',
+      spent: 'spent by the association',
+      items: 'things in the space today',
+      people: 'people and companies who gave'
+    },
+    needed: {
+      title: 'Still needed',
+      lead: 'What the space is missing right now. If you can give one, write to us and we will tell you where to bring it.',
+      offer: 'Offer this',
+      subject: 'I can give: {item}'
+    },
+    filters: { all: 'Everything', given: 'Given', spent: 'Spent' },
+    cols: { date: 'Date', item: 'What', category: 'For', from: 'From', value: 'Value' },
+    us: 'The association',
+    noValue: 'not valued',
+    more: 'Show all {count}',
+    note: 'Values are estimates in Turkish lira. Supporters are named the way they asked to be.',
+    categories: {
+      utilities: 'Utilities and the space',
+      furniture: 'Furniture',
+      electronics: 'Electronics and appliances',
+      education: 'Books and learning',
+      food: 'Food and drink',
+      support: 'General support',
+      cleaning: 'Cleaning and supplies',
+      media: 'Media equipment',
+      programs: 'Competitions and programs',
+      games: 'Games',
+      other: 'Other'
+    }
+  },
   impact: {
     title: 'What already exists',
     lead: 'Counted from the event archive and the public GitHub organization, not written by hand.',

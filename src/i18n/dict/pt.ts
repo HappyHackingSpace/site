@@ -1498,6 +1498,41 @@ const dict: PartialDict = {
       body:
         'Nem por transferência, nem por cartão, nem em espécie. O que pedimos no lugar disso é apoio em bens e serviços: uma sala, um notebook, uma conta de buffet que vocês pagam diretamente, uma noite do tempo dos seus engenheiros. Isso mantém a contabilidade simples e todo apoio visível.'
     },
+    ledger: {
+      title: 'O que recebemos e o que gastamos',
+      lead: 'Cada doação e cada lira que a associação gasta, tirados da mesma lista que mantemos para nós mesmos. Ela é atualizada conforme acrescentamos itens.',
+      stats: {
+        given: 'doados, em bens e em dinheiro',
+        spent: 'gastos pela associação',
+        items: 'itens no espaço hoje',
+        people: 'pessoas e empresas que doaram'
+      },
+      needed: {
+        title: 'Ainda precisamos',
+        lead: 'O que está faltando no espaço agora. Se vocês puderem doar algum, escrevam para nós e diremos onde entregar.',
+        offer: 'Quero doar',
+        subject: 'Posso doar: {item}'
+      },
+      filters: { all: 'Tudo', given: 'Recebido', spent: 'Gasto' },
+      cols: { date: 'Data', item: 'O quê', category: 'Para', from: 'De', value: 'Valor' },
+      us: 'A associação',
+      noValue: 'sem valor estimado',
+      more: 'Ver todos os {count}',
+      note: 'Os valores são estimativas em liras turcas. Os apoiadores aparecem com o nome que pediram.',
+      categories: {
+        utilities: 'Contas e espaço',
+        furniture: 'Móveis',
+        electronics: 'Eletrônicos e eletrodomésticos',
+        education: 'Livros e aprendizado',
+        food: 'Comida e bebida',
+        support: 'Apoio geral',
+        cleaning: 'Limpeza e materiais',
+        media: 'Equipamento de mídia',
+        programs: 'Competições e programas',
+        games: 'Jogos',
+        other: 'Outros'
+      }
+    },
     impact: {
       title: 'O que já existe',
       lead: 'Contado a partir do arquivo de eventos e da organização pública no GitHub, não escrito à mão.',

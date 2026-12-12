@@ -1516,6 +1516,41 @@ const dict: PartialDict = {
       title: '我们不接受金钱捐赠。',
       body: '不接受转账，不接受刷卡，也不接受现金。我们希望得到的是实物支持：一个房间、一台笔记本电脑、一笔由你直接支付的餐饮账单、你的工程师的一个晚上。这让账目保持简单，也让每一份支持都清晰可见。'
     },
+    ledger: {
+      title: '我们收到了什么，又花了什么',
+      lead: '每一份捐赠，以及协会花出的每一里拉，都来自我们自己记账用的同一份清单。我们一更新，这里就会更新。',
+      stats: {
+        given: '收到的物品与资金',
+        spent: '协会支出',
+        items: '件物品如今在空间里',
+        people: '捐赠的个人和企业'
+      },
+      needed: {
+        title: '仍然需要',
+        lead: '空间目前缺少的东西。如果你能提供其中一样，请写信给我们，我们会告诉你送到哪里。',
+        offer: '我能提供',
+        subject: '我可以提供：{item}'
+      },
+      filters: { all: '全部', given: '收到', spent: '支出' },
+      cols: { date: '日期', item: '物品', category: '用途', from: '来自', value: '价值' },
+      us: '协会',
+      noValue: '未估价',
+      more: '显示全部 {count} 条',
+      note: '价值为以土耳其里拉计的估算。支持者的名称按其本人意愿显示。',
+      categories: {
+        utilities: '水电与场地',
+        furniture: '家具',
+        electronics: '电子产品与电器',
+        education: '书籍与学习',
+        food: '食物与饮料',
+        support: '一般支持',
+        cleaning: '清洁与耗材',
+        media: '媒体设备',
+        programs: '比赛与项目',
+        games: '游戏',
+        other: '其他'
+      }
+    },
     impact: {
       title: '已经有的成果',
       lead: '数据来自活动档案和公开的 GitHub 组织，不是手写的。',

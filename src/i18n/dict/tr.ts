@@ -1554,6 +1554,41 @@ const dict: PartialDict = {
       title: 'Para bağışı kabul etmiyoruz.',
       body: 'Havaleyle değil, kartla değil, nakit de değil. Bunun yerine ayni destek istiyoruz: bir oda, bir laptop, doğrudan sizin ödediğiniz bir ikram faturası, mühendislerinizin bir akşamı. Böylece hesaplar sade kalır ve her destek görünür olur.'
     },
+    ledger: {
+      title: 'Bize verilenler ve harcadıklarımız',
+      lead: 'Gelen her hediye ve derneğin harcadığı her lira, kendimiz için tuttuğumuz listenin aynısından. Biz ekledikçe güncellenir.',
+      stats: {
+        given: 'eşya ve para olarak verildi',
+        spent: 'dernek tarafından harcandı',
+        items: 'eşya şu an mekânda',
+        people: 'kişi ve şirket destek oldu'
+      },
+      needed: {
+        title: 'Hâlâ ihtiyacımız olanlar',
+        lead: 'Mekânda şu an eksik olanlar. Birini verebilecekseniz bize yazın, nereye getireceğinizi söyleyelim.',
+        offer: 'Bunu verebilirim',
+        subject: 'Verebilirim: {item}'
+      },
+      filters: { all: 'Hepsi', given: 'Gelenler', spent: 'Harcananlar' },
+      cols: { date: 'Tarih', item: 'Ne', category: 'Ne için', from: 'Kimden', value: 'Değer' },
+      us: 'Dernek',
+      noValue: 'değer biçilmedi',
+      more: 'Tüm {count} kaydı göster',
+      note: 'Değerler Türk lirası cinsinden tahminidir. Destekçilerin adları, istedikleri şekilde yazılmıştır.',
+      categories: {
+        utilities: 'Faturalar ve mekân',
+        furniture: 'Mobilya',
+        electronics: 'Elektronik ve cihazlar',
+        education: 'Kitap ve öğrenme',
+        food: 'Yiyecek ve içecek',
+        support: 'Genel destek',
+        cleaning: 'Temizlik ve sarf malzemesi',
+        media: 'Medya ekipmanı',
+        programs: 'Yarışmalar ve programlar',
+        games: 'Oyunlar',
+        other: 'Diğer'
+      }
+    },
     impact: {
       title: 'Şu an var olanlar',
       lead: 'Elle yazılmadı; etkinlik arşivinden ve herkese açık GitHub organizasyonundan sayıldı.',

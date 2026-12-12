@@ -1501,6 +1501,41 @@ const dict: PartialDict = {
       body:
         'Ni por transferencia, ni con tarjeta, ni en efectivo. Lo que pedimos a cambio es en especie: una sala, una laptop, la cuenta de un catering que pagas directamente, una tarde del tiempo de tus ingenieros. Así las cuentas se mantienen simples y todo apoyo queda a la vista.'
     },
+    ledger: {
+      title: 'Lo que nos dieron y lo que gastamos',
+      lead: 'Cada regalo y cada lira que gasta la asociación, tomados de la misma lista que llevamos para nosotros. Se actualiza a medida que la completamos.',
+      stats: {
+        given: 'donados, en especie y en dinero',
+        spent: 'gastados por la asociación',
+        items: 'cosas en el espacio hoy',
+        people: 'personas y empresas que donaron'
+      },
+      needed: {
+        title: 'Todavía nos falta',
+        lead: 'Lo que le falta al espacio ahora mismo. Si puedes dar algo, escríbenos y te diremos dónde llevarlo.',
+        offer: 'Lo puedo dar',
+        subject: 'Puedo dar: {item}'
+      },
+      filters: { all: 'Todo', given: 'Recibido', spent: 'Gastado' },
+      cols: { date: 'Fecha', item: 'Qué', category: 'Para', from: 'De', value: 'Valor' },
+      us: 'La asociación',
+      noValue: 'sin valorar',
+      more: 'Ver los {count}',
+      note: 'Los valores son estimaciones en liras turcas. Cada colaborador aparece con el nombre que pidió.',
+      categories: {
+        utilities: 'Servicios y local',
+        furniture: 'Muebles',
+        electronics: 'Electrónica y electrodomésticos',
+        education: 'Libros y aprendizaje',
+        food: 'Comida y bebida',
+        support: 'Apoyo general',
+        cleaning: 'Limpieza y suministros',
+        media: 'Equipo audiovisual',
+        programs: 'Competencias y programas',
+        games: 'Juegos',
+        other: 'Otros'
+      }
+    },
     impact: {
       title: 'Lo que ya existe',
       lead: 'Contado a partir del archivo de eventos y de la organización pública en GitHub, no escrito a mano.',

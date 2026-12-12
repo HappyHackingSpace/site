@@ -1514,6 +1514,41 @@ const dict: PartialDict = {
       body:
         'Nicht per Überweisung, nicht per Karte, nicht in bar. Worum wir stattdessen bitten, sind Sachleistungen: ein Raum, ein Laptop, eine Catering-Rechnung, die ihr direkt bezahlt, ein Abend, den eure Entwicklerinnen und Entwickler uns schenken. So bleibt die Buchhaltung einfach und jede Unterstützung sichtbar.'
     },
+    ledger: {
+      title: 'Was wir bekommen und was wir ausgegeben haben',
+      lead: 'Jedes Geschenk und jede Lira, die der Verein ausgibt, aus derselben Liste, die wir auch für uns selbst führen. Sie wird aktualisiert, sobald wir etwas eintragen.',
+      stats: {
+        given: 'erhalten, als Sachen und als Geld',
+        spent: 'vom Verein ausgegeben',
+        items: 'Dinge sind heute im Space',
+        people: 'Menschen und Firmen haben etwas gegeben'
+      },
+      needed: {
+        title: 'Was noch fehlt',
+        lead: 'Was dem Space gerade fehlt. Wenn ihr etwas davon geben könnt, schreibt uns, und wir sagen euch, wohin ihr es bringen könnt.',
+        offer: 'Das kann ich geben',
+        subject: 'Ich kann geben: {item}'
+      },
+      filters: { all: 'Alles', given: 'Erhalten', spent: 'Ausgegeben' },
+      cols: { date: 'Datum', item: 'Was', category: 'Wofür', from: 'Von', value: 'Wert' },
+      us: 'Der Verein',
+      noValue: 'nicht bewertet',
+      more: 'Alle {count} anzeigen',
+      note: 'Die Werte sind Schätzungen in türkischer Lira. Unterstützer sind so genannt, wie sie es sich gewünscht haben.',
+      categories: {
+        utilities: 'Nebenkosten und Räume',
+        furniture: 'Möbel',
+        electronics: 'Elektronik und Geräte',
+        education: 'Bücher und Lernen',
+        food: 'Essen und Trinken',
+        support: 'Allgemeine Unterstützung',
+        cleaning: 'Reinigung und Verbrauchsmaterial',
+        media: 'Medientechnik',
+        programs: 'Wettbewerbe und Programme',
+        games: 'Spiele',
+        other: 'Sonstiges'
+      }
+    },
     impact: {
       title: 'Was es schon gibt',
       lead: 'Gezählt aus dem Eventarchiv und der öffentlichen GitHub-Organisation, nicht von Hand geschrieben.',

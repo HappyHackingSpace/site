@@ -1554,6 +1554,41 @@ const dict: PartialDict = {
       title: 'Ma bexşîşê pereyî qebul nêkenê.',
       body: 'Ne bi hewale, ne bi kart, ne zî bi pereyo nexd. Ca de ney ma destekê aynî wazenê: yew oda, yew laptop, yew fatûraya werdî ke ti direkt dana, yew şanî wextê muhendisanê to ra. No hesaban sade weno û her destekî aşkera keno.'
     },
+    ledger: {
+      title: 'Ma rê çi dîyayo, ma çi xerc kerdo',
+      lead: 'Her dîyarî û her lîraya ke komele xerc keno. Na lîste, a lîste ya ke ma seba xo tepişenê; ma se ke çîyêk îlawe kenê, newe bena.',
+      stats: {
+        given: 'dîyayo, bi çîyan û bi pereyan',
+        spent: 'komele xerc kerdo',
+        items: 'çî ewro cayî de yê',
+        people: 'merdim û şîrketan destek dayo'
+      },
+      needed: {
+        title: 'Hîna lazim ê',
+        lead: 'Çîyê ke nika cayî de kêmî yê. Eke ti şenê yewî bidê, ma rê binuse, ma do to rê vajê ke ti biyarê kotî.',
+        offer: 'Ez şena eno bida',
+        subject: 'Ez şena bida: {item}'
+      },
+      filters: { all: 'Pêro', given: 'Dîyarî', spent: 'Xerc' },
+      cols: { date: 'Tarîx', item: 'Çi', category: 'Seba çi', from: 'Kamî ra', value: 'Qîymet' },
+      us: 'Komele',
+      noValue: 'qîymet nêameyo dayîş',
+      more: 'Pêroyê {count}an bimojne',
+      note: 'Qîymetî texmînê bi lîraya Tirkan ê. Nameyê destekdaran senî ke înan waşto, winî nusîyayê.',
+      categories: {
+        utilities: 'Fatûrayî û ca',
+        furniture: 'Mobîlya',
+        electronics: 'Elektronîk û aletî',
+        education: 'Kitabî û musayîş',
+        food: 'Werd û şimitiş',
+        support: 'Destekê umûmî',
+        cleaning: 'Pakî û malzeme',
+        media: 'Hacetê medya',
+        programs: 'Pêşbazî û programî',
+        games: 'Kayî',
+        other: 'Bînî'
+      }
+    },
     impact: {
       title: 'Çi esto',
       lead: 'Arşîvê aktîvîteyan û organîzasyonê GitHubî yo umûmî ra hûmarîyayo, bi dest nênusîyayo.',

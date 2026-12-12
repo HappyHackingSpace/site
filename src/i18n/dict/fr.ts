@@ -1513,6 +1513,41 @@ const dict: PartialDict = {
       body:
         'Ni par virement, ni par carte, ni en espèces. Ce que nous demandons à la place, c’est en nature : une salle, un portable, une facture de traiteur que vous réglez directement, une soirée du temps de vos ingénieurs. Ça garde les comptes simples et chaque soutien visible.'
     },
+    ledger: {
+      title: 'Ce qu’on nous a donné, et ce que nous avons dépensé',
+      lead: 'Chaque don et chaque livre turque que l’association dépense, tirés de la liste que nous tenons pour nous-mêmes. Elle se met à jour au fur et à mesure.',
+      stats: {
+        given: 'donnés, en nature et en argent',
+        spent: 'dépensés par l’association',
+        items: 'objets dans l’espace aujourd’hui',
+        people: 'personnes et entreprises ont donné'
+      },
+      needed: {
+        title: 'Ce qui manque encore',
+        lead: 'Ce dont l’espace a besoin en ce moment. Si vous pouvez en donner un, écrivez-nous et nous vous dirons où l’apporter.',
+        offer: 'Je peux le donner',
+        subject: 'Je peux donner : {item}'
+      },
+      filters: { all: 'Tout', given: 'Reçu', spent: 'Dépensé' },
+      cols: { date: 'Date', item: 'Quoi', category: 'Pour', from: 'De', value: 'Valeur' },
+      us: 'L’association',
+      noValue: 'non estimé',
+      more: 'Tout afficher ({count})',
+      note: 'Les valeurs sont des estimations en livres turques. Les soutiens sont nommés comme ils l’ont demandé.',
+      categories: {
+        utilities: 'Charges et local',
+        furniture: 'Mobilier',
+        electronics: 'Électronique et appareils',
+        education: 'Livres et apprentissage',
+        food: 'Nourriture et boissons',
+        support: 'Soutien général',
+        cleaning: 'Entretien et fournitures',
+        media: 'Matériel audiovisuel',
+        programs: 'Compétitions et programmes',
+        games: 'Jeux',
+        other: 'Autres'
+      }
+    },
     impact: {
       title: 'Ce qui existe déjà',
       lead: 'Compté à partir des archives des événements et de l’organisation GitHub publique, pas écrit à la main.',

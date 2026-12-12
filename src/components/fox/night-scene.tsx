@@ -95,6 +95,8 @@ export function NightScene() {
     }
     const resize = () => {
       const w = el.clientWidth
+      // Hidden or not laid out yet: a zero-size canvas cannot be drawn from.
+      if (!w) return
       lay = layout(w, HEIGHT)
       for (const c of [cv, still]) {
         c.width = Math.round(w * dpr)

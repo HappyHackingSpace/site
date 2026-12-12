@@ -1554,6 +1554,41 @@ const dict: PartialDict = {
       title: 'Em bexşînên diravî qebûl nakin.',
       body: 'Ne bi havaleyê, ne bi kartê, ne jî bi pereyê nexd. Li şûna wê em alîkariya bi tiştan dixwazin: odeyek, laptopek, fatûreyeke xwarinê ku tu rasterast didî, êvarekê ji dema endezyarên te. Ev hesaban sade dihêle û her piştgiriyê eşkere dike.'
     },
+    ledger: {
+      title: 'Çi ji me re hat dayîn, û me çi xerc kir',
+      lead: 'Her diyarî û her lîreya ku komele xerc dike, ji heman lîsteya ku em ji bo xwe digirin. Her ku em tiştekî lê zêde dikin, nû dibe.',
+      stats: {
+        given: 'hat dayîn, bi tişt û bi pere',
+        spent: 'komeleyê xerc kir',
+        items: 'tişt îro li cih in',
+        people: 'kes û şirketan piştgirî dan'
+      },
+      needed: {
+        title: 'Hê jî pêwîst in',
+        lead: 'Tiştên ku niha li cih kêm in. Heke tu dikarî yekê bidî, ji me re binivîse, em ê ji te re bibêjin ku tu wê bînî ku derê.',
+        offer: 'Ez dikarim vê bidim',
+        subject: 'Ez dikarim bidim: {item}'
+      },
+      filters: { all: 'Hemû', given: 'Diyarî', spent: 'Xerc' },
+      cols: { date: 'Dîrok', item: 'Çi', category: 'Ji bo', from: 'Ji kê', value: 'Nirx' },
+      us: 'Komele',
+      noValue: 'nirx nehatiye diyarkirin',
+      more: 'Hemû {count} nîşan bide',
+      note: 'Nirx texmînên bi lîreya Tirk in. Navên piştgiran wekî ku wan xwestiye hatine nivîsîn.',
+      categories: {
+        utilities: 'Fatûre û cih',
+        furniture: 'Mobîlya',
+        electronics: 'Elektronîk û amûr',
+        education: 'Pirtûk û hînbûn',
+        food: 'Xwarin û vexwarin',
+        support: 'Piştgiriya giştî',
+        cleaning: 'Paqijî û pêdivî',
+        media: 'Amûrên medyayê',
+        programs: 'Pêşbazî û bername',
+        games: 'Lîstik',
+        other: 'Yên din'
+      }
+    },
     impact: {
       title: 'Çi jixwe heye',
       lead: 'Ji arşîva çalakiyan û rêxistina giştî ya GitHubê hatine hejmartin, ne bi destan hatine nivîsandin.',

@@ -28,3 +28,12 @@ export function scrubBanned(md: string, banned = bannedGithubUsers()) {
     .filter(line => !who.test(line))
     .join('\n')
 }
+
+// Real names of banned people, for records that name people rather than GitHub
+// accounts (the donations ledger). Same rule: only in the environment, as
+// BANNED_NAMES, comma-separated.
+export const bannedNames = () =>
+  (process.env.BANNED_NAMES ?? '')
+    .split(',')
+    .map(s => s.trim().toLowerCase())
+    .filter(Boolean)

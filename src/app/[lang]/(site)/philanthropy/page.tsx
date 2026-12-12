@@ -4,6 +4,7 @@ import Link from '@/i18n/link'
 import { intlOf } from '@/i18n/locales'
 import { fmt, rich } from '@/i18n/rich'
 import { getT } from '@/i18n/server'
+import { LedgerSection } from '@/components/give/ledger-section'
 import { PageHeader } from '@/components/page-header'
 import { Voices } from '@/components/voices'
 import { Label, Num, Panel, Section, Statement, text } from '@/components/ui'
@@ -42,6 +43,8 @@ export default async function PhilanthropyPage() {
           <Impact />
         </Suspense>
       </Section>
+
+      <LedgerSection />
 
       <Section title={t.common.voices}>
         <Voices city={city} />
