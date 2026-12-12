@@ -36,6 +36,9 @@ const nextConfig: NextConfig = {
       ['/legal', '/about#legal'],
       ['/acknowledged', '/team'],
       ['/people', '/team'],
+      // The old site's English copies of two posts; the Medium versions are the ones kept.
+      ['/blog/bone-fractures-detection', '/blog/goruntu-isleme-ile-kemik-kiriklarinin-hizli-ve-dogru-tanisi'],
+      ['/blog/deep-learning-and-feature-extraction', '/blog/derin-ogrenme-ve-ozellik-cikarimi'],
       ['/branding', '/brand'],
       ['/banner', '/brand'],
       ['/ama', '/amas'],
