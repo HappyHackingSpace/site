@@ -1,9 +1,0 @@
-[
-  {
-    "component": "osint/osint-cta",
-    "expiresAt": "2026-04-20"
-  },
-  {
-    "component": "door/door-cta"
-  }
-]

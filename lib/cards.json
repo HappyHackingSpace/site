@@ -1,7 +1,0 @@
-[
-  { "component": "vulnerable-target", "section": "opensource" },
-  { "component": "communityHub", "section": "opensource" },
-  { "component": "githubmon", "section": "opensource" },
-  { "component": "awesome-hackathon", "section": "opensource" },
-  { "component": "osint", "section": "community", "expiresAt": "2026-04-20" }
-]

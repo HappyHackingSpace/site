@@ -1,9 +1,8 @@
+# Event content is user-authored (Turkish text, venue and people names), and
+# translations are not English: neither is something an English spell-checker can judge.
+[files]
+extend-exclude = ["content/", "*.bin", "src/i18n/dict/*.ts", "!src/i18n/dict/en.ts"]
+
 [default.extend-words]
-admn = "admn"
-som = "som"
-# Turkish: official registered address ("Blok") and genitive suffix ("'nin")
+# Turkish: official registered address ("Blok")
 blok = "blok"
-nin = "nin"
-# Short math variable names in the vulnerable-target canvas animation
-nd = "nd"
-ba = "ba"

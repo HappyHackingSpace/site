@@ -1,20 +1,18 @@
-import nextVitals from 'eslint-config-next/core-web-vitals'
+import { defineConfig, globalIgnores } from "eslint/config";
+import nextVitals from "eslint-config-next/core-web-vitals";
+import nextTs from "eslint-config-next/typescript";
 
-const config = [
+const eslintConfig = defineConfig([
   ...nextVitals,
-  { ignores: ['.next/**', 'public/**'] },
-  {
-    rules: {
-      '@next/next/no-img-element': 'off',
-      'react/no-unescaped-entities': 'off',
-      eqeqeq: 'warn',
-      // React Compiler rules from react-hooks v7. The site does not use the
-      // compiler, and these flag working three.js and effect code.
-      'react-hooks/set-state-in-effect': 'off',
-      'react-hooks/immutability': 'off',
-      'react-hooks/purity': 'off'
-    }
-  }
-]
+  ...nextTs,
+  // Override default ignores of eslint-config-next.
+  globalIgnores([
+    // Default ignores of eslint-config-next:
+    ".next/**",
+    "out/**",
+    "build/**",
+    "next-env.d.ts",
+  ]),
+]);
 
-export default config
+export default eslintConfig;

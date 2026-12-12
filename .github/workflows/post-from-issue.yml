@@ -1,0 +1,44 @@
+name: Post from issue
+
+# Opens a pull request with the post once a maintainer adds `approved` to a "blog" issue.
+# Only people with triage or write access can add labels, so that label is the gate.
+
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  post:
+    if: github.event.label.name == 'approved' && contains(github.event.issue.labels.*.name, 'blog')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - name: Write the post
+        id: post
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: node scripts/blog/issue-to-post.mjs
+      - name: Open the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          POST_PATH: ${{ steps.post.outputs.path }}
+          SLUG: ${{ steps.post.outputs.slug }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "blog/$SLUG"
+          git add "$POST_PATH"
+          git commit -m "Blog: ${ISSUE_TITLE#Post: }"
+          git push -u origin "blog/$SLUG"
+          gh pr create --title "Blog: ${ISSUE_TITLE#Post: }" --body "Fixes #$ISSUE_NUMBER" --base main

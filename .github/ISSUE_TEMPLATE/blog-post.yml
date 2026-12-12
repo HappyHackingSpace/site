@@ -1,0 +1,67 @@
+name: ✍️ Blog post
+description: Send a post for the Happy Hacking Space blog at happyhacking.space/blog
+title: "Post: "
+labels: ["blog"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Anyone can send a post: a write-up, a lab walkthrough, a talk you gave, a project you built, an essay.
+        A maintainer reads it, may suggest edits here, and adds the **`approved`** label.
+        That opens a pull request with your post; it goes live when the pull request is merged.
+  - type: input
+    id: title
+    attributes:
+      label: Title
+      placeholder: How we built the door sensor
+    validations:
+      required: true
+  - type: input
+    id: author
+    attributes:
+      label: Author
+      description: The name to show on the post.
+    validations:
+      required: true
+  - type: input
+    id: summary
+    attributes:
+      label: Summary
+      description: One or two sentences for the blog list and link previews.
+    validations:
+      required: true
+  - type: dropdown
+    id: topic
+    attributes:
+      label: Topic
+      options:
+        - Security
+        - AI and data
+        - Code
+        - Open source
+        - Community
+        - Ideas
+    validations:
+      required: true
+  - type: input
+    id: tags
+    attributes:
+      label: Tags
+      description: Comma-separated, lowercase.
+      placeholder: hardware, esp32, door
+  - type: textarea
+    id: body
+    attributes:
+      label: Post
+      description: Markdown. Drag images in here; GitHub hosts them. Headings, code blocks and links all work.
+    validations:
+      required: true
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Before you send
+      options:
+        - label: I wrote this post, or I have the right to publish everything in it.
+          required: true
+        - label: It follows our code of conduct (happyhacking.space/conduct).
+          required: true

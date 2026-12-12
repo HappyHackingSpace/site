@@ -1,0 +1,219 @@
+@import "tailwindcss";
+
+/*
+  Palette is drawn from Amed's old city: black basalt walls, the pale
+  lime mortar between the stones, and the HHS flag yellow.
+*/
+@theme {
+  /* Amed is built of black basalt held together by pale lime mortar. */
+  --color-basalt: #0a0a0b;
+  --color-void: #050506;
+  --color-panel: #0c0c0d;
+  --color-seam: #232326;
+  --color-mortar: #efe9dc;
+  --color-chalk: #cfcabf;
+  --color-dust: #a9a59d;
+  --color-ash: #8a867f;
+  --color-shade: #5d5a55;
+  --color-flag: #ffd82b;
+  /* Status only: the door and terminal errors. */
+  --color-go: #46e08a;
+  --color-stop: #ff6b5b;
+
+  --font-sans: var(--font-geist-sans), var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), var(--font-arabic), ui-monospace, monospace;
+  --font-dot: var(--font-doto), var(--font-geist-mono), var(--font-arabic), monospace;
+  --font-pixel: "Departure Mono", var(--font-geist-mono), var(--font-arabic), monospace;
+}
+
+@font-face {
+  font-family: "Departure Mono";
+  src: url("/fonts/departure-mono.woff2") format("woff2");
+  font-display: swap;
+}
+
+html {
+  color-scheme: dark;
+  background: var(--color-basalt);
+}
+
+body {
+  background: var(--color-basalt);
+  color: var(--color-mortar);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-flag);
+  color: var(--color-basalt);
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-flag);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+/* Coursed basalt masonry: a faint offset-block grid that fades out. */
+.masonry {
+  background-image:
+    linear-gradient(to bottom, var(--color-seam) 1px, transparent 1px),
+    linear-gradient(to right, var(--color-seam) 1px, transparent 1px);
+  background-size: 96px 48px;
+  mask-image: radial-gradient(ellipse at 50% 0%, black 10%, transparent 70%);
+}
+
+.prose-hhs {
+  max-width: 68ch;
+  line-height: 1.7;
+  color: color-mix(in oklab, var(--color-mortar) 82%, transparent);
+}
+.prose-hhs h2 {
+  margin: 2.5rem 0 0.75rem;
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--color-mortar);
+}
+.prose-hhs h3 {
+  margin: 2rem 0 0.5rem;
+  font-weight: 600;
+  color: var(--color-mortar);
+}
+.prose-hhs p,
+.prose-hhs ul,
+.prose-hhs ol {
+  margin: 0 0 1rem;
+}
+.prose-hhs ul {
+  list-style: square;
+  padding-left: 1.25rem;
+}
+.prose-hhs ol {
+  list-style: decimal;
+  padding-left: 1.25rem;
+}
+.prose-hhs li::marker {
+  color: var(--color-flag);
+}
+.prose-hhs a {
+  color: var(--color-mortar);
+  text-decoration: underline;
+  text-decoration-color: var(--color-flag);
+  text-underline-offset: 3px;
+}
+.prose-hhs code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  background: var(--color-wall);
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+}
+.prose-hhs img {
+  border-radius: 6px;
+  margin: 1.5rem 0;
+}
+.prose-hhs strong {
+  color: var(--color-mortar);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* A row that just arrived in a live feed. */
+@keyframes flash {
+  from { background: color-mix(in oklab, var(--color-flag) 22%, transparent); }
+  to { background: transparent; }
+}
+
+/* Rule posters print alone, edge to edge, at the 50 x 70 cm they hang at in the space. */
+@media print {
+  @page {
+    size: 500mm 700mm;
+    margin: 0;
+  }
+  html,
+  body {
+    background: #fff;
+  }
+  body:has(.poster) header,
+  body:has(.poster) footer,
+  body:has(.poster) [data-nextjs-toast],
+  body:has(.poster) nextjs-portal {
+    display: none !important;
+  }
+  .poster {
+    position: fixed;
+    inset: 0;
+    margin: 0;
+    width: 100vw;
+    height: 100vh;
+    max-width: none;
+    aspect-ratio: auto;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
+
+/* The fox: a squash before the jump sells the weight. */
+@keyframes fox-hop {
+  0% { transform: none; }
+  15% { transform: scale(1.1, 0.88); }
+  45% { transform: translateY(-30px) scale(0.94, 1.06); }
+  78% { transform: scale(1.08, 0.92); }
+  100% { transform: none; }
+}
+@keyframes fox-z {
+  0% { opacity: 0; transform: translate(0, 0); }
+  20% { opacity: 0.9; }
+  100% { opacity: 0; transform: translate(14px, -30px); }
+}
+@keyframes fox-breathe {
+  50% { transform: scaleY(1.05); }
+}
+@keyframes fox-say {
+  from { opacity: 0; transform: translateY(4px); }
+}
+.fox-hop { animation: fox-hop 0.6s ease-out; }
+.fox-z { animation: fox-z 3.3s ease-out infinite; opacity: 0; }
+.fox-breathe { animation: fox-breathe 3.2s ease-in-out infinite; }
+.fox-say { animation: fox-say 0.18s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .fox-hop, .fox-breathe, .fox-say { animation: none; }
+  .fox-z { animation: none; opacity: 0.8; }
+}
+
+/* Page-header photos resolve out of the 9px dot grid the footer sky is drawn on. */
+.dot-emerge {
+  --dot: radial-gradient(circle, #000 2.2px, transparent 2.6px) 0 0 / 9px 9px;
+  mask:
+    linear-gradient(to right, transparent 25%, #000 75%),
+    var(--dot);
+  mask-composite: add;
+}
+[dir='rtl'] .dot-emerge {
+  mask:
+    linear-gradient(to left, transparent 25%, #000 75%),
+    var(--dot);
+  mask-composite: add;
+}
+@media (max-width: 767px) {
+  .dot-emerge,
+  [dir='rtl'] .dot-emerge {
+    mask:
+      linear-gradient(to top, transparent 30%, #000 85%),
+      var(--dot);
+    mask-composite: add;
+  }
+}
+

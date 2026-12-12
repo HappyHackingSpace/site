@@ -1,8 +1,8 @@
-_Code under MIT License, assets may not be re-used or re-distributed._
+_Code under MIT License. The logo, the fox, photos and other brand assets may not be reused or redistributed._
 
 ### MIT License
 
-Copyright 2025 The Hack Foundation
+Copyright 2026 Mezopotamya Teknoloji, Bilim ve Kültür Derneği (Happy Hacking Space)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
 
