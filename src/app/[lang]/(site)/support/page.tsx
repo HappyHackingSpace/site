@@ -31,12 +31,12 @@ export default async function SupportPage() {
         <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {ways.map(([key, href]) => (
             <li key={key}>
-              <a href={href} className="group block h-full">
+              <Link href={href} className="group block h-full">
                 <Panel className="h-full group-hover:border-white/30">
                   <h2 className={`${text.h3} group-hover:text-flag`}>{c.ways[key].title}</h2>
                   <p className={`mt-2 ${text.body}`}>{c.ways[key].body}</p>
                 </Panel>
-              </a>
+              </Link>
             </li>
           ))}
         </ul>
