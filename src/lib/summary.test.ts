@@ -19,12 +19,20 @@ describe('readmeSummary', () => {
     expect(out).not.toMatch(/wor…$/)
   })
 
+  it('uses prose above a section heading in the same block', () => {
+    expect(readmeSummary('A small tool that checks links in Markdown files for you.\n## Install')).toBe('A small tool that checks links in Markdown files for you.')
+  })
+
   it('skips lists', () => {
     expect(readmeSummary('- Organize Markdown files by category in folders.\n- Another long list item here.\n\nWritings by the community, organised by topic and kept in Markdown.')).toBe('Writings by the community, organised by topic and kept in Markdown.')
   })
 
-  it('skips a list under a heading with no blank line between', () => {
-    expect(readmeSummary('# Hub\n\n## Prepare repository\n - **Organize files by category** in folders here:\n    - Create one folder per category\n\nA place for articles by the community, written in Markdown.')).toBe('A place for articles by the community, written in Markdown.')
+  it('stops at the first section heading', () => {
+    expect(readmeSummary('# Hub\n\n## Prepare repository\n - **Organize files by category** in folders here:\n    - Create one folder per category\n\nA place for articles by the community, written in Markdown.')).toBeNull()
+  })
+
+  it('ignores starter template boilerplate', () => {
+    expect(readmeSummary('This is a [Next.js](https://nextjs.org) project bootstrapped with create-next-app.')).toBeNull()
   })
 
   it('returns null when there is no prose', () => {
