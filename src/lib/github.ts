@@ -1,4 +1,4 @@
-import { bannedGithubUsers } from '@/lib/banned'
+import { bannedGithubUsers, scrubBanned } from '@/lib/banned'
 import { intlOf } from '@/i18n/locales'
 import { cacheLife } from 'next/cache'
 import { projects } from './projects'
@@ -135,7 +135,7 @@ export async function mergedSince(since: string): Promise<Merged[]> {
   const end = Date.now()
   for (let from = Date.parse(since); from <= end; from += 365 * DAY_MS) {
     const to = Math.min(from + 364 * DAY_MS, end)
-    const q = `org:${ORG} is:public is:pr is:merged merged:${ymd(from)}..${ymd(to)} -author:app/dependabot -author:app/github-actions`
+    const q = `org:${ORG} is:public is:pr is:merged merged:${ymd(from)}..${ymd(to)} -author:app/dependabot -author:app/github-actions${notBanned()}`
     for (let page = 1; page <= 10; page++) {
       const data = await gh<SearchResult>(`/search/issues?q=${encodeURIComponent(q)}&sort=created&order=desc&per_page=100&page=${page}`)
       if (!data) complete = false
@@ -258,7 +258,7 @@ export async function getReadme(repo: string): Promise<string | null> {
   const headers: HeadersInit = { accept: 'application/vnd.github.raw+json' }
   if (process.env.GITHUB_TOKEN) headers.authorization = `Bearer ${process.env.GITHUB_TOKEN}`
   const res = await fetch(`${API}/repos/${ORG}/${repo}/readme`, { headers }).catch(() => null)
-  return res?.ok ? res.text() : null
+  return res?.ok ? scrubBanned(await res.text()) : null
 }
 
 // Activity for one repository, newest first: merged pull requests by people.
@@ -279,7 +279,7 @@ export async function getRepoFile(repo: string, path: string): Promise<string | 
   const headers: HeadersInit = { accept: 'application/vnd.github.raw+json' }
   if (process.env.GITHUB_TOKEN) headers.authorization = `Bearer ${process.env.GITHUB_TOKEN}`
   const res = await fetch(`${API}/repos/${ORG}/${repo}/contents/${path}`, { headers }).catch(() => null)
-  return res?.ok ? res.text() : null
+  return res?.ok ? scrubBanned(await res.text()) : null
 }
 
 // Commits per week for the last 52 weeks. GitHub answers 202 while it computes
