@@ -27,7 +27,7 @@ export default async function TeamPage() {
         <ul className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {board.map(b => (
             <Panel key={b.name} as="li" className="flex items-center gap-5">
-              <Photo src={b.avatar} alt={b.name} sizes="128px" className="size-28 shrink-0 rounded-full" />
+              <Photo src={b.avatar} alt={b.name} sizes="128px" duo className="size-28 shrink-0 rounded-full" />
               <div className="min-w-0">
                 <p className={text.h3}>{b.name}</p>
                 <p className="mt-1 text-dust">{c.board.roles[b.role]}</p>
@@ -125,7 +125,7 @@ function MemberCard({ m, more }: { m: Member; more: string }) {
   const email = m.email && (m.email.includes('@') ? m.email : `${m.email}@happyhacking.space`)
   return (
     <li>
-      <Photo src={m.avatar} alt={m.name} sizes="(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 50vw" className="aspect-[4/5]" />
+      <Photo src={m.avatar} alt={m.name} sizes="(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 50vw" duo className="aspect-[4/5]" />
       <p className="mt-3 font-medium leading-tight">
         {m.name}
         {m.pronouns && <span className={`ms-2 ${text.label} font-normal`}>{m.pronouns}</span>}

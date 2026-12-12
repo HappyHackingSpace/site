@@ -130,7 +130,7 @@ async function ClubSection({ club, events }: { club: Club; events: HHSEvent[] })
               <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-4">
                 {people.map(m => (
                   <li key={m.name}>
-                    <Photo src={m.avatar} alt={m.name} sizes="(min-width: 1024px) 18vw, (min-width: 640px) 30vw, 50vw" className="aspect-[4/5]" />
+                    <Photo duo src={m.avatar} alt={m.name} sizes="(min-width: 1024px) 18vw, (min-width: 640px) 30vw, 50vw" className="aspect-[4/5]" />
                     <p className="mt-3 font-medium leading-tight">{m.name}</p>
                     <p className="mt-0.5 text-sm leading-snug text-dust">{m.role}</p>
                   </li>
@@ -186,7 +186,7 @@ async function HighSchools() {
   return (
     <Section>
       <Panel className="flex flex-col gap-6 sm:flex-row sm:items-center">
-        {lead && <Photo src={lead.avatar} alt={lead.name} sizes="96px" className="size-20 shrink-0 rounded-full" />}
+        {lead && <Photo src={lead.avatar} alt={lead.name} sizes="96px" duo className="size-20 shrink-0 rounded-full" />}
         <div className="min-w-0">
           <h2 className={text.h3}>{c.title}</h2>
           <p className={`mt-2 max-w-2xl ${text.body}`}>

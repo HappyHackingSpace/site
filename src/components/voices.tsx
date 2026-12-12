@@ -15,7 +15,7 @@ export function Voices({ city }: { city: string }) {
       {VOICES.map(v => (
         <li key={v.name} className="min-w-0">
           <figure>
-            <Photo src={v.photo} alt={v.name} sizes="(min-width: 1024px) 20vw, (min-width: 768px) 33vw, 50vw" className="aspect-[4/5]" />
+            <Photo src={v.photo} alt={v.name} sizes="(min-width: 1024px) 20vw, (min-width: 768px) 33vw, 50vw" duo className="aspect-[4/5]" />
             <blockquote lang="en" className="mt-4 text-lg font-medium leading-snug text-white">
               “{v.quote}”
             </blockquote>
