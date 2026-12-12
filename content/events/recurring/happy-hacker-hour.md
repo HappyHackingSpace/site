@@ -5,7 +5,7 @@ location: "Medya Pirtûk / Coffee&Sahaf"
 ama: false
 photo: "https://github.com/HappyHackingSpace/events/releases/download/event-image-assets/002-2d0709ea5e45148d.png"
 cadence: "Monthly"
-next: "2026-12-10 18:00:00"
+next: "2026-12-20 18:00:00"
 durationMinutes: "120"
 ---
 
