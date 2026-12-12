@@ -1,4 +1,6 @@
 export const common = {
+  // Heading over members' quotes on Philanthropy and Parents.
+  voices: "In their own words",
   skip: 'Skip to content',
   siteDescription: 'A nonprofit hackerspace in {city}. Open-source security tools, events, hackathons and workshops, open to anyone who wants to learn.',
   footer: {

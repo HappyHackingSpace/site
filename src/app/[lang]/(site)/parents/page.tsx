@@ -5,6 +5,7 @@ import { fmt, rich } from '@/i18n/rich'
 import { getT } from '@/i18n/server'
 import { RulesList } from '@/components/care/rules-list'
 import { PageHeader } from '@/components/page-header'
+import { Voices } from '@/components/voices'
 import { Bullets, Label, Num, Panel, Section, Statement, button, text } from '@/components/ui'
 import { eventKinds, formatDate, getPast, getUpcoming, TIME_ZONE } from '@/lib/events'
 import { getContributors } from '@/lib/github'
@@ -99,6 +100,10 @@ export default async function ParentsPage() {
             </Panel>
           ))}
         </div>
+      </Section>
+
+      <Section title={t.common.voices}>
+        <Voices city={city} />
       </Section>
 
       <Section>

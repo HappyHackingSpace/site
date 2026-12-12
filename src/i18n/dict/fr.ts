@@ -402,6 +402,7 @@ const dict: PartialDict = {
     }
   },
   common: {
+    voices: "Avec leurs mots",
     skip: 'Aller au contenu',
     siteDescription: 'Un hackerspace associatif à {city}. Outils de sécurité open source, événements, hackathons et ateliers, ouverts à toute personne qui veut apprendre.',
     footer: {

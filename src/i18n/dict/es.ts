@@ -402,6 +402,7 @@ const dict: PartialDict = {
     }
   },
   common: {
+    voices: "En sus propias palabras",
     skip: 'Saltar al contenido',
     siteDescription: 'Un hackerspace sin fines de lucro en {city}. Herramientas de seguridad de código abierto, eventos, hackathons y talleres, abiertos a cualquiera que quiera aprender.',
     footer: {

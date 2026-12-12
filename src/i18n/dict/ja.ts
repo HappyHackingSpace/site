@@ -402,6 +402,7 @@ const dict: PartialDict = {
     }
   },
   common: {
+    voices: "メンバーの言葉",
     skip: '本文へスキップ',
     siteDescription: '{city}の非営利ハッカースペース。オープンソースのセキュリティツール、イベント、ハッカソン、ワークショップ。学びたい人なら誰でも歓迎します。',
     footer: {

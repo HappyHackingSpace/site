@@ -401,6 +401,7 @@ const dict: PartialDict = {
     }
   },
   common: {
+    voices: "Kendi sözleriyle",
     skip: 'İçeriğe geç',
     siteDescription: '{city} şehrinde kâr amacı gütmeyen bir hackerspace. Açık kaynak güvenlik araçları, etkinlikler, hackathonlar ve atölyeler; öğrenmek isteyen herkese açık.',
     footer: {

@@ -402,6 +402,7 @@ const dict: PartialDict = {
     }
   },
   common: {
+    voices: "他们自己的话",
     skip: '跳到正文',
     siteDescription: '{city}的一家非营利黑客空间。开源安全工具、活动、黑客松和工作坊，向所有想学习的人开放。',
     footer: {

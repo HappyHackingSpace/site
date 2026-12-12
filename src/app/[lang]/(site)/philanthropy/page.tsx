@@ -5,6 +5,7 @@ import { intlOf } from '@/i18n/locales'
 import { fmt, rich } from '@/i18n/rich'
 import { getT } from '@/i18n/server'
 import { PageHeader } from '@/components/page-header'
+import { Voices } from '@/components/voices'
 import { Label, Num, Panel, Section, Statement, text } from '@/components/ui'
 import { formatDate, getPast } from '@/lib/events'
 import { getContributors, getOwnRepos } from '@/lib/github'
@@ -40,6 +41,10 @@ export default async function PhilanthropyPage() {
         <Suspense fallback={<div className="min-h-[32rem]" />}>
           <Impact />
         </Suspense>
+      </Section>
+
+      <Section title={t.common.voices}>
+        <Voices city={city} />
       </Section>
 
       <Section title={c.ask.title} lead={c.ask.lead}>

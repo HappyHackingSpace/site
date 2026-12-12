@@ -401,6 +401,7 @@ const dict: PartialDict = {
     }
   },
   common: {
+    voices: "Bi gotinên xwe",
     skip: 'Derbasî naverokê bibe',
     siteDescription: 'Hackerspaceke ne-qezencî li {city}. Amûrên ewlehiyê yên çavkaniya vekirî, çalakî, hackathon û kargeh, ji her kesê ku dixwaze hîn bibe re vekirî.',
     footer: {

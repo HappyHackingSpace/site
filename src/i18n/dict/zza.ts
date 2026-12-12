@@ -401,6 +401,7 @@ const dict: PartialDict = {
     }
   },
   common: {
+    voices: "Bi qiseyanê xo",
     skip: 'Şo naverokî',
     siteDescription: '{city} de yew hackerspace yo ke qazanc nêwazeno. Hacetê ewlehîye yê çimeyê akerdeyî, aktîvîteyî, hackathonî û atolyeyî; her kesê ke wazeno bimuso rê akerde yo.',
     footer: {
