@@ -191,9 +191,9 @@ async function Page() {
             <CopyCommand command={skillsInstall} />
             <CopyCommand command={mcpInstall} />
             <p className="text-sm text-ash">{t.tools.mcpHint}</p>
-            <a href={skillsRepo} className={`inline-block text-sm text-dust ${text.link}`}>
+            <Link href={skillsRepo} className={`inline-block text-sm text-dust ${text.link}`}>
               {t.tools.skills}
-            </a>
+            </Link>
           </div>
         </Panel>
       </Section>
