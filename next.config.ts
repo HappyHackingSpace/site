@@ -97,6 +97,8 @@ const nextConfig: NextConfig = {
     return [...fromMedium, ...oldSubdomains, ...paths]
   },
   images: {
+    // Vercel's image optimization quota runs out and then answers 402, which blanks every photo not yet cached. Serve the files as they are.
+    unoptimized: true,
     // 70 for the dithered photos, which are re-drawn in two colours anyway.
     qualities: [70, 75],
     remotePatterns: [
