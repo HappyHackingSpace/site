@@ -108,6 +108,8 @@ body {
 }
 .prose-hhs code {
   font-family: var(--font-mono);
+  /* Long paths and URLs in running text would otherwise widen the page on phones. */
+  overflow-wrap: anywhere;
   font-size: 0.9em;
   background: rgb(255 255 255 / 0.05);
   padding: 0.1em 0.35em;
