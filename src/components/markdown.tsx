@@ -35,6 +35,8 @@ export function Markdown({ children, repo, anchors }: { children: string; repo?:
           // React does not preload them when the page is only prefetched from a link.
           // eslint-disable-next-line @next/next/no-img-element
           img: ({ src, alt, title, width, height }) => <img src={src} alt={alt ?? ''} title={title} width={width} height={height} loading="lazy" decoding="async" />,
+          // Code blocks scroll sideways; focusable so keyboard users can scroll them too.
+          pre: ({ children: c }) => <pre tabIndex={0}>{c}</pre>,
           ...(repo && { h2: heading('h2', gh), h3: heading('h3', gh), h4: heading('h4', gh), h5: heading('h5', gh), h6: heading('h6', gh) }),
           ...(anchors && { h2: heading('h2', id), h3: heading('h3', id) })
         }}>
