@@ -27,7 +27,7 @@ export function LedgerTable({ entries, labels, locale }: { entries: LedgerEntry[
             onClick={() => setKind(k)}
             className={`rounded-full border px-4 py-1.5 text-sm transition-colors ${kind === k ? 'border-flag bg-flag text-basalt' : 'border-white/15 text-dust hover:border-white/40 hover:text-white'}`}
           >
-            {labels.filters[k]} <span className="tabular-nums opacity-60">{k === 'all' ? entries.length : entries.filter(e => e.kind === k).length}</span>
+            {labels.filters[k]} <span className="tabular-nums opacity-80">{k === 'all' ? entries.length : entries.filter(e => e.kind === k).length}</span>
           </button>
         ))}
       </div>
