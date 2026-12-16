@@ -51,7 +51,7 @@ async function lastGood<T>(key: string, pass: Pass, value: T): Promise<T> {
 }
 
 function settle(pass: Pass, life: 'github' | 'githubLive' = 'github') {
-  if (pass.failed) cacheLife('minutes')
+  if (pass.failed) cacheLife('githubRetry')
   else if (life === 'githubLive') cacheLife('githubLive')
   else cacheLife('github')
 }
@@ -340,7 +340,7 @@ async function repoFile(repo: string, path: string): Promise<string | null> {
 
 // Commits per week for the last 52 weeks. GitHub answers 202 while it computes
 // the stats, which can take a while the first time; an empty answer revalidates
-// after a minute so the chart appears on a later visit. (A lifetime under five
+// after ten minutes so the chart appears on a later visit. (A lifetime under five
 // minutes would keep the page out of the prerender.)
 export async function getCommitWeeks(repo: string): Promise<number[] | null> {
   'use cache'
@@ -349,7 +349,7 @@ export async function getCommitWeeks(repo: string): Promise<number[] | null> {
   const data = res?.status === 200 ? ((await res.json().catch(() => null)) as { total: number }[] | null) : null
   const weeks = Array.isArray(data) && data.length ? data.map(w => w.total) : null
   if (weeks) cacheLife('hours')
-  else cacheLife('minutes')
+  else cacheLife('githubRetry')
   return weeks
 }
 

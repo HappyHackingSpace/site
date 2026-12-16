@@ -9,7 +9,7 @@ import type { Dict } from '@/i18n/dict/en'
 import { intlOf } from '@/i18n/locales'
 import { fmt, rich } from '@/i18n/rich'
 
-const POLL_MS = 30_000
+const POLL_MS = 60_000
 const Ctx = createContext<{ data: LiveSnapshot | null; now: number }>({ data: null, now: 0 })
 
 /** Polls /api/live and ticks a clock once a second for everything below it. */

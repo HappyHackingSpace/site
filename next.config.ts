@@ -38,11 +38,13 @@ const oldSubdomains = [
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
-  // GitHub data: refreshed hourly (or every minute for live activity), and the
+  // GitHub data: refreshed hourly (or every ten minutes for live activity, since each refresh rebuilds every page showing it), and the
   // last good answer is kept for a month so an outage or rate limit never empties a page.
   cacheLife: {
     github: { stale: 300, revalidate: 3600, expire: 30 * 24 * 3600 },
-    githubLive: { stale: 30, revalidate: 60, expire: 30 * 24 * 3600 }
+    githubLive: { stale: 300, revalidate: 600, expire: 30 * 24 * 3600 },
+    // After a failed or still-computing GitHub answer. Retrying every minute rebuilt the home page every minute.
+    githubRetry: { stale: 300, revalidate: 600, expire: 3600 }
   },
   partialPrefetching: true,
   experimental: { globalNotFound: true },

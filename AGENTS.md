@@ -32,7 +32,7 @@ Live data
 - `src/lib/github.ts` reads the GitHub API, cached with `'use cache'`. Set `GITHUB_TOKEN`: the anonymous limit (60 requests an hour) runs out. Every query is restricted to public repositories; keep it that way, since a token can see private ones.
 - `src/lib/stream.ts` asks Kick whether the community is streaming; `src/lib/youtube.ts` reads the channel's public feed for recordings. Neither needs a key.
 - `src/lib/door.ts` reads the door lock: directly from Seam when `SEAM_API_KEY` and `LOCK_DEVICE_ID` are set, otherwise from the file the door-status job commits. A report older than a week is shown as history, never as the current state.
-- `/api/live` serves door, activity, stars, stream and the next events to the browser; `LiveProvider` polls it every 30 seconds. `/api/search` and `/api/issues` back the terminal's `grep` and `issues`.
+- `/api/live` serves door, activity, stars, stream and the next events to the browser; `LiveProvider` polls it every minute, and the CDN caches it for 30 seconds. `/api/search` and `/api/issues` back the terminal's `grep` and `issues`.
 
 Languages
 - Every page lives under `src/app/[lang]/`. English is served at unprefixed paths (`src/proxy.ts` rewrites them to `/en`); other languages get a prefix (`/kmr`, `/ckb`, `/tr`, ...). The proxy sends first-time visitors to their browser's language and remembers a choice made in the language picker.

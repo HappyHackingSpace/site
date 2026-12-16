@@ -11,8 +11,8 @@ export type LiveSnapshot = {
   events: { slug: string; title: string; location: string; start: number; end: number }[]
 }
 
-// Polled by the page every 30 seconds. Each source has its own short cache,
-// so visitors never hit GitHub or the lock directly.
+// Polled by every open page. The CDN answers repeat polls for 30 seconds so
+// each one does not run the server; each source also has its own short cache.
 export async function GET() {
   const [door, activity, repos, upcoming, stream] = await Promise.all([getDoor(), getActivity(20), getOwnRepos(), getUpcoming(), getStream()])
   const body: LiveSnapshot = {
@@ -22,5 +22,5 @@ export async function GET() {
     stream,
     events: upcoming.slice(0, 3).map(e => ({ slug: e.slug, title: e.title, location: e.location, start: e.start.getTime(), end: e.end.getTime() }))
   }
-  return Response.json(body, { headers: { 'cache-control': 'no-store' } })
+  return Response.json(body, { headers: { 'cache-control': 'public, s-maxage=30, stale-while-revalidate=60' } })
 }

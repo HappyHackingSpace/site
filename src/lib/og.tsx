@@ -70,7 +70,9 @@ export async function og({ kicker, title, sub }: { kicker: string; title: string
       fonts: [
         { name: 'Geist', data: sans, weight: 600 },
         { name: 'GeistMono', data: mono, weight: 400 }
-      ]
+      ],
+      // Drawing a card is the costliest thing the site does, and crawlers fetch one per page per language. Let the CDN keep it.
+      headers: { 'cache-control': 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800' }
     }
   )
 }
