@@ -607,6 +607,16 @@ const dict: PartialDict = {
         title: 'دیوار پۆستەرەیل',
         lead: '{posters} پۆستەر {events} بەرنامە ڕاگەیاندن. یەکێگ واز بکە تا بوینیەی؛ ژمارە نیشان دەێد ئەو پۆستەرە چەن بەرنامە ڕاگەیاندیە.'
       },
+      glossary: {
+        title: 'ئەو وشەیلە گ بەکاریان تیەریم',
+        lead: 'کورتکریاگەیل گ لە قسەوباس و پەخشەیلمان دۊنی.',
+        items: {
+          hhs: '<b>HHS</b>: Happy Hacking Space، یانێ ئێمە.',
+          weekly: '<b>Weekly</b>: HHS Weekly، دیدار هەفتانەمان لە جێگەمان.',
+          hhh: '<b>HHH</b>: Happy Hacker Hour، دیدار مانگانەی ئێوارەمان لە قاوەخانەیگ.',
+          at: '<b>@جێگە</b>: ئەو جێگە گ کەسێگ ئیسە لەۊە. «@nevada» یانێ لە Nevada، قاوەخانەیگ لە {city}.'
+        }
+      },
       years: 'ساڵەیل',
       year: {
         summary: '{events}، {oneOffs}',

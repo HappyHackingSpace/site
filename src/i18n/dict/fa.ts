@@ -607,6 +607,16 @@ const dict: PartialDict = {
         title: 'دیوار پوسترها',
         lead: '{posters} پوستر {events} رویداد را اعلام کردند. یکی را باز کنید تا ببینید؛ عدد نشان می‌دهد آن پوستر چند رویداد را اعلام کرده است.'
       },
+      glossary: {
+        title: 'واژه‌هایی که به کار می‌بریم',
+        lead: 'کوتاه‌نوشت‌هایی که در گفت‌وگوها و پست‌های ما می‌بینی.',
+        items: {
+          hhs: '<b>HHS</b>: Happy Hacking Space، یعنی ما.',
+          weekly: '<b>Weekly</b>: HHS Weekly، دورهمی هفتگی ما در فضا.',
+          hhh: '<b>HHH</b>: Happy Hacker Hour، دورهمی ماهانه‌ی عصرگاهی ما در یک کافه.',
+          at: '<b>@جا</b>: جایی که کسی الان هست. «@nevada» یعنی در Nevada، کافه‌ای در {city}.'
+        }
+      },
       years: 'سال‌ها',
       year: {
         summary: '{events}، {oneOffs}',

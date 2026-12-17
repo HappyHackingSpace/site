@@ -608,6 +608,16 @@ const dict: PartialDict = {
         title: 'Die Plakatwand',
         lead: '{posters} Plakate haben {events} Events angekündigt. Zeig auf eines, um es zu sehen; die Zahl sagt, wie viele Events es angekündigt hat.'
       },
+      glossary: {
+        title: 'Wörter, die wir benutzen',
+        lead: 'Abkürzungen aus unseren Chats und Beiträgen.',
+        items: {
+          hhs: '<b>HHS</b>: Happy Hacking Space, also wir.',
+          weekly: '<b>Weekly</b>: HHS Weekly, unser wöchentliches Treffen im Space.',
+          hhh: '<b>HHH</b>: Happy Hacker Hour, unser monatliches Abendtreffen in einem Café.',
+          at: '<b>@Ort</b>: wo jemand gerade ist. „@nevada“ heißt im Nevada, einem Café in {city}.'
+        }
+      },
       years: 'Jahre',
       year: {
         summary: '{events}, {oneOffs}',

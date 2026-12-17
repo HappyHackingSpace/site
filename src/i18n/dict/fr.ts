@@ -608,6 +608,16 @@ const dict: PartialDict = {
         title: 'Le mur d’affiches',
         lead: '{posters} affiches ont annoncé {events} événements. Survolez-en une pour la voir ; le chiffre indique combien d’événements elle a annoncés.'
       },
+      glossary: {
+        title: 'Les mots que nous utilisons',
+        lead: 'Les abréviations que tu verras dans nos discussions et nos publications.',
+        items: {
+          hhs: '<b>HHS</b> : Happy Hacking Space, c’est-à-dire nous.',
+          weekly: '<b>Weekly</b> : HHS Weekly, notre rencontre hebdomadaire au local.',
+          hhh: '<b>HHH</b> : Happy Hacker Hour, notre soirée mensuelle dans un café.',
+          at: '<b>@lieu</b> : l’endroit où se trouve quelqu’un. « @nevada » veut dire au Nevada, un café de {city}.'
+        }
+      },
       years: 'Années',
       year: {
         summary: '{events}, {oneOffs}',

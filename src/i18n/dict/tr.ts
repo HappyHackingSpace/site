@@ -607,6 +607,16 @@ const dict: PartialDict = {
         title: 'Afiş duvarı',
         lead: '{posters} afiş {events} etkinliği duyurdu. Görmek için birinin üzerine gel; sayı, o afişin kaç etkinliği duyurduğunu gösterir.'
       },
+      glossary: {
+        title: 'Kullandığımız kelimeler',
+        lead: 'Sohbetlerimizde ve paylaşımlarımızda göreceğin kısaltmalar.',
+        items: {
+          hhs: '<b>HHS</b>: Happy Hacking Space, yani biz.',
+          weekly: '<b>Weekly</b>: HHS Weekly, mekândaki haftalık buluşmamız.',
+          hhh: '<b>HHH</b>: Happy Hacker Hour, bir kafede aylık akşam buluşmamız.',
+          at: '<b>@yer</b>: birinin şu an nerede olduğu. “@nevada”, {city}’daki Nevada kafede demek.'
+        }
+      },
       years: 'Yıllar',
       year: {
         summary: '{events}, {oneOffs}',

@@ -608,6 +608,16 @@ const dict: PartialDict = {
         title: '海报墙',
         lead: '{posters} 张海报宣布了 {events} 场活动。指向一张即可查看；数字表示它宣布了几场活动。'
       },
+      glossary: {
+        title: '我们常用的词',
+        lead: '你会在我们的聊天和帖子里看到这些缩写。',
+        items: {
+          hhs: '<b>HHS</b>：Happy Hacking Space，也就是我们。',
+          weekly: '<b>Weekly</b>：HHS Weekly，我们每周在空间的聚会。',
+          hhh: '<b>HHH</b>：Happy Hacker Hour，我们每月在咖啡馆的晚间聚会。',
+          at: '<b>@地点</b>：某人现在所在的地方。“@nevada”就是在 {city} 的咖啡馆 Nevada。'
+        }
+      },
       years: '年份',
       year: {
         summary: '{events}，{oneOffs}',
