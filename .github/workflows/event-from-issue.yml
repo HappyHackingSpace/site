@@ -6,7 +6,8 @@ name: Event from issue
 #   - Org/team members (author_association OWNER/MEMBER/COLLABORATOR) may submit.
 #     Submissions from anyone else are closed automatically.
 #   - Admins/maintainers publish by adding the `approved` label (only users with
-#     write/triage access can apply labels), which commits the event to main.
+#     write/triage access can apply labels), which opens a PR with the event.
+#     main only takes reviewed PRs; merging it closes the issue.
 
 # Only label changes trigger it, so ordinary issues never start a run. The event
 # form adds the `event` label when the issue is created, which fires `labeled` too.
@@ -17,6 +18,7 @@ on:
 permissions:
   contents: write
   issues: write
+  pull-requests: write
 
 concurrency:
   group: event-publish
@@ -68,41 +70,42 @@ jobs:
         with:
           node-version: 26
 
-      - name: Generate event file + commit
+      - name: Generate event file + open PR
         id: commit
         if: steps.gate.outputs.publish == 'true'
         env:
+          GH_TOKEN: ${{ github.token }}
           ISSUE_BODY: ${{ github.event.issue.body }}
           ISSUE_TITLE: ${{ github.event.issue.title }}
           ISSUE_NUMBER: ${{ github.event.issue.number }}
         run: |
           node scripts/events/issue-to-event.mjs
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A content/events
           if git diff --staged --quiet; then
             echo "No changes to commit."
-          else
-            git commit -m "Event #${ISSUE_NUMBER}: ${ISSUE_TITLE}"
-            git push
+            exit 0
           fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "event/$ISSUE_NUMBER"
+          git commit -m "Event #${ISSUE_NUMBER}: ${ISSUE_TITLE}"
+          git push --force -u origin "event/$ISSUE_NUMBER"
+          echo "pr=$(gh pr create --title "Event: ${ISSUE_TITLE}" --body "Fixes #$ISSUE_NUMBER" --base main)" >> "$GITHUB_OUTPUT"
 
-      - name: Comment + close
-        if: steps.gate.outputs.publish == 'true'
+      - name: Comment
+        if: steps.gate.outputs.publish == 'true' && steps.commit.outputs.pr
         uses: actions/github-script@v9
+        env:
+          SUMMARY: ${{ steps.commit.outputs.summary }}
+          PR: ${{ steps.commit.outputs.pr }}
         with:
           script: |
-            const summary = '${{ steps.commit.outputs.summary }}' || 'Applied'
-            const path = '${{ steps.commit.outputs.path }}'
             await github.rest.issues.createComment({
               ...context.repo, issue_number: context.payload.issue.number,
-              body: `🚀 ${summary}: \`${path}\`. Live after the next Vercel build.`
+              body: `🚀 ${process.env.SUMMARY || 'Applied'}: ${process.env.PR}. Live once it is merged.`
             })
             try {
               await github.rest.issues.addLabels({
                 ...context.repo, issue_number: context.payload.issue.number, labels: ['published']
               })
             } catch (e) { core.info('Could not add published label: ' + e.message) }
-            await github.rest.issues.update({
-              ...context.repo, issue_number: context.payload.issue.number, state: 'closed', state_reason: 'completed'
-            })

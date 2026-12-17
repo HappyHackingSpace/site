@@ -24,7 +24,7 @@ Before sending a change: `npm run lint`, `npm run typecheck`, `npm test` and `np
 
 ## Adding content
 
-- **Event:** open an [event issue](../../issues/new?template=event.yml). A maintainer adds `approved` and it is published. To change or cancel one, use the [update form](../../issues/new?template=event-manage.yml).
+- **Event:** open an [event issue](../../issues/new?template=event.yml). A maintainer adds `approved`, which opens a pull request with the event. To change or cancel one, use the [update form](../../issues/new?template=event-manage.yml).
 - **Blog post:** open a [blog post issue](../../issues/new?template=blog-post.yml). Once approved, a pull request with the post is opened for review.
 - **Team member:** add an entry to `content/team.json` and a photo to `public/team/`.
 - **Project:** every public repository already has a page. Add it to `src/lib/projects.ts` to feature it.
