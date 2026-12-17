@@ -11,6 +11,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 concurrency:
   group: event-publish
@@ -24,15 +25,23 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 26
-      - name: Roll events + commit
+      # main only takes reviewed PRs, so the bot keeps one PR open and refreshes it daily.
+      # Rolling is idempotent from main, so each run rebuilds the branch with every pending roll.
+      - name: Roll events + open PR
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           node scripts/events/roll-events.mjs
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add content/events
           if git diff --staged --quiet; then
             echo "Nothing to roll today."
-          else
-            git commit -m "Roll events ($(date -u +%Y-%m-%d))"
-            git push
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c bot/roll-events
+          git commit -m "Roll events ($(date -u +%Y-%m-%d))"
+          git push --force origin bot/roll-events
+          if [ -z "$(gh pr list --head bot/roll-events --state open --json number -q '.[].number')" ]; then
+            gh pr create --head bot/roll-events --base main --title "Roll events" --body "Moves ended events to past/ and advances recurring series."
           fi
