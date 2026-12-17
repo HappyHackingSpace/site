@@ -7,7 +7,7 @@ body:
     attributes:
       value: |
         Fill this in to add an event to the site. A maintainer reviews it and adds
-        the **`approved`** label to publish; only then is the event committed.
+        the **`approved`** label, which opens a pull request with the event.
 
         Only Happy Hacking Space org members can submit events; other submissions
         are closed automatically.
