@@ -608,6 +608,16 @@ const dict: PartialDict = {
         title: 'ポスターの壁',
         lead: '{posters} 枚のポスターで {events} 件のイベントを告知しました。1 枚を指すと表示されます。数字はそのポスターで告知したイベントの数です。'
       },
+      glossary: {
+        title: '私たちが使う言葉',
+        lead: 'チャットや投稿で見かける略語です。',
+        items: {
+          hhs: '<b>HHS</b>：Happy Hacking Space、つまり私たち。',
+          weekly: '<b>Weekly</b>：HHS Weekly、スペースで毎週開くミートアップ。',
+          hhh: '<b>HHH</b>：Happy Hacker Hour、カフェで毎月開く夜のミートアップ。',
+          at: '<b>@場所</b>：その人がいま居る場所。「@nevada」は{city}のカフェ Nevada にいるという意味。'
+        }
+      },
       years: '年',
       year: {
         summary: '{events}、{oneOffs}',

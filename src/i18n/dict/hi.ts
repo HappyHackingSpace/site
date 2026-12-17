@@ -608,6 +608,16 @@ const dict: PartialDict = {
         title: 'पोस्टर की दीवार',
         lead: '{posters} पोस्टरों ने {events} इवेंट की घोषणा की। देखने के लिए किसी एक पर पॉइंट करें; संख्या बताती है कि उसने कितने इवेंट की घोषणा की।'
       },
+      glossary: {
+        title: 'शब्द जो हम इस्तेमाल करते हैं',
+        lead: 'हमारी चैट और पोस्ट में दिखने वाले संक्षिप्त रूप।',
+        items: {
+          hhs: '<b>HHS</b>: Happy Hacking Space, यानी हम।',
+          weekly: '<b>Weekly</b>: HHS Weekly, स्पेस में हमारी साप्ताहिक मुलाकात।',
+          hhh: '<b>HHH</b>: Happy Hacker Hour, किसी कैफ़े में हमारी मासिक शाम की मुलाकात।',
+          at: '<b>@जगह</b>: कोई अभी कहाँ है। “@nevada” का मतलब है Nevada में, {city} का एक कैफ़े।'
+        }
+      },
       years: 'साल',
       year: {
         summary: '{events}, {oneOffs}',

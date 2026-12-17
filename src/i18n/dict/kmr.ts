@@ -607,6 +607,16 @@ const dict: PartialDict = {
         title: 'Dîwara posteran',
         lead: '{posters} posteran {events} çalakî ragihandin. Yekê veke da ku bibînî; hejmar nîşan dide ku wî posterî çend çalakî ragihandine.'
       },
+      glossary: {
+        title: 'Peyvên ku em bikar tînin',
+        lead: 'Kurtenivîsên ku tu ê di sohbet û parvekirinên me de bibînî.',
+        items: {
+          hhs: '<b>HHS</b>: Happy Hacking Space, ango em.',
+          weekly: '<b>Weekly</b>: HHS Weekly, civîna me ya heftane li cihê me.',
+          hhh: '<b>HHH</b>: Happy Hacker Hour, civîna me ya mehane ya êvarê li qehwexaneyekê.',
+          at: '<b>@cih</b>: cihê ku kesek niha lê ye. “@nevada” tê wateya li Nevadayê, qehwexaneyek li {city}.'
+        }
+      },
       years: 'Sal',
       year: {
         summary: '{events}, {oneOffs}',

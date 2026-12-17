@@ -607,6 +607,16 @@ const dict: PartialDict = {
         title: 'Стена афиш',
         lead: 'Афиш: {posters}, событий: {events}. Наведите на афишу, чтобы рассмотреть её; число показывает, сколько событий она анонсировала.'
       },
+      glossary: {
+        title: 'Слова, которые мы используем',
+        lead: 'Сокращения из наших чатов и постов.',
+        items: {
+          hhs: '<b>HHS</b>: Happy Hacking Space, то есть мы.',
+          weekly: '<b>Weekly</b>: HHS Weekly, наша еженедельная встреча в спейсе.',
+          hhh: '<b>HHH</b>: Happy Hacker Hour, наша ежемесячная вечерняя встреча в кафе.',
+          at: '<b>@место</b>: где человек сейчас. «@nevada» значит в Nevada, кофейне в {city}.'
+        }
+      },
       years: 'Годы',
       year: {
         summary: '{events}, {oneOffs}',

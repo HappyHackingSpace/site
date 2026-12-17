@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { placeName } from '@/lib/places'
 import Link from '@/i18n/link'
 import { getT } from '@/i18n/server'
-import { fmt } from '@/i18n/rich'
+import { fmt, rich } from '@/i18n/rich'
 import { EventSearch } from '@/components/events/event-search'
 import { Suspense } from 'react'
 import { ArchiveMap, type ArchiveEvent } from '@/components/events/archive-map'
@@ -10,7 +10,7 @@ import { PosterWall } from '@/components/events/poster-wall'
 import { postersOf } from '@/lib/posters'
 import { DepartureBoard } from '@/components/home/departure-board'
 import { PageHeader } from '@/components/page-header'
-import { button, Label, Num, Section, text } from '@/components/ui'
+import { Bullets, button, Label, Num, Section, text } from '@/components/ui'
 import type { Dict } from '@/i18n/dict/en'
 import type { Locale } from '@/i18n/locales'
 import { currentTime, formatDate, getPast, getUpcoming, TIME_ZONE, type HHSEvent } from '@/lib/events'
@@ -110,6 +110,13 @@ async function Events() {
         {years.map(y => (
           <YearList key={y} year={y} events={past.filter(e => Number(formatDate(e.start, { year: 'numeric' })) === y)} t={tx.year} lang={lang} city={city} />
         ))}
+      </Section>
+
+      <Section id="glossary" title={tx.glossary.title} lead={tx.glossary.lead}>
+        <Bullets
+          className="max-w-2xl"
+          items={Object.values(tx.glossary.items).map(item => rich(item, { b: term => <strong className="font-medium text-chalk">{term}</strong> }, { city }))}
+        />
       </Section>
     </>
   )

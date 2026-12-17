@@ -607,6 +607,16 @@ const dict: PartialDict = {
         title: 'Dêsê posteran',
         lead: '{posters} posteran {events} aktîvîteyî îlan kerdî. Yewe ake ke bivînî; numre mojneno ke na posterî çend aktîvîteyî îlan kerdî.'
       },
+      glossary: {
+        title: 'Çekuyê ke ma gurenînê',
+        lead: 'Kilmnuşteyê ke to do sohbet û parvekerdişanê ma de bivînê.',
+        items: {
+          hhs: '<b>HHS</b>: Happy Hacking Space, yanî ma.',
+          weekly: '<b>Weekly</b>: HHS Weekly, kombiyayîşê ma yo hewtane yo ca de.',
+          hhh: '<b>HHH</b>: Happy Hacker Hour, kombiyayîşê ma yo aşmane yo şanî yo yew qawexane de.',
+          at: '<b>@ca</b>: cayo ke yew merdim nika tede yo. “@nevada” yanî Nevada de, yew qawexane yo {city} de.'
+        }
+      },
       years: 'Serrî',
       year: {
         summary: '{events}, {oneOffs}',

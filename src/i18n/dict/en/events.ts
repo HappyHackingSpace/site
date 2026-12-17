@@ -13,6 +13,16 @@ export const events = {
       title: 'The poster wall',
       lead: '{posters} posters announced {events} events. Point at one to see it; the number is how many events it announced.'
     },
+    glossary: {
+      title: 'Words we use',
+      lead: 'Shorthand you will see in our chats and posts.',
+      items: {
+        hhs: '<b>HHS</b>: Happy Hacking Space, us.',
+        weekly: '<b>Weekly</b>: HHS Weekly, our weekly meetup at the space.',
+        hhh: '<b>HHH</b>: Happy Hacker Hour, our monthly evening meetup at a café.',
+        at: '<b>@place</b>: where someone is right now. “@nevada” means at Nevada, a coffee shop in {city}.'
+      }
+    },
     years: 'Years',
     // Per-year summary line, e.g. "24 events, 10 one-off, 3 running series".
     year: {

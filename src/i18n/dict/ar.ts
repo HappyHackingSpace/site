@@ -607,6 +607,16 @@ const dict: PartialDict = {
         title: 'جدار الملصقات',
         lead: 'أعلن {posters} ملصقًا عن {events} فعالية. افتح أحدها لتراه؛ الرقم هو عدد الفعاليات التي أعلن عنها.'
       },
+      glossary: {
+        title: 'كلمات نستخدمها',
+        lead: 'اختصارات ستراها في محادثاتنا ومنشوراتنا.',
+        items: {
+          hhs: '<b>HHS</b>: Happy Hacking Space، أي نحن.',
+          weekly: '<b>Weekly</b>: HHS Weekly، لقاؤنا الأسبوعي في المساحة.',
+          hhh: '<b>HHH</b>: Happy Hacker Hour، لقاؤنا الشهري المسائي في مقهى.',
+          at: '<b>@مكان</b>: المكان الذي يوجد فيه شخص الآن. «@nevada» تعني في Nevada، وهو مقهى في {city}.'
+        }
+      },
       years: 'السنوات',
       year: {
         summary: '{events}، {oneOffs}',
