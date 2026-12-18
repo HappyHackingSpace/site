@@ -1,7 +1,7 @@
 # Event content is user-authored (Turkish text, venue and people names), and
 # translations are not English: neither is something an English spell-checker can judge.
 [files]
-extend-exclude = ["content/", "*.bin", "src/i18n/dict/*.ts", "!src/i18n/dict/en.ts"]
+extend-exclude = ["content/", "*.bin", "src/i18n/dict/*.ts", "!src/i18n/dict/en.ts", "README.kmr.md"]
 
 [default.extend-words]
 # Turkish: official registered address ("Blok")
