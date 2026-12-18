@@ -1,6 +1,8 @@
 <p align="center"><img width="120" alt="Happy Hacking Space" src="public/flag.svg"></p>
 <h1 align="center"><a href="https://happyhacking.space">Happy Hacking Space</a></h1>
 
+English · [Kurmancî](README.kmr.md)
+
 The source for [happyhacking.space](https://happyhacking.space): events, hackathons, workshops, projects, the blog, rules, people and brand of Happy Hacking Space, a hackerspace in Amed run by its community. One Next.js app, in 17 languages.
 
 ## Development
