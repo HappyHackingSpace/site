@@ -28,7 +28,7 @@ jobs:
   process:
     # A new submission, or a maintainer approving one.
     if: github.event.label.name == 'event' || (github.event.label.name == 'approved' && contains(github.event.issue.labels.*.name, 'event'))
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-latest' || 'hhs' }}
     steps:
       - name: Evaluate gate
         id: gate
