@@ -1,7 +1,7 @@
 ---
 slug: "happy-hacker-hour"
 title: "Happy Hacker Hour"
-location: "Medya Pirtûk / Coffee&Sahaf"
+location: "Valinor Coffee, Diyarbakır"
 ama: false
 photo: "https://github.com/HappyHackingSpace/events/releases/download/event-image-assets/002-2d0709ea5e45148d.png"
 cadence: "Monthly"
