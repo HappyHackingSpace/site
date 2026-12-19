@@ -8,7 +8,7 @@ location: "Online"
 ama: false
 photo: "https://github.com/HappyHackingSpace/events/releases/download/event-image-assets/001-6b63753135878679.png"
 cadence: "Weekly"
-next: "2026-12-18 21:00:00"
+next: "2026-12-25 21:00:00"
 durationMinutes: "120"
 ---
 
