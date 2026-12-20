@@ -68,7 +68,7 @@
     "name": "Baran Yalçın",
     "department": "HQ",
     "role": "Garage Lead",
-    "acknowledged": false,
+    "acknowledged": true,
     "bio": "",
     "bioHHS": "",
     "slackId": "",
@@ -81,7 +81,7 @@
     "name": "Muhammed Şen",
     "department": "HQ",
     "role": "Garage & Writers Club Lead",
-    "acknowledged": false,
+    "acknowledged": true,
     "bio": "",
     "bioHHS": "",
     "slackId": "",
@@ -132,7 +132,7 @@
   {
     "name": "Müslime Kayar",
     "department": "HQ",
-    "role": "Intern",
+    "role": "Open Source Member",
     "acknowledged": false,
     "bio": "",
     "bioHHS": "",
@@ -140,12 +140,12 @@
     "email": "",
     "website": "",
     "avatar": "/team/muslime.jpeg",
-    "team": "interns"
+    "team": "openSource"
   },
   {
     "name": "Miwa",
     "department": "HQ",
-    "role": "Intern",
+    "role": "HHS Academy - Anime Club Lead",
     "acknowledged": false,
     "bio": "",
     "bioHHS": "",
@@ -153,7 +153,7 @@
     "email": "",
     "website": "",
     "avatar": "/team/miwa.jpeg",
-    "team": "interns"
+    "team": "academy"
   },
   {
     "name": "Ahsen T.",
@@ -197,7 +197,7 @@
   {
     "name": "Ümmügülsüm Yavuz",
     "department": "HHSCD",
-    "role": "HHS Dicle - President",
+    "role": "HHS Dicle - Board Member",
     "acknowledged": false,
     "bio": "",
     "bioHHS": "",
@@ -210,7 +210,7 @@
   {
     "name": "İbrahim Sahin",
     "department": "HHSCD",
-    "role": "HHS Dicle - Bookkeeper",
+    "role": "HHS Dicle - Board Member",
     "acknowledged": false,
     "bio": "",
     "bioHHS": "",
@@ -223,7 +223,7 @@
   {
     "name": "Esma Cam",
     "department": "HHSCD",
-    "role": "HHS Dicle - Secretary General",
+    "role": "HHS Dicle - Board Member",
     "acknowledged": false,
     "bio": "",
     "bioHHS": "",

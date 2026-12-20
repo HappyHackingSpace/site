@@ -936,14 +936,13 @@ const dict: PartialDict = {
         seatAsk: 'アドバイザーに興味がありますか？<a>ご連絡ください。</a>'
       },
       units: {
-        hq: { title: '本部', lead: '{city}のスペースを運営しています：ツール、クラブ、ガレージ、そして毎週のミートアップ。' },
+        hq: { title: '本部', lead: '{city}のスペースを運営しています：ツール、クラブ、そして毎週のミートアップ。' },
         campus: { title: 'キャンパス部門', lead: '学生が自分の大学で運営するクラブ。' },
         school: { title: '高校部門', lead: '早く始めたい高校生のために。' }
       },
       teams: {
         openSource: { title: 'オープンソース', lead: 'ツールをメンテナンスし、みんなが送ってくれたものをレビューします。' },
         academy: { title: 'アカデミーとクラブ', lead: '読書、執筆、語学、ゲームのクラブと、それを続けている人たち。' },
-        garage: { title: 'ガレージ', lead: 'ハードウェア、はんだ付け、作業台が必要なもの。' },
         career: { title: 'キャリア', lead: '履歴書、面接、そして最初の仕事。' },
         interns: { title: 'インターン', lead: 'HHS の実際の運営を担いながら学んでいます。' },
         dicle: { title: 'HHS Dicle', lead: 'ディジレ大学。' },

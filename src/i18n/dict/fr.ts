@@ -948,14 +948,13 @@ const dict: PartialDict = {
         seatAsk: 'Envie de nous conseiller ? <a>Écris-nous.</a>'
       },
       units: {
-        hq: { title: 'Siège', lead: 'Fait tourner l’espace à {city} : les outils, les clubs, le garage et les meetups hebdomadaires.' },
+        hq: { title: 'Siège', lead: 'Fait tourner l’espace à {city} : les outils, les clubs et les meetups hebdomadaires.' },
         campus: { title: 'Division campus', lead: 'Des clubs animés par des étudiants dans leur propre université.' },
         school: { title: 'Division lycée', lead: 'Pour les lycéens qui veulent commencer tôt.' }
       },
       teams: {
         openSource: { title: 'Open source', lead: 'Maintient les outils et relit ce que les gens envoient.' },
         academy: { title: 'Académie et clubs', lead: 'Clubs de lecture, d’écriture, de langues et de jeux, et les personnes qui les font vivre.' },
-        garage: { title: 'Garage', lead: 'Hardware, soudure et tout ce qui demande un établi.' },
         career: { title: 'Carrière', lead: 'CV, entretiens et premiers emplois.' },
         interns: { title: 'Stagiaires', lead: 'Apprendre en faisant tourner de vraies parties de HHS.' },
         dicle: { title: 'HHS Dicle', lead: 'Université Dicle.' },

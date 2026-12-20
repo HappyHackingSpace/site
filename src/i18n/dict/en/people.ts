@@ -15,14 +15,13 @@ export const people = {
       seatAsk: 'Interested in advising? <a>Write to us.</a>'
     },
     units: {
-      hq: { title: 'Headquarters', lead: 'Runs the space in {city}: the tools, the clubs, the garage and the weekly meetups.' },
+      hq: { title: 'Headquarters', lead: 'Runs the space in {city}: the tools, the clubs and the weekly meetups.' },
       campus: { title: 'Campus Division', lead: 'Clubs run by students at their own universities.' },
       school: { title: 'High School Division', lead: 'For high school students who want to start early.' }
     },
     teams: {
       openSource: { title: 'Open source', lead: 'Maintains the tools and reviews what people send.' },
       academy: { title: 'Academy and clubs', lead: 'Book, writing, language and game clubs, and the people who keep them meeting.' },
-      garage: { title: 'Garage', lead: 'Hardware, soldering and things that need a workbench.' },
       career: { title: 'Career', lead: 'CVs, interviews and first jobs.' },
       interns: { title: 'Interns', lead: 'Learning by running real parts of HHS.' },
       dicle: { title: 'HHS Dicle', lead: 'Dicle University.' },

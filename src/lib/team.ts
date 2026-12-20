@@ -11,7 +11,7 @@ export const alumni = all.filter(m => m.acknowledged)
 // How the volunteers are organised, in the order the People page shows it.
 // Each member's `team` in content/team.json places them; labels are translated by key.
 export const structure = {
-  hq: ['openSource', 'academy', 'garage', 'career', 'interns'],
+  hq: ['openSource', 'academy', 'career', 'interns'],
   campus: ['dicle', 'sirnak'],
   school: ['highschool']
 } as const

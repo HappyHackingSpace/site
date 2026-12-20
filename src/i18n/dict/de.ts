@@ -948,7 +948,7 @@ const dict: PartialDict = {
         seatAsk: 'Lust, uns zu beraten? <a>Schreib uns.</a>'
       },
       units: {
-        hq: { title: 'Zentrale', lead: 'Betreibt den Space in {city}: die Werkzeuge, die Clubs, die Garage und die wöchentlichen Treffen.' },
+        hq: { title: 'Zentrale', lead: 'Betreibt den Space in {city}: die Werkzeuge, die Clubs und die wöchentlichen Treffen.' },
         campus: { title: 'Hochschulabteilung', lead: 'Clubs, die Studierende an ihren eigenen Universitäten leiten.' },
         school: { title: 'Schulabteilung', lead: 'Für Schülerinnen und Schüler, die früh anfangen wollen.' }
       },
@@ -958,7 +958,6 @@ const dict: PartialDict = {
           title: 'Akademie und Clubs',
           lead: 'Lese-, Schreib-, Sprach- und Spieleclubs, und die Leute, die dafür sorgen, dass sie sich weiter treffen.'
         },
-        garage: { title: 'Garage', lead: 'Hardware, Löten und alles, wofür man eine Werkbank braucht.' },
         career: { title: 'Karriere', lead: 'Lebensläufe, Vorstellungsgespräche und erste Jobs.' },
         interns: { title: 'Praktikanten', lead: 'Lernen, indem sie echte Teile von HHS betreiben.' },
         dicle: { title: 'HHS Dicle', lead: 'Dicle-Universität.' },

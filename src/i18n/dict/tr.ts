@@ -943,7 +943,7 @@ const dict: PartialDict = {
       units: {
         hq: {
           title: 'Merkez',
-          lead: '{city} şehrindeki mekânı yürütür: araçlar, kulüpler, garaj ve haftalık buluşmalar.'
+          lead: '{city} şehrindeki mekânı yürütür: araçlar, kulüpler ve haftalık buluşmalar.'
         },
         campus: {
           title: 'Kampüs Birimi',
@@ -962,10 +962,6 @@ const dict: PartialDict = {
         academy: {
           title: 'Akademi ve kulüpler',
           lead: 'Kitap, yazı, dil ve oyun kulüpleri, bir de onların buluşmaya devam etmesini sağlayan insanlar.'
-        },
-        garage: {
-          title: 'Garaj',
-          lead: 'Donanım, lehim ve çalışma tezgâhı gerektiren işler.'
         },
         career: {
           title: 'Kariyer',

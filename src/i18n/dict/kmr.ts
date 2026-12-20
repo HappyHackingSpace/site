@@ -954,7 +954,7 @@ const dict: PartialDict = {
       units: {
         hq: {
           title: 'Navend',
-          lead: 'Cihê li {city} dimeşîne: amûr, klûb, garaj û hevdîtinên heftane.'
+          lead: 'Cihê li {city} dimeşîne: amûr, klûb û hevdîtinên heftane.'
         },
         campus: {
           title: 'Beşa Kampusê',
@@ -973,10 +973,6 @@ const dict: PartialDict = {
         academy: {
           title: 'Akademî û klûb',
           lead: 'Klûbên pirtûk, nivîsandin, ziman û lîstikan, û kesên ku wan didomînin.'
-        },
-        garage: {
-          title: 'Garaj',
-          lead: 'Hardware, lêhimkirin û tiştên ku maseya kar dixwazin.'
         },
         career: {
           title: 'Kariyer',
