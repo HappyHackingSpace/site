@@ -938,7 +938,7 @@ const dict: PartialDict = {
       units: {
         hq: { title: '总部', lead: '负责{city}的空间：工具、俱乐部和每周的聚会。' },
         campus: { title: '校园分部', lead: '由学生在自己的大学里运营的俱乐部。' },
-        school: { title: '高中分部', lead: '面向想早点起步的高中生。' }
+        school: { title: 'HHS NextGen', lead: '面向想早点起步的高中生。' }
       },
       teams: {
         openSource: { title: '开源', lead: '维护工具，审阅大家提交的内容。' },
@@ -1111,7 +1111,7 @@ const dict: PartialDict = {
     noEvents: '还没有活动。第一场会列在这里。',
     highSchool: {
       title: '高中也可以',
-      body: 'HHS 高中分部把同样的想法带进高中。高中可以像大学一样创办俱乐部。',
+      body: 'HHS NextGen 把同样的想法带进高中。高中可以像大学一样创办俱乐部。',
       ledBy: '由 {name} 带领。'
     },
     start: {

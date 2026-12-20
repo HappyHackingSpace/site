@@ -92,8 +92,8 @@
   },
   {
     "name": "Şuayb Savcı",
-    "department": "HHSHD",
-    "role": "High School Division Lead",
+    "department": "HHSCD",
+    "role": "HHS Dicle - Board Member",
     "acknowledged": false,
     "bio": "",
     "bioHHS": "",
@@ -101,7 +101,7 @@
     "email": "",
     "website": "",
     "avatar": "/team/suayb.jpg",
-    "team": "highschool"
+    "team": "dicle"
   },
   {
     "name": "Meltem Bakır",

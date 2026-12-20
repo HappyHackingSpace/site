@@ -24,7 +24,7 @@ export const clubs = {
   noEvents: 'No events yet. The first one will be listed here.',
   highSchool: {
     title: 'High schools too',
-    body: 'The HHS High School Division brings the same idea to high schools. A high school can start a club the same way a university can.',
+    body: 'HHS NextGen brings the same idea to high schools. A high school can start a club the same way a university can.',
     ledBy: 'Led by {name}.'
   },
   start: {

@@ -17,7 +17,7 @@ export const people = {
     units: {
       hq: { title: 'Headquarters', lead: 'Runs the space in {city}: the tools, the clubs and the weekly meetups.' },
       campus: { title: 'Campus Division', lead: 'Clubs run by students at their own universities.' },
-      school: { title: 'High School Division', lead: 'For high school students who want to start early.' }
+      school: { title: 'HHS NextGen', lead: 'For high school students who want to start early.' }
     },
     teams: {
       openSource: { title: 'Open source', lead: 'Maintains the tools and reviews what people send.' },

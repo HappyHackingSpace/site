@@ -961,7 +961,7 @@ const dict: PartialDict = {
           lead: 'Klubê ke wendekarî unîversîteyanê xo de îdare kenê.'
         },
         school: {
-          title: 'Beşê Lîseyî',
+          title: 'HHS NextGen',
           lead: 'Seba wendekaranê lîseyî yê ke wazenê erken dest pêkerê.'
         }
       },
@@ -1154,7 +1154,7 @@ const dict: PartialDict = {
     noEvents: 'Hema aktîvîte çin a. A verêne do tîya bimusnîyo.',
     highSchool: {
       title: 'Lîseyî zî',
-      body: 'Beşê Lîseyî yê HHSî eynî fikrî beno lîseyan. Yew lîse eşkena sey yew unîversîte klub awan bikero.',
+      body: 'HHS NextGen eynî fikrî beno lîseyan. Yew lîse eşkena sey yew unîversîte klub awan bikero.',
       ledBy: '{name} îdare keno.'
     },
     start: {

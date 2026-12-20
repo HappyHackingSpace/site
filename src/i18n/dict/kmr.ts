@@ -961,7 +961,7 @@ const dict: PartialDict = {
           lead: 'Klûbên ku xwendekar li zanîngehên xwe birêve dibin.'
         },
         school: {
-          title: 'Beşa Lîseyê',
+          title: 'HHS NextGen',
           lead: 'Ji bo xwendekarên lîseyê yên ku dixwazin zû dest pê bikin.'
         }
       },
@@ -1154,7 +1154,7 @@ const dict: PartialDict = {
     noEvents: 'Hîn çalakî tune. Ya pêşîn dê li vir bê nîşandan.',
     highSchool: {
       title: 'Lîse jî',
-      body: 'Beşa Lîseyê ya HHSê heman ramanê dibe lîseyan. Lîseyek dikare bi heman awayê zanîngehekê klûbekê ava bike.',
+      body: 'HHS NextGen heman ramanê dibe lîseyan. Lîseyek dikare bi heman awayê zanîngehekê klûbekê ava bike.',
       ledBy: 'Bi berpirsiyariya {name}.'
     },
     start: {

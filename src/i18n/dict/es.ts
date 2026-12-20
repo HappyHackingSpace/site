@@ -950,7 +950,7 @@ const dict: PartialDict = {
       units: {
         hq: { title: 'Sede central', lead: 'Lleva el espacio en {city}: las herramientas, los clubes y los meetups semanales.' },
         campus: { title: 'División universitaria', lead: 'Clubes que llevan estudiantes en sus propias universidades.' },
-        school: { title: 'División de secundaria', lead: 'Para estudiantes de secundaria que quieren empezar pronto.' }
+        school: { title: 'HHS NextGen', lead: 'Para estudiantes de secundaria que quieren empezar pronto.' }
       },
       teams: {
         openSource: { title: 'Código abierto', lead: 'Mantiene las herramientas y revisa lo que envía la gente.' },
@@ -1106,7 +1106,7 @@ const dict: PartialDict = {
     highSchool: {
       title: 'También en secundaria',
       body:
-        'La División de secundaria de HHS lleva la misma idea a las escuelas secundarias. Una escuela secundaria puede empezar un club igual que una universidad.',
+        'HHS NextGen lleva la misma idea a las escuelas secundarias. Una escuela secundaria puede empezar un club igual que una universidad.',
       ledBy: 'Dirigida por {name}.'
     },
     start: {

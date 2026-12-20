@@ -950,7 +950,7 @@ const dict: PartialDict = {
       units: {
         hq: { title: 'Siège', lead: 'Fait tourner l’espace à {city} : les outils, les clubs et les meetups hebdomadaires.' },
         campus: { title: 'Division campus', lead: 'Des clubs animés par des étudiants dans leur propre université.' },
-        school: { title: 'Division lycée', lead: 'Pour les lycéens qui veulent commencer tôt.' }
+        school: { title: 'HHS NextGen', lead: 'Pour les lycéens qui veulent commencer tôt.' }
       },
       teams: {
         openSource: { title: 'Open source', lead: 'Maintient les outils et relit ce que les gens envoient.' },
@@ -1104,7 +1104,7 @@ const dict: PartialDict = {
     noEvents: 'Pas encore d’événement. Le premier apparaîtra ici.',
     highSchool: {
       title: 'Les lycées aussi',
-      body: 'La Division lycée de HHS apporte la même idée dans les lycées. Un lycée peut lancer un club de la même façon qu’une université.',
+      body: 'HHS NextGen apporte la même idée dans les lycées. Un lycée peut lancer un club de la même façon qu’une université.',
       ledBy: 'Animée par {name}.'
     },
     start: {

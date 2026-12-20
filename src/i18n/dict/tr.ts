@@ -950,7 +950,7 @@ const dict: PartialDict = {
           lead: 'Öğrencilerin kendi üniversitelerinde yürüttüğü kulüpler.'
         },
         school: {
-          title: 'Lise Birimi',
+          title: 'HHS NextGen',
           lead: 'Erken başlamak isteyen lise öğrencileri için.'
         }
       },
@@ -1154,7 +1154,7 @@ const dict: PartialDict = {
     noEvents: 'Henüz etkinlik yok. İlki burada listelenecek.',
     highSchool: {
       title: 'Liseler de',
-      body: 'HHS Lise Birimi aynı fikri liselere taşıyor. Bir lise de tıpkı bir üniversite gibi kulüp kurabilir.',
+      body: 'HHS NextGen aynı fikri liselere taşıyor. Bir lise de tıpkı bir üniversite gibi kulüp kurabilir.',
       ledBy: 'Sorumlu: {name}.'
     },
     start: {
