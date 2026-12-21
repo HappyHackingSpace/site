@@ -625,7 +625,7 @@ const dict: PartialDict = {
         eventsOne: '{n} 场活动',
         eventsOther: '{n} 场活动',
         oneOffs: '{n} 场单次活动',
-        series: '{n} 个进行中的系列'
+        series: '{n} 个系列'
       }
     },
     detail: {

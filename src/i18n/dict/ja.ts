@@ -625,7 +625,7 @@ const dict: PartialDict = {
         eventsOne: 'イベント {n} 件',
         eventsOther: 'イベント {n} 件',
         oneOffs: '単発 {n} 件',
-        series: '継続中のシリーズ {n} 件'
+        series: 'シリーズ {n} 件'
       }
     },
     detail: {

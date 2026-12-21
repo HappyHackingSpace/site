@@ -153,6 +153,9 @@ function YearList({ year, events, t, lang, city }: { year: number; events: HHSEv
                 <summary className="flex cursor-pointer list-none items-baseline gap-3 px-3 py-2 [&::-webkit-details-marker]:hidden">
                   <Num className="text-xl">{g.length}×</Num>
                   <span className="group-open:text-flag">{g[0].title.replace(/\s*[#№]\s*\d+\s*$/u, '')}</span>
+                  {/* Without a marker the chip reads as a label, and its events look missing. */}
+                  <span aria-hidden className="font-pixel text-ash group-open:hidden">+</span>
+                  <span aria-hidden className="hidden font-pixel text-flag group-open:inline">−</span>
                 </summary>
                 <ul className={`flex flex-wrap gap-x-4 gap-y-1 px-3 pb-3 ${text.label}`}>
                   {g.map(e => (

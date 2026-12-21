@@ -24,14 +24,14 @@ export const events = {
       }
     },
     years: 'Years',
-    // Per-year summary line, e.g. "24 events, 10 one-off, 3 running series".
+    // Per-year summary line, e.g. "24 events, 10 one-off, 3 series".
     year: {
       summary: '{events}, {oneOffs}',
       summaryWithSeries: '{events}, {oneOffs}, {series}',
       eventsOne: '{n} event',
       eventsOther: '{n} events',
       oneOffs: '{n} one-off',
-      series: '{n} running series'
+      series: '{n} series'
     }
   },
   detail: {
