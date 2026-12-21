@@ -625,7 +625,7 @@ const dict: PartialDict = {
         eventsOne: '{n} Event',
         eventsOther: '{n} Events',
         oneOffs: '{n} einmalig',
-        series: '{n} laufende Reihen'
+        series: '{n} Reihen'
       }
     },
     detail: {
