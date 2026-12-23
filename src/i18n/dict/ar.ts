@@ -44,6 +44,7 @@ const dict: PartialDict = {
       welcome: 'Happy Hacking Space، {city}. اكتب `help`.',
       help: {
         snow: 'شغّل مظهر الشتاء أو أوقفه',
+        theme: 'غيّر السمة: main أو winter أو auto',
         next: 'ما الذي يحدث هذا الأسبوع',
         tools: 'الأدوات التي نبنيها، و`man <tool>` لأداة واحدة',
         rules: 'القواعد، أو افتح الملصق n',
@@ -343,6 +344,7 @@ const dict: PartialDict = {
         started: 'لينزل الثلج.',
         stopped: 'أُوقف الثلج في الموقع كله. الأمر `snow` يعيده.'
       },
+      theme: 'السمة: {theme}. للتبديل `theme main` أو `theme winter` أو `theme auto`.',
       newsletter: {
         name: 'الاسم',
         namePlaceholder: 'اسمك',

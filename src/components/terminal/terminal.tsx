@@ -1,7 +1,8 @@
 'use client'
 
 import { FOX_EVENT } from '@/components/fox/night-scene'
-import { toggleSnow } from '@/components/snow'
+import { chooseTheme, currentTheme, toggleSnow } from '@/components/snow'
+import { namedTheme } from '@/lib/season'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useI18n, useRouter } from '@/i18n/client'
 import { intlOf } from '@/i18n/locales'
@@ -66,10 +67,11 @@ const HELP = [
   ['mcp', 'mcp'],
   ['finger <login>', 'finger'],
   ['fox', 'fox'],
-  ['snow', 'snow']
+  ['snow', 'snow'],
+  ['theme [name]', 'theme']
 ] as const
 
-const COMMANDS = ['help', 'next', 'tools', 'man', 'rules', 'log', 'ls', 'join', 'open', 'whoami', 'finger', 'date', 'ctf', 'submit', 'mcp', 'grep', 'issues', 'fortune', 'glider', 'jazari', 'door', 'fox', 'snow', 'stats', 'clear', 'exit']
+const COMMANDS = ['help', 'next', 'tools', 'man', 'rules', 'log', 'ls', 'join', 'open', 'whoami', 'finger', 'date', 'ctf', 'submit', 'mcp', 'grep', 'issues', 'fortune', 'glider', 'jazari', 'door', 'fox', 'snow', 'theme', 'stats', 'clear', 'exit']
 
 export function Terminal({ data }: { data: TerminalData }) {
   const [open, setOpen] = useState(false)
@@ -278,6 +280,10 @@ export function Terminal({ data }: { data: TerminalData }) {
         case 'snow': {
           const state = toggleSnow()
           return print(out(misc.snow[state === 'winter' ? 'started' : 'stopped']))
+        }
+        case 'theme': {
+          const theme = namedTheme(arg)
+          return print(out(fmt(misc.theme, { theme: theme || arg === 'auto' ? chooseTheme(theme) : currentTheme() })))
         }
         case 'sudo':
           return print({ kind: 'err', text: tt.sudo })

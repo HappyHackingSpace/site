@@ -21,7 +21,8 @@ export const terminal = {
     mcp: 'connect your AI agent to this site',
     finger: "light up one person's leaves in the oak",
     fox: 'find the fox at the gate',
-    snow: 'turn the winter theme on or off'
+    snow: 'turn the winter theme on or off',
+    theme: 'switch the theme: main, winter or auto'
   },
   log: { empty: 'No activity has loaded yet. Try again in a moment.' },
   rules: { missing: 'No rule {n}. Rules go from {first} to {last}.' },

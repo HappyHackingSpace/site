@@ -2,43 +2,18 @@
 
 import { useEffect, useRef } from 'react'
 import { hash, smoothstep } from '@/components/snow'
+import { DOT, paint, roomFor, runScene, slope, soften, unit, wave, type Grid, type Slide } from './dot-field'
 import { cells, PALETTE, skating, SKATER_CENTRE, SKATER_COLS, SKATER_ROWS, type Skater } from './sprites'
 
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
-const unit = (v: number) => Math.max(0, Math.min(1, v))
 const ease = (k: number) => 1 - (1 - k) ** 3
-// Darkens the faint end of a tone so reflections and far crests stay quiet.
-const soften = (v: number) => (v < 0.5 ? v * v * 1.15 : 0.86 * v)
 
-// The scene is a field of dots on the same 9px grid as the snow. Every cell
-// has a brightness; a dot is drawn where that beats the cell's own threshold,
-// small or big. The world is measured in cells and scrolls past the fox.
-const DOT = 9
 const SEED = 15
 // Where the shore meets the ice and where on the ice the fox skates, as shares of the height.
 const SHORE = 0.57
 const RINK = 0.36
 const STAR = { x: 0.24, y: 0.17 }
 const FIRS = 0.9
-
-/** Smooth noise along a line. */
-const wave = (x: number, seed: number) => {
-  const i = Math.floor(x)
-  const k = x - i
-  const s = k * k * (3 - 2 * k)
-  return hash(i, 11, seed) * (1 - s) + hash(i + 1, 11, seed) * s
-}
-
-/** Smooth noise over a plane. */
-const cloud = (x: number, y: number, seed: number) => {
-  const i = Math.floor(x)
-  const j = Math.floor(y)
-  const u = x - i
-  const v = y - j
-  const s = u * u * (3 - 2 * u)
-  const t = v * v * (3 - 2 * v)
-  return (hash(i, j, seed) * (1 - s) + hash(i + 1, j, seed) * s) * (1 - t) + (hash(i, j + 1, seed) * (1 - s) + hash(i + 1, j + 1, seed) * s) * t
-}
 
 /** How high the far mountains stand at a column, in cells, before scaling to the scene. */
 function mountains(wx: number, scale: number) {
@@ -48,12 +23,6 @@ function mountains(wx: number, scale: number) {
     top = Math.max(top, 29 + 8 * hash(k, 2, 49 ^ SEED) - Math.abs(off) * (0.42 + 0.22 * hash(k, off < 0 ? 3 : 4, SEED)))
   }
   return top * scale + (wave(wx / 7, 50 ^ SEED) - 0.5) * 3.4 + (wave(wx / 2.6, 51 ^ SEED) - 0.5) * 0.9
-}
-
-/** A snowy slope `below` cells under its crest: bright where it faces the light, fading with depth. */
-function slope(height: (wx: number) => number, wx: number, below: number, light: number, seed: number, reach: number) {
-  const at = wx + (cloud(wx / 7, below / 4, seed) - 0.5) * below * 1.5
-  return (0.17 + 0.72 * smoothstep(-0.3, 0.3, ((height(at - 1) - height(at + 1)) / 2) * light) + 0.2 * Math.exp(-(1.3 * Math.max(0, below)))) * Math.exp(-((Math.max(0, below) / reach) ** 1.8))
 }
 
 /**
@@ -160,8 +129,7 @@ export function WinterLake({ asleep, onPoke, label, caption, children }: { aslee
   useEffect(() => {
     const el = stage.current
     const cv = canvas.current
-    const ctx = cv?.getContext('2d')
-    if (!el || !cv || !ctx) return
+    if (!el || !cv) return
     const still = reducedMotion()
     const ink = getComputedStyle(document.documentElement).getPropertyValue('--color-ash').trim()
 
@@ -183,10 +151,6 @@ export function WinterLake({ asleep, onPoke, label, caption, children }: { aslee
       return c
     }
 
-    let w = 0
-    let h = 0
-    let x0 = 0
-    let y0 = 0
     let cols = 0
     let rows = 0
     let shore = 0
@@ -212,19 +176,18 @@ export function WinterLake({ asleep, onPoke, label, caption, children }: { aslee
     let ticks = 0
     // Where the fox stands on screen, so the dots can give it room.
     let body = { left: 0, top: 0, w: 0, h: 0 }
+    const slide: Slide = { ran: 0, depth: 0 }
     // Chips of ice thrown up behind the skate at each push.
     let spray: { x: number; y: number; vx: number; vy: number; born: number }[] = []
 
     // Each layer of the scene slides at its own pace; the field reports which one a cell showed.
-    let slid = 0
-    let depth = 0
-    const layer = (by: number, at: number) => {
-      slid = by
-      depth = at
+    const layer = (ran: number, depth: number) => {
+      slide.ran = ran
+      slide.depth = depth
     }
 
     /** Builds this frame's brightness for every cell. */
-    const field = (t: number) => {
+    const field = (grid: Grid, t: number) => {
       const here = Math.floor(ran)
       const fox = Math.round(0.5 * (cols - 1))
       const far = Math.floor(0.125 * ran) + 500
@@ -243,14 +206,7 @@ export function WinterLake({ asleep, onPoke, label, caption, children }: { aslee
       const starCol = Math.round(cols * STAR.x)
       const starRow = Math.round(STAR.y * rows)
 
-      // How much the dots give way around the fox.
-      const room = (col: number, row: number) => {
-        if (!body.w) return 1
-        const dx = x0 + DOT * col - body.left
-        const dy = y0 + DOT * row - body.top
-        const away = ((2 * Math.hypot((dx - body.w / 2) / body.w, (dy - body.h / 2) / body.h) - 0.82) * Math.min(body.w, body.h)) / 2 / DOT
-        return smoothstep(0.6, 2.2, away + (cloud(col / 3.2 + 0.15 * t, row / 3.2, 193) - 0.5) * smoothstep(0.6, 1.6, away))
-      }
+      const room = roomFor(body, grid, t)
 
       /** Everything above the ice: firs, hills, mountains and sky. `mirrored` leaves the sky's lights out. */
       const land = (col: number, row: number, mirrored = false) => {
@@ -332,42 +288,17 @@ export function WinterLake({ asleep, onPoke, label, caption, children }: { aslee
       }
     }
 
-    const draw = (t: number) => {
+    const draw = (ctx: CanvasRenderingContext2D, grid: Grid, t: number) => {
+      const { w, h, y0 } = grid
+      cols = grid.cols
+      rows = grid.rows
+      shore = Math.round(rows * SHORE)
+      ice = shore + Math.round((rows - shore) * RINK)
+      px = w < 700 ? 4 : 5
       ctx.clearRect(0, 0, w, h)
-      const tone = field(t)
-      // Only what has scrolled into view is drawn.
-      const reveal = still ? h : innerHeight - el.getBoundingClientRect().top + 36
       ctx.fillStyle = ink
-      ctx.beginPath()
-      for (let row = 0, y = y0; row < rows && y < reveal; row++, y += DOT) {
-        // Dots from layers sliding at different paces can land on top of each other; the nearer one wins.
-        let at = -9
-        let size = 0
-        let front = 0
-        const flush = () => {
-          if (!size) return
-          ctx.moveTo(x0 + (at + size) * DOT, y)
-          ctx.arc(x0 + DOT * at, y, DOT * size, 0, Math.PI * 2)
-        }
-        for (let col = 0; col < cols; col++) {
-          const value = tone(col, row)
-          if (value < 0.035) continue
-          const whole = Math.floor(slid)
-          const grain = hash(col + whole, row, 24301)
-          if (value < 0.05 + 0.15 * grain) continue
-          const x = col - (slid - whole)
-          if (x - at > 0.72) flush()
-          else if (depth >= front) continue
-          at = x
-          size = value > 0.47 + 0.1 * grain ? 0.267 : 0.15
-          front = depth
-        }
-        flush()
-      }
-      // The dots sit back so the fox is the brightest thing on the ice.
-      ctx.globalAlpha = 0.7
-      ctx.fill()
-      ctx.globalAlpha = 1
+      // Only what has scrolled into view is drawn.
+      paint(ctx, grid, field(grid, t), slide, still ? h : innerHeight - el.getBoundingClientRect().top + 36)
 
       const facing = Math.cos(turned)
       const fox = sleeping.current ? sprite('asleep') : sprite({ lean: now.lean, crouch: now.crouch, kick: now.kick, reach: now.reach, tuck: now.tuck, pompom: now.pompom, tail: now.tail, back: facing < 0 })
@@ -398,24 +329,6 @@ export function WinterLake({ asleep, onPoke, label, caption, children }: { aslee
         hit.current.style.height = `${fh}px`
       }
       if (follow.current) follow.current.style.transform = `translate(${x}px, ${top}px)`
-    }
-
-    const fit = () => {
-      w = el.clientWidth
-      h = el.clientHeight
-      if (!w) return
-      const dpr = Math.min(2, devicePixelRatio || 1)
-      cv.width = Math.round(w * dpr)
-      cv.height = Math.round(h * dpr)
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-      x0 = (w % DOT) / 2
-      y0 = (h % DOT) / 2
-      cols = Math.floor((w - x0) / DOT) + 2
-      rows = Math.floor((h - y0) / DOT) + 1
-      shore = Math.round(rows * SHORE)
-      ice = shore + Math.round((rows - shore) * RINK)
-      px = w < 700 ? 4 : 5
-      if (still) draw(0)
     }
 
     const step = (t: number, dt: number) => {
@@ -469,27 +382,10 @@ export function WinterLake({ asleep, onPoke, label, caption, children }: { aslee
       for (; cut < Math.floor(4.4 * ran); cut++) path = [drift, ...path].slice(0, PATH)
     }
 
-    fit()
-    const ro = new ResizeObserver(fit)
-    ro.observe(el)
-
-    let raf = 0
-    let last = 0
-    const loop = (time: number) => {
-      raf = requestAnimationFrame(loop)
-      if (time - last < 30) return
-      const dt = last ? Math.min(0.1, (time - last) / 1000) : 0
-      last = time
-      step(time / 1000, dt)
-      draw(time / 1000)
-    }
-    const io = new IntersectionObserver(([e]) => {
-      cancelAnimationFrame(raf)
-      last = 0
-      if (e.isIntersecting && !still) raf = requestAnimationFrame(loop)
-      else if (e.isIntersecting) draw(0)
+    const stop = runScene(el, cv, still, (ctx, grid, t, dt) => {
+      if (rows) step(t, dt)
+      draw(ctx, grid, t)
     })
-    io.observe(el)
 
     const move = (e: PointerEvent) => {
       // A touch steers on release; a mouse steers as it moves.
@@ -510,9 +406,7 @@ export function WinterLake({ asleep, onPoke, label, caption, children }: { aslee
     el.addEventListener('click', jump)
 
     return () => {
-      ro.disconnect()
-      io.disconnect()
-      cancelAnimationFrame(raf)
+      stop()
       removeEventListener('pointermove', move)
       removeEventListener('pointerup', move)
       document.documentElement.removeEventListener('mouseleave', leave)

@@ -44,6 +44,7 @@ const dict: PartialDict = {
       welcome: 'Happy Hacking Space, {city}. `help` binivîse.',
       help: {
         snow: 'mijara zivistanê veke an bigire',
+        theme: 'mijarê biguherîne: main, winter an auto',
         next: 'vê hefteyê çi heye',
         tools: 'amûrên ku em çêdikin, ji bo yekê `man <tool>`',
         rules: 'qayde, an posterê n veke',
@@ -343,6 +344,7 @@ const dict: PartialDict = {
         started: 'Bila berf bibare.',
         stopped: 'Berf li seranserê malperê girtî ye. `snow` wê vedigerîne.'
       },
+      theme: 'Mijar: {theme}. Ji bo guhertinê `theme main`, `theme winter` an `theme auto`.',
       newsletter: {
         name: 'Nav',
         namePlaceholder: 'Navê te',

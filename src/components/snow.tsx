@@ -29,19 +29,34 @@ function subscribe(onChange: () => void) {
 /** The theme the reader is seeing. Winter is snow, the frozen lake and the fox in its beanie. */
 export const useTheme = () => useSyncExternalStore(subscribe, read, (): Theme => 'main')
 
-/** Switches the winter theme on or off and returns the theme now showing, for the terminal's `snow`. */
-export function toggleSnow(): Theme {
-  localStorage.setItem(KEY, read() === 'winter' ? 'main' : 'winter')
+/** Sets the reader's own theme, or with `null` hands the choice back to the site and the calendar. Returns the theme now showing. */
+export function chooseTheme(theme: Theme | null): Theme {
+  if (theme) localStorage.setItem(KEY, theme)
+  else localStorage.removeItem(KEY)
   sessionStorage.removeItem(KEY)
   dispatchEvent(new Event(EVENT))
   return read()
 }
 
-/** Keeps a `?theme=` link's theme for the rest of the tab's visit, so it survives the next click. */
+/** The theme now showing, for the terminal. */
+export const currentTheme = read
+
+/** Switches the winter theme on or off and returns the theme now showing, for the terminal's `snow`. */
+export const toggleSnow = () => chooseTheme(read() === 'winter' ? 'main' : 'winter')
+
+/**
+ * Keeps a `?theme=` link's theme for the rest of the tab's visit, so it
+ * survives the next click, and takes it out of the address so a later choice
+ * in the terminal isn't overruled by it.
+ */
 function useLinkedTheme() {
   useEffect(() => {
     const theme = linked()
-    if (theme) sessionStorage.setItem(KEY, theme)
+    if (!theme) return
+    sessionStorage.setItem(KEY, theme)
+    const url = new URL(location.href)
+    url.searchParams.delete('theme')
+    history.replaceState(history.state, '', url)
   }, [])
 }
 
