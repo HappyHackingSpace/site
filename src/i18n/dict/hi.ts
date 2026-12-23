@@ -44,7 +44,7 @@ const dict: PartialDict = {
       welcome: 'Happy Hacking Space, {city}। `help` टाइप करें।',
       help: {
         snow: 'सर्दियों की थीम चालू या बंद करें',
-        theme: 'थीम बदलें: main, winter, summer या auto',
+        theme: 'थीम बदलें: main, winter, spring, summer या auto',
         next: 'इस हफ़्ते क्या है',
         tools: 'हमारे टूल, एक के लिए `man <tool>`',
         rules: 'नियम, या पोस्टर n खोलें',
@@ -344,7 +344,7 @@ const dict: PartialDict = {
         started: 'बर्फ़ गिरने दो।',
         stopped: 'पूरी साइट पर बर्फ़ बंद है। `snow` उसे वापस लाता है।'
       },
-      theme: 'थीम: {theme}. बदलने के लिए `theme main`, `theme winter`, `theme summer` या `theme auto`.',
+      theme: 'थीम: {theme}. बदलने के लिए `theme main`, `theme winter`, `theme spring`, `theme summer` या `theme auto`.',
       newsletter: {
         name: 'नाम',
         namePlaceholder: 'आपका नाम',

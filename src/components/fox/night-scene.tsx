@@ -9,6 +9,7 @@ import { fmt } from '@/i18n/rich'
 import { moonLit, moonName, moonPhase } from '@/lib/moon'
 import { drawLive, drawStatic, layout, type Layout } from './night-canvas'
 import { SpaceSky } from './space-sky'
+import { SpringBank } from './spring-scene'
 import { SummerSea } from './summer-scene'
 import { WinterLake } from './winter-scene'
 
@@ -30,8 +31,8 @@ type Say = { text: string; key: number }
  * Amed at night: the sky with the fox floating in it, over the walls, the gate
  * and the Ten-Eyed Bridge. The fox sleeps while the door of the space is
  * locked, wakes when someone is in, and talks when someone ships. In winter the
- * whole scene gives way to a frozen lake the fox skates on, and in summer to
- * the sea floor, where it dives.
+ * whole scene gives way to a frozen lake the fox skates on, in spring to the
+ * river bank in blossom, and in summer to the sea floor, where it dives.
  */
 export function NightScene() {
   const { data, now } = useLive()
@@ -43,7 +44,7 @@ export function NightScene() {
   const [line, setLine] = useState(0)
   const seen = useRef<Set<string> | null>(null)
   const theme = useTheme()
-  const Season = theme === 'winter' ? WinterLake : theme === 'summer' ? SummerSea : null
+  const Season = theme === 'winter' ? WinterLake : theme === 'spring' ? SpringBank : theme === 'summer' ? SummerSea : null
 
   const door = data?.door
   const known = !!door && door.state !== 'unknown' && !door.stale
