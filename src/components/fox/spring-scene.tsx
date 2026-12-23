@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 import { hash, smoothstep } from '@/components/snow'
-import { cloud, DOT, paint, roomFor, runScene, slope, soften, unit, wave, type Grid, type Slide } from './dot-field'
+import { cloud, DOT, paint, roomFor, runScene, soften, unit, wave, type Grid, type Slide } from './dot-field'
 import { cells, COLS, PALETTE, ROWS, type Pose } from './sprites'
 
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -21,8 +21,11 @@ const TROT = 5
 const STEP_FPS = 7
 const LEAP = 0.55
 
-/** How high the far hills stand at a column, in cells: long and low, the plain's edge. */
-const hills = (wx: number) => 9 + 9 * wave(wx / 31, 49 ^ SEED) + 3 * wave(wx / 9, 50 ^ SEED)
+/** How high the basalt escarpment the city stands on rises above the gardens at a column, in cells. */
+const cliff = (wx: number) => 17 + 5 * wave(wx / 37, 49 ^ SEED) + 1.5 * wave(wx / 7, 50 ^ SEED)
+// The walls along its top, with a tower every so often.
+const WALL = 3
+const TOWER = { every: 26, wide: 6, rise: 3 }
 
 /**
  * A tree in blossom, `dx` cells from its trunk and `up` cells above its foot.
@@ -45,9 +48,11 @@ function blossomTree(dx: number, up: number, tall: number, t: number, id: number
 }
 
 /**
- * The spring footer: the bank of the Tigris below Amed. Low hills at the
- * plain's edge, the Ten-Eyed Bridge coming round in the middle distance, trees
- * in blossom, a meadow in flower and the river carrying their reflections
+ * The spring footer: the Hevsel Gardens, between Amed's walls and the Tigris.
+ * The walls and their towers run along the basalt escarpment at the top; below
+ * them the gardens step down in terraces of crops between tall poplars, the
+ * Ten-Eyed Bridge coming round now and then; fruit trees in blossom and a
+ * meadow in flower line the bank, and the river carries their reflections
  * past. The fox trots along the bank after a butterfly: the butterfly goes to
  * the pointer, and the fox hurries or dawdles to keep up. Clicking the scene
  * makes the fox leap at it; clicking the fox also makes it talk. It sleeps on
@@ -116,17 +121,17 @@ export function SpringBank({ asleep, onPoke, label, caption, children }: { aslee
       const room = roomFor(body, grid, t)
       const trees: { x: number; tall: number; id: number }[] = []
       for (let k = Math.floor((here - 14) / 19); 19 * k < here + cols + 14; k++) {
-        if (wave(k / 1.9, 242 ^ SEED) > (cols < 60 ? 0.45 : 0.55)) continue
-        trees.push({ x: Math.round(19 * k + 7 * hash(k, 3, 241 ^ SEED) - here), tall: (13 + 7 * hash(k, 2, 241 ^ SEED)) * (cols < 60 ? 0.85 : 1), id: k })
+        if (wave(k / 1.9, 242 ^ SEED) > (cols < 60 ? 0.36 : 0.44)) continue
+        trees.push({ x: Math.round(19 * k + 7 * hash(k, 3, 241 ^ SEED) - here), tall: (9 + 5 * hash(k, 2, 241 ^ SEED)) * (cols < 60 ? 0.85 : 1), id: k })
       }
       const near = Array.from({ length: cols }, (_, col) => trees.filter(tree => Math.abs(col - tree.x) < 0.5 * tree.tall + 4))
-      const crest = Array.from({ length: cols }, (_, col) => hills(col + far))
+      const crest = Array.from({ length: cols }, (_, col) => Math.round(cliff(col + far) * unit(rows / 70 + 0.25)))
       const sunCol = Math.round(cols * SUN.x)
       const sunRow = Math.round(rows * SUN.y)
 
       /** Everything above the water: trees, the bridge, hills and sky. `mirrored` leaves the sky's lights out. */
       const land = (col: number, row: number, mirrored = false) => {
-        const up = bank - row
+        const up = Math.round(bank - row)
         let shade = 1
         layer(ran, 1)
         for (const tree of near[col]) {
@@ -142,8 +147,21 @@ export function SpringBank({ asleep, onPoke, label, caption, children }: { aslee
           if (up === tall) return 0.7 + 0.25 * Math.sin(2 * t + 30 * stem)
           if (up < tall) return 0.3
         }
-        // The bridge: a deck with a parapet on ten pointed arches, its piers standing in the river.
         layer(0.4 * ran, 2)
+        // Poplars, tall and narrow, standing along the garden paths.
+        for (let k = Math.floor((col + mid) / 8) - 1; k < Math.floor((col + mid) / 8) + 2; k++) {
+          if (hash(k, 1, 5 ^ SEED) > 0.5) continue
+          const trunk = 8 * k + 3 + Math.round(3 * hash(k, 2, 5 ^ SEED))
+          const tall = 12 + 8 * hash(k, 3, 5 ^ SEED)
+          const dx = col + mid - trunk
+          if (up < 0 || up > tall) continue
+          const half = up < 3 ? 0.4 : 0.5 + 1.5 * Math.sin((Math.PI * (up - 3)) / (tall - 2.2)) ** 0.6
+          if (Math.abs(dx) <= half) return (dx < 0 ? 0.5 : 0.3) * shade
+          if (Math.abs(dx) <= half + 1) shade *= 0.45
+        }
+        // The garden terraces: rows of crops, stepping down to the river.
+        if ((up === 3 || up === 6 || up === 10) && (col + mid + up) % 5 > 1) return 0.2 * shade
+        // The bridge: a deck with a parapet on ten pointed arches, its piers standing in the river.
         const at = (((col + mid) % BRIDGE_EVERY) + BRIDGE_EVERY) % BRIDGE_EVERY - 60
         if (at >= 0 && at < ARCHES * ARCH && up > -0.5) {
           if (up === 10) return at % 2 ? 0 : 0.5 * shade
@@ -152,9 +170,14 @@ export function SpringBank({ asleep, onPoke, label, caption, children }: { aslee
           if (up < 8 && (off > 2.6 || up > 7.4 - off * off * 0.55)) return 0.44 * shade
           if (up < 8) shade *= 0.5
         }
-        const below = row - (bank - crest[col])
-        layer(below < -0.5 ? 0 : 0.1 * ran, 3)
-        if (below > -0.5) return Math.min(0.5, 0.6 * slope(hills, col + far, below, -1, 66 ^ SEED, 7)) * (below < 0.5 ? below + 0.5 : 1) * shade
+        // The escarpment, and the city walls along its top: a tower every so often, battlements on both.
+        const top = crest[col]
+        layer(up > top + WALL + TOWER.rise + 1.5 ? 0 : 0.1 * ran, 3)
+        const tower = (((col + far) % TOWER.every) + TOWER.every) % TOWER.every < TOWER.wide
+        const wall = top + WALL + (tower ? TOWER.rise : 0)
+        if (up > top && up <= wall) return (tower ? 0.62 : 0.5) * shade
+        if (up === wall + 1) return (col + far) % 2 ? 0 : 0.5 * shade
+        if (up <= top) return (up === top ? 0.36 : hash(col + far, up, 52 ^ SEED) < 0.42 ? 0.3 * Math.exp(-(top - up) / 7) : 0) * shade
         if (mirrored) return 0
         // The sun, low over the plain, with eight short rays that breathe.
         const dx = col - sunCol
@@ -163,8 +186,8 @@ export function SpringBank({ asleep, onPoke, label, caption, children }: { aslee
         if (r < 3.4) return 0.9
         const breath = still ? 0 : 0.6 * Math.sin(1.1 * t)
         if (r > 5 && r < 8 + breath && (dx === 0 || dy === 0 || Math.abs(dx) === Math.abs(dy))) return 0.55
-        // Thin cloud, drifting.
-        return row < bank - 20 && cloud(col / 13 + 0.05 * t, row / 2.6, 17 ^ SEED) > 0.74 ? 0.2 * shade : 0
+        // A few faint birds' worth of cloud, high up and far apart.
+        return row < bank - 34 && cloud(col / 17 + 0.04 * t, row / 2.2, 17 ^ SEED) > 0.86 ? 0.16 : 0
       }
 
       return (col: number, row: number) => {
