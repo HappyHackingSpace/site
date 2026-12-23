@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { cells, COLS, idleFace, paths, POSES, ROWS, SIDE, SPACE_FOX, swim, SWIM_FRAMES, TOP, twinkles } from './sprites'
+import { cells, COLS, idleFace, paths, POSES, ROWS, SIDE, skating, SKATER_COLS, SKATER_ROWS, SPACE_FOX, swim, SWIM_FRAMES, TOP, twinkles } from './sprites'
 
 describe('fox sprites', () => {
   it('keeps every pose on the same grid', () => {
@@ -20,6 +20,29 @@ describe('fox sprites', () => {
     const blinks = Array.from({ length: 430 }, (_, i) => idleFace(i * 10).blink).filter(Boolean).length
     expect(blinks).toBeGreaterThan(0)
     expect(blinks).toBeLessThan(43)
+  })
+
+  it('wears a beanie on request, leaving its eyes and the bare fox alone', () => {
+    for (const pose of ['sit', 'sleep'] as const) {
+      const bare = cells(pose)
+      const hat = cells(pose, { hat: true })
+      expect(bare.some(([, , c]) => c === 'R')).toBe(false)
+      expect(hat.some(([, , c]) => c === 'R')).toBe(true)
+      expect(hat.filter(([, , c]) => c === 'E')).toEqual(bare.filter(([, , c]) => c === 'E'))
+    }
+  })
+
+  it('skates inside its grid, in its beanie, on blades, faceless from behind', () => {
+    for (const kick of [0, 1, 2, 3, 4] as const)
+      for (const lean of [0, 1, 2] as const)
+        for (const crouch of [false, true]) {
+          const fox = skating({ kick, lean, crouch, pompom: true, tail: true, reach: true })
+          for (const [x, y] of fox) expect(x >= 0 && x < SKATER_COLS && y >= 0 && y < SKATER_ROWS).toBe(true)
+          for (const c of ['R', 'E', 'H']) expect(fox.some(cell => cell[2] === c)).toBe(true)
+          // The lean and the crouch move cells; they never add or lose any.
+          expect(fox.length).toBe(skating({ kick, crouch, reach: true }).length)
+        }
+    expect(skating({ back: true }).some(([, , c]) => c === 'E' || c === 'K')).toBe(false)
   })
 
   it('twinkles grow from a dot to a cross and back, and never all at once', () => {

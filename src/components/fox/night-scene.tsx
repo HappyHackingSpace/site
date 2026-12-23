@@ -2,12 +2,14 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useLive } from '@/components/live/live'
+import { useTheme } from '@/components/snow'
 import { useI18n } from '@/i18n/client'
 import { intlOf } from '@/i18n/locales'
 import { fmt } from '@/i18n/rich'
 import { moonLit, moonName, moonPhase } from '@/lib/moon'
 import { drawLive, drawStatic, layout, type Layout } from './night-canvas'
 import { SpaceSky } from './space-sky'
+import { WinterLake } from './winter-scene'
 
 const HEIGHT = 260
 const AWAKE_MS = 9000
@@ -26,7 +28,8 @@ type Say = { text: string; key: number }
 /**
  * Amed at night: the sky with the fox floating in it, over the walls, the gate
  * and the Ten-Eyed Bridge. The fox sleeps while the door of the space is
- * locked, wakes when someone is in, and talks when someone ships.
+ * locked, wakes when someone is in, and talks when someone ships. In winter the
+ * whole scene gives way to a frozen lake, and the fox skates on it.
  */
 export function NightScene() {
   const { data, now } = useLive()
@@ -37,6 +40,7 @@ export function NightScene() {
   const [awakeUntil, setAwakeUntil] = useState(0)
   const [line, setLine] = useState(0)
   const seen = useRef<Set<string> | null>(null)
+  const winter = useTheme() === 'winter'
 
   const door = data?.door
   const known = !!door && door.state !== 'unknown' && !door.stale
@@ -118,7 +122,8 @@ export function NightScene() {
       cancelAnimationFrame(raf)
       if (visible && !reducedMotion()) raf = requestAnimationFrame(loop)
     })
-    io.observe(el)
+    // The canvas, not its wrapper: hidden under a seasonal scene it stops intersecting, and the loop rests.
+    io.observe(cv)
     return () => {
       ro.disconnect()
       io.disconnect()
@@ -164,28 +169,43 @@ export function NightScene() {
     return () => window.removeEventListener(FOX_EVENT, call)
   }, [])
 
+  const label = asleep ? t.scene.wake : t.scene.ask
+  // Whichever fox is out, its speech bubble and sleep marks ride along with it.
+  const bubble = (
+    <>
+      {say && (
+        <p
+          key={say.key}
+          className="fox-say absolute bottom-3 left-[var(--edge,0px)] w-max max-w-[min(20rem,80vw)] -translate-x-1/2 border border-flag/50 bg-basalt px-3 py-2 font-pixel text-[12px] leading-snug text-mortar"
+        >
+          {say.text}
+        </p>
+      )}
+      {asleep && (
+        <span aria-hidden className="absolute bottom-0 left-5">
+          {[0, 1, 2].map(i => (
+            <svg key={i} viewBox="0 0 4 4" width={8 + i * 2} height={8 + i * 2} className="fox-z absolute" style={{ animationDelay: `${i * 1.1}s` }} shapeRendering="crispEdges">
+              <path d="M0 0h4v1h-4zM2 1h1v1h-1zM1 2h1v1h-1zM0 3h4v1h-4z" fill="#efe9dc" />
+            </svg>
+          ))}
+        </span>
+      )}
+    </>
+  )
+
   return (
-    <div ref={wrap} className="relative mt-10 select-none" data-open={open ? '1' : '0'}>
-      <SpaceSky asleep={asleep} onPoke={poke} label={asleep ? t.scene.wake : t.scene.ask}>
-        {say && (
-          <p
-            key={say.key}
-            className="fox-say absolute bottom-3 left-[var(--edge,0px)] w-max max-w-[min(20rem,80vw)] -translate-x-1/2 border border-flag/50 bg-basalt px-3 py-2 font-pixel text-[12px] leading-snug text-mortar"
-          >
-            {say.text}
-          </p>
-        )}
-        {asleep && (
-          <span aria-hidden className="absolute bottom-0 left-5">
-            {[0, 1, 2].map(i => (
-              <svg key={i} viewBox="0 0 4 4" width={8 + i * 2} height={8 + i * 2} className="fox-z absolute" style={{ animationDelay: `${i * 1.1}s` }} shapeRendering="crispEdges">
-                <path d="M0 0h4v1h-4zM2 1h1v1h-1zM1 2h1v1h-1zM0 3h4v1h-4z" fill="#efe9dc" />
-              </svg>
-            ))}
-          </span>
-        )}
-      </SpaceSky>
-      <div className="relative overflow-hidden" style={{ height: HEIGHT }}>
+    <div ref={wrap} className="relative mt-10 select-none" data-snow-floor data-open={open ? '1' : '0'}>
+      {winter ? (
+        <WinterLake asleep={asleep} onPoke={poke} label={label} caption={fmt(t.scene.caption, { city, moon })}>
+          {bubble}
+        </WinterLake>
+      ) : (
+        <SpaceSky asleep={asleep} onPoke={poke} label={label}>
+          {bubble}
+        </SpaceSky>
+      )}
+      {/* The city stays mounted under the winter lake, hidden, so switching the theme never rebuilds it. */}
+      <div className={`relative overflow-hidden ${winter ? 'hidden' : ''}`} style={{ height: HEIGHT }}>
         <canvas
           ref={canvas}
           data-open={open ? '1' : '0'}

@@ -4,8 +4,8 @@
 export const STEP = 5
 export const GROUND_FROM_BOTTOM = 34
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map(v => (v + 0.5) / 16)
-const on = (gx: number, gy: number, density: number) => density > BAYER[(gy % 4) * 4 + (gx % 4)]
-const noise = (gx: number, gy: number) => {
+export const on = (gx: number, gy: number, density: number) => density > BAYER[(gy % 4) * 4 + (gx % 4)]
+export const noise = (gx: number, gy: number) => {
   const s = Math.sin(gx * 127.1 + gy * 311.7) * 43758.5453
   return s - Math.floor(s)
 }
@@ -30,32 +30,54 @@ function inGate(L: Layout, x: number, y: number, r = 14) {
   return y > top + r || Math.hypot(x - L.gateX, y - (top + r)) < r
 }
 
+const WALL = 72
+const MERLON = 8
+const TOWER_MERLON = 10
+const DECK = 62
+const towersOf = (L: Layout) =>
+  [L.w * 0.07, L.gateX, L.gateX + (L.wallEnd - L.gateX) * 0.62].map(x => (x === L.gateX ? { x, half: 30, height: 112 } : { x, half: 22, height: 100 }))
+
+export type Ridge = { x0: number; x1: number; y: number }
+
+/** The flat tops a fox can ski along, left to right: battlements, tower tops and the bridge deck. */
+export function ridges(L: Layout): Ridge[] {
+  const out: Ridge[] = []
+  let from = 0
+  for (const t of towersOf(L)) {
+    out.push({ x0: from, x1: t.x - t.half, y: L.ground - WALL - MERLON })
+    out.push({ x0: t.x - t.half, x1: t.x + t.half, y: L.ground - t.height - TOWER_MERLON })
+    from = t.x + t.half
+  }
+  out.push({ x0: from, x1: L.wallEnd, y: L.ground - WALL - MERLON })
+  out.push({ x0: L.bridge[0], x1: Math.min(L.w, L.bridge[1]), y: L.ground - DECK })
+  // A sliver of wall is no place to land.
+  return out.filter(r => r.x1 - r.x0 >= 40)
+}
+
 /** Basalt walls with merlons and towers, the gate tower, and the Ten-Eyed Bridge. */
 function city(L: Layout, x: number, y: number): number {
   const { ground } = L
   if (x < L.wallEnd && y >= ground && y < ground + 6) return 0.6
   if (y >= ground) return 0
-  const towers = [L.w * 0.07, L.gateX, L.gateX + (L.wallEnd - L.gateX) * 0.62]
-  for (const tx of towers) {
-    const half = tx === L.gateX ? 30 : 22
+  for (const { x: tx, half, height } of towersOf(L)) {
     if (Math.abs(x - tx) < half) {
-      const top = ground - (tx === L.gateX ? 112 : 100)
+      const top = ground - height
       if (tx === L.gateX && inGate(L, x, y)) return 0
       if (tx === L.gateX && inGate(L, x, y, 14 + STEP)) return 1
       // Arrow slits.
       if (Math.abs(x - tx) < 2 && y > top + 22 && y < top + 40) return 0
       if (y > top) return y < top + STEP ? 1 : 0.85
-      if (y > top - 10 && Math.floor((x - tx + half) / 10) % 2 === 0) return 1
+      if (y > top - TOWER_MERLON && Math.floor((x - tx + half) / 10) % 2 === 0) return 1
       return 0
     }
   }
   if (x < L.wallEnd) {
-    const top = ground - 72
+    const top = ground - WALL
     if (y > top) return y < top + STEP ? 1 : 0.6
-    if (y > top - 8 && Math.floor(x / 12) % 2 === 0) return 1
+    if (y > top - MERLON && Math.floor(x / 12) % 2 === 0) return 1
   }
   const [b0, b1] = L.bridge
-  if (x > b0 && x < b1 && y > ground - 62) {
+  if (x > b0 && x < b1 && y > ground - DECK) {
     if (y < ground - 52) return 1
     const span = (b1 - b0) / 10
     const cx = b0 + (Math.floor((x - b0) / span) + 0.5) * span
@@ -67,7 +89,7 @@ function city(L: Layout, x: number, y: number): number {
   return 0
 }
 
-export function drawStatic(ctx: CanvasRenderingContext2D, L: Layout, phase: number, moon = true) {
+export function drawStatic(ctx: CanvasRenderingContext2D, L: Layout, phase: number, moon = true, winter = false) {
   ctx.clearRect(0, 0, L.w, L.h)
   const mx = L.w * (L.w < 700 ? 0.82 : 0.86)
   const my = 48
@@ -88,6 +110,12 @@ export function drawStatic(ctx: CanvasRenderingContext2D, L: Layout, phase: numb
         continue
       }
       const c = city(L, x, y)
+      // Winter: snow lies on every stone with open sky above it.
+      if (winter && c && y < L.ground && !city(L, x, y - STEP)) {
+        ctx.fillStyle = 'rgba(239,233,220,0.9)'
+        ctx.fillRect(x - 1.5, y - 1.5, 3, 3)
+        continue
+      }
       if (c && on(gx, gy, c)) {
         ctx.fillStyle = `rgba(169,165,157,${0.4 + noise(gx, gy) * 0.3})`
         ctx.fillRect(x - 1.5, y - 1.5, 3, 3)
@@ -96,7 +124,7 @@ export function drawStatic(ctx: CanvasRenderingContext2D, L: Layout, phase: numb
   }
 }
 
-export function drawLive(ctx: CanvasRenderingContext2D, L: Layout, t: number, open: boolean) {
+export function drawLive(ctx: CanvasRenderingContext2D, L: Layout, t: number, open: boolean, winter = false) {
   for (let gy = 0; gy * STEP < L.ground - 120; gy++) {
     for (let gx = 0; gx * STEP < L.w; gx++) {
       const n = noise(gx, gy)
@@ -112,7 +140,8 @@ export function drawLive(ctx: CanvasRenderingContext2D, L: Layout, t: number, op
       const x = gx * STEP + STEP / 2
       const y = gy * STEP + STEP / 2
       const fade = Math.min(1, (x - riverFrom) / 80)
-      const d = fade * (0.3 + 0.3 * Math.sin(x * 0.06 - t * 1.4 + y * 0.45))
+      // In winter the Tigris is frozen: the same ripples, held still.
+      const d = fade * (0.3 + 0.3 * Math.sin(x * 0.06 - (winter ? 0 : t) * 1.4 + y * 0.45))
       if (!on(gx, gy, d)) continue
       ctx.fillStyle = 'rgba(169,165,157,0.35)'
       ctx.fillRect(x - 1, y - 1, 2, 2)

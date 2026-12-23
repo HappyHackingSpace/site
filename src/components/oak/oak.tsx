@@ -98,14 +98,15 @@ export function Oak({ weeks }: { weeks: Week[] }) {
     if (!el || !gl) return
     let renderer: THREE.WebGLRenderer
     try {
-      renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' })
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' })
     } catch {
       return
     }
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches
     const coarse = matchMedia('(pointer: coarse)').matches
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2))
-    renderer.setClearColor(BG)
+    // Clear to nothing: the page behind is the same colour, and the winter snow falls there.
+    renderer.setClearColor(BG, 0)
     el.appendChild(renderer.domElement)
     renderer.domElement.style.touchAction = 'pan-y'
 

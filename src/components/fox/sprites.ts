@@ -36,6 +36,13 @@ const SLEEP = [
   '..YYYYYYYYYYYY...'
 ]
 
+// Winter: a knit beanie with a pompom and a cream brim, the ears poking out at
+// the sides. Laid over the top of the head, which sits lower when the fox sleeps.
+const BEANIE = ['.......W.........', '......RRR........', '.....RRRRR.......', '....RRRRRRR......', '...WWWWWWWWW.....']
+const NIGHTCAP = ['.......W.........', '......RRR........', '.....RRRRR.......', '....WWWWWWW......']
+const dressed = (rows: string[], hat: string[], from: number) =>
+  rows.map((row, y) => (hat[y - from] ? [...row].map((c, x) => (hat[y - from][x] === '.' ? c : hat[y - from][x])).join('') : row))
+
 export const COLS = 17
 export const ROWS = 14
 export const POSES = { sit: SIT, sleep: SLEEP, walkA: WALK_A, walkB: WALK_B, jump: JUMP }
@@ -48,22 +55,111 @@ export const PALETTE: Record<string, string> = {
   E: '#0a0a0b',
   H: '#d1cfc4',
   G: '#faf9f4',
-  S: '#f5db9a'
+  S: '#f5db9a',
+  // The winter beanie, in the site's stop red so it reads against the yellow fox.
+  R: '#ff6b5b'
 }
 
-export type Face = { look?: -1 | 0 | 1; blink?: boolean; ear?: boolean; swish?: boolean }
+export type Face = { look?: -1 | 0 | 1; blink?: boolean; ear?: boolean; swish?: boolean; hat?: boolean }
 
 export type Cell = [x: number, y: number, colour: string]
 
+// Skating. The fox is put together cell by cell for each frame so the motion can
+// be drawn the way pixel art leans and crouches, by shifting rows, instead of
+// turning the whole sprite. It faces left, the way its tail trails.
+export const SKATER_COLS = COLS + 3
+export const SKATER_ROWS = ROWS + 1
+// The column the body is centred on, for placing and mirroring the sprite.
+export const SKATER_CENTRE = 8.5
+
+export type Skater = {
+  /** How far the head and shoulders are thrown forward, in cells. */
+  lean?: 0 | 1 | 2
+  /** Knees bent: the body sits a cell lower. */
+  crouch?: boolean
+  /** The hind leg's sweep: 0 on the ground, 1 sliding back, 2 kicked out, 3 lifted, 4 held high. */
+  kick?: 0 | 1 | 2 | 3 | 4
+  /** The front leg reaching ahead for the small stroke. */
+  reach?: boolean
+  /** Legs pulled up under the body, for a jump. */
+  tuck?: boolean
+  /** The pompom lagging behind the head. */
+  pompom?: boolean
+  tail?: boolean
+  /** Seen from behind, with no face, for a spin. */
+  back?: boolean
+}
+
+/** The fox on skates in its beanie, as cells on the skater's own, slightly larger, grid. */
+export function skating({ lean = 0, crouch = false, kick = 0, reach = false, tuck = false, pompom = false, tail = false, back = false }: Skater = {}): Cell[] {
+  const out: Cell[] = []
+  const put = (x: number, y: number, c: string) => {
+    if (x >= 0 && x < SKATER_COLS && y >= 0 && y < SKATER_ROWS) out.push([x, y, c])
+  }
+  const drop = crouch || tuck ? 1 : 0
+  dressed(HEAD, BEANIE, 0).forEach((row, y) => {
+    ;[...row].forEach((c, x) => {
+      if (c === '.') return
+      const isTail = x > 12 && y > 4
+      // The lean throws the top of the head furthest; the tail stays behind.
+      const dx = isTail ? 0 : -(lean > 0 && y < 7 ? 1 : 0) - (lean > 1 && y < 4 ? 1 : 0) + (pompom && y === 0 ? 1 : 0)
+      const dy = drop - (isTail && tail && y < 11 ? 1 : 0)
+      if (c === 'E' || (back && !isTail && y > 4 && c !== 'Y')) put(x + dx, y + dy, 'Y')
+      if (!(back && !isTail && y > 4)) put(x + dx, y + dy, c === 'E' ? 'E' : c)
+    })
+  })
+  // A leg on the wall: shin, a boot with its toe forward, and the blade under it.
+  const stand = (x: number) => {
+    if (!drop) put(x, 12, 'Y')
+    put(x - 1, 13, 'W')
+    put(x, 13, 'W')
+    for (let b = -2; b <= 0; b++) put(x + b, 14, 'H')
+  }
+  if (tuck) {
+    for (const x of [3, 6, 10, 13]) {
+      put(x - 1, 13, 'W')
+      put(x, 13, 'W')
+    }
+    return out
+  }
+  stand(reach ? 2 : 3)
+  stand(6)
+  stand(10)
+  if (kick === 0) stand(13)
+  if (kick === 1) stand(14)
+  if (kick === 2) {
+    put(14, 12, 'Y')
+    put(15, 12, 'Y')
+    put(16, 13, 'W')
+    put(17, 13, 'W')
+    for (let b = 16; b <= 18; b++) put(b, 14, 'H')
+  }
+  if (kick > 2) {
+    // Lifted behind, the boot hangs toe down with its blade to the rear.
+    const y = kick === 3 ? 12 : 11
+    put(15, y, 'Y')
+    put(16, y, 'Y')
+    put(17, y, 'W')
+    put(17, y - 1, 'W')
+    put(18, y, 'H')
+    put(18, y - 1, 'H')
+  }
+  return out
+}
+
 /** Every filled cell of the fox in a pose, with the face applied. */
 export function cells(pose: Pose, face: Face = {}): Cell[] {
+  return draw(!face.hat ? POSES[pose] : pose === 'sleep' ? dressed(SLEEP, NIGHTCAP, 5) : dressed(POSES[pose], BEANIE, 0), face)
+}
+
+function draw(rows: string[], face: Face): Cell[] {
   const look = face.look ?? 0
   const out: Cell[] = []
   const put = (x: number, y: number, c: string) => {
     if (x < 0 || x >= COLS || y < 0 || y >= ROWS) return
     out.push([x, y, c])
   }
-  POSES[pose].forEach((row, y) => {
+  rows.forEach((row, y) => {
     ;[...row].forEach((c, x) => {
       if (c === '.') return
       if (c === 'E') {
@@ -116,8 +212,8 @@ export function idleFace(ms: number, seed = 0): Face & { bob: boolean } {
 
 // The same fox in a round helmet, for the sky over the walls, so it reads as the
 // one animal everywhere. The helmet is a glass bubble around its head: the
-// outline of a squarish ellipse whose lower rim crosses in front of the fox,
-// like the helmet on claude.dev's astronaut. H is the rim, G the glint.
+// outline of a squarish ellipse whose lower rim crosses in front of the fox.
+// H is the rim, G the glint.
 export const TOP = 3
 export const SIDE = 1
 export const HELMET = { cx: 7 + SIDE, cy: 4.6 + TOP, rx: 7.6, ry: 5.8, p: 2.6 }
@@ -144,7 +240,7 @@ function helmeted(rows: string[]) {
 const EMPTY = '.'.repeat(COLS)
 export const SPACE_FOX = helmeted([...SIT, EMPTY])
 
-// The swim: like claude.dev's astronaut, it never stops moving in small ways.
+// The swim: it never stops moving in small ways.
 // Over two seconds at 12 frames a second the fox rises and sinks a pixel inside
 // its helmet, its legs wave one after another and its tail sways.
 export const SWIM_FRAMES = 24
@@ -170,7 +266,7 @@ export function swim(k: number) {
 }
 
 // Little stars that twinkle around the space fox: each grows from a dot to a
-// diamond to a cross and back, at its own spot and time, as on claude.dev.
+// diamond to a cross and back, at its own spot and time.
 const TWINKLE_SPOTS: [number, number, number][] = [
   [-3, 17, 0],
   [22, 7, 8],

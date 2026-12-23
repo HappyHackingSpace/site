@@ -43,6 +43,8 @@ const dict: PartialDict = {
       close: 'esc پەی بەستەی',
       welcome: 'Happy Hacking Space، {city}. بنویسە `help`.',
       help: {
+        snow: 'ڕووکاری زمسانی ئاوا کەرە یان بەرزە کەرە',
+        theme: 'ڕووکار فاڕە: main، winter یان auto',
         next: 'ئی هەفتە چێش هەن',
         tools: 'ئامرازەکێ کە دروسشا مەکەرمێ، چەنی `man <tool>` پەی یۆوێشا',
         rules: 'یاساکێ، یا poster n واز کەرە',
@@ -338,6 +340,11 @@ const dict: PartialDict = {
       }
     },
     misc: {
+      snow: {
+        started: 'با وەرف بوارۆ.',
+        stopped: 'وەرف جە گردوو ماڵپەڕەکەنە وەستا. `snow` ئاردۆشەوە.'
+      },
+      theme: 'ڕووکار: {theme}. پەی فاڕای `theme main`، `theme winter` یان `theme auto`.',
       newsletter: {
         name: 'نامێ',
         namePlaceholder: 'نامێت',

@@ -1,4 +1,9 @@
 export const misc = {
+  snow: {
+    started: 'Let it snow.',
+    stopped: 'Snow is off across the site. `snow` brings it back.'
+  },
+  theme: 'Theme: {theme}. Switch with `theme main`, `theme winter` or `theme auto`.',
   newsletter: {
     name: 'Name',
     namePlaceholder: 'Your name',
