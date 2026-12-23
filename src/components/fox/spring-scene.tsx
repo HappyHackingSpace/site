@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
-import { hash, smoothstep } from '@/components/snow'
+import { hash } from '@/components/snow'
 import { cloud, DOT, paint, roomFor, runScene, unit, wave, type Grid, type Slide } from './dot-field'
 import { cells, COLS, PALETTE, ROWS, type Pose } from './sprites'
 
