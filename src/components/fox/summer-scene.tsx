@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 import { hash, smoothstep } from '@/components/snow'
-import { DOT, paint, roomFor, runScene, sheet, slope, soften, unit, wave, cloud, type Grid, type Slide } from './dot-field'
+import { DOT, paint, REDRAW, roomFor, runScene, sheet, slope, soften, unit, wave, cloud, type Grid, type Slide } from './dot-field'
 import { cells, PALETTE, snorkelling, SWIM_FPS, SWIM_FRAMES, SWIMMER_CENTRE, SWIMMER_COLS, SWIMMER_ROWS, type Cell } from './sprites'
 
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -46,6 +46,10 @@ export function SummerSea({ asleep, onPoke, label, caption, children }: { asleep
     sleeping.current = asleep
     poke.current = onPoke
   })
+
+  useEffect(() => {
+    stage.current?.dispatchEvent(new Event(REDRAW))
+  }, [asleep])
 
   useEffect(() => {
     const el = stage.current
