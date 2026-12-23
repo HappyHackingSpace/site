@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 import { hash, smoothstep } from '@/components/snow'
-import { cloud, DOT, paint, roomFor, runScene, soften, unit, wave, type Grid, type Slide } from './dot-field'
+import { DOT, paint, roomFor, runScene, soften, unit, wave, type Grid, type Slide } from './dot-field'
 import { cells, COLS, PALETTE, ROWS, type Pose } from './sprites'
 
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -22,28 +22,31 @@ const STEP_FPS = 7
 const LEAP = 0.55
 
 /** How high the basalt escarpment the city stands on rises above the gardens at a column, in cells. */
-const cliff = (wx: number) => 17 + 5 * wave(wx / 37, 49 ^ SEED) + 1.5 * wave(wx / 7, 50 ^ SEED)
-// The walls along its top, with a tower every so often.
-const WALL = 3
-const TOWER = { every: 26, wide: 6, rise: 3 }
+const cliff = (wx: number) => 21 + 4 * wave(wx / 41, 49 ^ SEED) + 1.2 * wave(wx / 9, 50 ^ SEED)
+// The walls along its top, with a round tower every so often.
+const WALL = 4
+const TOWER = { every: 27, wide: 7, rise: 3 }
+// The gardens step down in three terraces of plots, a path between each plot and the next.
+const TERRACE = 4
+const PLOT = 23
 
 /**
- * A tree in blossom, `dx` cells from its trunk and `up` cells above its foot.
- * Positive is the brightness of the tree, blossoms winking in the crown;
- * negative is how far outside it the cell lies, so what stands behind can dim
- * near its edge.
+ * A fruit tree in blossom, `dx` cells from its trunk and `up` cells above its
+ * foot: a trunk, two boughs, and a crown ringed with flowers that wink.
+ * Positive is the brightness of the tree; negative is how far outside it the
+ * cell lies, so what stands behind can dim near its edge.
  */
 function blossomTree(dx: number, up: number, tall: number, t: number, id: number) {
-  const crown = 0.36 * tall + 1.5
-  const out = Math.hypot(dx / 1.25, up - (tall - crown * 0.55)) / crown
+  const crown = 0.34 * tall + 1.6
+  const out = Math.hypot(dx / 1.3, up - (tall - crown * 0.6)) / crown
   if (out < 1) {
     const flower = hash(Math.round(dx) + 40, Math.round(up), id)
-    if (flower > 0.7) return 0.62 + 0.34 * Math.sin(1.7 * t + 40 * flower)
-    return (0.2 + 0.16 * unit(0.5 - dx / crown)) * smoothstep(1, 0.8, out)
+    // Flowers crowd the outside of the crown and thin towards the trunk.
+    if (flower > 0.82 - 0.45 * out * out) return 0.66 + 0.3 * Math.sin(1.7 * t + 40 * flower)
+    return out > 0.84 ? 0.4 : 0.16
   }
-  if (Math.abs(dx) < 0.6 && up > -0.5 && up < tall - crown) return 0.5
-  // Two boughs fork off the trunk under the crown.
-  if (up > tall * 0.3 && up < tall - crown && Math.abs(Math.abs(dx) - (up - tall * 0.3) * 0.7) < 0.5) return 0.42
+  if (Math.abs(dx) < 0.6 && up > -0.5 && up < tall - crown) return 0.62
+  if (up > tall * 0.28 && up < tall - crown * 0.8 && Math.abs(Math.abs(dx) - (up - tall * 0.28) * 0.8) < 0.55) return 0.5
   return -Math.max(0.01, (out - 1) * crown)
 }
 
@@ -121,15 +124,22 @@ export function SpringBank({ asleep, onPoke, label, caption, children }: { aslee
       const room = roomFor(body, grid, t)
       const trees: { x: number; tall: number; id: number }[] = []
       for (let k = Math.floor((here - 14) / 19); 19 * k < here + cols + 14; k++) {
-        if (wave(k / 1.9, 242 ^ SEED) > (cols < 60 ? 0.36 : 0.44)) continue
+        if (wave(k / 1.9, 242 ^ SEED) > (cols < 60 ? 0.34 : 0.42)) continue
         trees.push({ x: Math.round(19 * k + 7 * hash(k, 3, 241 ^ SEED) - here), tall: (9 + 5 * hash(k, 2, 241 ^ SEED)) * (cols < 60 ? 0.85 : 1), id: k })
       }
       const near = Array.from({ length: cols }, (_, col) => trees.filter(tree => Math.abs(col - tree.x) < 0.5 * tree.tall + 4))
-      const crest = Array.from({ length: cols }, (_, col) => Math.round(cliff(col + far) * unit(rows / 70 + 0.25)))
+      const crest = Array.from({ length: cols }, (_, col) => Math.max(3 * TERRACE + 3, Math.round(cliff(col + far) * unit(rows / 70 + 0.2))))
       const sunCol = Math.round(cols * SUN.x)
       const sunRow = Math.round(rows * SUN.y)
 
-      /** Everything above the water: trees, the bridge, hills and sky. `mirrored` leaves the sky's lights out. */
+      // Swallows: three pairs crossing high up, wings beating.
+      const birds: [number, number, boolean][] = []
+      for (let i = 0; i < 6; i++) {
+        const along = (hash(i, 7, SEED) + t * (0.035 + 0.008 * (i % 3))) % 1
+        birds.push([Math.round((i % 2 ? along : 1 - along) * (cols + 40) - 20 + (i > 2 ? 5 : 0)), Math.round(rows * (0.1 + 0.07 * (i % 3)) + 2 * Math.sin(1.3 * t + i) + (i > 2 ? 3 : 0)), Math.sin(9 * t + i) > 0])
+      }
+
+      /** Everything above the water: trees, gardens, the walls and sky. `mirrored` leaves the sky's lights out. */
       const land = (col: number, row: number, mirrored = false) => {
         const up = Math.round(bank - row)
         let shade = 1
@@ -138,56 +148,85 @@ export function SpringBank({ asleep, onPoke, label, caption, children }: { aslee
           if (up < -0.5 || up > tree.tall + 3) continue
           const tone = blossomTree(col - tree.x, up, tree.tall, t, tree.id)
           if (tone > 0) return tone
-          shade *= 0.2 + 0.8 * smoothstep(0.4, 3.5, -tone)
+          shade *= 0.12 + 0.88 * smoothstep(0.3, 3, -tone)
+          // Petals come loose and fall slowly past the trunk.
+          const petal = hash(col - tree.x + 50, 3, tree.id)
+          if (petal > 0.7 && !mirrored && up < tree.tall && Math.round(tree.tall - ((0.9 * t + 31 * petal) % 1) * tree.tall) === up) return 0.5
         }
         // Meadow flowers: a stem and a bright head, nodding.
         const stem = hash(col + here, 7, SEED)
-        if (stem > 0.82 && up > 0) {
+        if (stem > 0.8 && up > 0) {
           const tall = 1 + Math.floor(3 * hash(col + here, 8, SEED))
-          if (up === tall) return 0.7 + 0.25 * Math.sin(2 * t + 30 * stem)
+          if (up === tall) return 0.74 + 0.22 * Math.sin(2 * t + 30 * stem)
           if (up < tall) return 0.3
         }
+
         layer(0.4 * ran, 2)
-        // Poplars, tall and narrow, standing along the garden paths.
-        for (let k = Math.floor((col + mid) / 8) - 1; k < Math.floor((col + mid) / 8) + 2; k++) {
-          if (hash(k, 1, 5 ^ SEED) > 0.5) continue
-          const trunk = 8 * k + 3 + Math.round(3 * hash(k, 2, 5 ^ SEED))
-          const tall = 12 + 8 * hash(k, 3, 5 ^ SEED)
-          const dx = col + mid - trunk
-          if (up < 0 || up > tall) continue
-          const half = up < 3 ? 0.4 : 0.5 + 1.5 * Math.sin((Math.PI * (up - 3)) / (tall - 2.2)) ** 0.6
-          if (Math.abs(dx) <= half) return (dx < 0 ? 0.5 : 0.3) * shade
-          if (Math.abs(dx) <= half + 1) shade *= 0.45
-        }
-        // The garden terraces: rows of crops, stepping down to the river.
-        if ((up === 3 || up === 6 || up === 10) && (col + mid + up) % 5 > 1) return 0.2 * shade
-        // The bridge: a deck with a parapet on ten pointed arches, its piers standing in the river.
-        const at = (((col + mid) % BRIDGE_EVERY) + BRIDGE_EVERY) % BRIDGE_EVERY - 60
-        if (at >= 0 && at < ARCHES * ARCH && up > -0.5) {
+        const gx = col + mid
+        // The Ten-Eyed Bridge: a deck with a parapet on ten pointed arches, its piers standing in the river.
+        const at = (((gx % BRIDGE_EVERY) + BRIDGE_EVERY) % BRIDGE_EVERY) - 60
+        if (at >= 0 && at < ARCHES * ARCH && up > -0.5 && up < 11) {
           if (up === 10) return at % 2 ? 0 : 0.5 * shade
-          if (up === 8 || up === 9) return 0.66 * shade
+          if (up === 8 || up === 9) return 0.7 * shade
           const off = Math.abs((at % ARCH) - (ARCH - 1) / 2)
-          if (up < 8 && (off > 2.6 || up > 7.4 - off * off * 0.55)) return 0.44 * shade
-          if (up < 8) shade *= 0.5
+          return off > 2.6 || up > 7.4 - off * off * 0.55 ? 0.46 * shade : 0
         }
-        // The escarpment, and the city walls along its top: a tower every so often, battlements on both.
+        // Poplars stand in pairs along the paths between the plots, lit from the left.
+        const plot = Math.floor(gx / PLOT)
+        const inPlot = gx - plot * PLOT
+        for (const [k, trunk] of [[plot, 0], [plot, 3], [plot + 1, 0], [plot + 1, 3]]) {
+          const tall = 15 + 7 * hash(k, 3 + trunk, 5 ^ SEED)
+          const dx = gx - k * PLOT - trunk
+          if (up < 0 || up > tall) continue
+          const half = up < 3 ? 0.4 : 0.5 + 1.2 * Math.sin((Math.PI * (up - 3)) / (tall - 2.4)) ** 0.55
+          if (Math.abs(dx) <= half) return (dx < 0 ? 0.62 : dx === 0 ? 0.44 : 0.26) * shade
+          if (Math.abs(dx) <= half + 1.2) shade *= 0.35
+        }
+        // The plots: each terrace's edge is a low stone line, and every plot is planted its own way.
+        if (up > 0 && up <= 3 * TERRACE && inPlot > 4) {
+          const step = Math.floor((up - 1) / TERRACE)
+          const inStep = (up - 1) % TERRACE
+          const crop = hash(plot, step, 9 ^ SEED)
+          if (inStep === TERRACE - 1) return 0.3 * shade
+          // Rows of vegetables, a young orchard, or lettuce beds; some lie fallow.
+          if (crop < 0.3) return inStep === 1 ? 0.22 * shade : 0
+          if (crop < 0.55) return inPlot % 3 === 0 && inStep < 2 ? (inStep ? 0.5 : 0.24) * shade : 0
+          if (crop < 0.8) return (inPlot + inStep) % 2 ? 0.18 * shade : 0
+        }
+
+        // The escarpment: basalt columns hanging from its lip. On it the city walls, a round tower
+        // every so often, banded in two stones, with battlements and arrow slits.
         const top = crest[col]
-        layer(up > top + WALL + TOWER.rise + 1.5 ? 0 : 0.1 * ran, 3)
-        const tower = (((col + far) % TOWER.every) + TOWER.every) % TOWER.every < TOWER.wide
+        const fx = col + far
+        layer(up > top + WALL + TOWER.rise + 2.5 ? 0 : 0.1 * ran, 3)
+        const inTower = (((fx % TOWER.every) + TOWER.every) % TOWER.every) - (TOWER.wide - 1) / 2
+        const tower = Math.abs(inTower) <= (TOWER.wide - 1) / 2
         const wall = top + WALL + (tower ? TOWER.rise : 0)
-        if (up > top && up <= wall) return (tower ? 0.62 : 0.5) * shade
-        if (up === wall + 1) return (col + far) % 2 ? 0 : 0.5 * shade
-        if (up <= top) return (up === top ? 0.36 : hash(col + far, up, 52 ^ SEED) < 0.42 ? 0.3 * Math.exp(-(top - up) / 7) : 0) * shade
-        if (mirrored) return 0
-        // The sun, low over the plain, with eight short rays that breathe.
+        if (up > top && up <= wall) {
+          // A tower's shoulders are rounded, and it has a slit to shoot from.
+          if (tower && up === wall && Math.abs(inTower) > (TOWER.wide - 3) / 2) return 0
+          if (tower && inTower === 0 && (up === wall - 2 || up === wall - 3)) return 0.12
+          return (tower ? (inTower < 0 ? 0.9 : 0.56) : (up - top) % 2 ? 0.5 : 0.36) * shade
+        }
+        if (up === wall + 1 && !(tower && Math.abs(inTower) > (TOWER.wide - 3) / 2)) return fx % 2 ? 0 : (tower ? 0.62 : 0.5) * shade
+        if (up === top) return 0.5 * shade
+        if (up < top && up > 3 * TERRACE) {
+          const column = hash(fx, 1, 52 ^ SEED)
+          return column > 0.45 && top - up < 2 + 9 * hash(fx, 2, 52 ^ SEED) ? (0.34 - 0.02 * (top - up)) * shade : 0
+        }
+        if (mirrored || up <= top) return 0
+        // The sun, low over the walls, with eight short rays that breathe.
         const dx = col - sunCol
         const dy = row - sunRow
         const r = Math.hypot(dx, dy)
         if (r < 3.4) return 0.9
         const breath = still ? 0 : 0.6 * Math.sin(1.1 * t)
         if (r > 5 && r < 8 + breath && (dx === 0 || dy === 0 || Math.abs(dx) === Math.abs(dy))) return 0.55
-        // A few faint birds' worth of cloud, high up and far apart.
-        return row < bank - 34 && cloud(col / 17 + 0.04 * t, row / 2.2, 17 ^ SEED) > 0.86 ? 0.16 : 0
+        for (const [bx, by, wingsUp] of birds) {
+          const ax = Math.abs(col - bx)
+          if (ax < 3 && row === by + (wingsUp ? -ax : ax ? 0 : 1) - (ax === 2 && !wingsUp ? -1 : 0)) return 0.62
+        }
+        return 0
       }
 
       return (col: number, row: number) => {
@@ -199,7 +238,7 @@ export function SpringBank({ asleep, onPoke, label, caption, children }: { aslee
           layer(ran, 1)
           let shadow = 0
           for (const tree of near[col]) shadow = Math.max(shadow, smoothstep(0.5 * tree.tall, 0.2 * tree.tall, Math.abs(col - tree.x - under)))
-          return (0.26 + 0.5 * +(hash(world, under, 31 ^ SEED) > 0.45 - 0.2 * Math.sin(world / 6))) * (1 - 0.55 * shadow) * unit(under + 0.75)
+          return (under < 0.5 ? 0.8 : 0.26 + 0.5 * +(hash(world, under, 31 ^ SEED) > 0.5 - 0.2 * Math.sin(world / 6))) * (1 - 0.55 * shadow) * unit(under + 0.75)
         }
         // The river: the bank mirrored and shimmering, and the current's streaks running past faster than the fox.
         const deep = under - 2.5
@@ -207,9 +246,9 @@ export function SpringBank({ asleep, onPoke, label, caption, children }: { aslee
         const flow = world + Math.round(ran * 0.6 + 7 * t + 17.3 * row)
         const group = Math.floor(flow / 44)
         const along = flow - 44 * group - 4 - 26 * hash(group, row, 44)
-        const streak = hash(group, row, 43) < 0.6 ? 0.32 * unit(Math.min(along, 3 + 9 * hash(group, row, 45) - along) / 1.3) : 0
+        const streak = deep > 2 && hash(group, row, 43) < 0.34 ? 0.3 * unit(Math.min(along, 3 + 9 * hash(group, row, 45) - along) / 1.3) : 0
         if (mirror < 0.1) layer(ran, 1)
-        return Math.max(streak, soften(0.2 * Math.exp(-deep) + mirror * 0.7))
+        return Math.max(streak, soften(0.34 * Math.exp(-deep * 1.4) + mirror * 0.62 * Math.exp(-deep / 14)))
       }
     }
 
@@ -242,7 +281,7 @@ export function SpringBank({ asleep, onPoke, label, caption, children }: { aslee
       const open = Math.floor(t * 9) % 2 === 0 && awake
       const bx = Math.round(x + fly.x)
       const by = Math.round(feet - fh / 2 + fly.y)
-      const wing = Math.round(px * 0.8)
+      const wing = px
       ctx.fillStyle = PALETTE.W
       for (const [dx, dy] of open ? [[-2, -2], [-1, -1], [1, -1], [2, -2], [-1, 1], [1, 1]] : [[-1, -2], [-1, -1], [1, -2], [1, -1], [-1, 1], [1, 1]]) ctx.fillRect(bx + dx * wing, by + dy * wing, wing, wing)
       ctx.fillStyle = PALETTE.H
