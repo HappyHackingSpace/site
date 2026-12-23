@@ -17,13 +17,16 @@ describe('isWinter', () => {
 describe('seasonTheme', () => {
   it('follows the calendar', () => {
     expect(seasonTheme(new Date(2027, 0, 15))).toBe('winter')
-    expect(seasonTheme(new Date(2027, 6, 1))).toBe('main')
+    expect(seasonTheme(new Date(2027, 6, 1))).toBe('summer')
+    expect(seasonTheme(new Date(2027, 3, 1))).toBe('main')
+    expect(seasonTheme(new Date(2027, 9, 1))).toBe('main')
   })
 })
 
 describe('namedTheme', () => {
   it('reads a theme from a link', () => {
     expect(namedTheme('winter')).toBe('winter')
+    expect(namedTheme('summer')).toBe('summer')
     expect(namedTheme('main')).toBe('main')
     expect(namedTheme('none')).toBe('main')
   })
