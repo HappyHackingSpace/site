@@ -2,14 +2,19 @@
 
 import { useEffect, useRef } from 'react'
 import { hash, smoothstep } from '@/components/snow'
-import { DOT, paint, roomFor, runScene, soften, unit, wave, type Grid, type Slide } from './dot-field'
+import { DOT, paint, roomFor, runScene, unit, wave, type Grid, type Slide } from './dot-field'
 import { cells, COLS, PALETTE, ROWS, type Pose } from './sprites'
 
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 const SEED = 21
-// Where the river bank lies, as a share of the height.
-const BANK = 0.6
+// Where the garden path lies, as a share of the height.
+const BANK = 0.56
+// A tree stands right beside the path every so many cells, and the near beds are this many cells long.
+const CLOSE_EVERY = 230
+const BED = 46
+
+const mod = (n: number, m: number) => ((n % m) + m) % m
 const SUN = { x: 0.78, y: 0.13 }
 // The Ten-Eyed Bridge comes round every so many cells of the middle distance.
 const BRIDGE_EVERY = 300
@@ -51,15 +56,16 @@ function blossomTree(dx: number, up: number, tall: number, t: number, id: number
 }
 
 /**
- * The spring footer: the Hevsel Gardens, between Amed's walls and the Tigris.
- * The walls and their towers run along the basalt escarpment at the top; below
- * them the gardens step down in terraces of crops between tall poplars, the
- * Ten-Eyed Bridge coming round now and then; fruit trees in blossom and a
- * meadow in flower line the bank, and the river carries their reflections
- * past. The fox trots along the bank after a butterfly: the butterfly goes to
- * the pointer, and the fox hurries or dawdles to keep up. Clicking the scene
- * makes the fox leap at it; clicking the fox also makes it talk. It sleeps on
- * the bank, the butterfly on its ear, while the space is locked.
+ * The spring footer: inside the Hevsel Gardens, below Amed's walls. The fox
+ * walks a garden path with an irrigation channel running beside it. On the
+ * near side the beds pass close up, lettuces, beans on their stakes and fresh
+ * furrows, and now and then a fruit tree in blossom right by the path. Behind
+ * the path the plots step up in terraces between poplars to the basalt cliff,
+ * the walls and their round towers along its top. The fox is after a
+ * butterfly: the butterfly goes to the pointer, and the fox hurries or dawdles
+ * to keep up. Clicking the scene makes the fox leap at it; clicking the fox
+ * also makes it talk. It sleeps on the path, the butterfly on its ear, while
+ * the space is locked.
  */
 export function SpringBank({ asleep, onPoke, label, caption, children }: { asleep: boolean; onPoke: () => void; label: string; caption: string; children?: React.ReactNode }) {
   const stage = useRef<HTMLDivElement>(null)
@@ -229,26 +235,60 @@ export function SpringBank({ asleep, onPoke, label, caption, children }: { aslee
         return 0
       }
 
+      const front = Math.floor(1.5 * ran) + 900
+      const overhead = Math.round(rows * 0.1)
+
       return (col: number, row: number) => {
         const under = row - bank
+        // A fruit tree right beside the path slides past now and then, its trunk across the view and its crown overhead.
+        const beside = mod(col + front, CLOSE_EVERY) - 20
+        if (Math.abs(beside) < 20) {
+          const out = Math.hypot(beside / 1.5, row - overhead) / 12
+          if (out < 1 || (Math.abs(beside) <= 1 && row > overhead)) layer(1.5 * ran, 0)
+          if (out < 1) {
+            const flower = hash(beside + 40, row, 71 ^ SEED)
+            return flower > 0.8 - 0.4 * out * out ? 0.66 + 0.3 * Math.sin(1.7 * t + 40 * flower) : out > 0.88 ? 0.36 : 0.12
+          }
+          if (Math.abs(beside) <= 1 && row > overhead) return beside < 0 ? 0.6 : beside ? 0.26 : 0.42
+        }
         if (under <= -0.5) return Math.max(land(col, row) * room(col, row), 0)
         const world = col + here
         if (under <= 2.5) {
-          // The meadow's edge: grass, lighter where it catches the sun, dark under the trees.
+          // The path: a trodden edge, bare earth, dark where a tree shades it.
           layer(ran, 1)
           let shadow = 0
           for (const tree of near[col]) shadow = Math.max(shadow, smoothstep(0.5 * tree.tall, 0.2 * tree.tall, Math.abs(col - tree.x - under)))
-          return (under < 0.5 ? 0.8 : 0.26 + 0.5 * +(hash(world, under, 31 ^ SEED) > 0.5 - 0.2 * Math.sin(world / 6))) * (1 - 0.55 * shadow) * unit(under + 0.75)
+          return (under < 0.5 ? 0.7 : hash(world, under, 31 ^ SEED) > 0.84 ? 0.22 : 0) * (1 - 0.55 * shadow)
         }
-        // The river: the bank mirrored and shimmering, and the current's streaks running past faster than the fox.
-        const deep = under - 2.5
-        const mirror = land(Math.max(0, Math.min(cols - 1, col + Math.round(0.9 * Math.sin(1.7 * row + 0.9 * t)))), bank - 1 - 1.4 * deep, true)
-        const flow = world + Math.round(ran * 0.6 + 7 * t + 17.3 * row)
-        const group = Math.floor(flow / 44)
-        const along = flow - 44 * group - 4 - 26 * hash(group, row, 44)
-        const streak = deep > 2 && hash(group, row, 43) < 0.34 ? 0.3 * unit(Math.min(along, 3 + 9 * hash(group, row, 45) - along) / 1.3) : 0
-        if (mirror < 0.1) layer(ran, 1)
-        return Math.max(streak, soften(0.34 * Math.exp(-deep * 1.4) + mirror * 0.62 * Math.exp(-deep / 14)))
+        if (under <= 6.5) {
+          // The irrigation channel beside it: two stone lips, and water running between them.
+          layer(ran, 1)
+          if (under < 3.5 || under > 5.5) return world % 7 ? 0.4 : 0.2
+          const flow = world + Math.round(9 * t + 17.3 * row)
+          const group = Math.floor(flow / 22)
+          const along = flow - 22 * group - 2 - 9 * hash(group, row, 44)
+          return hash(group, row, 43) < 0.7 ? 0.34 * unit(Math.min(along, 3 + 6 * hash(group, row, 45) - along) / 1.3) : 0
+        }
+        // The beds this side of the path, close up: each planted its own way, a furrow to walk between them.
+        layer(1.5 * ran, 0)
+        const fx = col + front
+        const deep = under - 8
+        const bed = Math.floor(fx / BED)
+        const inBed = fx - bed * BED
+        if (inBed < 4 || deep < 0) return 0
+        const kind = hash(bed, 1, 61 ^ SEED)
+        if (kind < 0.4) {
+          // Lettuces: round heads in staggered rows, hearts catching the light.
+          const d = Math.hypot(((inBed + (Math.floor(deep / 5) % 2) * 3) % 6) - 2.5, (deep % 5) - 2)
+          return d < 1.2 ? 0.7 : d < 2.3 ? 0.28 : 0
+        }
+        if (kind < 0.7) {
+          // Beans on stakes: stalks with a bright tip, nodding out of step.
+          const at = deep % 6
+          return inBed % 4 ? 0 : at === 0 ? 0.6 + 0.2 * Math.sin(2 * t + fx) : at < 4 ? 0.32 : 0
+        }
+        // Freshly sown: bare furrows, and the first shoots.
+        return deep % 3 === 0 ? 0.22 : hash(fx, deep, 62 ^ SEED) > 0.93 ? 0.6 : 0
       }
     }
 
