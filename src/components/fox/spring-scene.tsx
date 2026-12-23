@@ -1,54 +1,67 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
-import { hash } from '@/components/snow'
-import { cloud, DOT, paint, roomFor, runScene, unit, wave, type Grid, type Slide } from './dot-field'
+import { hash, smoothstep } from '@/components/snow'
+import { DOT, paint, roomFor, runScene, soften, unit, wave, type Grid, type Slide } from './dot-field'
 import { cells, COLS, PALETTE, ROWS, type Pose } from './sprites'
 
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 const SEED = 21
-// Where the hillside the fox walks lies, as a share of the height.
-const GROUND = 0.74
-const MOON = { x: 0.2, y: 0.16 }
-// A bonfire stands every so many cells along the hill, and a small far one every so many along the ridge.
-const FIRE_EVERY = 58
-const FAR_FIRE_EVERY = 83
-// How fast the fox walks and leaps, in cells a second, and how long a leap lasts.
-const WALK = 3
-const LEAP_SPEED = 10
-const LEAP = 0.8
-const LEAP_HEIGHT = 96
+// Where the river bank lies, as a share of the height.
+const BANK = 0.6
+const SUN = { x: 0.78, y: 0.13 }
+// The Ten-Eyed Bridge comes round every so many cells of the middle distance.
+const BRIDGE_EVERY = 300
+const ARCHES = 10
+const ARCH = 9
+// How fast the fox ambles, trots after the butterfly, and how fast its legs go, in cells and frames a second.
+const AMBLE = 2.2
+const TROT = 5
 const STEP_FPS = 7
+const LEAP = 0.55
 
-const mod = (n: number, m: number) => ((n % m) + m) % m
+/** How high the basalt escarpment the city stands on rises above the gardens at a column, in cells. */
+const cliff = (wx: number) => 17 + 3 * wave(wx / 41, 49 ^ SEED) + 1.2 * wave(wx / 9, 50 ^ SEED)
+// The walls along its top, with a round tower every so often.
+const WALL = 4
+const TOWER = { every: 27, wide: 7, rise: 3 }
+// The gardens step down in three terraces of plots, a path between each plot and the next.
+const TERRACE = 4
+const PLOT = 23
 
 /**
- * A bonfire, `dx` cells from its middle and `up` cells above its foot, at time
- * `t`: crossed logs and a flame that leans and licks. `big` is its height.
+ * A fruit tree in blossom, `dx` cells from its trunk and `up` cells above its
+ * foot: a trunk, two boughs, and a crown ringed with flowers that wink.
+ * Positive is the brightness of the tree; negative is how far outside it the
+ * cell lies, so what stands behind can dim near its edge.
  */
-function flame(dx: number, up: number, t: number, id: number, big: number) {
-  if (up < 0) return 0
-  if (up < 1) return Math.abs(dx) <= 0.4 * big ? 0.6 : 0
-  const tall = big * (0.86 + 0.14 * Math.sin(7 * t + id))
-  if (up > tall) return 0
-  const lick = dx + (cloud(up / 2.1 - 3.2 * t, id, 77) - 0.5) * 0.5 * up
-  const half = 0.36 * big * (1 - up / tall) ** 0.75 + 0.3
-  if (Math.abs(lick) > half) return 0
-  // Hot at the heart, breaking up towards the tip.
-  return hash(Math.round(dx) + 9, Math.round(up + 6 * t), id) < 0.25 * (up / tall) ? 0 : 0.5 + 0.5 * (1 - Math.abs(lick) / half) * (1 - (0.6 * up) / tall)
+function blossomTree(dx: number, up: number, tall: number, t: number, id: number) {
+  const crown = 0.34 * tall + 1.6
+  const out = Math.hypot(dx / 1.3, up - (tall - crown * 0.6)) / crown
+  if (out < 1) {
+    const flower = hash(Math.round(dx) + 40, Math.round(up), id)
+    // Flowers crowd the outside of the crown and thin towards the trunk.
+    if (flower > 0.82 - 0.45 * out * out) return 0.66 + 0.3 * Math.sin(1.7 * t + 40 * flower)
+    return out > 0.84 ? 0.4 : 0.16
+  }
+  if (Math.abs(dx) < 0.6 && up > -0.5 && up < tall - crown) return 0.62
+  if (up > tall * 0.28 && up < tall - crown * 0.8 && Math.abs(Math.abs(dx) - (up - tall * 0.28) * 0.8) < 0.55) return 0.5
+  return -Math.max(0.01, (out - 1) * crown)
 }
 
 /**
- * The spring footer: Newroz night on a hill outside Amed. Bonfires along the
- * hillside throw sparks at the sky, a line of dancers does the halay on the
- * ridge behind, small fires answer from further off, and the city walls stand
- * dim on the skyline under a crescent moon. The fox walks the hill and leaps
- * each fire as it comes to it, the way the night is kept. Clicking the scene
- * makes it leap; clicking the fox also makes it talk. It sleeps by a fire
- * while the space is locked.
+ * The spring footer: the Hevsel Gardens, between Amed's walls and the Tigris.
+ * The walls and their towers run along the basalt escarpment at the top; below
+ * them the gardens step down in terraces of crops between tall poplars, the
+ * Ten-Eyed Bridge coming round now and then; fruit trees in blossom and a
+ * meadow in flower line the bank, and the river carries their reflections
+ * past. The fox trots along the bank after a butterfly: the butterfly goes to
+ * the pointer, and the fox hurries or dawdles to keep up. Clicking the scene
+ * makes the fox leap at it; clicking the fox also makes it talk. It sleeps on
+ * the bank, the butterfly on its ear, while the space is locked.
  */
-export function NewrozNight({ asleep, onPoke, label, caption, children }: { asleep: boolean; onPoke: () => void; label: string; caption: string; children?: React.ReactNode }) {
+export function SpringBank({ asleep, onPoke, label, caption, children }: { asleep: boolean; onPoke: () => void; label: string; caption: string; children?: React.ReactNode }) {
   const stage = useRef<HTMLDivElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const hit = useRef<HTMLButtonElement>(null)
@@ -66,9 +79,7 @@ export function NewrozNight({ asleep, onPoke, label, caption, children }: { asle
     const cv = canvas.current
     if (!el || !cv) return
     const still = reducedMotion()
-    const root = getComputedStyle(document.documentElement)
-    const ink = root.getPropertyValue('--color-ash').trim()
-    const fire = root.getPropertyValue('--color-flag').trim()
+    const ink = getComputedStyle(document.documentElement).getPropertyValue('--color-ash').trim()
 
     // One small canvas per pose of the fox, drawn the first time it is needed.
     const drawn = new Map<string, HTMLCanvasElement>()
@@ -88,9 +99,12 @@ export function NewrozNight({ asleep, onPoke, label, caption, children }: { asle
       return c
     }
 
-    // How far the fox has walked, in cells, how fast, and when it last took off.
+    // How far the fox has walked, in cells, and how fast it is going.
     let ran = 0
-    let v = WALK
+    let v = AMBLE
+    // Where the pointer is, as shares of the scene, and where the butterfly has got to, in px from the fox.
+    let pointer: [number, number] | null = null
+    const fly = { x: 90, y: -70 }
     let leapt = -1
     let wantLeap = false
     let body = { left: 0, top: 0, w: 0, h: 0 }
@@ -100,136 +114,159 @@ export function NewrozNight({ asleep, onPoke, label, caption, children }: { asle
       slide.depth = depth
     }
 
-    /** The column the fox stands on, and how far ahead of it the next bonfire is, in cells. */
-    const foxCol = (grid: Grid) => Math.round(0.5 * (grid.cols - 1))
-    const toFire = (grid: Grid) => mod(FIRE_EVERY / 2 - (ran + foxCol(grid)), FIRE_EVERY)
-
-    /** Builds this frame's two fields: what is lit in ash, and what burns in yellow. */
-    const fields = (grid: Grid, t: number) => {
+    /** Builds this frame's brightness for every cell. */
+    const field = (grid: Grid, t: number) => {
       const { cols, rows } = grid
-      const ground = Math.round(rows * GROUND)
+      const bank = Math.round(rows * BANK)
       const here = Math.floor(ran)
       const mid = Math.floor(0.4 * ran) + 700
       const far = Math.floor(0.1 * ran) + 300
       const room = roomFor(body, grid, t)
-      const awake = !sleeping.current
-      // The hillside rolls a little; the ridge behind it stands higher, the skyline higher still.
-      const hill = Array.from({ length: cols }, (_, col) => ground - Math.round(2.4 * wave((col + here) / 19, SEED)))
-      const ridge = Array.from({ length: cols }, (_, col) => ground - 8 - Math.round(6 * wave((col + mid) / 33, 3 ^ SEED)))
-      const skyline = Array.from({ length: cols }, (_, col) => ground - 19 - Math.round(5 * wave((col + far) / 41, 5 ^ SEED)))
-      const big = rows < 60 ? 7 : 9
-      // The bonfires in view, by column. Asleep, the fox has one burning beside it.
-      const fires: { col: number; id: number }[] = []
-      for (let k = Math.floor(here / FIRE_EVERY) - 1; k * FIRE_EVERY < here + cols + FIRE_EVERY; k++) fires.push({ col: k * FIRE_EVERY + FIRE_EVERY / 2 - here, id: k })
-      if (!awake) fires.push({ col: foxCol(grid) + 11, id: 999 })
-      const moonCol = Math.round(cols * MOON.x)
-      const moonRow = Math.round(rows * MOON.y)
+      const trees: { x: number; tall: number; id: number }[] = []
+      for (let k = Math.floor((here - 14) / 19); 19 * k < here + cols + 14; k++) {
+        if (wave(k / 1.9, 242 ^ SEED) > (cols < 60 ? 0.28 : 0.33)) continue
+        trees.push({ x: Math.round(19 * k + 7 * hash(k, 3, 241 ^ SEED) - here), tall: (9 + 5 * hash(k, 2, 241 ^ SEED)) * (cols < 60 ? 0.85 : 1), id: k })
+      }
+      const near = Array.from({ length: cols }, (_, col) => trees.filter(tree => Math.abs(col - tree.x) < 0.5 * tree.tall + 4))
+      const crest = Array.from({ length: cols }, (_, col) => Math.max(3 * TERRACE + 3, Math.round(cliff(col + far) * unit(rows / 70 + 0.2))))
+      const sunCol = Math.round(cols * SUN.x)
+      const sunRow = Math.round(rows * SUN.y)
 
-      /** How strongly a bonfire lights a cell near it, from 0 to 1, flickering. */
-      const glow = (col: number, row: number) => {
-        let lit = 0
-        for (const f of fires) lit = Math.max(lit, Math.exp(-Math.hypot(col - f.col, (row - hill[Math.max(0, Math.min(cols - 1, Math.round(f.col)))]) * 1.6) / 7) * (0.8 + 0.2 * Math.sin(11 * t + f.id)))
-        return lit
+      // Swallows: three pairs crossing high up, wings beating.
+      const birds: [number, number, boolean][] = []
+      for (let i = 0; i < 6; i++) {
+        const along = (hash(i, 7, SEED) + t * (0.035 + 0.008 * (i % 3))) % 1
+        birds.push([Math.round((i % 2 ? along : 1 - along) * (cols + 40) - 20 + (i > 2 ? 5 : 0)), Math.round(rows * (0.1 + 0.07 * (i % 3)) + 2 * Math.sin(1.3 * t + i) + (i > 2 ? 3 : 0)), Math.sin(9 * t + i) > 0])
       }
 
-      const lit = (col: number, row: number) => {
-        const under = row - hill[col]
-        const world = col + here
-        if (under >= 0) {
-          // The hillside: a lit edge, grass thinning down the slope, warmer near a fire.
-          layer(ran, 1)
-          const warm = glow(col, row)
-          if (under === 0) return 0.34 + 0.5 * warm
-          return hash(world, row, 31 ^ SEED) < 0.5 * Math.exp(-under / 8) + 0.5 * warm ? 0.16 + 0.5 * warm : 0
+      /** Everything above the water: trees, gardens, the walls and sky. `mirrored` leaves the sky's lights out. */
+      const land = (col: number, row: number, mirrored = false) => {
+        const up = Math.round(bank - row)
+        let shade = 1
+        layer(ran, 1)
+        for (const tree of near[col]) {
+          if (up < -0.5 || up > tree.tall + 3) continue
+          const tone = blossomTree(col - tree.x, up, tree.tall, t, tree.id)
+          if (tone > 0) return tone
+          shade *= 0.12 + 0.88 * smoothstep(0.3, 3, -tone)
+          // Petals come loose and fall slowly past the trunk.
+          const petal = hash(col - tree.x + 50, 3, tree.id)
+          if (petal > 0.7 && !mirrored && up < tree.tall && Math.round(tree.tall - ((0.9 * t + 31 * petal) % 1) * tree.tall) === up) return 0.5
         }
-        // Tufts of grass along the hill's edge.
-        if (under === -1 && hash(world, 7, SEED) > 0.72) {
-          layer(ran, 1)
-          return 0.3
+        // Meadow flowers: a stem and a bright head, nodding.
+        const stem = hash(col + here, 7, SEED)
+        if (stem > 0.8 && up > 0) {
+          const tall = 1 + Math.floor(3 * hash(col + here, 8, SEED))
+          if (up === tall) return 0.74 + 0.22 * Math.sin(2 * t + 30 * stem)
+          if (up < tall) return 0.3
         }
-        const behind = row - ridge[col]
+
+        layer(0.4 * ran, 2)
         const gx = col + mid
-        if (behind >= -4) {
-          layer(0.4 * ran, 2)
-          if (behind >= 0) return (behind === 0 ? 0.3 : hash(gx, row, 33 ^ SEED) < 0.22 ? 0.13 : 0) * room(col, row)
-          // The halay: a line of dancers, hands joined, stepping together and bobbing in turn.
-          const line = mod(gx, 71)
-          if (line < 34 && hash(Math.floor(gx / 71), 1, 9 ^ SEED) < 0.75) {
-            const beat = Math.floor(2.4 * t) % 2
-            const dancer = mod(gx + Math.floor(1.2 * t), 3) === 0
-            const bob = dancer && (Math.floor((gx + Math.floor(1.2 * t)) / 3) + beat) % 2 ? 1 : 0
-            if (dancer && behind === -3 - bob) return 0.66
-            if (dancer && behind > -3 - bob) return 0.44
-            if (!dancer && behind === -2) return 0.26
-          }
-          return 0
+        // The Ten-Eyed Bridge: a deck with a parapet on ten pointed arches, its piers standing in the river.
+        const at = (((gx % BRIDGE_EVERY) + BRIDGE_EVERY) % BRIDGE_EVERY) - 60
+        if (at >= 0 && at < ARCHES * ARCH && up > -0.5 && up < 11) {
+          if (up === 10) return at % 2 ? 0 : 0.5 * shade
+          if (up === 8 || up === 9) return 0.7 * shade
+          const off = Math.abs((at % ARCH) - (ARCH - 1) / 2)
+          return off > 2.6 || up > 7.4 - off * off * 0.55 ? 0.46 * shade : 0
         }
-        // The city on the skyline: the walls and their towers, dim, with battlements.
-        const above = skyline[col] - row
+        // A poplar stands on each path between the plots, lit from the left.
+        const plot = Math.floor(gx / PLOT)
+        const inPlot = gx - plot * PLOT
+        for (const [k, trunk] of [[plot, 1], [plot + 1, 1]]) {
+          const tall = 13 + 6 * hash(k, 3 + trunk, 5 ^ SEED)
+          const dx = gx - k * PLOT - trunk
+          if (up < 0 || up > tall) continue
+          const half = up < 3 ? 0.4 : 0.5 + 0.7 * Math.sin((Math.PI * (up - 3)) / (tall - 2.4)) ** 0.55
+          if (Math.abs(dx) <= half) return (dx < 0 ? 0.62 : dx === 0 ? 0.44 : 0.26) * shade
+          if (Math.abs(dx) <= half + 1.2) shade *= 0.35
+        }
+        // The plots: each terrace's edge is a low stone line, and every plot is planted its own way.
+        if (up > 0 && up <= 3 * TERRACE && inPlot > 4) {
+          const step = Math.floor((up - 1) / TERRACE)
+          const inStep = (up - 1) % TERRACE
+          const crop = hash(plot, step, 9 ^ SEED)
+          if (inStep === TERRACE - 1) return 0.3 * shade
+          // Rows of vegetables, a young orchard, or lettuce beds; some lie fallow.
+          if (crop < 0.3) return inStep === 1 ? 0.22 * shade : 0
+          if (crop < 0.55) return inPlot % 3 === 0 && inStep < 2 ? (inStep ? 0.5 : 0.24) * shade : 0
+          if (crop < 0.8) return (inPlot + inStep) % 2 && inStep < 2 ? 0.16 * shade : 0
+        }
+
+        // The escarpment: basalt columns hanging from its lip. On it the city walls, a round tower
+        // every so often, banded in two stones, with battlements and arrow slits.
+        const top = crest[col]
         const fx = col + far
-        layer(above > 7 ? 0 : 0.1 * ran, 3)
-        const tower = mod(fx, 29) < 6
-        const wall = 3 + (tower ? 2 : 0)
-        if (above >= 0 && above <= wall) return tower ? 0.34 : 0.24
-        if (above === wall + 1) return fx % 2 ? 0 : 0.24
-        if (above < 0) return hash(fx, row, 52 ^ SEED) < 0.2 ? 0.12 : 0
-        // The sky: a crescent moon, and stars that twinkle.
-        const dx = col - moonCol
-        const dy = row - moonRow
-        if (Math.hypot(dx, dy) < 4.2 && Math.hypot(dx - 2.2, dy + 1) > 3.6) return 0.86
-        const star = hash(col, row, 119 ^ SEED)
-        return star > 0.992 ? 0.22 + 0.14 * Math.sin(1.3 * t + 9000 * star) : 0
-      }
-
-      const burning = (col: number, row: number) => {
-        // The bonfires on the hillside, and the sparks they throw.
-        layer(ran, 0)
-        for (const f of fires) {
-          const dx = col - f.col
-          if (Math.abs(dx) > 14) continue
-          const foot = hill[Math.max(0, Math.min(cols - 1, Math.round(f.col)))]
-          const tone = flame(dx, foot - 1 - row, t, f.id, big)
-          if (tone) return tone
-          for (let i = 0; i < 12; i++) {
-            const rise = (0.3 * t + i / 12 + hash(i, 1, f.id)) % 1
-            const x = Math.round(f.col + (hash(i, 2, f.id) - 0.5) * 3 + Math.sin(8 * rise + i) * (1 + 5 * rise) + 3 * rise)
-            if (x === col && Math.round(foot - big - rise * (rows * 0.42)) === row) return 0.9 * (1 - rise) ** 0.6
-          }
+        layer(up > top + WALL + TOWER.rise + 2.5 ? 0 : 0.1 * ran, 3)
+        const inTower = (((fx % TOWER.every) + TOWER.every) % TOWER.every) - (TOWER.wide - 1) / 2
+        const tower = Math.abs(inTower) <= (TOWER.wide - 1) / 2
+        const wall = top + WALL + (tower ? TOWER.rise : 0)
+        if (up > top && up <= wall) {
+          // A tower's shoulders are rounded, and it has a slit to shoot from.
+          if (tower && up === wall && Math.abs(inTower) > (TOWER.wide - 3) / 2) return 0
+          if (tower && inTower === 0 && (up === wall - 2 || up === wall - 3)) return 0.12
+          return (tower ? (inTower < 0 ? 0.9 : 0.56) : (up - top) % 2 ? 0.5 : 0.36) * shade
         }
-        // Small fires on the ridge behind, answering.
-        const gx = col + mid
-        const at = mod(gx - 40, FAR_FIRE_EVERY)
-        if (at < 3) {
-          layer(0.4 * ran, 2)
-          const up = ridge[col] - 1 - row
-          const id = Math.floor((gx - 40) / FAR_FIRE_EVERY)
-          if (up >= 0 && up <= 1 + +(at === 1) * (1 + Math.round(1.4 * (0.5 + 0.5 * Math.sin(9 * t + id))))) return at === 1 ? 0.9 : 0.5
+        if (up === wall + 1 && !(tower && Math.abs(inTower) > (TOWER.wide - 3) / 2)) return fx % 2 ? 0 : (tower ? 0.62 : 0.5) * shade
+        if (up === top) return 0.5 * shade
+        if (up < top && up > 3 * TERRACE) {
+          const column = hash(fx, 1, 52 ^ SEED)
+          return column > 0.45 && top - up < 2 + 9 * hash(fx, 2, 52 ^ SEED) ? (0.34 - 0.02 * (top - up)) * shade : 0
+        }
+        if (mirrored || up <= top) return 0
+        // The sun, low over the walls, with eight short rays that breathe.
+        const dx = col - sunCol
+        const dy = row - sunRow
+        const r = Math.hypot(dx, dy)
+        if (r < 3.4) return 0.9
+        const breath = still ? 0 : 0.6 * Math.sin(1.1 * t)
+        if (r > 5 && r < 8 + breath && (dx === 0 || dy === 0 || Math.abs(dx) === Math.abs(dy))) return 0.55
+        for (const [bx, by, wingsUp] of birds) {
+          const ax = Math.abs(col - bx)
+          if (ax < 3 && row === by + (wingsUp ? -ax : ax ? 0 : 1) - (ax === 2 && !wingsUp ? -1 : 0)) return 0.62
         }
         return 0
       }
-      return { lit, burning }
+
+      return (col: number, row: number) => {
+        const under = row - bank
+        if (under <= -0.5) return Math.max(land(col, row) * room(col, row), 0)
+        const world = col + here
+        if (under <= 2.5) {
+          // The meadow's edge: grass, lighter where it catches the sun, dark under the trees.
+          layer(ran, 1)
+          let shadow = 0
+          for (const tree of near[col]) shadow = Math.max(shadow, smoothstep(0.5 * tree.tall, 0.2 * tree.tall, Math.abs(col - tree.x - under)))
+          return (under < 0.5 ? 0.8 : 0.26 + 0.5 * +(hash(world, under, 31 ^ SEED) > 0.5 - 0.2 * Math.sin(world / 6))) * (1 - 0.55 * shadow) * unit(under + 0.75)
+        }
+        // The river: the bank mirrored and shimmering, and the current's streaks running past faster than the fox.
+        const deep = under - 2.5
+        const mirror = land(Math.max(0, Math.min(cols - 1, col + Math.round(0.9 * Math.sin(1.7 * row + 0.9 * t)))), bank - 1 - 1.4 * deep, true)
+        const flow = world + Math.round(ran * 0.6 + 7 * t + 17.3 * row)
+        const group = Math.floor(flow / 44)
+        const along = flow - 44 * group - 4 - 26 * hash(group, row, 44)
+        const streak = deep > 2 && hash(group, row, 43) < 0.34 ? 0.3 * unit(Math.min(along, 3 + 9 * hash(group, row, 45) - along) / 1.3) : 0
+        if (mirror < 0.1) layer(ran, 1)
+        return Math.max(streak, soften(0.34 * Math.exp(-deep * 1.4) + mirror * 0.62 * Math.exp(-deep / 14)))
+      }
     }
 
     const draw = (ctx: CanvasRenderingContext2D, grid: Grid, t: number) => {
       const { w, h } = grid
       ctx.clearRect(0, 0, w, h)
-      const { lit, burning } = fields(grid, t)
-      const reveal = still ? h : innerHeight - el.getBoundingClientRect().top + 36
       ctx.fillStyle = ink
-      paint(ctx, grid, lit, slide, reveal)
-      // The fires are the one thing in the scene drawn in the site's yellow.
-      ctx.fillStyle = fire
-      paint(ctx, grid, burning, slide, reveal, 0.95)
+      paint(ctx, grid, field(grid, t), slide, still ? h : innerHeight - el.getBoundingClientRect().top + 36)
 
       const px = w < 700 ? 4 : 5
       const awake = !sleeping.current
       const leap = leapt < 0 ? -1 : unit((t - leapt) / LEAP)
-      const pose: Pose = !awake ? 'sleep' : leap >= 0 ? 'jump' : still ? 'sit' : Math.floor(t * STEP_FPS) % 2 ? 'walkA' : 'walkB'
+      const pose: Pose = !awake ? 'sleep' : leap >= 0 ? 'jump' : v < 0.4 || still ? 'sit' : Math.floor(t * STEP_FPS * (v > 3.4 ? 1.5 : 1)) % 2 ? 'walkA' : 'walkB'
       const fw = COLS * px
       const fh = ROWS * px
-      const x = Math.round(grid.x0 + DOT * foxCol(grid))
-      const ground = Math.round(grid.rows * GROUND) - Math.round(2.4 * wave((foxCol(grid) + Math.floor(ran)) / 19, SEED))
-      const feet = Math.round(grid.y0 + DOT * ground - 2.4 - (leap >= 0 ? LEAP_HEIGHT * 4 * leap * (1 - leap) : 0))
+      const x = Math.round(w / 2)
+      // Its feet stand on the bank's first row of grass.
+      const feet = Math.round(grid.y0 + DOT * (Math.round(grid.rows * BANK) + 1) - 2.4 + 0.5 * px - (leap >= 0 ? 60 * 4 * leap * (1 - leap) : 0))
       ctx.imageSmoothingEnabled = false
       ctx.save()
       ctx.translate(x, feet)
@@ -239,6 +276,17 @@ export function NewrozNight({ asleep, onPoke, label, caption, children }: { asle
       ctx.restore()
       const top = feet - fh
       body = { left: x - fw / 2, top, w: fw, h: fh }
+
+      // The butterfly: two wings that open and close, in the fox's own cream.
+      const open = Math.floor(t * 9) % 2 === 0 && awake
+      const bx = Math.round(x + fly.x)
+      const by = Math.round(feet - fh / 2 + fly.y)
+      const wing = px
+      ctx.fillStyle = PALETTE.W
+      for (const [dx, dy] of open ? [[-2, -2], [-1, -1], [1, -1], [2, -2], [-1, 1], [1, 1]] : [[-1, -2], [-1, -1], [1, -2], [1, -1], [-1, 1], [1, 1]]) ctx.fillRect(bx + dx * wing, by + dy * wing, wing, wing)
+      ctx.fillStyle = PALETTE.H
+      for (const dy of [-1, 0, 1]) ctx.fillRect(bx, by + dy * wing, wing, wing)
+
       if (hit.current) {
         hit.current.style.transform = `translate(${body.left}px, ${top}px)`
         hit.current.style.width = `${fw}px`
@@ -249,27 +297,48 @@ export function NewrozNight({ asleep, onPoke, label, caption, children }: { asle
 
     const step = (grid: Grid, t: number, dt: number) => {
       const awake = !sleeping.current
+      // The butterfly goes to the pointer, or flutters a little ahead; asleep, it settles on the fox's ear.
+      const tx = !awake ? 12 : pointer ? (pointer[0] - 0.5) * grid.w : 95 + 22 * Math.sin(0.7 * t)
+      const ty = !awake ? 8 : pointer ? Math.min(-10, (pointer[1] - BANK) * grid.h + 20) : -70 + 26 * Math.sin(1.3 * t + 1)
+      const ease = 1 - Math.exp(-(awake ? 2.2 : 1.2) * dt)
+      fly.x += (tx + (awake ? 9 * Math.sin(5.1 * t) : 0) - fly.x) * ease
+      fly.y += (ty + (awake ? 7 * Math.sin(6.3 * t + 2) : 0) - fly.y) * ease
+      // The fox keeps up: it trots when the butterfly is well ahead, and sits down when it is behind.
+      const want = !awake ? 0 : fly.x > 160 ? TROT : fly.x > 20 ? AMBLE : 0
+      v += (want - v) * (1 - Math.exp(-2.5 * dt))
+      ran += v * dt
       if (leapt >= 0 && t - leapt > LEAP) leapt = -1
-      // It takes off far enough back that the top of the leap is over the flames.
-      const ahead = toFire(grid)
-      if (awake && leapt < 0 && (wantLeap || (ahead < 0.5 * LEAP * LEAP_SPEED + 0.3 && ahead > 0.5 * LEAP * LEAP_SPEED - 1))) leapt = t
+      if (wantLeap && awake && leapt < 0) leapt = t
       wantLeap = false
-      const want = !awake ? 0 : leapt >= 0 ? LEAP_SPEED : WALK
-      v += (want - v) * (1 - Math.exp(-(leapt >= 0 ? 14 : 5) * dt))
-      // Lying down, it stops well short of the next fire.
-      ran += (awake || ahead > 14 ? v : 0) * dt
     }
 
     const stop = runScene(el, cv, still, (ctx, grid, t, dt) => {
       step(grid, t, dt)
       draw(ctx, grid, t)
     })
+    const move = (e: PointerEvent) => {
+      // A touch steers on release; a mouse steers as it moves.
+      if ((e.pointerType === 'touch') !== (e.type === 'pointerup')) return
+      const r = el.getBoundingClientRect()
+      const x = (e.clientX - r.left) / r.width
+      const y = (e.clientY - r.top) / r.height
+      pointer = x < 0 || x > 1 || y < 0 || y > 1 ? null : [x, y]
+    }
+    const leave = () => (pointer = null)
     const leap = () => {
       if (!still) wantLeap = true
+    }
+    if (!still) {
+      addEventListener('pointermove', move)
+      addEventListener('pointerup', move)
+      document.documentElement.addEventListener('mouseleave', leave)
     }
     el.addEventListener('click', leap)
     return () => {
       stop()
+      removeEventListener('pointermove', move)
+      removeEventListener('pointerup', move)
+      document.documentElement.removeEventListener('mouseleave', leave)
       el.removeEventListener('click', leap)
     }
   }, [])
