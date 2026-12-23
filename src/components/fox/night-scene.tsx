@@ -2,12 +2,14 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useLive } from '@/components/live/live'
+import { useSnow } from '@/components/snow'
 import { useI18n } from '@/i18n/client'
 import { intlOf } from '@/i18n/locales'
 import { fmt } from '@/i18n/rich'
 import { moonLit, moonName, moonPhase } from '@/lib/moon'
 import { drawLive, drawStatic, layout, type Layout } from './night-canvas'
 import { SpaceSky } from './space-sky'
+import { WallSkier, WinterBackdrop } from './winter-scene'
 
 const HEIGHT = 260
 const AWAKE_MS = 9000
@@ -26,7 +28,8 @@ type Say = { text: string; key: number }
 /**
  * Amed at night: the sky with the fox floating in it, over the walls, the gate
  * and the Ten-Eyed Bridge. The fox sleeps while the door of the space is
- * locked, wakes when someone is in, and talks when someone ships.
+ * locked, wakes when someone is in, and talks when someone ships. In winter the
+ * sky gives way to snowy hills and the fox skis the walls instead.
  */
 export function NightScene() {
   const { data, now } = useLive()
@@ -37,6 +40,7 @@ export function NightScene() {
   const [awakeUntil, setAwakeUntil] = useState(0)
   const [line, setLine] = useState(0)
   const seen = useRef<Set<string> | null>(null)
+  const winter = useSnow() === 'on'
 
   const door = data?.door
   const known = !!door && door.state !== 'unknown' && !door.stale
@@ -84,7 +88,7 @@ export function NightScene() {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
       ctx.clearRect(0, 0, lay.w, lay.h)
       ctx.drawImage(still, 0, 0, lay.w, lay.h)
-      drawLive(ctx, lay, t / 1000, cv.dataset.open === '1')
+      drawLive(ctx, lay, t / 1000, cv.dataset.open === '1', winter)
     }
     const loop = (t: number) => {
       raf = requestAnimationFrame(loop)
@@ -107,7 +111,7 @@ export function NightScene() {
       const sctx = still.getContext('2d')
       if (sctx) {
         sctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-        drawStatic(sctx, lay, moonPhase(Date.now()), false)
+        drawStatic(sctx, lay, moonPhase(Date.now()), false, winter)
       }
       paint(performance.now())
     }
@@ -124,7 +128,7 @@ export function NightScene() {
       io.disconnect()
       cancelAnimationFrame(raf)
     }
-  }, [])
+  }, [winter])
 
   // Something new on GitHub: the fox wakes up, jumps and tells you who.
   useEffect(() => {
@@ -164,27 +168,43 @@ export function NightScene() {
     return () => window.removeEventListener(FOX_EVENT, call)
   }, [])
 
+  const label = asleep ? t.scene.wake : t.scene.ask
+  // Whichever fox is out, its speech bubble and sleep marks ride along with it.
+  const bubble = (
+    <>
+      {say && (
+        <p
+          key={say.key}
+          className="fox-say absolute bottom-3 left-[var(--edge,0px)] w-max max-w-[min(20rem,80vw)] -translate-x-1/2 border border-flag/50 bg-basalt px-3 py-2 font-pixel text-[12px] leading-snug text-mortar"
+        >
+          {say.text}
+        </p>
+      )}
+      {asleep && (
+        <span aria-hidden className="absolute bottom-0 left-5">
+          {[0, 1, 2].map(i => (
+            <svg key={i} viewBox="0 0 4 4" width={8 + i * 2} height={8 + i * 2} className="fox-z absolute" style={{ animationDelay: `${i * 1.1}s` }} shapeRendering="crispEdges">
+              <path d="M0 0h4v1h-4zM2 1h1v1h-1zM1 2h1v1h-1zM0 3h4v1h-4z" fill="#efe9dc" />
+            </svg>
+          ))}
+        </span>
+      )}
+    </>
+  )
+
   return (
-    <div ref={wrap} className="relative mt-10 select-none" data-open={open ? '1' : '0'}>
-      <SpaceSky asleep={asleep} onPoke={poke} label={asleep ? t.scene.wake : t.scene.ask}>
-        {say && (
-          <p
-            key={say.key}
-            className="fox-say absolute bottom-3 left-[var(--edge,0px)] w-max max-w-[min(20rem,80vw)] -translate-x-1/2 border border-flag/50 bg-basalt px-3 py-2 font-pixel text-[12px] leading-snug text-mortar"
-          >
-            {say.text}
-          </p>
-        )}
-        {asleep && (
-          <span aria-hidden className="absolute bottom-0 left-5">
-            {[0, 1, 2].map(i => (
-              <svg key={i} viewBox="0 0 4 4" width={8 + i * 2} height={8 + i * 2} className="fox-z absolute" style={{ animationDelay: `${i * 1.1}s` }} shapeRendering="crispEdges">
-                <path d="M0 0h4v1h-4zM2 1h1v1h-1zM1 2h1v1h-1zM0 3h4v1h-4z" fill="#efe9dc" />
-              </svg>
-            ))}
-          </span>
-        )}
-      </SpaceSky>
+    <div ref={wrap} className="relative mt-10 select-none" data-snow-floor data-open={open ? '1' : '0'}>
+      {winter ? (
+        <>
+          {/* Open sky for the snow to fall through, with the hills rising behind the walls. */}
+          <div aria-hidden className="h-[220px] md:h-[300px]" />
+          <WinterBackdrop />
+        </>
+      ) : (
+        <SpaceSky asleep={asleep} onPoke={poke} label={label}>
+          {bubble}
+        </SpaceSky>
+      )}
       <div className="relative overflow-hidden" style={{ height: HEIGHT }}>
         <canvas
           ref={canvas}
@@ -195,6 +215,11 @@ export function NightScene() {
         />
         <p className="absolute bottom-2 right-4 font-pixel text-[10px] text-shade">{fmt(t.scene.caption, { city, moon })}</p>
       </div>
+      {winter && (
+        <WallSkier height={HEIGHT} asleep={asleep} onPoke={poke} label={label}>
+          {bubble}
+        </WallSkier>
+      )}
       <div aria-live="polite" className="sr-only">
         {say?.text}
       </div>

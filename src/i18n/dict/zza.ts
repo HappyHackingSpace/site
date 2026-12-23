@@ -43,6 +43,7 @@ const dict: PartialDict = {
       close: 'seba girewtişî esc',
       welcome: 'Happy Hacking Space, {city}. `help` binuse.',
       help: {
+        snow: 'temaya zimistanî akere yan racne',
         next: 'na hefte çi esto',
         tools: 'hacetê ke ma virazenê, yewî rê `man <tool>`',
         rules: 'qaîdeyî, yan zî poster n ake',
@@ -338,6 +339,11 @@ const dict: PartialDict = {
       }
     },
     misc: {
+      snow: {
+        started: 'Bira vewre biwaro.',
+        stopped: 'Vewre pêro sîte de racîya. `snow` ey peyser ano.',
+        offSeason: 'Tiya vewre tena Kanûne ra heta Sibate wareno.'
+      },
       newsletter: {
         name: 'Name',
         namePlaceholder: 'Nameyê to',

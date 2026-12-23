@@ -36,7 +36,7 @@ const localDay = (t: number) => Date.parse(new Intl.DateTimeFormat('en-CA', { ti
 export default function Home() {
   return (
     <>
-      <main id="main" className="bg-basalt text-mortar">
+      <main id="main" className="text-mortar">
         <Suspense fallback={<section className="h-[100svh] min-h-[680px]" />}>
           <Page />
         </Suspense>

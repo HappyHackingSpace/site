@@ -36,6 +36,13 @@ const SLEEP = [
   '..YYYYYYYYYYYY...'
 ]
 
+// Winter: a knit beanie with a pompom and a cream brim, the ears poking out at
+// the sides. Laid over the top of the head, which sits lower when the fox sleeps.
+const BEANIE = ['.......W.........', '......RRR........', '.....RRRRR.......', '....RRRRRRR......', '...WWWWWWWWW.....']
+const NIGHTCAP = ['.......W.........', '......RRR........', '.....RRRRR.......', '....WWWWWWW......']
+const dressed = (rows: string[], hat: string[], from: number) =>
+  rows.map((row, y) => (hat[y - from] ? [...row].map((c, x) => (hat[y - from][x] === '.' ? c : hat[y - from][x])).join('') : row))
+
 export const COLS = 17
 export const ROWS = 14
 export const POSES = { sit: SIT, sleep: SLEEP, walkA: WALK_A, walkB: WALK_B, jump: JUMP }
@@ -48,22 +55,49 @@ export const PALETTE: Record<string, string> = {
   E: '#0a0a0b',
   H: '#d1cfc4',
   G: '#faf9f4',
-  S: '#f5db9a'
+  S: '#f5db9a',
+  // The winter beanie, in the site's stop red so it reads against the yellow fox.
+  R: '#ff6b5b'
 }
 
-export type Face = { look?: -1 | 0 | 1; blink?: boolean; ear?: boolean; swish?: boolean }
+export type Face = { look?: -1 | 0 | 1; blink?: boolean; ear?: boolean; swish?: boolean; hat?: boolean }
 
 export type Cell = [x: number, y: number, colour: string]
 
+// Skating: the head and beanie hold still while the legs work. Each stride is
+// the two leg rows, W for a skate: a push kicks the hind leg back, a reach holds
+// it out behind for the glide, a step is the small stroke off the front foot,
+// and a tuck is the legs pulled up for a jump.
+const STRIDES = {
+  stand: ['...Y..Y...Y..Y...', '...W..W...W..W...'],
+  crouch: ['...Y..Y...Y..Y...', '..W..W.....W..W..'],
+  push: ['...Y..Y...Y...YY.', '...W..W...W.....W'],
+  reach: ['...Y..Y...Y..YYYW', '...W..W...W......'],
+  step: ['..Y...Y...Y..Y...', '.W....W...W..W...'],
+  tuck: ['...YW.YW..YW.YW..', '.................']
+}
+export type Stride = keyof typeof STRIDES
+export const STRIDE_NAMES = Object.keys(STRIDES) as Stride[]
+
+/** The fox on skates in its beanie; from behind there is no face, for the spin. */
+export function skating(stride: Stride, back = false): Cell[] {
+  const head = dressed(HEAD, BEANIE, 0).map((row, y) => (back && y > 4 ? [...row].map((c, x) => (x < 13 && c !== '.' ? 'Y' : c)).join('') : row))
+  return draw([...head, ...STRIDES[stride]], {})
+}
+
 /** Every filled cell of the fox in a pose, with the face applied. */
 export function cells(pose: Pose, face: Face = {}): Cell[] {
+  return draw(!face.hat ? POSES[pose] : pose === 'sleep' ? dressed(SLEEP, NIGHTCAP, 5) : dressed(POSES[pose], BEANIE, 0), face)
+}
+
+function draw(rows: string[], face: Face): Cell[] {
   const look = face.look ?? 0
   const out: Cell[] = []
   const put = (x: number, y: number, c: string) => {
     if (x < 0 || x >= COLS || y < 0 || y >= ROWS) return
     out.push([x, y, c])
   }
-  POSES[pose].forEach((row, y) => {
+  rows.forEach((row, y) => {
     ;[...row].forEach((c, x) => {
       if (c === '.') return
       if (c === 'E') {
@@ -116,8 +150,8 @@ export function idleFace(ms: number, seed = 0): Face & { bob: boolean } {
 
 // The same fox in a round helmet, for the sky over the walls, so it reads as the
 // one animal everywhere. The helmet is a glass bubble around its head: the
-// outline of a squarish ellipse whose lower rim crosses in front of the fox,
-// like the helmet on claude.dev's astronaut. H is the rim, G the glint.
+// outline of a squarish ellipse whose lower rim crosses in front of the fox.
+// H is the rim, G the glint.
 export const TOP = 3
 export const SIDE = 1
 export const HELMET = { cx: 7 + SIDE, cy: 4.6 + TOP, rx: 7.6, ry: 5.8, p: 2.6 }
@@ -144,7 +178,7 @@ function helmeted(rows: string[]) {
 const EMPTY = '.'.repeat(COLS)
 export const SPACE_FOX = helmeted([...SIT, EMPTY])
 
-// The swim: like claude.dev's astronaut, it never stops moving in small ways.
+// The swim: it never stops moving in small ways.
 // Over two seconds at 12 frames a second the fox rises and sinks a pixel inside
 // its helmet, its legs wave one after another and its tail sways.
 export const SWIM_FRAMES = 24
@@ -170,7 +204,7 @@ export function swim(k: number) {
 }
 
 // Little stars that twinkle around the space fox: each grows from a dot to a
-// diamond to a cross and back, at its own spot and time, as on claude.dev.
+// diamond to a cross and back, at its own spot and time.
 const TWINKLE_SPOTS: [number, number, number][] = [
   [-3, 17, 0],
   [22, 7, 8],

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { cells, COLS, idleFace, paths, POSES, ROWS, SIDE, SPACE_FOX, swim, SWIM_FRAMES, TOP, twinkles } from './sprites'
+import { cells, COLS, idleFace, paths, POSES, ROWS, SIDE, skating, SPACE_FOX, STRIDE_NAMES, swim, SWIM_FRAMES, TOP, twinkles } from './sprites'
 
 describe('fox sprites', () => {
   it('keeps every pose on the same grid', () => {
@@ -20,6 +20,26 @@ describe('fox sprites', () => {
     const blinks = Array.from({ length: 430 }, (_, i) => idleFace(i * 10).blink).filter(Boolean).length
     expect(blinks).toBeGreaterThan(0)
     expect(blinks).toBeLessThan(43)
+  })
+
+  it('wears a beanie on request, leaving its eyes and the bare fox alone', () => {
+    for (const pose of ['sit', 'sleep'] as const) {
+      const bare = cells(pose)
+      const hat = cells(pose, { hat: true })
+      expect(bare.some(([, , c]) => c === 'R')).toBe(false)
+      expect(hat.some(([, , c]) => c === 'R')).toBe(true)
+      expect(hat.filter(([, , c]) => c === 'E')).toEqual(bare.filter(([, , c]) => c === 'E'))
+    }
+  })
+
+  it('skates on the same grid, in its beanie, faceless from behind', () => {
+    for (const stride of STRIDE_NAMES) {
+      const front = skating(stride)
+      for (const [x, y] of front) expect(x >= 0 && x < COLS && y >= 0 && y < ROWS).toBe(true)
+      expect(front.some(([, , c]) => c === 'R')).toBe(true)
+      expect(front.some(([, , c]) => c === 'E')).toBe(true)
+      expect(skating(stride, true).some(([, , c]) => c === 'E' || c === 'K')).toBe(false)
+    }
   })
 
   it('twinkles grow from a dot to a cross and back, and never all at once', () => {

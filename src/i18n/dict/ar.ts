@@ -43,6 +43,7 @@ const dict: PartialDict = {
       close: 'esc للإغلاق',
       welcome: 'Happy Hacking Space، {city}. اكتب `help`.',
       help: {
+        snow: 'شغّل مظهر الشتاء أو أوقفه',
         next: 'ما الذي يحدث هذا الأسبوع',
         tools: 'الأدوات التي نبنيها، و`man <tool>` لأداة واحدة',
         rules: 'القواعد، أو افتح الملصق n',
@@ -338,6 +339,11 @@ const dict: PartialDict = {
       }
     },
     misc: {
+      snow: {
+        started: 'لينزل الثلج.',
+        stopped: 'أُوقف الثلج في الموقع كله. الأمر `snow` يعيده.',
+        offSeason: 'لا يتساقط الثلج هنا إلا من ديسمبر إلى فبراير.'
+      },
       newsletter: {
         name: 'الاسم',
         namePlaceholder: 'اسمك',

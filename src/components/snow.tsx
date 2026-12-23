@@ -1,0 +1,177 @@
+'use client'
+
+import { useEffect, useRef, useSyncExternalStore } from 'react'
+import { isWinter } from '@/lib/season'
+
+const KEY = 'hhs:snow'
+const EVENT = 'hhs:snow'
+
+type SnowState = 'on' | 'off' | 'offSeason'
+
+function read(): SnowState {
+  if (!isWinter(new Date())) return 'offSeason'
+  return localStorage.getItem(KEY) === 'off' ? 'off' : 'on'
+}
+
+function subscribe(onChange: () => void) {
+  addEventListener(EVENT, onChange)
+  addEventListener('storage', onChange)
+  return () => {
+    removeEventListener(EVENT, onChange)
+    removeEventListener('storage', onChange)
+  }
+}
+
+// The server can't know the reader's month or choice, so it renders no snow.
+/** Whether it is winter on the site: snow, and the fox in its beanie. */
+export const useSnow = () => useSyncExternalStore(subscribe, read, (): SnowState => 'offSeason')
+
+/** Flips the snow and returns the new state, for the terminal's `snow`. */
+export function toggleSnow(): SnowState {
+  const now = read()
+  if (now === 'offSeason') return now
+  localStorage.setItem(KEY, now === 'on' ? 'off' : 'on')
+  dispatchEvent(new Event(EVENT))
+  return read()
+}
+
+// Flakes live on a fixed dot grid and step from dot to dot, so the snow reads
+// like the Doto type. Four depths, from slow, small and many to fast, big and few.
+const SPACING = 9
+const DENSITY = 0.018
+const STEP_MS = 80
+const LAYERS = [
+  { v: 2.4, wind: 0.25, share: 0.4, tone: 0.16, seed: 81 },
+  { v: 3.6, wind: 0.4, share: 0.25, tone: 0.32, seed: 82 },
+  { v: 5, wind: 0.55, share: 0.12, tone: 0.52, seed: 83 },
+  { v: 6.6, wind: 0.75, share: 0.05, tone: 0.66, seed: 84 }
+]
+
+/** A stable pseudo-random number in [0, 1) for a grid cell. */
+function hash(x: number, y: number, seed: number) {
+  let h = (0x165667b1 * x + 0x27d4eb2f * y + 69069 * seed) | 0
+  h = Math.imul(h ^ (h >>> 13), 0x4bf19f61)
+  return ((h ^ (h >>> 16)) >>> 0) / 0x100000000
+}
+
+const smoothstep = (from: number, to: number, x: number) => {
+  const k = Math.min(1, Math.max(0, (x - from) / (to - from)))
+  return k * k * (3 - 2 * k)
+}
+
+/** The depth of the flake at a grid cell at time t, or 0 for none. Nearer layers win. */
+function flake(col: number, row: number, t: number) {
+  for (let i = LAYERS.length - 1; i >= 0; i--) {
+    const { v, wind, share, tone, seed } = LAYERS[i]
+    const x = col - Math.floor(t * wind)
+    // Each column falls at its own speed and starts at its own height.
+    const y = row - Math.floor(t * v * (0.75 + 0.5 * hash(x, 3, seed)) + 97 * hash(x, 5, seed))
+    if (hash(x, y, seed) < DENSITY * share) return tone
+  }
+  return 0
+}
+
+function surface(canvas: HTMLCanvasElement) {
+  const ctx = canvas.getContext('2d')!
+  const size = () => {
+    const dpr = Math.min(2, devicePixelRatio || 1)
+    canvas.width = Math.max(1, canvas.clientWidth * dpr)
+    canvas.height = Math.max(1, canvas.clientHeight * dpr)
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+  }
+  size()
+  return { ctx, size }
+}
+
+/** Snow over every page in winter, settling out where the fox's night sky begins. */
+export function Snow() {
+  const state = useSnow()
+  const back = useRef<HTMLCanvasElement>(null)
+  const front = useRef<HTMLCanvasElement>(null)
+
+  useEffect(() => {
+    if (state !== 'on' || !back.current || !front.current) return
+    const b = back.current
+    const f = front.current
+    const behind = surface(b)
+    const over = surface(f)
+    let t = 0
+
+    const draw = () => {
+      const w = b.clientWidth
+      const h = b.clientHeight
+      const ctx = behind.ctx
+      // Snow thins out inside the footer's sky and is gone before the city.
+      const floor = document.querySelector('[data-snow-floor]')?.getBoundingClientRect()
+      ctx.clearRect(0, 0, w, h)
+      ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--color-ash').trim()
+      const small = SPACING * 0.15
+      const big = SPACING * 0.267
+      ctx.beginPath()
+      // Rows are counted from the top of the document so the grid scrolls with the page.
+      for (let row = Math.floor(scrollY / SPACING), y = row * SPACING - scrollY + SPACING / 2; y < h; row++, y += SPACING) {
+        const keep = floor ? smoothstep(0.62, 0.36, (y - floor.top) / floor.height) : 1
+        if (!keep) break
+        for (let col = 0, x = SPACING / 2; x < w; col++, x += SPACING) {
+          const tone = flake(col, row, t)
+          if (!tone || hash(col, row, 95) >= keep) continue
+          const r = tone > 0.4 ? big : small
+          ctx.moveTo(x + r, y)
+          ctx.arc(x, y, r, 0, Math.PI * 2)
+        }
+      }
+      ctx.fill()
+      // The top strip moves to the front canvas so the snow falls over the nav, not behind it.
+      const nav = document.querySelector('header')?.getBoundingClientRect().bottom ?? 0
+      const strip = Math.min(h, f.clientHeight, Math.max(0, nav))
+      over.ctx.clearRect(0, 0, w, f.clientHeight)
+      if (strip > 0) {
+        over.ctx.drawImage(b, 0, 0, b.width, (strip * b.height) / h, 0, 0, w, strip)
+        ctx.clearRect(0, 0, w, strip)
+      }
+    }
+
+    const resize = () => {
+      behind.size()
+      over.size()
+      draw()
+    }
+    draw()
+    addEventListener('scroll', draw, { passive: true })
+    addEventListener('resize', resize)
+
+    // A still snowfall for readers who ask for less motion.
+    let frame = 0
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      let last = 0
+      // Stepped at 80ms, like a dot-matrix sign, rather than at the display's rate.
+      const tick = (now: number) => {
+        if (now - last > STEP_MS && !document.hidden) {
+          t += Math.min(0.2, (now - last) / 1000)
+          last = now
+          draw()
+        }
+        frame = requestAnimationFrame(tick)
+      }
+      frame = requestAnimationFrame(now => {
+        last = now
+        frame = requestAnimationFrame(tick)
+      })
+    }
+    return () => {
+      cancelAnimationFrame(frame)
+      removeEventListener('scroll', draw)
+      removeEventListener('resize', resize)
+    }
+  }, [state])
+
+  if (state !== 'on') return null
+  return (
+    <>
+      {/* Behind the page, so it never crosses the text. */}
+      <canvas ref={back} aria-hidden className="pointer-events-none fixed inset-0 -z-10 size-full opacity-45" />
+      {/* In front of the nav, which is the only place the strip is drawn. */}
+      <canvas ref={front} aria-hidden className="pointer-events-none fixed inset-x-0 top-0 z-[41] h-[140px] w-full opacity-45" />
+    </>
+  )
+}

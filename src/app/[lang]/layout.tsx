@@ -5,6 +5,7 @@ import { Doto } from 'next/font/google'
 import localFont from 'next/font/local'
 import { Suspense } from 'react'
 import { EasterEggs } from '@/components/easter-eggs'
+import { Snow } from '@/components/snow'
 import { flag } from '@/lib/flags'
 import { LiveProvider } from '@/components/live/live'
 import { TerminalMount } from '@/components/terminal/terminal-mount'
@@ -65,6 +66,7 @@ export default async function RootLayout({ children }: LayoutProps<'/[lang]'>) {
         </LiveProvider>
         </I18nProvider>
         <EasterEggs first={flag(1)} />
+        <Snow />
       </body>
     </html>
   )

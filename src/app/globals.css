@@ -37,8 +37,8 @@ html {
   background: var(--color-basalt);
 }
 
+/* The page colour lives on html alone: a body background would cover the winter snow, which falls behind the content. */
 body {
-  background: var(--color-basalt);
   color: var(--color-mortar);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;

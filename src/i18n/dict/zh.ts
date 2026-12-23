@@ -43,6 +43,7 @@ const dict: PartialDict = {
       close: '按 esc 关闭',
       welcome: 'Happy Hacking Space，{city}。输入 `help`。',
       help: {
+        snow: '开启或关闭冬季主题',
         next: '本周有什么活动',
         tools: '我们做的工具，用 `man <tool>` 查看单个',
         rules: '规则，或用 rules n 打开海报',
@@ -338,6 +339,11 @@ const dict: PartialDict = {
       }
     },
     misc: {
+      snow: {
+        started: '下雪吧。',
+        stopped: '全站的雪已关闭。输入 `snow` 可以恢复。',
+        offSeason: '这里只在十二月到二月下雪。'
+      },
       newsletter: {
         name: '名字',
         namePlaceholder: '你的名字',

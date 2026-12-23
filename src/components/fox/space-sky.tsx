@@ -50,7 +50,7 @@ function foxFrames() {
 }
 
 /**
- * The sky and the fox floating in it. Like the character on claude.dev, the fox
+ * The sky and the fox floating in it. The fox
  * drifts after your pointer on a slow spring, tilts with its speed and bobs;
  * clicking empty sky sends a shooting star. It lifts off from the city the
  * first time the sky shows; pointing at it speeds its paddling, and clicking

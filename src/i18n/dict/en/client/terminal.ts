@@ -20,7 +20,8 @@ export const terminal = {
     ctf: 'six flags are hidden in this site',
     mcp: 'connect your AI agent to this site',
     finger: "light up one person's leaves in the oak",
-    fox: 'find the fox at the gate'
+    fox: 'find the fox at the gate',
+    snow: 'turn the winter theme on or off'
   },
   log: { empty: 'No activity has loaded yet. Try again in a moment.' },
   rules: { missing: 'No rule {n}. Rules go from {first} to {last}.' },

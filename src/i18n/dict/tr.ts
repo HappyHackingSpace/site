@@ -43,6 +43,7 @@ const dict: PartialDict = {
       close: 'kapatmak için esc',
       welcome: 'Happy Hacking Space, {city}. `help` yaz.',
       help: {
+        snow: 'kış temasını aç ya da kapat',
         next: 'bu hafta neler var',
         tools: 'yaptığımız araçlar; biri için `man <tool>`',
         rules: 'kurallar, ya da poster n ile birini aç',
@@ -338,6 +339,11 @@ const dict: PartialDict = {
       }
     },
     misc: {
+      snow: {
+        started: 'Kar yağsın.',
+        stopped: 'Kar sitenin her yerinde kapandı. `snow` geri getirir.',
+        offSeason: 'Burada kar yalnızca Aralık ile Şubat arasında yağar.'
+      },
       newsletter: {
         name: 'Ad',
         namePlaceholder: 'Adın',

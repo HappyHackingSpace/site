@@ -1,6 +1,7 @@
 'use client'
 
 import { FOX_EVENT } from '@/components/fox/night-scene'
+import { toggleSnow } from '@/components/snow'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useI18n, useRouter } from '@/i18n/client'
 import { intlOf } from '@/i18n/locales'
@@ -64,10 +65,11 @@ const HELP = [
   ['ctf', 'ctf'],
   ['mcp', 'mcp'],
   ['finger <login>', 'finger'],
-  ['fox', 'fox']
+  ['fox', 'fox'],
+  ['snow', 'snow']
 ] as const
 
-const COMMANDS = ['help', 'next', 'tools', 'man', 'rules', 'log', 'ls', 'join', 'open', 'whoami', 'finger', 'date', 'ctf', 'submit', 'mcp', 'grep', 'issues', 'fortune', 'glider', 'jazari', 'door', 'fox', 'stats', 'clear', 'exit']
+const COMMANDS = ['help', 'next', 'tools', 'man', 'rules', 'log', 'ls', 'join', 'open', 'whoami', 'finger', 'date', 'ctf', 'submit', 'mcp', 'grep', 'issues', 'fortune', 'glider', 'jazari', 'door', 'fox', 'snow', 'stats', 'clear', 'exit']
 
 export function Terminal({ data }: { data: TerminalData }) {
   const [open, setOpen] = useState(false)
@@ -78,7 +80,7 @@ export function Terminal({ data }: { data: TerminalData }) {
   const input = useRef<HTMLInputElement>(null)
   const scroller = useRef<HTMLDivElement>(null)
   const router = useRouter()
-  const { t: { terminal: tt, live: lt }, lang, city } = useI18n()
+  const { t: { terminal: tt, live: lt, misc }, lang, city } = useI18n()
   const live = useLive().data
   const door = live?.door
 
@@ -273,6 +275,10 @@ export function Terminal({ data }: { data: TerminalData }) {
           setOpen(false)
           window.dispatchEvent(new Event(FOX_EVENT))
           return
+        case 'snow': {
+          const state = toggleSnow()
+          return print(out(misc.snow[state === 'on' ? 'started' : state === 'off' ? 'stopped' : 'offSeason']))
+        }
         case 'sudo':
           return print({ kind: 'err', text: tt.sudo })
         case 'clear':
@@ -283,7 +289,7 @@ export function Terminal({ data }: { data: TerminalData }) {
           return print({ kind: 'err', text: fmt(tt.notFound, { cmd }) })
       }
     },
-    [data, router, door, live, tt, lt, lang, city, later]
+    [data, router, door, live, tt, lt, misc, lang, city, later]
   )
 
   useEffect(() => {
