@@ -341,8 +341,7 @@ const dict: PartialDict = {
     misc: {
       snow: {
         started: 'با وەرف بوارۆ.',
-        stopped: 'وەرف جە گردوو ماڵپەڕەکەنە وەستا. `snow` ئاردۆشەوە.',
-        offSeason: 'ئیچگە وەرف تەنیا جە دیسامبرەوە تا فێوریە وارۆنە.'
+        stopped: 'وەرف جە گردوو ماڵپەڕەکەنە وەستا. `snow` ئاردۆشەوە.'
       },
       newsletter: {
         name: 'نامێ',

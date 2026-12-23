@@ -277,7 +277,7 @@ export function Terminal({ data }: { data: TerminalData }) {
           return
         case 'snow': {
           const state = toggleSnow()
-          return print(out(misc.snow[state === 'on' ? 'started' : state === 'off' ? 'stopped' : 'offSeason']))
+          return print(out(misc.snow[state === 'on' ? 'started' : 'stopped']))
         }
         case 'sudo':
           return print({ kind: 'err', text: tt.sudo })

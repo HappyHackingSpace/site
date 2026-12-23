@@ -341,8 +341,7 @@ const dict: PartialDict = {
     misc: {
       snow: {
         started: 'Kar yağsın.',
-        stopped: 'Kar sitenin her yerinde kapandı. `snow` geri getirir.',
-        offSeason: 'Burada kar yalnızca Aralık ile Şubat arasında yağar.'
+        stopped: 'Kar sitenin her yerinde kapandı. `snow` geri getirir.'
       },
       newsletter: {
         name: 'Ad',

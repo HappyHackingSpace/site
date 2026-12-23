@@ -341,8 +341,7 @@ const dict: PartialDict = {
     misc: {
       snow: {
         started: 'Bila berf bibare.',
-        stopped: 'Berf li seranserê malperê girtî ye. `snow` wê vedigerîne.',
-        offSeason: 'Li vir berf tenê ji Kanûnê heta Sibatê dibare.'
+        stopped: 'Berf li seranserê malperê girtî ye. `snow` wê vedigerîne.'
       },
       newsletter: {
         name: 'Nav',

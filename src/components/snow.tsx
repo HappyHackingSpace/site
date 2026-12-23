@@ -6,11 +6,17 @@ import { isWinter } from '@/lib/season'
 const KEY = 'hhs:snow'
 const EVENT = 'hhs:snow'
 
-type SnowState = 'on' | 'off' | 'offSeason'
+type SnowState = 'on' | 'off'
+
+// The winter theme is on by default in winter. NEXT_PUBLIC_THEME=winter turns
+// it on for everyone in any month and =main turns it off; a reader's own
+// choice, made with the terminal's `snow`, wins over both.
+const SITE_THEME = process.env.NEXT_PUBLIC_THEME
 
 function read(): SnowState {
-  if (!isWinter(new Date())) return 'offSeason'
-  return localStorage.getItem(KEY) === 'off' ? 'off' : 'on'
+  const chosen = localStorage.getItem(KEY)
+  if (chosen === 'on' || chosen === 'off') return chosen
+  return SITE_THEME === 'winter' || (SITE_THEME !== 'main' && isWinter(new Date())) ? 'on' : 'off'
 }
 
 function subscribe(onChange: () => void) {
@@ -22,15 +28,13 @@ function subscribe(onChange: () => void) {
   }
 }
 
-// The server can't know the reader's month or choice, so it renders no snow.
-/** Whether it is winter on the site: snow, and the fox in its beanie. */
-export const useSnow = () => useSyncExternalStore(subscribe, read, (): SnowState => 'offSeason')
+// The server can't know the reader's month or choice, so it renders the main theme.
+/** Whether the winter theme is on: snow, the frozen lake, the fox in its beanie. */
+export const useSnow = () => useSyncExternalStore(subscribe, read, (): SnowState => 'off')
 
-/** Flips the snow and returns the new state, for the terminal's `snow`. */
+/** Switches the winter theme and returns the new state, for the terminal's `snow`. */
 export function toggleSnow(): SnowState {
-  const now = read()
-  if (now === 'offSeason') return now
-  localStorage.setItem(KEY, now === 'on' ? 'off' : 'on')
+  localStorage.setItem(KEY, read() === 'on' ? 'off' : 'on')
   dispatchEvent(new Event(EVENT))
   return read()
 }

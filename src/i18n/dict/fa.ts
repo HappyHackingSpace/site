@@ -341,8 +341,7 @@ const dict: PartialDict = {
     misc: {
       snow: {
         started: 'بگذار برف ببارد.',
-        stopped: 'برف در کل سایت خاموش شد. `snow` آن را برمی‌گرداند.',
-        offSeason: 'اینجا برف فقط از دسامبر تا فوریه می‌بارد.'
+        stopped: 'برف در کل سایت خاموش شد. `snow` آن را برمی‌گرداند.'
       },
       newsletter: {
         name: 'نام',

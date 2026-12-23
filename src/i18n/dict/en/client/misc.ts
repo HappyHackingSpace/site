@@ -1,8 +1,7 @@
 export const misc = {
   snow: {
     started: 'Let it snow.',
-    stopped: 'Snow is off across the site. `snow` brings it back.',
-    offSeason: 'It only snows here from December to February.'
+    stopped: 'Snow is off across the site. `snow` brings it back.'
   },
   newsletter: {
     name: 'Name',
