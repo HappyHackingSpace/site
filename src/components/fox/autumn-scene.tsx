@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 import { hash } from '@/components/snow'
-import { DOT, paint, roomFor, runScene, unit, wave, type Grid, type Slide } from './dot-field'
+import { DOT, paint, REDRAW, roomFor, runScene, unit, wave, type Grid, type Slide } from './dot-field'
 import { cells, COLS, PALETTE, ROWS, type Pose } from './sprites'
 
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -76,6 +76,10 @@ export function AutumnGrove({ asleep, onPoke, label, caption, children }: { asle
     sleeping.current = asleep
     poke.current = onPoke
   })
+
+  useEffect(() => {
+    stage.current?.dispatchEvent(new Event(REDRAW))
+  }, [asleep])
 
   useEffect(() => {
     const el = stage.current
