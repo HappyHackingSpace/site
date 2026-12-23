@@ -93,9 +93,10 @@ export type Slide = { ran: number; depth: number }
 /**
  * Draws a field of dots. `tone` gives each cell's brightness and sets `slide`
  * for it. Dots from layers sliding at different paces can land on top of each
- * other; the nearer one wins. Only rows above `reveal` px are drawn.
+ * other; the nearer one wins. Only rows above `reveal` px are drawn. The dots
+ * sit back, at `alpha`, so the fox is the brightest thing in the scene.
  */
-export function paint(ctx: CanvasRenderingContext2D, grid: Grid, tone: (col: number, row: number) => number, slide: Slide, reveal: number) {
+export function paint(ctx: CanvasRenderingContext2D, grid: Grid, tone: (col: number, row: number) => number, slide: Slide, reveal: number, alpha = 0.7) {
   ctx.beginPath()
   for (let row = 0, y = grid.y0; row < grid.rows && y < reveal; row++, y += DOT) {
     let at = -9
@@ -121,8 +122,7 @@ export function paint(ctx: CanvasRenderingContext2D, grid: Grid, tone: (col: num
     }
     flush()
   }
-  // The dots sit back so the fox is the brightest thing in the scene.
-  ctx.globalAlpha = 0.7
+  ctx.globalAlpha = alpha
   ctx.fill()
   ctx.globalAlpha = 1
 }

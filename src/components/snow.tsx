@@ -78,7 +78,7 @@ function useLinkedTheme() {
 // like the Doto type. Four depths, from slow, small and many to fast, big and few.
 const SPACING = 9
 const STEP_MS = 80
-type Fall = { density: number; layers: { v: number; wind: number; share: number; tone: number; seed: number }[] }
+type Fall = { density: number; colour?: string; layers: { v: number; wind: number; share: number; tone: number; seed: number }[] }
 const SNOW: Fall = {
   density: 0.018,
   layers: [
@@ -88,17 +88,18 @@ const SNOW: Fall = {
     { v: 6.6, wind: 0.75, share: 0.05, tone: 0.66, seed: 84 }
   ]
 }
-// Spring's blossom: far fewer than the snow, falling slowly and carried a long way sideways.
-const PETALS: Fall = {
-  density: 0.005,
+// Spring is Newroz: embers from the fires, few and slow, rising in the site's one accent.
+const EMBERS: Fall = {
+  density: 0.004,
+  colour: '--color-flag',
   layers: [
-    { v: 1.1, wind: 1.6, share: 0.45, tone: 0.2, seed: 85 },
-    { v: 1.7, wind: 2.3, share: 0.35, tone: 0.45, seed: 86 },
-    { v: 2.4, wind: 3.1, share: 0.2, tone: 0.66, seed: 87 }
+    { v: -1.2, wind: 0.5, share: 0.5, tone: 0.2, seed: 85 },
+    { v: -1.9, wind: 0.8, share: 0.35, tone: 0.3, seed: 86 },
+    { v: -2.7, wind: 1.1, share: 0.15, tone: 0.66, seed: 87 }
   ]
 }
-/** What drifts down every page in a theme, if anything does. */
-const FALLS: Partial<Record<Theme, Fall>> = { winter: SNOW, spring: PETALS }
+/** What drifts across every page in a theme, if anything does. */
+const FALLS: Partial<Record<Theme, Fall>> = { winter: SNOW, spring: EMBERS }
 
 /** A stable pseudo-random number in [0, 1) for a grid cell. */
 export function hash(x: number, y: number, seed: number) {
@@ -158,7 +159,7 @@ export function Snow() {
       // Snow thins out inside the footer's sky and is gone before the city.
       const floor = document.querySelector('[data-snow-floor]')?.getBoundingClientRect()
       ctx.clearRect(0, 0, w, h)
-      ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--color-ash').trim()
+      ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue(fall.colour ?? '--color-ash').trim()
       const small = SPACING * 0.15
       const big = SPACING * 0.267
       ctx.beginPath()
