@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 import { hash, smoothstep } from '@/components/snow'
-import { DOT, paint, roomFor, runScene, slope, soften, unit, wave, type Grid, type Slide } from './dot-field'
+import { DOT, paint, REDRAW, roomFor, runScene, slope, soften, unit, wave, type Grid, type Slide } from './dot-field'
 import { cells, PALETTE, skating, SKATER_CENTRE, SKATER_COLS, SKATER_ROWS, type Skater } from './sprites'
 
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -125,6 +125,10 @@ export function WinterLake({ asleep, onPoke, label, caption, children }: { aslee
     sleeping.current = asleep
     poke.current = onPoke
   })
+
+  useEffect(() => {
+    stage.current?.dispatchEvent(new Event(REDRAW))
+  }, [asleep])
 
   useEffect(() => {
     const el = stage.current

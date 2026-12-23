@@ -6,14 +6,24 @@ import { namedTheme, seasonTheme, type Theme } from '@/lib/season'
 const KEY = 'hhs:theme'
 const EVENT = 'hhs:theme'
 
-const stored = (store: Storage) => namedTheme(store.getItem(KEY))
+// Browser policy can deny storage, and then even naming it throws. The theme is optional: carry on without.
+const safely = <T,>(act: () => T): T | null => {
+  try {
+    return act()
+  } catch {
+    return null
+  }
+}
+const stored = (store: 'sessionStorage' | 'localStorage') => safely(() => namedTheme(window[store].getItem(KEY)))
+// The choice when storage would not take it: it lasts until the page is left.
+let unsaved: Theme | null = null
 const linked = () => namedTheme(new URLSearchParams(location.search).get('theme'))
 
 // Who decides the theme, first to last: a `?theme=` link, which holds for the
 // tab; the reader's own choice, made with the terminal's `snow`; the site's
 // NEXT_PUBLIC_THEME; and the calendar.
 function read(): Theme {
-  return linked() ?? stored(sessionStorage) ?? stored(localStorage) ?? namedTheme(process.env.NEXT_PUBLIC_THEME) ?? seasonTheme(new Date())
+  return linked() ?? stored('sessionStorage') ?? stored('localStorage') ?? unsaved ?? namedTheme(process.env.NEXT_PUBLIC_THEME) ?? seasonTheme(new Date())
 }
 
 function subscribe(onChange: () => void) {
@@ -31,9 +41,13 @@ export const useTheme = () => useSyncExternalStore(subscribe, read, (): Theme =>
 
 /** Sets the reader's own theme, or with `null` hands the choice back to the site and the calendar. Returns the theme now showing. */
 export function chooseTheme(theme: Theme | null): Theme {
-  if (theme) localStorage.setItem(KEY, theme)
-  else localStorage.removeItem(KEY)
-  sessionStorage.removeItem(KEY)
+  const saved = safely(() => {
+    if (theme) localStorage.setItem(KEY, theme)
+    else localStorage.removeItem(KEY)
+    sessionStorage.removeItem(KEY)
+    return true
+  })
+  unsaved = saved ? null : theme
   dispatchEvent(new Event(EVENT))
   return read()
 }
@@ -53,7 +67,7 @@ function useLinkedTheme() {
   useEffect(() => {
     const theme = linked()
     if (!theme) return
-    sessionStorage.setItem(KEY, theme)
+    if (!safely(() => (sessionStorage.setItem(KEY, theme), true))) unsaved = theme
     const url = new URL(location.href)
     url.searchParams.delete('theme')
     history.replaceState(history.state, '', url)

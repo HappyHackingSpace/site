@@ -132,6 +132,9 @@ export function paint(ctx: CanvasRenderingContext2D, grid: Grid, tone: (col: num
  * thirty times a second while it is on screen, and once, at time 0, for a
  * reader who asked for less motion. Returns the function that stops it.
  */
+/** Dispatch this on a scene's element to have it redrawn when it is standing still (reduced motion). */
+export const REDRAW = 'scene:redraw'
+
 export function runScene(el: HTMLElement, cv: HTMLCanvasElement, still: boolean, frame: (ctx: CanvasRenderingContext2D, grid: Grid, t: number, dt: number) => void) {
   const ctx = cv.getContext('2d')
   if (!ctx) return () => {}
@@ -164,9 +167,15 @@ export function runScene(el: HTMLElement, cv: HTMLCanvasElement, still: boolean,
     else if (e.isIntersecting && grid.w) frame(ctx, grid, 0, 0)
   })
   io.observe(el)
+  // With no loop running, the scene has to be told when what it shows has changed.
+  const redraw = () => {
+    if (still && grid.w) frame(ctx, grid, 0, 0)
+  }
+  el.addEventListener(REDRAW, redraw)
   return () => {
     ro.disconnect()
     io.disconnect()
     cancelAnimationFrame(raf)
+    el.removeEventListener(REDRAW, redraw)
   }
 }

@@ -122,7 +122,8 @@ export function NightScene() {
       cancelAnimationFrame(raf)
       if (visible && !reducedMotion()) raf = requestAnimationFrame(loop)
     })
-    io.observe(el)
+    // The canvas, not its wrapper: hidden under a seasonal scene it stops intersecting, and the loop rests.
+    io.observe(cv)
     return () => {
       ro.disconnect()
       io.disconnect()
