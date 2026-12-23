@@ -44,7 +44,7 @@ const dict: PartialDict = {
       welcome: 'Happy Hacking Space, {city}. Digite `help`.',
       help: {
         snow: 'liga ou desliga o tema de inverno',
-        theme: 'muda o tema: main, winter, spring, summer ou auto',
+        theme: 'muda o tema: main, winter, spring, summer, autumn ou auto',
         next: 'o que rola esta semana',
         tools: 'as ferramentas que criamos, com `man <tool>` para uma',
         rules: 'as regras, ou abra o pôster n',
@@ -344,7 +344,7 @@ const dict: PartialDict = {
         started: 'Que neve.',
         stopped: 'A neve está desligada em todo o site. `snow` traz de volta.'
       },
-      theme: 'Tema: {theme}. Muda com `theme main`, `theme winter`, `theme spring`, `theme summer` ou `theme auto`.',
+      theme: 'Tema: {theme}. Muda com `theme main`, `theme winter`, `theme spring`, `theme summer`, `theme autumn` ou `theme auto`.',
       newsletter: {
         name: 'Nome',
         namePlaceholder: 'Seu nome',

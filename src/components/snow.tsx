@@ -97,8 +97,17 @@ const PETALS: Fall = {
     { v: 2.4, wind: 3.1, share: 0.2, tone: 0.66, seed: 87 }
   ]
 }
+// Autumn's leaves: few, and the wind has them more than gravity does.
+const LEAVES: Fall = {
+  density: 0.004,
+  layers: [
+    { v: 1.3, wind: 3.4, share: 0.45, tone: 0.2, seed: 95 },
+    { v: 1.9, wind: 4.6, share: 0.35, tone: 0.45, seed: 96 },
+    { v: 2.6, wind: 6, share: 0.2, tone: 0.66, seed: 97 }
+  ]
+}
 /** What drifts down every page in a theme, if anything does. */
-const FALLS: Partial<Record<Theme, Fall>> = { winter: SNOW, spring: PETALS }
+const FALLS: Partial<Record<Theme, Fall>> = { winter: SNOW, spring: PETALS, autumn: LEAVES }
 
 /** A stable pseudo-random number in [0, 1) for a grid cell. */
 export function hash(x: number, y: number, seed: number) {

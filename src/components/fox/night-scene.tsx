@@ -9,6 +9,7 @@ import { fmt } from '@/i18n/rich'
 import { moonLit, moonName, moonPhase } from '@/lib/moon'
 import { drawLive, drawStatic, layout, type Layout } from './night-canvas'
 import { SpaceSky } from './space-sky'
+import { AutumnGrove } from './autumn-scene'
 import { SpringBank } from './spring-scene'
 import { SummerSea } from './summer-scene'
 import { WinterLake } from './winter-scene'
@@ -44,7 +45,7 @@ export function NightScene() {
   const [line, setLine] = useState(0)
   const seen = useRef<Set<string> | null>(null)
   const theme = useTheme()
-  const Season = theme === 'winter' ? WinterLake : theme === 'spring' ? SpringBank : theme === 'summer' ? SummerSea : null
+  const Season = theme === 'winter' ? WinterLake : theme === 'spring' ? SpringBank : theme === 'summer' ? SummerSea : theme === 'autumn' ? AutumnGrove : null
 
   const door = data?.door
   const known = !!door && door.state !== 'unknown' && !door.stale
