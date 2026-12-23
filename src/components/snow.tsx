@@ -48,13 +48,13 @@ const LAYERS = [
 ]
 
 /** A stable pseudo-random number in [0, 1) for a grid cell. */
-function hash(x: number, y: number, seed: number) {
+export function hash(x: number, y: number, seed: number) {
   let h = (0x165667b1 * x + 0x27d4eb2f * y + 69069 * seed) | 0
   h = Math.imul(h ^ (h >>> 13), 0x4bf19f61)
   return ((h ^ (h >>> 16)) >>> 0) / 0x100000000
 }
 
-const smoothstep = (from: number, to: number, x: number) => {
+export const smoothstep = (from: number, to: number, x: number) => {
   const k = Math.min(1, Math.max(0, (x - from) / (to - from)))
   return k * k * (3 - 2 * k)
 }

@@ -64,25 +64,87 @@ export type Face = { look?: -1 | 0 | 1; blink?: boolean; ear?: boolean; swish?: 
 
 export type Cell = [x: number, y: number, colour: string]
 
-// Skating: the head and beanie hold still while the legs work. Each stride is
-// the two leg rows, W for a skate: a push kicks the hind leg back, a reach holds
-// it out behind for the glide, a step is the small stroke off the front foot,
-// and a tuck is the legs pulled up for a jump.
-const STRIDES = {
-  stand: ['...Y..Y...Y..Y...', '...W..W...W..W...'],
-  crouch: ['...Y..Y...Y..Y...', '..W..W.....W..W..'],
-  push: ['...Y..Y...Y...YY.', '...W..W...W.....W'],
-  reach: ['...Y..Y...Y..YYYW', '...W..W...W......'],
-  step: ['..Y...Y...Y..Y...', '.W....W...W..W...'],
-  tuck: ['...YW.YW..YW.YW..', '.................']
-}
-export type Stride = keyof typeof STRIDES
-export const STRIDE_NAMES = Object.keys(STRIDES) as Stride[]
+// Skating. The fox is put together cell by cell for each frame so the motion can
+// be drawn the way pixel art leans and crouches, by shifting rows, instead of
+// turning the whole sprite. It faces left, the way its tail trails.
+export const SKATER_COLS = COLS + 3
+export const SKATER_ROWS = ROWS + 1
+// The column the body is centred on, for placing and mirroring the sprite.
+export const SKATER_CENTRE = 8.5
 
-/** The fox on skates in its beanie; from behind there is no face, for the spin. */
-export function skating(stride: Stride, back = false): Cell[] {
-  const head = dressed(HEAD, BEANIE, 0).map((row, y) => (back && y > 4 ? [...row].map((c, x) => (x < 13 && c !== '.' ? 'Y' : c)).join('') : row))
-  return draw([...head, ...STRIDES[stride]], {})
+export type Skater = {
+  /** How far the head and shoulders are thrown forward, in cells. */
+  lean?: 0 | 1 | 2
+  /** Knees bent: the body sits a cell lower. */
+  crouch?: boolean
+  /** The hind leg's sweep: 0 on the ground, 1 sliding back, 2 kicked out, 3 lifted, 4 held high. */
+  kick?: 0 | 1 | 2 | 3 | 4
+  /** The front leg reaching ahead for the small stroke. */
+  reach?: boolean
+  /** Legs pulled up under the body, for a jump. */
+  tuck?: boolean
+  /** The pompom lagging behind the head. */
+  pompom?: boolean
+  tail?: boolean
+  /** Seen from behind, with no face, for a spin. */
+  back?: boolean
+}
+
+/** The fox on skates in its beanie, as cells on the skater's own, slightly larger, grid. */
+export function skating({ lean = 0, crouch = false, kick = 0, reach = false, tuck = false, pompom = false, tail = false, back = false }: Skater = {}): Cell[] {
+  const out: Cell[] = []
+  const put = (x: number, y: number, c: string) => {
+    if (x >= 0 && x < SKATER_COLS && y >= 0 && y < SKATER_ROWS) out.push([x, y, c])
+  }
+  const drop = crouch || tuck ? 1 : 0
+  dressed(HEAD, BEANIE, 0).forEach((row, y) => {
+    ;[...row].forEach((c, x) => {
+      if (c === '.') return
+      const isTail = x > 12 && y > 4
+      // The lean throws the top of the head furthest; the tail stays behind.
+      const dx = isTail ? 0 : -(lean > 0 && y < 7 ? 1 : 0) - (lean > 1 && y < 4 ? 1 : 0) + (pompom && y === 0 ? 1 : 0)
+      const dy = drop - (isTail && tail && y < 11 ? 1 : 0)
+      if (c === 'E' || (back && !isTail && y > 4 && c !== 'Y')) put(x + dx, y + dy, 'Y')
+      if (!(back && !isTail && y > 4)) put(x + dx, y + dy, c === 'E' ? 'E' : c)
+    })
+  })
+  // A leg on the wall: shin, a boot with its toe forward, and the blade under it.
+  const stand = (x: number) => {
+    if (!drop) put(x, 12, 'Y')
+    put(x - 1, 13, 'W')
+    put(x, 13, 'W')
+    for (let b = -2; b <= 0; b++) put(x + b, 14, 'H')
+  }
+  if (tuck) {
+    for (const x of [3, 6, 10, 13]) {
+      put(x - 1, 13, 'W')
+      put(x, 13, 'W')
+    }
+    return out
+  }
+  stand(reach ? 2 : 3)
+  stand(6)
+  stand(10)
+  if (kick === 0) stand(13)
+  if (kick === 1) stand(14)
+  if (kick === 2) {
+    put(14, 12, 'Y')
+    put(15, 12, 'Y')
+    put(16, 13, 'W')
+    put(17, 13, 'W')
+    for (let b = 16; b <= 18; b++) put(b, 14, 'H')
+  }
+  if (kick > 2) {
+    // Lifted behind, the boot hangs toe down with its blade to the rear.
+    const y = kick === 3 ? 12 : 11
+    put(15, y, 'Y')
+    put(16, y, 'Y')
+    put(17, y, 'W')
+    put(17, y - 1, 'W')
+    put(18, y, 'H')
+    put(18, y - 1, 'H')
+  }
+  return out
 }
 
 /** Every filled cell of the fox in a pose, with the face applied. */

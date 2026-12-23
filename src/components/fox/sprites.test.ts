@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { cells, COLS, idleFace, paths, POSES, ROWS, SIDE, skating, SPACE_FOX, STRIDE_NAMES, swim, SWIM_FRAMES, TOP, twinkles } from './sprites'
+import { cells, COLS, idleFace, paths, POSES, ROWS, SIDE, skating, SKATER_COLS, SKATER_ROWS, SPACE_FOX, swim, SWIM_FRAMES, TOP, twinkles } from './sprites'
 
 describe('fox sprites', () => {
   it('keeps every pose on the same grid', () => {
@@ -32,14 +32,17 @@ describe('fox sprites', () => {
     }
   })
 
-  it('skates on the same grid, in its beanie, faceless from behind', () => {
-    for (const stride of STRIDE_NAMES) {
-      const front = skating(stride)
-      for (const [x, y] of front) expect(x >= 0 && x < COLS && y >= 0 && y < ROWS).toBe(true)
-      expect(front.some(([, , c]) => c === 'R')).toBe(true)
-      expect(front.some(([, , c]) => c === 'E')).toBe(true)
-      expect(skating(stride, true).some(([, , c]) => c === 'E' || c === 'K')).toBe(false)
-    }
+  it('skates inside its grid, in its beanie, on blades, faceless from behind', () => {
+    for (const kick of [0, 1, 2, 3, 4] as const)
+      for (const lean of [0, 1, 2] as const)
+        for (const crouch of [false, true]) {
+          const fox = skating({ kick, lean, crouch, pompom: true, tail: true, reach: true })
+          for (const [x, y] of fox) expect(x >= 0 && x < SKATER_COLS && y >= 0 && y < SKATER_ROWS).toBe(true)
+          for (const c of ['R', 'E', 'H']) expect(fox.some(cell => cell[2] === c)).toBe(true)
+          // The lean and the crouch move cells; they never add or lose any.
+          expect(fox.length).toBe(skating({ kick, crouch, reach: true }).length)
+        }
+    expect(skating({ back: true }).some(([, , c]) => c === 'E' || c === 'K')).toBe(false)
   })
 
   it('twinkles grow from a dot to a cross and back, and never all at once', () => {

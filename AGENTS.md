@@ -46,7 +46,7 @@ Design
 - Tokens live in `src/app/globals.css` under `@theme`. Use the named colors (`basalt`, `void`, `panel`, `seam`, `mortar`, `chalk`, `dust`, `ash`, `shade`, `flag`, `go`, `stop`), never raw hex in class names. The flag yellow is the only accent; `go` and `stop` are for status.
 - Type: Doto (`font-dot`) for display, Departure Mono (`font-pixel`) for labels and the terminal, Geist for reading.
 - Motion comes from the Game of Life (`src/components/life/`). Respect `prefers-reduced-motion`.
-- Winter theme: from December through February (`src/lib/season.ts`) snow falls on every page (`src/components/snow.tsx`) and the footer swaps its space sky for snowy hills with the fox skiing the walls (`src/components/fox/winter-scene.tsx`). It only adds to the main theme; the terminal's `snow` turns it off and on.
+- Winter theme: from December through February (`src/lib/season.ts`) snow falls on every page (`src/components/snow.tsx`) and the footer swaps its space scene for a frozen lake with the fox skating on it (`src/components/fox/winter-scene.tsx`). It only adds to the main theme; the terminal's `snow` turns it off and on.
 - One design language. Build every page body from `src/components/ui` and nothing ad hoc:
   - Page top: `PageHeader` (prompt, Doto title, Life band; `image` for pages about people). Never a custom hero.
   - Sections: `Section` (hairline, Geist h2, optional count and lead). Sub-headings use `text.h3`. No other heading styles.

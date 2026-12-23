@@ -9,7 +9,7 @@ import { fmt } from '@/i18n/rich'
 import { moonLit, moonName, moonPhase } from '@/lib/moon'
 import { drawLive, drawStatic, layout, type Layout } from './night-canvas'
 import { SpaceSky } from './space-sky'
-import { WallSkier, WinterBackdrop } from './winter-scene'
+import { WinterLake } from './winter-scene'
 
 const HEIGHT = 260
 const AWAKE_MS = 9000
@@ -29,7 +29,7 @@ type Say = { text: string; key: number }
  * Amed at night: the sky with the fox floating in it, over the walls, the gate
  * and the Ten-Eyed Bridge. The fox sleeps while the door of the space is
  * locked, wakes when someone is in, and talks when someone ships. In winter the
- * sky gives way to snowy hills and the fox skis the walls instead.
+ * whole scene gives way to a frozen lake, and the fox skates on it.
  */
 export function NightScene() {
   const { data, now } = useLive()
@@ -88,7 +88,7 @@ export function NightScene() {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
       ctx.clearRect(0, 0, lay.w, lay.h)
       ctx.drawImage(still, 0, 0, lay.w, lay.h)
-      drawLive(ctx, lay, t / 1000, cv.dataset.open === '1', winter)
+      drawLive(ctx, lay, t / 1000, cv.dataset.open === '1')
     }
     const loop = (t: number) => {
       raf = requestAnimationFrame(loop)
@@ -111,7 +111,7 @@ export function NightScene() {
       const sctx = still.getContext('2d')
       if (sctx) {
         sctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-        drawStatic(sctx, lay, moonPhase(Date.now()), false, winter)
+        drawStatic(sctx, lay, moonPhase(Date.now()), false)
       }
       paint(performance.now())
     }
@@ -128,7 +128,7 @@ export function NightScene() {
       io.disconnect()
       cancelAnimationFrame(raf)
     }
-  }, [winter])
+  }, [])
 
   // Something new on GitHub: the fox wakes up, jumps and tells you who.
   useEffect(() => {
@@ -195,17 +195,16 @@ export function NightScene() {
   return (
     <div ref={wrap} className="relative mt-10 select-none" data-snow-floor data-open={open ? '1' : '0'}>
       {winter ? (
-        <>
-          {/* Open sky for the snow to fall through, with the hills rising behind the walls. */}
-          <div aria-hidden className="h-[220px] md:h-[300px]" />
-          <WinterBackdrop />
-        </>
+        <WinterLake asleep={asleep} onPoke={poke} label={label} caption={fmt(t.scene.caption, { city, moon })}>
+          {bubble}
+        </WinterLake>
       ) : (
         <SpaceSky asleep={asleep} onPoke={poke} label={label}>
           {bubble}
         </SpaceSky>
       )}
-      <div className="relative overflow-hidden" style={{ height: HEIGHT }}>
+      {/* The city stays mounted under the winter lake, hidden, so switching the theme never rebuilds it. */}
+      <div className={`relative overflow-hidden ${winter ? 'hidden' : ''}`} style={{ height: HEIGHT }}>
         <canvas
           ref={canvas}
           data-open={open ? '1' : '0'}
@@ -215,11 +214,6 @@ export function NightScene() {
         />
         <p className="absolute bottom-2 right-4 font-pixel text-[10px] text-shade">{fmt(t.scene.caption, { city, moon })}</p>
       </div>
-      {winter && (
-        <WallSkier height={HEIGHT} asleep={asleep} onPoke={poke} label={label}>
-          {bubble}
-        </WallSkier>
-      )}
       <div aria-live="polite" className="sr-only">
         {say?.text}
       </div>
