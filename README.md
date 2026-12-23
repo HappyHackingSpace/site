@@ -18,7 +18,7 @@ Everything works without configuration. These environment variables turn on the 
 | `LOOPS_API_KEY` | The newsletter signup. |
 | `AIRTABLE_LEDGER_PAT` | The donations ledger on the Philanthropy page (read-only). |
 | `SEAM_API_KEY`, `LOCK_DEVICE_ID` | The door state straight from the lock. Without them the site reads the hourly door-status file. |
-| `NEXT_PUBLIC_THEME` | `main` or `winter` shows that theme to everyone in any month. Unset, it follows the season (winter December to February). Any page also takes `?theme=main` or `?theme=winter` to show a theme for that visit, and the terminal's `theme` switches it for one reader. |
+| `NEXT_PUBLIC_THEME` | `main`, `winter` or `summer` shows that theme to everyone in any month. Unset, it follows the season (winter December to February, summer June to August). Any page also takes `?theme=main`, `?theme=winter` or `?theme=summer` to show a theme for that visit, and the terminal's `theme` switches it for one reader. |
 | `BANNED_GITHUB_USERS`, `BANNED_NAMES` | People left out of everything the site shows. Comma-separated, kept only in the environment. |
 
 Before sending a change: `npm run lint`, `npm run typecheck`, `npm test` and `npm run build`. CI runs the same.

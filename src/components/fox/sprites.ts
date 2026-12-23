@@ -57,7 +57,9 @@ export const PALETTE: Record<string, string> = {
   G: '#faf9f4',
   S: '#f5db9a',
   // The winter beanie, in the site's stop red so it reads against the yellow fox.
-  R: '#ff6b5b'
+  R: '#ff6b5b',
+  // The summer diving mask.
+  B: '#6f7cf7'
 }
 
 export type Face = { look?: -1 | 0 | 1; blink?: boolean; ear?: boolean; swish?: boolean; hat?: boolean }
@@ -263,6 +265,69 @@ export function swim(k: number) {
   const rows = [...head, up.join(''), tip.join('')]
   const sink = Math.cos(turn) < 0
   return helmeted(sink ? [EMPTY, ...rows] : [...rows, EMPTY])
+}
+
+// Summer: the fox under water. Its head faces the reader in a diving mask, two
+// lenses in one frame, with a snorkel: a mouthpiece from its mouth across to a
+// tube that rises past its ear. The body trails behind and below the head, the
+// legs slanting back and kicking one after another, the tail streaming. The
+// head never flips: to swim the other way only the body, legs and tail swing
+// across, so the snorkel stays on the same side of the face.
+const SWIMMER_MARGIN = 5
+export const SWIMMER_COLS = COLS + 2 * SWIMMER_MARGIN
+export const SWIMMER_ROWS = ROWS + 1
+/** The column the head is centred on, for placing the sprite. */
+export const SWIMMER_CENTRE = 7.5 + SWIMMER_MARGIN
+const lens = (x: number) => (x > 2 && x < 6) || (x > 8 && x < 12)
+const MASK: [number, number][] = [4, 5, 6, 7].flatMap(y => Array.from({ length: 13 }, (_, i): [number, number] => [i + 1, y]).filter(([x]) => y === 4 || y === 7 ? x > 1 && x < 13 : !lens(x)))
+const SNORKEL: [number, number][] = [...Array.from({ length: 9 }, (_, y): [number, number] => [14, y]), ...Array.from({ length: 6 }, (_, i): [number, number] => [i + 8, 8]), [12, 9], [13, 9], [14, 9]]
+
+/**
+ * The diving fox at a frame of its paddle, as cells on the swimmer's own grid.
+ * `heading` is the way it swims, -1 left or 1 right; `trail` is how far the
+ * body streams behind the head, from 0, upright and treading water as it turns
+ * round, to 2, swimming; `blink` closes its eyes.
+ */
+export function snorkelling(frame: number, { heading = -1, trail = 2, blink = false }: { heading?: -1 | 1; trail?: 0 | 1 | 2; blink?: boolean } = {}): Cell[] {
+  const turn = (2 * Math.PI * frame) / SWIM_FRAMES
+  const sway = Math.sin(turn) > 0
+  const out: Cell[] = []
+  const put = (x: number, y: number, c: string) => {
+    if (x + SWIMMER_MARGIN >= 0 && x + SWIMMER_MARGIN < SWIMMER_COLS && y >= 0 && y < SWIMMER_ROWS) out.push([x + SWIMMER_MARGIN, y, c])
+  }
+  // What trails is drawn for a fox heading left and swung across the head's middle for one heading right.
+  const behind = (x: number, y: number, c: string) => put(heading < 0 ? x : 14 - x, y, c)
+  // The further down the body, the further behind the head it trails.
+  const back = (y: number) => (y < 9 ? 0 : y < 11 ? Math.ceil(trail / 2) : trail)
+  HEAD.forEach((row, y) => {
+    ;[...row].forEach((c, x) => {
+      const isTail = x > 12 && y > 4
+      const cell = isTail && y < 11 && sway ? (HEAD[y + 1]?.[x] ?? '.') : c
+      if (cell === '.') return
+      // The tail streams out a little further than the body it hangs from.
+      const dx = isTail ? Math.max(back(y), Math.ceil(trail / 2)) : back(y)
+      if (cell === 'E') {
+        put(x, y, 'Y')
+        if (!blink || y === 6) put(x, y, 'E')
+      } else if (isTail || y > 8) behind(x + dx, y, cell)
+      else put(x, y, cell)
+    })
+  })
+  for (const [x, y] of MASK) put(x, y, 'B')
+  for (const [x, y] of SNORKEL) put(x, y, 'H')
+  LEGS.forEach((x, i) => {
+    const kick = Math.sin(2 * turn + (i * Math.PI) / 2)
+    const flick = kick > 0.35 ? 1 : kick < -0.35 ? -1 : 0
+    const knee = x + trail + Math.ceil(trail / 2)
+    behind(x + trail, 12, 'Y')
+    behind(knee, 13, 'Y')
+    // Treading water the feet only swing. Swimming, each leg slants back, and its kick sweeps
+    // the foot up level with the knee and then down under it.
+    if (!trail) behind(knee + flick, 14, 'Y')
+    else if (flick > 0) behind(knee + 1, 13, 'Y')
+    else behind(knee + 1 + flick, 14, 'Y')
+  })
+  return out
 }
 
 // Little stars that twinkle around the space fox: each grows from a dot to a

@@ -9,6 +9,7 @@ import { fmt } from '@/i18n/rich'
 import { moonLit, moonName, moonPhase } from '@/lib/moon'
 import { drawLive, drawStatic, layout, type Layout } from './night-canvas'
 import { SpaceSky } from './space-sky'
+import { SummerSea } from './summer-scene'
 import { WinterLake } from './winter-scene'
 
 const HEIGHT = 260
@@ -29,7 +30,8 @@ type Say = { text: string; key: number }
  * Amed at night: the sky with the fox floating in it, over the walls, the gate
  * and the Ten-Eyed Bridge. The fox sleeps while the door of the space is
  * locked, wakes when someone is in, and talks when someone ships. In winter the
- * whole scene gives way to a frozen lake, and the fox skates on it.
+ * whole scene gives way to a frozen lake the fox skates on, and in summer to
+ * the sea floor, where it dives.
  */
 export function NightScene() {
   const { data, now } = useLive()
@@ -40,7 +42,8 @@ export function NightScene() {
   const [awakeUntil, setAwakeUntil] = useState(0)
   const [line, setLine] = useState(0)
   const seen = useRef<Set<string> | null>(null)
-  const winter = useTheme() === 'winter'
+  const theme = useTheme()
+  const Season = theme === 'winter' ? WinterLake : theme === 'summer' ? SummerSea : null
 
   const door = data?.door
   const known = !!door && door.state !== 'unknown' && !door.stale
@@ -195,17 +198,17 @@ export function NightScene() {
 
   return (
     <div ref={wrap} className="relative mt-10 select-none" data-snow-floor data-open={open ? '1' : '0'}>
-      {winter ? (
-        <WinterLake asleep={asleep} onPoke={poke} label={label} caption={fmt(t.scene.caption, { city, moon })}>
+      {Season ? (
+        <Season asleep={asleep} onPoke={poke} label={label} caption={fmt(t.scene.caption, { city, moon })}>
           {bubble}
-        </WinterLake>
+        </Season>
       ) : (
         <SpaceSky asleep={asleep} onPoke={poke} label={label}>
           {bubble}
         </SpaceSky>
       )}
-      {/* The city stays mounted under the winter lake, hidden, so switching the theme never rebuilds it. */}
-      <div className={`relative overflow-hidden ${winter ? 'hidden' : ''}`} style={{ height: HEIGHT }}>
+      {/* The city stays mounted under a seasonal scene, hidden, so switching the theme never rebuilds it. */}
+      <div className={`relative overflow-hidden ${Season ? 'hidden' : ''}`} style={{ height: HEIGHT }}>
         <canvas
           ref={canvas}
           data-open={open ? '1' : '0'}

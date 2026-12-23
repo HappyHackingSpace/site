@@ -44,7 +44,7 @@ const dict: PartialDict = {
       welcome: 'Happy Hacking Space, {city}. `help` binuse.',
       help: {
         snow: 'temaya zimistanî akere yan racne',
-        theme: 'tema bivurne: main, winter ya zî auto',
+        theme: 'tema bivurne: main, winter, summer ya zî auto',
         next: 'na hefte çi esto',
         tools: 'hacetê ke ma virazenê, yewî rê `man <tool>`',
         rules: 'qaîdeyî, yan zî poster n ake',
@@ -344,7 +344,7 @@ const dict: PartialDict = {
         started: 'Bira vewre biwaro.',
         stopped: 'Vewre pêro sîte de racîya. `snow` ey peyser ano.'
       },
-      theme: 'Tema: {theme}. Seba vurnayîşî `theme main`, `theme winter` ya zî `theme auto`.',
+      theme: 'Tema: {theme}. Seba vurnayîşî `theme main`, `theme winter`, `theme summer` ya zî `theme auto`.',
       newsletter: {
         name: 'Name',
         namePlaceholder: 'Nameyê to',

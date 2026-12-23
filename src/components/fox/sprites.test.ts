@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { cells, COLS, idleFace, paths, POSES, ROWS, SIDE, skating, SKATER_COLS, SKATER_ROWS, SPACE_FOX, swim, SWIM_FRAMES, TOP, twinkles } from './sprites'
+import { cells, COLS, idleFace, paths, POSES, ROWS, SIDE, skating, SKATER_COLS, SKATER_ROWS, SPACE_FOX, swim, SWIM_FRAMES, TOP, twinkles, snorkelling, SWIMMER_COLS, SWIMMER_ROWS } from './sprites'
 
 describe('fox sprites', () => {
   it('keeps every pose on the same grid', () => {
@@ -66,5 +66,36 @@ describe('fox sprites', () => {
       expect(f.every(row => row.length === SPACE_FOX[0].length)).toBe(true)
     }
     expect(swim(0)).not.toEqual(swim(SWIM_FRAMES / 2))
+  })
+})
+
+describe('snorkelling', () => {
+  it('draws the diving fox in its mask and snorkel on every frame, inside the sprite', () => {
+    for (const heading of [-1, 1] as const)
+      for (const trail of [0, 1, 2] as const)
+        for (let frame = 0; frame < SWIM_FRAMES; frame++) {
+          const fox = snorkelling(frame, { heading, trail })
+          expect(fox.some(([, , c]) => c === 'B')).toBe(true)
+          expect(fox.some(([, , c]) => c === 'H')).toBe(true)
+          expect(fox.every(([x, y]) => x >= 0 && x < SWIMMER_COLS && y >= 0 && y < SWIMMER_ROWS)).toBe(true)
+        }
+  })
+  it('keeps the head, mask and snorkel where they are whichever way it swims', () => {
+    const head = (heading: -1 | 1) => snorkelling(0, { heading }).filter(([, , c]) => 'BHEWK'.includes(c) && c !== 'W').map(c => c.join()).sort()
+    expect(head(1)).toEqual(head(-1))
+    expect(head(1).some(c => c.endsWith('E'))).toBe(true)
+  })
+  it('swings the body and tail to the other side to swim the other way', () => {
+    const body = (heading: -1 | 1) => snorkelling(0, { heading }).filter(([, y, c]) => y > 11 && c === 'Y').map(([x]) => x)
+    expect(Math.max(...body(-1))).toBeGreaterThan(Math.max(...body(1)))
+    expect(Math.min(...body(1))).toBeLessThan(Math.min(...body(-1)))
+  })
+  it('trails its legs behind the head when it swims and hangs them straight to turn', () => {
+    const feet = (trail: 0 | 2) => Math.max(...snorkelling(0, { trail }).filter(([, y]) => y > 12).map(([x]) => x))
+    expect(feet(2)).toBeGreaterThan(feet(0))
+  })
+  it('closes its eyes to blink', () => {
+    const eyes = (blink: boolean) => snorkelling(0, { blink }).filter(([, , c]) => c === 'E').length
+    expect(eyes(true)).toBeLessThan(eyes(false))
   })
 })
