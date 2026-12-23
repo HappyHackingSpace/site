@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useLive } from '@/components/live/live'
-import { useSnow } from '@/components/snow'
+import { useTheme } from '@/components/snow'
 import { useI18n } from '@/i18n/client'
 import { intlOf } from '@/i18n/locales'
 import { fmt } from '@/i18n/rich'
@@ -40,7 +40,7 @@ export function NightScene() {
   const [awakeUntil, setAwakeUntil] = useState(0)
   const [line, setLine] = useState(0)
   const seen = useRef<Set<string> | null>(null)
-  const winter = useSnow() === 'on'
+  const winter = useTheme() === 'winter'
 
   const door = data?.door
   const known = !!door && door.state !== 'unknown' && !door.stale

@@ -1,22 +1,19 @@
 'use client'
 
 import { useEffect, useRef, useSyncExternalStore } from 'react'
-import { isWinter } from '@/lib/season'
+import { namedTheme, seasonTheme, type Theme } from '@/lib/season'
 
-const KEY = 'hhs:snow'
-const EVENT = 'hhs:snow'
+const KEY = 'hhs:theme'
+const EVENT = 'hhs:theme'
 
-type SnowState = 'on' | 'off'
+const stored = (store: Storage) => namedTheme(store.getItem(KEY))
+const linked = () => namedTheme(new URLSearchParams(location.search).get('theme'))
 
-// The winter theme is on by default in winter. NEXT_PUBLIC_THEME=winter turns
-// it on for everyone in any month and =main turns it off; a reader's own
-// choice, made with the terminal's `snow`, wins over both.
-const SITE_THEME = process.env.NEXT_PUBLIC_THEME
-
-function read(): SnowState {
-  const chosen = localStorage.getItem(KEY)
-  if (chosen === 'on' || chosen === 'off') return chosen
-  return SITE_THEME === 'winter' || (SITE_THEME !== 'main' && isWinter(new Date())) ? 'on' : 'off'
+// Who decides the theme, first to last: a `?theme=` link, which holds for the
+// tab; the reader's own choice, made with the terminal's `snow`; the site's
+// NEXT_PUBLIC_THEME; and the calendar.
+function read(): Theme {
+  return linked() ?? stored(sessionStorage) ?? stored(localStorage) ?? namedTheme(process.env.NEXT_PUBLIC_THEME) ?? seasonTheme(new Date())
 }
 
 function subscribe(onChange: () => void) {
@@ -29,14 +26,23 @@ function subscribe(onChange: () => void) {
 }
 
 // The server can't know the reader's month or choice, so it renders the main theme.
-/** Whether the winter theme is on: snow, the frozen lake, the fox in its beanie. */
-export const useSnow = () => useSyncExternalStore(subscribe, read, (): SnowState => 'off')
+/** The theme the reader is seeing. Winter is snow, the frozen lake and the fox in its beanie. */
+export const useTheme = () => useSyncExternalStore(subscribe, read, (): Theme => 'main')
 
-/** Switches the winter theme and returns the new state, for the terminal's `snow`. */
-export function toggleSnow(): SnowState {
-  localStorage.setItem(KEY, read() === 'on' ? 'off' : 'on')
+/** Switches the winter theme on or off and returns the theme now showing, for the terminal's `snow`. */
+export function toggleSnow(): Theme {
+  localStorage.setItem(KEY, read() === 'winter' ? 'main' : 'winter')
+  sessionStorage.removeItem(KEY)
   dispatchEvent(new Event(EVENT))
   return read()
+}
+
+/** Keeps a `?theme=` link's theme for the rest of the tab's visit, so it survives the next click. */
+function useLinkedTheme() {
+  useEffect(() => {
+    const theme = linked()
+    if (theme) sessionStorage.setItem(KEY, theme)
+  }, [])
 }
 
 // Flakes live on a fixed dot grid and step from dot to dot, so the snow reads
@@ -89,12 +95,13 @@ function surface(canvas: HTMLCanvasElement) {
 
 /** Snow over every page in winter, settling out where the fox's night sky begins. */
 export function Snow() {
-  const state = useSnow()
+  const winter = useTheme() === 'winter'
+  useLinkedTheme()
   const back = useRef<HTMLCanvasElement>(null)
   const front = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
-    if (state !== 'on' || !back.current || !front.current) return
+    if (!winter || !back.current || !front.current) return
     const b = back.current
     const f = front.current
     const behind = surface(b)
@@ -167,9 +174,9 @@ export function Snow() {
       removeEventListener('scroll', draw)
       removeEventListener('resize', resize)
     }
-  }, [state])
+  }, [winter])
 
-  if (state !== 'on') return null
+  if (!winter) return null
   return (
     <>
       {/* Behind the page, so it never crosses the text. */}
