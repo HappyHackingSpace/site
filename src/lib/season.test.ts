@@ -19,7 +19,7 @@ describe('seasonTheme', () => {
     expect(seasonTheme(new Date(2027, 0, 15))).toBe('winter')
     expect(seasonTheme(new Date(2027, 6, 1))).toBe('summer')
     expect(seasonTheme(new Date(2027, 3, 1))).toBe('spring')
-    expect(seasonTheme(new Date(2027, 9, 1))).toBe('main')
+    expect(seasonTheme(new Date(2027, 9, 1))).toBe('autumn')
   })
 })
 
