@@ -3,7 +3,7 @@ export const misc = {
     started: 'Let it snow.',
     stopped: 'Snow is off across the site. `snow` brings it back.'
   },
-  theme: 'Theme: {theme}. Switch with `theme main`, `theme winter`, `theme summer` or `theme auto`.',
+  theme: 'Theme: {theme}. Switch with `theme main`, `theme winter`, `theme spring`, `theme summer` or `theme auto`.',
   newsletter: {
     name: 'Name',
     namePlaceholder: 'Your name',

@@ -77,14 +77,28 @@ function useLinkedTheme() {
 // Flakes live on a fixed dot grid and step from dot to dot, so the snow reads
 // like the Doto type. Four depths, from slow, small and many to fast, big and few.
 const SPACING = 9
-const DENSITY = 0.018
 const STEP_MS = 80
-const LAYERS = [
-  { v: 2.4, wind: 0.25, share: 0.4, tone: 0.16, seed: 81 },
-  { v: 3.6, wind: 0.4, share: 0.25, tone: 0.32, seed: 82 },
-  { v: 5, wind: 0.55, share: 0.12, tone: 0.52, seed: 83 },
-  { v: 6.6, wind: 0.75, share: 0.05, tone: 0.66, seed: 84 }
-]
+type Fall = { density: number; layers: { v: number; wind: number; share: number; tone: number; seed: number }[] }
+const SNOW: Fall = {
+  density: 0.018,
+  layers: [
+    { v: 2.4, wind: 0.25, share: 0.4, tone: 0.16, seed: 81 },
+    { v: 3.6, wind: 0.4, share: 0.25, tone: 0.32, seed: 82 },
+    { v: 5, wind: 0.55, share: 0.12, tone: 0.52, seed: 83 },
+    { v: 6.6, wind: 0.75, share: 0.05, tone: 0.66, seed: 84 }
+  ]
+}
+// Spring's blossom: far fewer than the snow, falling slowly and carried a long way sideways.
+const PETALS: Fall = {
+  density: 0.005,
+  layers: [
+    { v: 1.1, wind: 1.6, share: 0.45, tone: 0.2, seed: 85 },
+    { v: 1.7, wind: 2.3, share: 0.35, tone: 0.45, seed: 86 },
+    { v: 2.4, wind: 3.1, share: 0.2, tone: 0.66, seed: 87 }
+  ]
+}
+/** What drifts down every page in a theme, if anything does. */
+const FALLS: Partial<Record<Theme, Fall>> = { winter: SNOW, spring: PETALS }
 
 /** A stable pseudo-random number in [0, 1) for a grid cell. */
 export function hash(x: number, y: number, seed: number) {
@@ -99,13 +113,13 @@ export const smoothstep = (from: number, to: number, x: number) => {
 }
 
 /** The depth of the flake at a grid cell at time t, or 0 for none. Nearer layers win. */
-function flake(col: number, row: number, t: number) {
-  for (let i = LAYERS.length - 1; i >= 0; i--) {
-    const { v, wind, share, tone, seed } = LAYERS[i]
+function flake(fall: Fall, col: number, row: number, t: number) {
+  for (let i = fall.layers.length - 1; i >= 0; i--) {
+    const { v, wind, share, tone, seed } = fall.layers[i]
     const x = col - Math.floor(t * wind)
     // Each column falls at its own speed and starts at its own height.
     const y = row - Math.floor(t * v * (0.75 + 0.5 * hash(x, 3, seed)) + 97 * hash(x, 5, seed))
-    if (hash(x, y, seed) < DENSITY * share) return tone
+    if (hash(x, y, seed) < fall.density * share) return tone
   }
   return 0
 }
@@ -124,13 +138,13 @@ function surface(canvas: HTMLCanvasElement) {
 
 /** Snow over every page in winter, settling out where the fox's night sky begins. */
 export function Snow() {
-  const winter = useTheme() === 'winter'
+  const fall = FALLS[useTheme()]
   useLinkedTheme()
   const back = useRef<HTMLCanvasElement>(null)
   const front = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
-    if (!winter || !back.current || !front.current) return
+    if (!fall || !back.current || !front.current) return
     const b = back.current
     const f = front.current
     const behind = surface(b)
@@ -153,7 +167,7 @@ export function Snow() {
         const keep = floor ? smoothstep(0.62, 0.36, (y - floor.top) / floor.height) : 1
         if (!keep) break
         for (let col = 0, x = SPACING / 2; x < w; col++, x += SPACING) {
-          const tone = flake(col, row, t)
+          const tone = flake(fall, col, row, t)
           if (!tone || hash(col, row, 95) >= keep) continue
           const r = tone > 0.4 ? big : small
           ctx.moveTo(x + r, y)
@@ -203,9 +217,9 @@ export function Snow() {
       removeEventListener('scroll', draw)
       removeEventListener('resize', resize)
     }
-  }, [winter])
+  }, [fall])
 
-  if (!winter) return null
+  if (!fall) return null
   return (
     <>
       {/* Behind the page, so it never crosses the text. */}

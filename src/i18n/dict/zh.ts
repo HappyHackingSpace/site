@@ -44,7 +44,7 @@ const dict: PartialDict = {
       welcome: 'Happy Hacking Space，{city}。输入 `help`。',
       help: {
         snow: '开启或关闭冬季主题',
-        theme: '切换主题：main、winter、summer 或 auto',
+        theme: '切换主题：main、winter、spring、summer 或 auto',
         next: '本周有什么活动',
         tools: '我们做的工具，用 `man <tool>` 查看单个',
         rules: '规则，或用 rules n 打开海报',
@@ -344,7 +344,7 @@ const dict: PartialDict = {
         started: '下雪吧。',
         stopped: '全站的雪已关闭。输入 `snow` 可以恢复。'
       },
-      theme: '主题：{theme}。用 `theme main`、`theme winter`、`theme summer` 或 `theme auto` 切换。',
+      theme: '主题：{theme}。用 `theme main`、`theme winter`、`theme spring`、`theme summer` 或 `theme auto` 切换。',
       newsletter: {
         name: '名字',
         namePlaceholder: '你的名字',
