@@ -1,5 +1,5 @@
 import { currentTime, getUpcoming, plainText } from '@/lib/events'
-import { escapeText, fold, stamp } from '@/lib/ical'
+import { escapeText, fold, stamp, weeklyRRule } from '@/lib/ical'
 
 // `?event=<slug>` narrows the feed to one event, for an "add to calendar" link.
 export async function GET(req: Request) {
@@ -23,7 +23,7 @@ export async function GET(req: Request) {
           `DTSTAMP:${stamp(new Date(now))}`,
           `DTSTART:${stamp(e.start)}`,
           `DTEND:${stamp(e.end)}`,
-          ...(weekly ? ['RRULE:FREQ=WEEKLY'] : []),
+          ...(weekly ? [weeklyRRule(e.until)] : []),
           `SUMMARY:${escapeText(e.title)}`,
           `LOCATION:${escapeText(e.location)}`,
           `DESCRIPTION:${escapeText(`${plainText(e.body)}\n\n${url}`)}`,

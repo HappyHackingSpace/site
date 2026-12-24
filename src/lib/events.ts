@@ -22,6 +22,7 @@ export type HHSEvent = {
   photo: string | null
   youtube: string | null
   cadence: string | null
+  until: Date | null
   recurringId: string | null
   isCanceled: boolean
 }
@@ -52,6 +53,10 @@ function toEvent({ file, data, body }: Raw, cadence: string | null = null): HHSE
     ? toDate(data.end)
     : new Date(start.getTime() + Number(data.durationMinutes ?? 60) * 60_000)
   const username = str(data.leaderUsername)
+  const untilRaw = str(data.until)
+  const until = untilRaw
+    ? toDate(untilRaw.includes(' ') || untilRaw.includes('T') ? untilRaw : `${untilRaw} 23:59:59`)
+    : null
   return {
     slug: str(data.slug) ?? file,
     title: str(data.title) ?? file,
@@ -64,6 +69,7 @@ function toEvent({ file, data, body }: Raw, cadence: string | null = null): HHSE
     photo: str(data.photo),
     youtube: str(data.youtube),
     cadence,
+    until: until && !isNaN(until.getTime()) ? until : null,
     recurringId: str(data.recurringId) ?? (cadence ? file : null),
     isCanceled: data.isCanceled === true
   }
@@ -98,24 +104,29 @@ const WEEK = 7 * 24 * 60 * 60_000
 export function rollWeekly(e: HHSEvent, now: number): HHSEvent {
   if (e.cadence !== 'Weekly' || e.end.getTime() >= now) return e
   const weeks = Math.ceil((now - e.end.getTime()) / WEEK)
+  const start = new Date(e.start.getTime() + weeks * WEEK)
+  if (e.until && start.getTime() > e.until.getTime()) return e
   return {
     ...e,
-    start: new Date(e.start.getTime() + weeks * WEEK),
+    start,
     end: new Date(e.end.getTime() + weeks * WEEK)
   }
 }
+
+export const pastEvents = (events: HHSEvent[], now: number) =>
+  events.filter(e => !e.cadence && e.end.getTime() < now).reverse()
 
 export async function getUpcoming() {
   const now = await currentTime()
   return (await getEvents())
     .map(e => rollWeekly(e, now))
-    .filter(e => !e.isCanceled && e.end.getTime() >= now)
+    .filter(e => !e.isCanceled && e.end.getTime() >= now && (!e.until || e.start.getTime() <= e.until.getTime()))
     .sort((a, b) => a.start.getTime() - b.start.getTime())
 }
 
 export async function getPast() {
   const now = await currentTime()
-  return (await getEvents()).filter(e => e.end.getTime() < now).reverse()
+  return pastEvents(await getEvents(), now)
 }
 
 export async function getEvent(slug: string) {
