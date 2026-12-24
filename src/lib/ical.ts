@@ -2,6 +2,9 @@
 
 export const stamp = (d: Date) => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '')
 
+export const weeklyRRule = (until: Date | null) =>
+  until ? `RRULE:FREQ=WEEKLY;UNTIL=${stamp(until)}` : 'RRULE:FREQ=WEEKLY'
+
 export const escapeText = (s: string) =>
   s.replace(/\\/g, '\\\\').replace(/;/g, '\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n')
 

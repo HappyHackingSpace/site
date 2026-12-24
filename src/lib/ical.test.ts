@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { escapeText, fold, stamp } from './ical'
+import { escapeText, fold, stamp, weeklyRRule } from './ical'
 
 const octets = (s: string) => new TextEncoder().encode(s).length
 
@@ -21,5 +21,10 @@ describe('ical', () => {
 
   it('formats UTC timestamps', () => {
     expect(stamp(new Date('2026-12-15T16:00:00.123Z'))).toBe('20261215T160000Z')
+  })
+
+  it('builds weekly RRULE with optional UTC UNTIL bound', () => {
+    expect(weeklyRRule(null)).toBe('RRULE:FREQ=WEEKLY')
+    expect(weeklyRRule(new Date('2027-04-28T23:59:59+03:00'))).toBe('RRULE:FREQ=WEEKLY;UNTIL=20270428T205959Z')
   })
 })
