@@ -8,8 +8,8 @@ location: "Online"
 ama: false
 photo: "https://github.com/HappyHackingSpace/events/releases/download/event-image-assets/001-6b63753135878679.png"
 cadence: "Weekly"
-next: "2026-12-25 21:00:00"
-durationMinutes: "120"
+next: "2026-12-25 20:00:00"
+durationMinutes: "60"
 ---
 
-<p>open source fridays. every friday at 21:00 (diyarbakir time).</p><p> </p><p>hop on discord, pick a project, ship code together.</p><p> </p><p>discord.happyhacking.space</p><p> </p><p>#HappyHackingSpace #Diyarbakir #OpenSource</p>
+<p>open source fridays. every friday at 20:00 (diyarbakir time).</p><p> </p><p>hop on discord, pick a project, ship code together.</p><p> </p><p>discord.happyhacking.space</p><p> </p><p>#HappyHackingSpace #Diyarbakir #OpenSource</p>
