@@ -20,6 +20,7 @@ Her tişt bêyî mîhengê dixebite. Ev guhêrbarên jîngehê beşên zindî ç
 | `LOOPS_API_KEY` | Tomarbûna bo nûçenameyê. |
 | `AIRTABLE_LEDGER_PAT` | Defterê bexşan li ser rûpela Xêrxwaziyê (tenê-xwendin). |
 | `SEAM_API_KEY`, `LOCK_DEVICE_ID` | Rewşa derî rasterast ji kilîdê. Bêyî wan malper pelê rewşa derî yê saetî dixwîne. |
+| `NEXT_PUBLIC_THEME` | `main`, `winter`, `spring`, `summer` an jî `autumn` wê temayê di her mehê de nîşanî herkesî dide. Ger nehatibe danîn, li gorî demsalê diçe (zivistan ji Berfanbarê heta Sibatê, bihar ji Adarê heta Gulanê, havîn ji Hezîranê heta Tebaxê, payîz ji Îlonê heta Mijdarê). Her rûpel jî `?theme=main`, `?theme=winter`, `?theme=spring`, `?theme=summer` an jî `?theme=autumn` digire da ku ji bo wê serdanê temayekê nîşan bide, û fermana `theme` ya termînalê wê ji bo xwendevanekî diguherîne. |
 | `BANNED_GITHUB_USERS`, `BANNED_NAMES` | Kesên ku ji her tiştê ku malper nîşan dide têne derxistin. Bi bêhnokê ji hev cuda, tenê di jîngehê de têne hilanîn. |
 
 Berî şandina guhertinekê: `npm run lint`, `npm run typecheck`, `npm test` û `npm run build`. CI jî heman tiştî dixebitîne.
