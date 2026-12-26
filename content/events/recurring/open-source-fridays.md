@@ -8,7 +8,7 @@ location: "Online"
 ama: false
 photo: "/events/open-source-fridays.jpg"
 cadence: "Weekly"
-next: "2026-12-25 20:00:00"
+next: "2027-01-01 20:00:00"
 durationMinutes: "60"
 ---
 
