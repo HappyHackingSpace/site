@@ -8,7 +8,7 @@ location: "Online"
 ama: false
 photo: "/events/happy-15x.jpg"
 cadence: "Weekly"
-next: "2026-12-30 20:00:00"
+next: "2027-01-06 20:00:00"
 durationMinutes: "60"
 until: "2027-04-28"
 ---
